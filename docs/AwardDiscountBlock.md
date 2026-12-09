@@ -12,6 +12,7 @@ Name | Type
 `name` | string
 `value` | [AwardDiscountBlock1Value](AwardDiscountBlock1Value.md)
 `partial` | boolean
+`scope` | string
 `target` | [AwardDiscountTarget](AwardDiscountTarget.md)
 `excludedFromPriceHistory` | boolean
 
@@ -28,6 +29,7 @@ const example = {
   "name": 10% Off,
   "value": null,
   "partial": false,
+  "scope": cart,
   "target": null,
   "excludedFromPriceHistory": false,
 } satisfies AwardDiscountBlock

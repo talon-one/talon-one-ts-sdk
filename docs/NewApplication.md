@@ -19,6 +19,7 @@ Name | Type
 `attributesSettings` | [AttributesSettings](AttributesSettings.md)
 `sandbox` | boolean
 `enablePartialDiscounts` | boolean
+`enablePartialDiscountsForCascadingDiscounts` | boolean
 `defaultDiscountAdditionalCostPerItemScope` | string
 `key` | string
 `enableCampaignStateManagement` | boolean
@@ -44,6 +45,7 @@ const example = {
   "attributesSettings": null,
   "sandbox": null,
   "enablePartialDiscounts": false,
+  "enablePartialDiscountsForCascadingDiscounts": false,
   "defaultDiscountAdditionalCostPerItemScope": null,
   "key": null,
   "enableCampaignStateManagement": false,

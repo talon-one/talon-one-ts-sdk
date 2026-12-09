@@ -23,6 +23,7 @@ Name | Type
 `attributesSettings` | [AttributesSettings](AttributesSettings.md)
 `sandbox` | boolean
 `enablePartialDiscounts` | boolean
+`enablePartialDiscountsForCascadingDiscounts` | boolean
 `defaultDiscountAdditionalCostPerItemScope` | string
 `defaultEvaluationGroupId` | number
 `defaultCartItemFilterId` | number
@@ -54,6 +55,7 @@ const example = {
   "attributesSettings": null,
   "sandbox": true,
   "enablePartialDiscounts": false,
+  "enablePartialDiscountsForCascadingDiscounts": false,
   "defaultDiscountAdditionalCostPerItemScope": price,
   "defaultEvaluationGroupId": 3,
   "defaultCartItemFilterId": 3,

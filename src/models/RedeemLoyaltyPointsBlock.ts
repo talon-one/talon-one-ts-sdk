@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { RedeemLoyaltyPointsBlock1Program } from './RedeemLoyaltyPointsBlock1Program';
-import {
-    RedeemLoyaltyPointsBlock1ProgramFromJSON,
-    RedeemLoyaltyPointsBlock1ProgramFromJSONTyped,
-    RedeemLoyaltyPointsBlock1ProgramToJSON,
-    RedeemLoyaltyPointsBlock1ProgramToJSONTyped,
-} from './RedeemLoyaltyPointsBlock1Program';
 import type { RedeemLoyaltyPointsBlock1Value } from './RedeemLoyaltyPointsBlock1Value';
 import {
     RedeemLoyaltyPointsBlock1ValueFromJSON,
@@ -27,6 +20,13 @@ import {
     RedeemLoyaltyPointsBlock1ValueToJSON,
     RedeemLoyaltyPointsBlock1ValueToJSONTyped,
 } from './RedeemLoyaltyPointsBlock1Value';
+import type { LoyaltyProgramBlockReference } from './LoyaltyProgramBlockReference';
+import {
+    LoyaltyProgramBlockReferenceFromJSON,
+    LoyaltyProgramBlockReferenceFromJSONTyped,
+    LoyaltyProgramBlockReferenceToJSON,
+    LoyaltyProgramBlockReferenceToJSONTyped,
+} from './LoyaltyProgramBlockReference';
 
 /**
  * 
@@ -47,9 +47,9 @@ export interface RedeemLoyaltyPointsBlock {
      */
     readonly tags?: Array<string>;
     /**
-     * 
+     * The loyalty program whose balance points are deducted from.
      */
-    program: RedeemLoyaltyPointsBlock1Program;
+    program: LoyaltyProgramBlockReference;
     /**
      * The name of the subledger to deduct points from. Can be empty if this block deducts from the loyalty program's main ledger instead of a subledger.
      */
@@ -89,7 +89,7 @@ export function RedeemLoyaltyPointsBlockFromJSONTyped(json: any, ignoreDiscrimin
         'id': json['id'] == null ? undefined : json['id'],
         'type': json['type'],
         'tags': json['tags'] == null ? undefined : json['tags'],
-        'program': RedeemLoyaltyPointsBlock1ProgramFromJSON(json['program']),
+        'program': LoyaltyProgramBlockReferenceFromJSON(json['program']),
         'subledger': json['subledger'],
         'value': RedeemLoyaltyPointsBlock1ValueFromJSON(json['value']),
         'name': json['name'] == null ? undefined : json['name'],
@@ -108,7 +108,7 @@ export function RedeemLoyaltyPointsBlockToJSONTyped(value?: Omit<RedeemLoyaltyPo
     return {
         
         'type': value['type'],
-        'program': RedeemLoyaltyPointsBlock1ProgramToJSON(value['program']),
+        'program': LoyaltyProgramBlockReferenceToJSON(value['program']),
         'subledger': value['subledger'],
         'value': RedeemLoyaltyPointsBlock1ValueToJSON(value['value']),
         'name': value['name'],

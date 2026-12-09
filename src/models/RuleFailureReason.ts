@@ -83,7 +83,43 @@ export interface RuleFailureReason {
      * The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
      */
     evaluationGroupMode?: string;
+    /**
+     * The limitable action of the budget limit that was reached.
+     */
+    budgetAction?: string;
+    /**
+     * The configured budget limit that was reached.
+     */
+    budgetLimit?: number;
+    /**
+     * The value of the budget counter at the time the limit was reached.
+     */
+    budgetCounter?: number;
+    /**
+     * The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to `budgetCounter` will exceed `budgetLimit`.
+     */
+    budgetDelta?: number;
+    /**
+     * The entities that the reached budget limit applies to.
+     */
+    budgetEntities?: Array<RuleFailureReasonBudgetEntitiesEnum>;
 }
+
+
+/**
+ * @export
+ */
+export const RuleFailureReasonBudgetEntitiesEnum = {
+    Campaign: 'Campaign',
+    Coupon: 'Coupon',
+    Referral: 'Referral',
+    Profile: 'Profile',
+    Identifier: 'Identifier',
+    Store: 'Store',
+    Session: 'Session',
+} as const;
+export type RuleFailureReasonBudgetEntitiesEnum = typeof RuleFailureReasonBudgetEntitiesEnum[keyof typeof RuleFailureReasonBudgetEntitiesEnum];
+
 
 /**
  * Check if a given object implements the RuleFailureReason interface.
@@ -124,6 +160,11 @@ export function RuleFailureReasonFromJSONTyped(json: any, ignoreDiscriminator: b
         'details': json['details'] == null ? undefined : json['details'],
         'evaluationGroupID': json['evaluationGroupID'] == null ? undefined : json['evaluationGroupID'],
         'evaluationGroupMode': json['evaluationGroupMode'] == null ? undefined : json['evaluationGroupMode'],
+        'budgetAction': json['budgetAction'] == null ? undefined : json['budgetAction'],
+        'budgetLimit': json['budgetLimit'] == null ? undefined : json['budgetLimit'],
+        'budgetCounter': json['budgetCounter'] == null ? undefined : json['budgetCounter'],
+        'budgetDelta': json['budgetDelta'] == null ? undefined : json['budgetDelta'],
+        'budgetEntities': json['budgetEntities'] == null ? undefined : json['budgetEntities'],
     };
 }
 
@@ -154,6 +195,11 @@ export function RuleFailureReasonToJSONTyped(value?: RuleFailureReason | null, i
         'details': value['details'],
         'evaluationGroupID': value['evaluationGroupID'],
         'evaluationGroupMode': value['evaluationGroupMode'],
+        'budgetAction': value['budgetAction'],
+        'budgetLimit': value['budgetLimit'],
+        'budgetCounter': value['budgetCounter'],
+        'budgetDelta': value['budgetDelta'],
+        'budgetEntities': value['budgetEntities'],
     };
 }
 

@@ -9,7 +9,7 @@ Name | Type
 `id` | string
 `type` | string
 `tags` | Array&lt;string&gt;
-`program` | [RedeemLoyaltyPointsBlock1Program](RedeemLoyaltyPointsBlock1Program.md)
+`program` | [LoyaltyProgramBlockReference](LoyaltyProgramBlockReference.md)
 `subledger` | string
 `value` | [RedeemLoyaltyPointsBlock1Value](RedeemLoyaltyPointsBlock1Value.md)
 `name` | string

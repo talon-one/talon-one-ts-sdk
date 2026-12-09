@@ -70,10 +70,6 @@ export interface ExportJob {
      */
     allowConcurrentRuns?: boolean;
     /**
-     * Filename that replaces the generated export filename, without extension.
-     */
-    overrideFilename?: string;
-    /**
      * The internal ID of this entity.
      */
     id: number;
@@ -130,7 +126,6 @@ export function ExportJobFromJSONTyped(json: any, ignoreDiscriminator: boolean):
         'timezone': json['timezone'] == null ? undefined : json['timezone'],
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
         'allowConcurrentRuns': json['allowConcurrentRuns'] == null ? undefined : json['allowConcurrentRuns'],
-        'overrideFilename': json['overrideFilename'] == null ? undefined : json['overrideFilename'],
         'id': json['id'],
         'accountId': json['accountId'],
         'status': ExportJobStatusFromJSON(json['status']),
@@ -157,7 +152,6 @@ export function ExportJobToJSONTyped(value?: ExportJob | null, ignoreDiscriminat
         'timezone': value['timezone'],
         'enabled': value['enabled'],
         'allowConcurrentRuns': value['allowConcurrentRuns'],
-        'overrideFilename': value['overrideFilename'],
         'id': value['id'],
         'accountId': value['accountId'],
         'status': ExportJobStatusToJSON(value['status']),

@@ -34,7 +34,8 @@ export interface NewDigitalPass {
     /**
      * The identifier of the loyalty card the pass is issued for.
      * 
-     * **Note**: Only applicable for card-based loyalty programs.
+     *  **Note**: Required for card-based loyalty programs. The card must be active 
+     *  and [linked to a customer profile](https://docs.talon.one/integration-api#tag/Loyalty-cards/operation/linkLoyaltyCardToProfile).
      * 
      */
     loyaltyCardId?: string;

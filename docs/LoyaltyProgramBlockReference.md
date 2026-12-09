@@ -1,7 +1,6 @@
 
-# AwardLoyaltyPointsBlock1Program
+# LoyaltyProgramBlockReference
 
-The loyalty program points are added to.
 
 ## Properties
 
@@ -14,14 +13,14 @@ Name | Type
 ## Example
 
 ```typescript
-import type { AwardLoyaltyPointsBlock1Program } from 'talon_one_sdk'
+import type { LoyaltyProgramBlockReference } from 'talon_one_sdk'
 
 // TODO: Update the object below with actual values
 const example = {
   "id": 10,
   "name": MainProgram,
   "title": Main Loyalty Program,
-} satisfies AwardLoyaltyPointsBlock1Program
+} satisfies LoyaltyProgramBlockReference
 
 console.log(example)
 
@@ -30,7 +29,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as AwardLoyaltyPointsBlock1Program
+const exampleParsed = JSON.parse(exampleJSON) as LoyaltyProgramBlockReference
 console.log(exampleParsed)
 ```
 

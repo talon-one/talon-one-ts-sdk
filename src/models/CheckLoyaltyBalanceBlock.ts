@@ -20,13 +20,13 @@ import {
     BlockToJSON,
     BlockToJSONTyped,
 } from './Block';
-import type { CheckLoyaltyBalanceBlock1Program } from './CheckLoyaltyBalanceBlock1Program';
+import type { LoyaltyProgramBlockReference } from './LoyaltyProgramBlockReference';
 import {
-    CheckLoyaltyBalanceBlock1ProgramFromJSON,
-    CheckLoyaltyBalanceBlock1ProgramFromJSONTyped,
-    CheckLoyaltyBalanceBlock1ProgramToJSON,
-    CheckLoyaltyBalanceBlock1ProgramToJSONTyped,
-} from './CheckLoyaltyBalanceBlock1Program';
+    LoyaltyProgramBlockReferenceFromJSON,
+    LoyaltyProgramBlockReferenceFromJSONTyped,
+    LoyaltyProgramBlockReferenceToJSON,
+    LoyaltyProgramBlockReferenceToJSONTyped,
+} from './LoyaltyProgramBlockReference';
 
 /**
  * 
@@ -51,9 +51,9 @@ export interface CheckLoyaltyBalanceBlock {
      */
     operator: CheckLoyaltyBalanceBlockOperatorEnum;
     /**
-     * 
+     * The loyalty program whose ledger balance is checked.
      */
-    program: CheckLoyaltyBalanceBlock1Program;
+    program: LoyaltyProgramBlockReference;
     /**
      * The name of the subledger to check the balance of. Can be empty if this block checks the loyalty program's main ledger balance instead of a subledger. A subledger can only be used when the loyalty program has subledgers enabled.
      */
@@ -131,7 +131,7 @@ export function CheckLoyaltyBalanceBlockFromJSONTyped(json: any, ignoreDiscrimin
         'type': json['type'],
         'tags': json['tags'] == null ? undefined : json['tags'],
         'operator': json['operator'],
-        'program': CheckLoyaltyBalanceBlock1ProgramFromJSON(json['program']),
+        'program': LoyaltyProgramBlockReferenceFromJSON(json['program']),
         'subledger': json['subledger'],
         'balance': json['balance'],
         'value': json['value'],
@@ -152,7 +152,7 @@ export function CheckLoyaltyBalanceBlockToJSONTyped(value?: Omit<CheckLoyaltyBal
         
         'type': value['type'],
         'operator': value['operator'],
-        'program': CheckLoyaltyBalanceBlock1ProgramToJSON(value['program']),
+        'program': LoyaltyProgramBlockReferenceToJSON(value['program']),
         'subledger': value['subledger'],
         'balance': value['balance'],
         'value': value['value'],

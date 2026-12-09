@@ -16,6 +16,7 @@ Name | Type
 `created` | Date
 `awaitsActivation` | boolean
 `validityDuration` | string
+`transactionUUID` | string
 
 ## Example
 
@@ -34,6 +35,7 @@ const example = {
   "created": 2023-01-24T14:15:22Z,
   "awaitsActivation": false,
   "validityDuration": 30D,
+  "transactionUUID": 9f3e4781-7fb6-5f0f-c6d7-f8f8c5b21222,
 } satisfies ExpiringCardPointsData
 
 console.log(example)

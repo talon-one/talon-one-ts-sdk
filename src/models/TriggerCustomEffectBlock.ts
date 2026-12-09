@@ -98,7 +98,7 @@ export function TriggerCustomEffectBlockFromJSONTyped(json: any, ignoreDiscrimin
         'customEffect': CustomEffectBlockReferenceFromJSON(json['customEffect']),
         'params': json['params'] == null ? undefined : json['params'],
         'target': TriggerCustomEffectBlock1TargetFromJSON(json['target']),
-        'onError': json['onError'] == null ? undefined : json['onError'],
+        'onError': json['onError'] == null ? undefined : (mapValues(json['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockFromJSON))),
     };
 }
 
@@ -117,7 +117,7 @@ export function TriggerCustomEffectBlockToJSONTyped(value?: Omit<TriggerCustomEf
         'customEffect': CustomEffectBlockReferenceToJSON(value['customEffect']),
         'params': value['params'],
         'target': TriggerCustomEffectBlock1TargetToJSON(value['target']),
-        'onError': value['onError'],
+        'onError': value['onError'] == null ? undefined : (mapValues(value['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockToJSON))),
     };
 }
 

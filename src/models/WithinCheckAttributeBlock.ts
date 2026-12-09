@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { WithinCheckAttributeBlock1Start } from './WithinCheckAttributeBlock1Start';
+import {
+    WithinCheckAttributeBlock1StartFromJSON,
+    WithinCheckAttributeBlock1StartFromJSONTyped,
+    WithinCheckAttributeBlock1StartToJSON,
+    WithinCheckAttributeBlock1StartToJSONTyped,
+} from './WithinCheckAttributeBlock1Start';
 import type { Block } from './Block';
 import {
     BlockFromJSON,
@@ -20,6 +27,13 @@ import {
     BlockToJSON,
     BlockToJSONTyped,
 } from './Block';
+import type { WithinCheckAttributeBlock1End } from './WithinCheckAttributeBlock1End';
+import {
+    WithinCheckAttributeBlock1EndFromJSON,
+    WithinCheckAttributeBlock1EndFromJSONTyped,
+    WithinCheckAttributeBlock1EndToJSON,
+    WithinCheckAttributeBlock1EndToJSONTyped,
+} from './WithinCheckAttributeBlock1End';
 
 /**
  * 
@@ -44,11 +58,11 @@ export interface WithinCheckAttributeBlock {
      */
     operator: WithinCheckAttributeBlockOperatorEnum;
     /**
-     * The attribute path identifier (e.g. "$Session.Total").
+     * The attribute path identifier (e.g. "$Session.Total"), or a `MaskedTime` object for a day-of-week check.
      */
     attribute: any | null;
     /**
-     * The comparison value for scalar operators.
+     * The comparison value for scalar operators. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.
      */
     value?: any | null;
     /**
@@ -60,27 +74,27 @@ export interface WithinCheckAttributeBlock {
      */
     max?: any | null;
     /**
-     * The start value for the `within` operator.
+     * 
      */
-    start: any | null;
+    start: WithinCheckAttributeBlock1Start;
     /**
-     * The end value for the `within` operator.
+     * 
      */
-    end: any | null;
+    end: WithinCheckAttributeBlock1End;
     /**
-     * When `true`, the `start` value is included in the range for the `within` operator.
+     * Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
      */
     startInclusive?: boolean;
     /**
-     * When `true`, the `end` value is included in the range for the `within` operator.
+     * Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
      */
     endInclusive?: boolean;
     /**
-     * Indicates whether the `within` operator ignores time zones and compares the wall-clock time only. When `false`, time zones are taken into account.
+     * Only `false` is valid for `within` and `not(within)`. Omitting it has the same effect.
      */
     timezoneInsensitive?: boolean;
     /**
-     * The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute.
+     * The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.
      */
     values?: any | null;
     /**
@@ -145,8 +159,8 @@ export function WithinCheckAttributeBlockFromJSONTyped(json: any, ignoreDiscrimi
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
         'min': json['min'] === undefined ? undefined : json['min'] === null ? null : json['min'],
         'max': json['max'] === undefined ? undefined : json['max'] === null ? null : json['max'],
-        'start': json['start'],
-        'end': json['end'],
+        'start': WithinCheckAttributeBlock1StartFromJSON(json['start']),
+        'end': WithinCheckAttributeBlock1EndFromJSON(json['end']),
         'startInclusive': json['startInclusive'] == null ? undefined : json['startInclusive'],
         'endInclusive': json['endInclusive'] == null ? undefined : json['endInclusive'],
         'timezoneInsensitive': json['timezoneInsensitive'] == null ? undefined : json['timezoneInsensitive'],
@@ -173,8 +187,8 @@ export function WithinCheckAttributeBlockToJSONTyped(value?: Omit<WithinCheckAtt
         'value': value['value'],
         'min': value['min'],
         'max': value['max'],
-        'start': value['start'],
-        'end': value['end'],
+        'start': WithinCheckAttributeBlock1StartToJSON(value['start']),
+        'end': WithinCheckAttributeBlock1EndToJSON(value['end']),
         'startInclusive': value['startInclusive'],
         'endInclusive': value['endInclusive'],
         'timezoneInsensitive': value['timezoneInsensitive'],
