@@ -20,13 +20,6 @@ import {
     AwardLoyaltyPointsBlock1ValueToJSON,
     AwardLoyaltyPointsBlock1ValueToJSONTyped,
 } from './AwardLoyaltyPointsBlock1Value';
-import type { AwardLoyaltyPointsBlock1Program } from './AwardLoyaltyPointsBlock1Program';
-import {
-    AwardLoyaltyPointsBlock1ProgramFromJSON,
-    AwardLoyaltyPointsBlock1ProgramFromJSONTyped,
-    AwardLoyaltyPointsBlock1ProgramToJSON,
-    AwardLoyaltyPointsBlock1ProgramToJSONTyped,
-} from './AwardLoyaltyPointsBlock1Program';
 import type { AwardLoyaltyPointsTarget } from './AwardLoyaltyPointsTarget';
 import {
     AwardLoyaltyPointsTargetFromJSON,
@@ -34,6 +27,13 @@ import {
     AwardLoyaltyPointsTargetToJSON,
     AwardLoyaltyPointsTargetToJSONTyped,
 } from './AwardLoyaltyPointsTarget';
+import type { LoyaltyProgramBlockReference } from './LoyaltyProgramBlockReference';
+import {
+    LoyaltyProgramBlockReferenceFromJSON,
+    LoyaltyProgramBlockReferenceFromJSONTyped,
+    LoyaltyProgramBlockReferenceToJSON,
+    LoyaltyProgramBlockReferenceToJSONTyped,
+} from './LoyaltyProgramBlockReference';
 
 /**
  * 
@@ -58,9 +58,9 @@ export interface AwardLoyaltyPointsBlock {
      */
     name: string;
     /**
-     * 
+     * The loyalty program points are added to.
      */
-    program: AwardLoyaltyPointsBlock1Program;
+    program: LoyaltyProgramBlockReference;
     /**
      * The customer profile that receives the points. `Current` targets the customer in the current session; `Advocate` targets the person who invited their friend via referral program.
      */
@@ -143,7 +143,7 @@ export function AwardLoyaltyPointsBlockFromJSONTyped(json: any, ignoreDiscrimina
         'type': json['type'],
         'tags': json['tags'] == null ? undefined : json['tags'],
         'name': json['name'],
-        'program': AwardLoyaltyPointsBlock1ProgramFromJSON(json['program']),
+        'program': LoyaltyProgramBlockReferenceFromJSON(json['program']),
         'recipient': json['recipient'],
         'subledger': json['subledger'],
         'target': AwardLoyaltyPointsTargetFromJSON(json['target']),
@@ -170,7 +170,7 @@ export function AwardLoyaltyPointsBlockToJSONTyped(value?: Omit<AwardLoyaltyPoin
         
         'type': value['type'],
         'name': value['name'],
-        'program': AwardLoyaltyPointsBlock1ProgramToJSON(value['program']),
+        'program': LoyaltyProgramBlockReferenceToJSON(value['program']),
         'recipient': value['recipient'],
         'subledger': value['subledger'],
         'target': AwardLoyaltyPointsTargetToJSON(value['target']),

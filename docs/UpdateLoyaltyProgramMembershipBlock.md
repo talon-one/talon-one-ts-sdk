@@ -10,7 +10,7 @@ Name | Type
 `type` | string
 `tags` | Array&lt;string&gt;
 `operator` | string
-`program` | [UpdateLoyaltyProgramMembershipBlock1Program](UpdateLoyaltyProgramMembershipBlock1Program.md)
+`program` | [LoyaltyProgramBlockReference](LoyaltyProgramBlockReference.md)
 `joinDate` | any
 
 ## Example

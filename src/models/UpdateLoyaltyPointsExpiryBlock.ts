@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { UpdateLoyaltyPointsExpiryBlock1Program } from './UpdateLoyaltyPointsExpiryBlock1Program';
-import {
-    UpdateLoyaltyPointsExpiryBlock1ProgramFromJSON,
-    UpdateLoyaltyPointsExpiryBlock1ProgramFromJSONTyped,
-    UpdateLoyaltyPointsExpiryBlock1ProgramToJSON,
-    UpdateLoyaltyPointsExpiryBlock1ProgramToJSONTyped,
-} from './UpdateLoyaltyPointsExpiryBlock1Program';
 import type { Block } from './Block';
 import {
     BlockFromJSON,
@@ -27,6 +20,13 @@ import {
     BlockToJSON,
     BlockToJSONTyped,
 } from './Block';
+import type { LoyaltyProgramBlockReference } from './LoyaltyProgramBlockReference';
+import {
+    LoyaltyProgramBlockReferenceFromJSON,
+    LoyaltyProgramBlockReferenceFromJSONTyped,
+    LoyaltyProgramBlockReferenceToJSON,
+    LoyaltyProgramBlockReferenceToJSONTyped,
+} from './LoyaltyProgramBlockReference';
 
 /**
  * 
@@ -51,9 +51,9 @@ export interface UpdateLoyaltyPointsExpiryBlock {
      */
     operator: UpdateLoyaltyPointsExpiryBlockOperatorEnum;
     /**
-     * 
+     * The loyalty program whose points' expiry is changed.
      */
-    program: UpdateLoyaltyPointsExpiryBlock1Program;
+    program: LoyaltyProgramBlockReference;
     /**
      * The customer profile whose points are affected. `Current` targets the customer in the current session; `Advocate` targets the person who invited their friend via referral program.
      */
@@ -120,7 +120,7 @@ export function UpdateLoyaltyPointsExpiryBlockFromJSONTyped(json: any, ignoreDis
         'type': json['type'],
         'tags': json['tags'] == null ? undefined : json['tags'],
         'operator': json['operator'],
-        'program': UpdateLoyaltyPointsExpiryBlock1ProgramFromJSON(json['program']),
+        'program': LoyaltyProgramBlockReferenceFromJSON(json['program']),
         'recipient': json['recipient'],
         'subledger': json['subledger'],
         'value': json['value'],
@@ -141,7 +141,7 @@ export function UpdateLoyaltyPointsExpiryBlockToJSONTyped(value?: Omit<UpdateLoy
         
         'type': value['type'],
         'operator': value['operator'],
-        'program': UpdateLoyaltyPointsExpiryBlock1ProgramToJSON(value['program']),
+        'program': LoyaltyProgramBlockReferenceToJSON(value['program']),
         'recipient': value['recipient'],
         'subledger': value['subledger'],
         'value': value['value'],

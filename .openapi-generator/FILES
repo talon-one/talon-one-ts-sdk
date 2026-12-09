@@ -107,7 +107,6 @@ docs/AwardGiveawayEffectProps.md
 docs/AwardItemBlock.md
 docs/AwardLoyaltyPointsAllItemsTarget.md
 docs/AwardLoyaltyPointsBlock.md
-docs/AwardLoyaltyPointsBlock1Program.md
 docs/AwardLoyaltyPointsBlock1Value.md
 docs/AwardLoyaltyPointsBundleTarget.md
 docs/AwardLoyaltyPointsCartTarget.md
@@ -212,12 +211,14 @@ docs/ChangeProfilePassword.md
 docs/CheckAchievementBlock.md
 docs/CheckAttributeBlock.md
 docs/CheckAttributeBlockBase.md
+docs/CheckAttributeBlockBase1End.md
+docs/CheckAttributeBlockBase1Start.md
 docs/CheckAudienceBlock.md
 docs/CheckBudgetBlock.md
 docs/CheckCouponBlock.md
 docs/CheckEventBlock.md
+docs/CheckEventBlockBase.md
 docs/CheckLoyaltyBalanceBlock.md
-docs/CheckLoyaltyBalanceBlock1Program.md
 docs/CheckLoyaltyCardBlock.md
 docs/CheckReferralBlock.md
 docs/CheckTierBlock.md
@@ -226,6 +227,7 @@ docs/Collection.md
 docs/CollectionItem.md
 docs/CollectionWithoutPayload.md
 docs/ConfirmRisksRequest.md
+docs/ConnectedToSessionCheckEventBlock.md
 docs/Coupon.md
 docs/CouponCodeExpiringNotification.md
 docs/CouponCodeExpiringNotificationData.md
@@ -554,6 +556,8 @@ docs/ListCampaignStoreBudgetsStore.md
 docs/ListCatalogItems200Response.md
 docs/ListCheckAttributeBlock.md
 docs/ListExperiments200Response.md
+docs/ListExportJobLogs.md
+docs/ListExportJobs.md
 docs/ListGiveawaysPool200Response.md
 docs/ListStores200Response.md
 docs/ListWithCountCheckAttributeBlock.md
@@ -598,6 +602,7 @@ docs/LoyaltyPointsPendingToActiveNotification.md
 docs/LoyaltyPointsPendingToActiveNotificationPolicy.md
 docs/LoyaltyProgram.md
 docs/LoyaltyProgramBalance.md
+docs/LoyaltyProgramBlockReference.md
 docs/LoyaltyProgramEntity.md
 docs/LoyaltyProgramLedgers.md
 docs/LoyaltyProgramTransaction.md
@@ -619,6 +624,7 @@ docs/ManagementApi.md
 docs/ManagementKey.md
 docs/ManagerConfig.md
 docs/MapSelectorStep.md
+docs/MaskedTime.md
 docs/MessageLogEntries.md
 docs/MessageLogEntry.md
 docs/MessageLogRequest.md
@@ -714,6 +720,7 @@ docs/NewWebhook.md
 docs/Notification.md
 docs/NotificationActivation.md
 docs/NotificationListItem.md
+docs/OfTypeCheckEventBlock.md
 docs/OktaEvent.md
 docs/OktaEventPayload.md
 docs/OktaEventPayloadData.md
@@ -768,7 +775,6 @@ docs/ProfileAudiencesChanges.md
 docs/ProjectedTier.md
 docs/PromoteExperiment.md
 docs/RedeemLoyaltyPointsBlock.md
-docs/RedeemLoyaltyPointsBlock1Program.md
 docs/RedeemLoyaltyPointsBlock1Value.md
 docs/RedeemReferralEffectProps.md
 docs/RedeemableCoupon.md
@@ -968,10 +974,8 @@ docs/UpdateExportJob.md
 docs/UpdateLoyaltyCard.md
 docs/UpdateLoyaltyCardRequest.md
 docs/UpdateLoyaltyPointsExpiryBlock.md
-docs/UpdateLoyaltyPointsExpiryBlock1Program.md
 docs/UpdateLoyaltyProgram.md
 docs/UpdateLoyaltyProgramMembershipBlock.md
-docs/UpdateLoyaltyProgramMembershipBlock1Program.md
 docs/UpdateLoyaltyProgramTier.md
 docs/UpdatePicklist.md
 docs/UpdatePriceType.md
@@ -1003,6 +1007,8 @@ docs/WebhookBlockReference.md
 docs/WebhookWithOutgoingIntegrationDetails.md
 docs/WillAwardGiveawayEffectProps.md
 docs/WithinCheckAttributeBlock.md
+docs/WithinCheckAttributeBlock1End.md
+docs/WithinCheckAttributeBlock1Start.md
 example.ts
 package.json
 src/apis/IntegrationApi.ts
@@ -1106,7 +1112,6 @@ src/models/AwardGiveawayEffectProps.ts
 src/models/AwardItemBlock.ts
 src/models/AwardLoyaltyPointsAllItemsTarget.ts
 src/models/AwardLoyaltyPointsBlock.ts
-src/models/AwardLoyaltyPointsBlock1Program.ts
 src/models/AwardLoyaltyPointsBlock1Value.ts
 src/models/AwardLoyaltyPointsBundleTarget.ts
 src/models/AwardLoyaltyPointsCartTarget.ts
@@ -1211,12 +1216,14 @@ src/models/ChangeProfilePassword.ts
 src/models/CheckAchievementBlock.ts
 src/models/CheckAttributeBlock.ts
 src/models/CheckAttributeBlockBase.ts
+src/models/CheckAttributeBlockBase1End.ts
+src/models/CheckAttributeBlockBase1Start.ts
 src/models/CheckAudienceBlock.ts
 src/models/CheckBudgetBlock.ts
 src/models/CheckCouponBlock.ts
 src/models/CheckEventBlock.ts
+src/models/CheckEventBlockBase.ts
 src/models/CheckLoyaltyBalanceBlock.ts
-src/models/CheckLoyaltyBalanceBlock1Program.ts
 src/models/CheckLoyaltyCardBlock.ts
 src/models/CheckReferralBlock.ts
 src/models/CheckTierBlock.ts
@@ -1225,6 +1232,7 @@ src/models/Collection.ts
 src/models/CollectionItem.ts
 src/models/CollectionWithoutPayload.ts
 src/models/ConfirmRisksRequest.ts
+src/models/ConnectedToSessionCheckEventBlock.ts
 src/models/Coupon.ts
 src/models/CouponCodeExpiringNotification.ts
 src/models/CouponCodeExpiringNotificationData.ts
@@ -1552,6 +1560,8 @@ src/models/ListCampaignStoreBudgetsStore.ts
 src/models/ListCatalogItems200Response.ts
 src/models/ListCheckAttributeBlock.ts
 src/models/ListExperiments200Response.ts
+src/models/ListExportJobLogs.ts
+src/models/ListExportJobs.ts
 src/models/ListGiveawaysPool200Response.ts
 src/models/ListStores200Response.ts
 src/models/ListWithCountCheckAttributeBlock.ts
@@ -1596,6 +1606,7 @@ src/models/LoyaltyPointsPendingToActiveNotification.ts
 src/models/LoyaltyPointsPendingToActiveNotificationPolicy.ts
 src/models/LoyaltyProgram.ts
 src/models/LoyaltyProgramBalance.ts
+src/models/LoyaltyProgramBlockReference.ts
 src/models/LoyaltyProgramEntity.ts
 src/models/LoyaltyProgramLedgers.ts
 src/models/LoyaltyProgramTransaction.ts
@@ -1616,6 +1627,7 @@ src/models/MCPOAuthTokenRequest.ts
 src/models/ManagementKey.ts
 src/models/ManagerConfig.ts
 src/models/MapSelectorStep.ts
+src/models/MaskedTime.ts
 src/models/MessageLogEntries.ts
 src/models/MessageLogEntry.ts
 src/models/MessageLogRequest.ts
@@ -1711,6 +1723,7 @@ src/models/NewWebhook.ts
 src/models/Notification.ts
 src/models/NotificationActivation.ts
 src/models/NotificationListItem.ts
+src/models/OfTypeCheckEventBlock.ts
 src/models/OktaEvent.ts
 src/models/OktaEventPayload.ts
 src/models/OktaEventPayloadData.ts
@@ -1765,7 +1778,6 @@ src/models/ProfileAudiencesChanges.ts
 src/models/ProjectedTier.ts
 src/models/PromoteExperiment.ts
 src/models/RedeemLoyaltyPointsBlock.ts
-src/models/RedeemLoyaltyPointsBlock1Program.ts
 src/models/RedeemLoyaltyPointsBlock1Value.ts
 src/models/RedeemReferralEffectProps.ts
 src/models/RedeemableCoupon.ts
@@ -1965,10 +1977,8 @@ src/models/UpdateExportJob.ts
 src/models/UpdateLoyaltyCard.ts
 src/models/UpdateLoyaltyCardRequest.ts
 src/models/UpdateLoyaltyPointsExpiryBlock.ts
-src/models/UpdateLoyaltyPointsExpiryBlock1Program.ts
 src/models/UpdateLoyaltyProgram.ts
 src/models/UpdateLoyaltyProgramMembershipBlock.ts
-src/models/UpdateLoyaltyProgramMembershipBlock1Program.ts
 src/models/UpdateLoyaltyProgramTier.ts
 src/models/UpdatePicklist.ts
 src/models/UpdatePriceType.ts
@@ -2000,6 +2010,8 @@ src/models/WebhookBlockReference.ts
 src/models/WebhookWithOutgoingIntegrationDetails.ts
 src/models/WillAwardGiveawayEffectProps.ts
 src/models/WithinCheckAttributeBlock.ts
+src/models/WithinCheckAttributeBlock1End.ts
+src/models/WithinCheckAttributeBlock1Start.ts
 src/models/index.ts
 src/runtime.ts
 tsconfig.esm.json

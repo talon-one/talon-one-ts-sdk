@@ -14,11 +14,11 @@
 
 import { mapValues } from '../runtime';
 /**
- * The loyalty program whose ledger balance is checked.
+ * 
  * @export
- * @interface CheckLoyaltyBalanceBlock1Program
+ * @interface LoyaltyProgramBlockReference
  */
-export interface CheckLoyaltyBalanceBlock1Program {
+export interface LoyaltyProgramBlockReference {
     /**
      * The ID of the loyalty program.
      */
@@ -34,19 +34,19 @@ export interface CheckLoyaltyBalanceBlock1Program {
 }
 
 /**
- * Check if a given object implements the CheckLoyaltyBalanceBlock1Program interface.
+ * Check if a given object implements the LoyaltyProgramBlockReference interface.
  */
-export function instanceOfCheckLoyaltyBalanceBlock1Program(value: object): value is CheckLoyaltyBalanceBlock1Program {
+export function instanceOfLoyaltyProgramBlockReference(value: object): value is LoyaltyProgramBlockReference {
     const _v = value as Record<PropertyKey, unknown>;
     if (!('id' in _v) || _v['id'] === undefined) return false;
     return true;
 }
 
-export function CheckLoyaltyBalanceBlock1ProgramFromJSON(json: any): CheckLoyaltyBalanceBlock1Program {
-    return CheckLoyaltyBalanceBlock1ProgramFromJSONTyped(json, false);
+export function LoyaltyProgramBlockReferenceFromJSON(json: any): LoyaltyProgramBlockReference {
+    return LoyaltyProgramBlockReferenceFromJSONTyped(json, false);
 }
 
-export function CheckLoyaltyBalanceBlock1ProgramFromJSONTyped(json: any, ignoreDiscriminator: boolean): CheckLoyaltyBalanceBlock1Program {
+export function LoyaltyProgramBlockReferenceFromJSONTyped(json: any, ignoreDiscriminator: boolean): LoyaltyProgramBlockReference {
     if (json == null) {
         return json;
     }
@@ -58,11 +58,11 @@ export function CheckLoyaltyBalanceBlock1ProgramFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function CheckLoyaltyBalanceBlock1ProgramToJSON(json: any): CheckLoyaltyBalanceBlock1Program {
-    return CheckLoyaltyBalanceBlock1ProgramToJSONTyped(json, false);
+export function LoyaltyProgramBlockReferenceToJSON(json: any): LoyaltyProgramBlockReference {
+    return LoyaltyProgramBlockReferenceToJSONTyped(json, false);
 }
 
-export function CheckLoyaltyBalanceBlock1ProgramToJSONTyped(value?: Omit<CheckLoyaltyBalanceBlock1Program, 'name'|'title'> | null, ignoreDiscriminator: boolean = false): any {
+export function LoyaltyProgramBlockReferenceToJSONTyped(value?: Omit<LoyaltyProgramBlockReference, 'name'|'title'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

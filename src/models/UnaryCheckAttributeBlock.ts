@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { CheckAttributeBlockBase1End } from './CheckAttributeBlockBase1End';
+import {
+    CheckAttributeBlockBase1EndFromJSON,
+    CheckAttributeBlockBase1EndFromJSONTyped,
+    CheckAttributeBlockBase1EndToJSON,
+    CheckAttributeBlockBase1EndToJSONTyped,
+} from './CheckAttributeBlockBase1End';
 import type { Block } from './Block';
 import {
     BlockFromJSON,
@@ -20,6 +27,13 @@ import {
     BlockToJSON,
     BlockToJSONTyped,
 } from './Block';
+import type { CheckAttributeBlockBase1Start } from './CheckAttributeBlockBase1Start';
+import {
+    CheckAttributeBlockBase1StartFromJSON,
+    CheckAttributeBlockBase1StartFromJSONTyped,
+    CheckAttributeBlockBase1StartToJSON,
+    CheckAttributeBlockBase1StartToJSONTyped,
+} from './CheckAttributeBlockBase1Start';
 
 /**
  * 
@@ -44,11 +58,11 @@ export interface UnaryCheckAttributeBlock {
      */
     operator: UnaryCheckAttributeBlockOperatorEnum;
     /**
-     * The attribute path identifier (e.g. "$Session.Total").
+     * The attribute path identifier (e.g. "$Session.Total"), or a `MaskedTime` object for a day-of-week check.
      */
     attribute: any | null;
     /**
-     * The comparison value for scalar operators.
+     * The comparison value for scalar operators. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.
      */
     value?: any | null;
     /**
@@ -60,27 +74,27 @@ export interface UnaryCheckAttributeBlock {
      */
     max?: any | null;
     /**
-     * The start value for the `within` operator.
+     * 
      */
-    start?: any | null;
+    start?: CheckAttributeBlockBase1Start;
     /**
-     * The end value for the `within` operator.
+     * 
      */
-    end?: any | null;
+    end?: CheckAttributeBlockBase1End;
     /**
-     * When `true`, the `start` value is included in the range for the `within` operator.
+     * Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
      */
     startInclusive?: boolean;
     /**
-     * When `true`, the `end` value is included in the range for the `within` operator.
+     * Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
      */
     endInclusive?: boolean;
     /**
-     * Indicates whether the `within` operator ignores time zones and compares the wall-clock time only. When `false`, time zones are taken into account.
+     * Whether to compare times without converting them to the time zone of the Application. Applies to `equals` and `not(equals)` with a `MaskedTime` object (default `false`) or an RFC3339 timestamp (default `true`). `oneOf` and `not(oneOf)` with a list of `MaskedTime` objects ignore this property and do not convert time zones. Must be `false` or omitted for `within` and `not(within)`.
      */
     timezoneInsensitive?: boolean;
     /**
-     * The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute.
+     * The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.
      */
     values?: any | null;
     /**
@@ -147,8 +161,8 @@ export function UnaryCheckAttributeBlockFromJSONTyped(json: any, ignoreDiscrimin
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
         'min': json['min'] === undefined ? undefined : json['min'] === null ? null : json['min'],
         'max': json['max'] === undefined ? undefined : json['max'] === null ? null : json['max'],
-        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
-        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
+        'start': json['start'] == null ? undefined : CheckAttributeBlockBase1StartFromJSON(json['start']),
+        'end': json['end'] == null ? undefined : CheckAttributeBlockBase1EndFromJSON(json['end']),
         'startInclusive': json['startInclusive'] == null ? undefined : json['startInclusive'],
         'endInclusive': json['endInclusive'] == null ? undefined : json['endInclusive'],
         'timezoneInsensitive': json['timezoneInsensitive'] == null ? undefined : json['timezoneInsensitive'],
@@ -175,8 +189,8 @@ export function UnaryCheckAttributeBlockToJSONTyped(value?: Omit<UnaryCheckAttri
         'value': value['value'],
         'min': value['min'],
         'max': value['max'],
-        'start': value['start'],
-        'end': value['end'],
+        'start': CheckAttributeBlockBase1StartToJSON(value['start']),
+        'end': CheckAttributeBlockBase1EndToJSON(value['end']),
         'startInclusive': value['startInclusive'],
         'endInclusive': value['endInclusive'],
         'timezoneInsensitive': value['timezoneInsensitive'],

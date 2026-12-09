@@ -85,7 +85,7 @@ export function ShowNotificationBlockFromJSONTyped(json: any, ignoreDiscriminato
         'notificationType': json['notificationType'],
         'title': json['title'],
         'body': json['body'],
-        'onError': json['onError'] == null ? undefined : json['onError'],
+        'onError': json['onError'] == null ? undefined : (mapValues(json['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockFromJSON))),
     };
 }
 
@@ -104,7 +104,7 @@ export function ShowNotificationBlockToJSONTyped(value?: Omit<ShowNotificationBl
         'notificationType': value['notificationType'],
         'title': value['title'],
         'body': value['body'],
-        'onError': value['onError'],
+        'onError': value['onError'] == null ? undefined : (mapValues(value['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockToJSON))),
     };
 }
 

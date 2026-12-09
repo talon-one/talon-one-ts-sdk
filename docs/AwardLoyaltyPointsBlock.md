@@ -10,7 +10,7 @@ Name | Type
 `type` | string
 `tags` | Array&lt;string&gt;
 `name` | string
-`program` | [AwardLoyaltyPointsBlock1Program](AwardLoyaltyPointsBlock1Program.md)
+`program` | [LoyaltyProgramBlockReference](LoyaltyProgramBlockReference.md)
 `recipient` | string
 `subledger` | string
 `target` | [AwardLoyaltyPointsTarget](AwardLoyaltyPointsTarget.md)

@@ -62,10 +62,6 @@ export interface UpdateExportJob {
      * Whether to allow concurrent runs of the job.
      */
     allowConcurrentRuns?: boolean;
-    /**
-     * Filename that replaces the generated export filename, without extension.
-     */
-    overrideFilename?: string;
 }
 
 
@@ -99,7 +95,6 @@ export function UpdateExportJobFromJSONTyped(json: any, ignoreDiscriminator: boo
         'timezone': json['timezone'] == null ? undefined : json['timezone'],
         'enabled': json['enabled'] == null ? undefined : json['enabled'],
         'allowConcurrentRuns': json['allowConcurrentRuns'] == null ? undefined : json['allowConcurrentRuns'],
-        'overrideFilename': json['overrideFilename'] == null ? undefined : json['overrideFilename'],
     };
 }
 
@@ -121,7 +116,6 @@ export function UpdateExportJobToJSONTyped(value?: UpdateExportJob | null, ignor
         'timezone': value['timezone'],
         'enabled': value['enabled'],
         'allowConcurrentRuns': value['allowConcurrentRuns'],
-        'overrideFilename': value['overrideFilename'],
     };
 }
 

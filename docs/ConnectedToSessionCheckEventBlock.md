@@ -1,27 +1,23 @@
 
-# CheckLoyaltyBalanceBlock1Program
+# ConnectedToSessionCheckEventBlock
 
-The loyalty program whose ledger balance is checked.
+A variant of `CheckEventBlock` for the `connectedToSession` operator, which checks whether the event has a connected session.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`id` | number
-`name` | string
-`title` | string
+`operator` | string
 
 ## Example
 
 ```typescript
-import type { CheckLoyaltyBalanceBlock1Program } from 'talon_one_sdk'
+import type { ConnectedToSessionCheckEventBlock } from 'talon_one_sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "id": 10,
-  "name": MainProgram,
-  "title": Main Loyalty Program,
-} satisfies CheckLoyaltyBalanceBlock1Program
+  "operator": connectedToSession,
+} satisfies ConnectedToSessionCheckEventBlock
 
 console.log(example)
 
@@ -30,7 +26,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as CheckLoyaltyBalanceBlock1Program
+const exampleParsed = JSON.parse(exampleJSON) as ConnectedToSessionCheckEventBlock
 console.log(exampleParsed)
 ```
 

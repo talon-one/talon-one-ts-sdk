@@ -9,6 +9,7 @@ Name | Type
 `id` | string
 `type` | string
 `tags` | Array&lt;string&gt;
+`operator` | string
 `eventType` | string
 `matchers` | [Array&lt;Block&gt;](Block.md)
 `onFailure` | [Array&lt;Block&gt;](Block.md)
@@ -21,8 +22,9 @@ import type { CheckEventBlock } from 'talon_one_sdk'
 // TODO: Update the object below with actual values
 const example = {
   "id": a1b2c3d4-e5f6-7890-abcd-ef1234567890,
-  "type": null,
+  "type": checkEvent,
   "tags": null,
+  "operator": ofType,
   "eventType": profileCreated,
   "matchers": null,
   "onFailure": null,

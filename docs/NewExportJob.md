@@ -13,7 +13,6 @@ Name | Type
 `timezone` | string
 `enabled` | boolean
 `allowConcurrentRuns` | boolean
-`overrideFilename` | string
 
 ## Example
 
@@ -29,7 +28,6 @@ const example = {
   "timezone": Europe/Berlin,
   "enabled": true,
   "allowConcurrentRuns": null,
-  "overrideFilename": acme-exports,
 } satisfies NewExportJob
 
 console.log(example)
