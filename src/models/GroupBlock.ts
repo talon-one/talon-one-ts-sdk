@@ -96,7 +96,7 @@ export function GroupBlockFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'operator': json['operator'],
         'blocks': (json['blocks'] == null ? undefined as any : (json['blocks'] as Array<any>).map(BlockFromJSON)),
         'onFailure': json['onFailure'] == null ? undefined : ((json['onFailure'] as Array<any>).map(BlockFromJSON)),
-        'onError': json['onError'] == null ? undefined : (mapValues(json['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockFromJSON))),
+        'onError': json['onError'] == null ? undefined : json['onError'],
     };
 }
 
@@ -115,7 +115,7 @@ export function GroupBlockToJSONTyped(value?: Omit<GroupBlock, 'id'|'tags'> | nu
         'operator': value['operator'],
         'blocks': (value['blocks'] == null ? undefined : (value['blocks'] as Array<any>).map(BlockToJSON)),
         'onFailure': value['onFailure'] == null ? undefined : ((value['onFailure'] as Array<any>).map(BlockToJSON)),
-        'onError': value['onError'] == null ? undefined : (mapValues(value['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockToJSON))),
+        'onError': value['onError'],
     };
 }
 

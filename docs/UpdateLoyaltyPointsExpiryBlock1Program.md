@@ -1,26 +1,27 @@
 
-# ListExportJobs
+# UpdateLoyaltyPointsExpiryBlock1Program
 
+The loyalty program whose points\' expiry is changed.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`totalResultSize` | number
-`hasMore` | boolean
-`data` | [Array&lt;ExportJob&gt;](ExportJob.md)
+`id` | number
+`name` | string
+`title` | string
 
 ## Example
 
 ```typescript
-import type { ListExportJobs } from 'talon_one_sdk'
+import type { UpdateLoyaltyPointsExpiryBlock1Program } from 'talon_one_sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "totalResultSize": 1,
-  "hasMore": null,
-  "data": null,
-} satisfies ListExportJobs
+  "id": 10,
+  "name": MainProgram,
+  "title": Main Loyalty Program,
+} satisfies UpdateLoyaltyPointsExpiryBlock1Program
 
 console.log(example)
 
@@ -29,7 +30,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as ListExportJobs
+const exampleParsed = JSON.parse(exampleJSON) as UpdateLoyaltyPointsExpiryBlock1Program
 console.log(exampleParsed)
 ```
 

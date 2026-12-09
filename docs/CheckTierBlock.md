@@ -12,7 +12,6 @@ Name | Type
 `operator` | string
 `subledger` | string
 `tier` | [TierBlockReference](TierBlockReference.md)
-`program` | [LoyaltyProgramBlockReference](LoyaltyProgramBlockReference.md)
 `onFailure` | [Array&lt;Block&gt;](Block.md)
 
 ## Example
@@ -28,7 +27,6 @@ const example = {
   "operator": member,
   "subledger": ,
   "tier": null,
-  "program": null,
   "onFailure": null,
 } satisfies CheckTierBlock
 

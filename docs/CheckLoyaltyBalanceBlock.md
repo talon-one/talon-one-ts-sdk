@@ -10,7 +10,7 @@ Name | Type
 `type` | string
 `tags` | Array&lt;string&gt;
 `operator` | string
-`program` | [LoyaltyProgramBlockReference](LoyaltyProgramBlockReference.md)
+`program` | [CheckLoyaltyBalanceBlock1Program](CheckLoyaltyBalanceBlock1Program.md)
 `subledger` | string
 `balance` | string
 `value` | number

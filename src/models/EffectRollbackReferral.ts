@@ -20,113 +20,31 @@ import {
     RollbackReferralEffectPropsToJSON,
     RollbackReferralEffectPropsToJSONTyped,
 } from './RollbackReferralEffectProps';
+import type { Effect } from './Effect';
+import {
+    EffectFromJSON,
+    EffectFromJSONTyped,
+    EffectToJSON,
+    EffectToJSONTyped,
+} from './Effect';
 
 /**
  * 
  * @export
  * @interface EffectRollbackReferral
  */
-export interface EffectRollbackReferral {
-    /**
-     * The ID of the experiment that campaign belongs to.
-     */
-    experimentId?: number;
-    /**
-     * The ID of the campaign that triggered this effect.
-     */
-    campaignId: number;
-    /**
-     * The ID of the ruleset that was active in the campaign when this effect was triggered.
-     */
-    rulesetId: number;
-    /**
-     * The position of the rule that triggered this effect within the ruleset.
-     */
-    ruleIndex: number;
-    /**
-     * The name of the rule that triggered this effect.
-     */
-    ruleName: string;
-    /**
-     * An effect discriminator of type `rollbackReferral`.
-     */
-    effectType: EffectRollbackReferralEffectTypeEnum;
-    /**
-     * The ID of the coupon that was being evaluated when this effect was triggered.
-     */
-    triggeredByCoupon?: number;
-    /**
-     * The ID of the catalog item that was being evaluated when this effect was triggered.
-     */
-    triggeredForCatalogItem?: number;
-    /**
-     * The index of the condition that was triggered.
-     */
-    conditionIndex?: number;
-    /**
-     * The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
-     */
-    evaluationGroupID?: number;
-    /**
-     * The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
-     */
-    evaluationGroupMode?: string;
-    /**
-     * The revision ID of the campaign that was used when triggering the effect.
-     */
-    campaignRevisionId?: number;
-    /**
-     * The revision version ID of the campaign that was used when triggering the effect.
-     */
-    campaignRevisionVersionId?: number;
-    /**
-     * The selected price type for the SKU targeted by this effect.
-     */
-    selectedPriceType?: string;
-    /**
-     * The value of the selected price type to apply to the SKU targeted by this effect, before any discounts are applied.
-     */
-    selectedPrice?: number;
-    /**
-     * The reference identifier of the selected price adjustment for this SKU. This is only returned if the `selectedPrice` resulted from a price adjustment.
-     */
-    adjustmentReferenceId?: string;
-    /**
-     * The ID of the reward that was being evaluated when this effect was triggered.
-     */
-    rewardId?: number;
-    /**
-     * The integration ID of the specific customer reward whose usage produced this effect.
-     */
-    rewardIntegrationId?: string;
+export interface EffectRollbackReferral extends Effect {
     /**
      * 
      */
     props: RollbackReferralEffectProps;
 }
 
-
-/**
- * @export
- */
-export const EffectRollbackReferralEffectTypeEnum = {
-    RollbackReferral: 'rollbackReferral',
-} as const;
-export type EffectRollbackReferralEffectTypeEnum = typeof EffectRollbackReferralEffectTypeEnum[keyof typeof EffectRollbackReferralEffectTypeEnum];
-
-
 /**
  * Check if a given object implements the EffectRollbackReferral interface.
  */
 export function instanceOfEffectRollbackReferral(value: object): value is EffectRollbackReferral {
     const _v = value as Record<PropertyKey, unknown>;
-    if (!('campaignId' in _v) || _v['campaignId'] === undefined) return false;
-    if (!('rulesetId' in _v) || _v['rulesetId'] === undefined) return false;
-    if (!('ruleIndex' in _v) || _v['ruleIndex'] === undefined) return false;
-    if (!('ruleName' in _v) || _v['ruleName'] === undefined) return false;
-    if (!('effectType' in _v) || _v['effectType'] === undefined) return false;
-    if (_v['effectType'] !== 'rollbackReferral') return false;
-    
     if (!('props' in _v) || _v['props'] === undefined) return false;
     return true;
 }
@@ -140,25 +58,7 @@ export function EffectRollbackReferralFromJSONTyped(json: any, ignoreDiscriminat
         return json;
     }
     return {
-        
-        'experimentId': json['experimentId'] == null ? undefined : json['experimentId'],
-        'campaignId': json['campaignId'],
-        'rulesetId': json['rulesetId'],
-        'ruleIndex': json['ruleIndex'],
-        'ruleName': json['ruleName'],
-        'effectType': json['effectType'],
-        'triggeredByCoupon': json['triggeredByCoupon'] == null ? undefined : json['triggeredByCoupon'],
-        'triggeredForCatalogItem': json['triggeredForCatalogItem'] == null ? undefined : json['triggeredForCatalogItem'],
-        'conditionIndex': json['conditionIndex'] == null ? undefined : json['conditionIndex'],
-        'evaluationGroupID': json['evaluationGroupID'] == null ? undefined : json['evaluationGroupID'],
-        'evaluationGroupMode': json['evaluationGroupMode'] == null ? undefined : json['evaluationGroupMode'],
-        'campaignRevisionId': json['campaignRevisionId'] == null ? undefined : json['campaignRevisionId'],
-        'campaignRevisionVersionId': json['campaignRevisionVersionId'] == null ? undefined : json['campaignRevisionVersionId'],
-        'selectedPriceType': json['selectedPriceType'] == null ? undefined : json['selectedPriceType'],
-        'selectedPrice': json['selectedPrice'] == null ? undefined : json['selectedPrice'],
-        'adjustmentReferenceId': json['adjustmentReferenceId'] == null ? undefined : json['adjustmentReferenceId'],
-        'rewardId': json['rewardId'] == null ? undefined : json['rewardId'],
-        'rewardIntegrationId': json['rewardIntegrationId'] == null ? undefined : json['rewardIntegrationId'],
+        ...EffectFromJSONTyped(json, true),
         'props': RollbackReferralEffectPropsFromJSON(json['props']),
     };
 }
@@ -173,25 +73,7 @@ export function EffectRollbackReferralToJSONTyped(value?: EffectRollbackReferral
     }
 
     return {
-        
-        'experimentId': value['experimentId'],
-        'campaignId': value['campaignId'],
-        'rulesetId': value['rulesetId'],
-        'ruleIndex': value['ruleIndex'],
-        'ruleName': value['ruleName'],
-        'effectType': value['effectType'],
-        'triggeredByCoupon': value['triggeredByCoupon'],
-        'triggeredForCatalogItem': value['triggeredForCatalogItem'],
-        'conditionIndex': value['conditionIndex'],
-        'evaluationGroupID': value['evaluationGroupID'],
-        'evaluationGroupMode': value['evaluationGroupMode'],
-        'campaignRevisionId': value['campaignRevisionId'],
-        'campaignRevisionVersionId': value['campaignRevisionVersionId'],
-        'selectedPriceType': value['selectedPriceType'],
-        'selectedPrice': value['selectedPrice'],
-        'adjustmentReferenceId': value['adjustmentReferenceId'],
-        'rewardId': value['rewardId'],
-        'rewardIntegrationId': value['rewardIntegrationId'],
+        ...EffectToJSONTyped(value, true),
         'props': RollbackReferralEffectPropsToJSON(value['props']),
     };
 }

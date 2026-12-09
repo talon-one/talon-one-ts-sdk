@@ -64,17 +64,6 @@ export interface ExpiringCardPointsData {
      * 
      */
     validityDuration?: string;
-    /**
-     * The identifier of the points addition transaction in the loyalty ledger 
-     * that the expiring points come from. Each entry in `Data` refers to the 
-     * points of one addition transaction.
-     * 
-     * You can use this property to match the expiring points with deductions 
-     * in the loyalty ledger. This shows whether the points expired unused or 
-     * were redeemed before they expired.
-     * 
-     */
-    transactionUUID?: string;
 }
 
 /**
@@ -112,7 +101,6 @@ export function ExpiringCardPointsDataFromJSONTyped(json: any, ignoreDiscriminat
         'created': json['Created'] == null ? undefined : (parseDateTime(json['Created'])),
         'awaitsActivation': json['AwaitsActivation'] == null ? undefined : json['AwaitsActivation'],
         'validityDuration': json['ValidityDuration'] == null ? undefined : json['ValidityDuration'],
-        'transactionUUID': json['TransactionUUID'] == null ? undefined : json['TransactionUUID'],
     };
 }
 
@@ -137,7 +125,6 @@ export function ExpiringCardPointsDataToJSONTyped(value?: ExpiringCardPointsData
         'Created': value['created'] == null ? value['created'] : serializeDateTime(value['created']),
         'AwaitsActivation': value['awaitsActivation'],
         'ValidityDuration': value['validityDuration'],
-        'TransactionUUID': value['transactionUUID'],
     };
 }
 

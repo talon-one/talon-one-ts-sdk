@@ -97,7 +97,7 @@ export function AwardGiveawayBlockFromJSONTyped(json: any, ignoreDiscriminator: 
         'tags': json['tags'] == null ? undefined : json['tags'],
         'giveawayPool': GiveawayPoolBlockReferenceFromJSON(json['giveawayPool']),
         'profile': json['profile'],
-        'onError': json['onError'] == null ? undefined : (mapValues(json['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockFromJSON))),
+        'onError': json['onError'] == null ? undefined : json['onError'],
     };
 }
 
@@ -115,7 +115,7 @@ export function AwardGiveawayBlockToJSONTyped(value?: Omit<AwardGiveawayBlock, '
         'type': value['type'],
         'giveawayPool': GiveawayPoolBlockReferenceToJSON(value['giveawayPool']),
         'profile': value['profile'],
-        'onError': value['onError'] == null ? undefined : (mapValues(value['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockToJSON))),
+        'onError': value['onError'],
     };
 }
 

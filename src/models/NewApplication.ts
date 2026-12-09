@@ -96,11 +96,6 @@ export interface NewApplication {
      */
     enablePartialDiscounts?: boolean;
     /**
-     * Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both `enablePartialDiscounts` and `enableCascadingDiscounts` are set to `true`.
-     * 
-     */
-    enablePartialDiscountsForCascadingDiscounts?: boolean;
-    /**
      * The default scope to apply `setDiscountPerItem` effects on if no scope was provided with the effect.
      * 
      */
@@ -188,7 +183,6 @@ export function NewApplicationFromJSONTyped(json: any, ignoreDiscriminator: bool
         'attributesSettings': json['attributesSettings'] == null ? undefined : AttributesSettingsFromJSON(json['attributesSettings']),
         'sandbox': json['sandbox'] == null ? undefined : json['sandbox'],
         'enablePartialDiscounts': json['enablePartialDiscounts'] == null ? undefined : json['enablePartialDiscounts'],
-        'enablePartialDiscountsForCascadingDiscounts': json['enablePartialDiscountsForCascadingDiscounts'] == null ? undefined : json['enablePartialDiscountsForCascadingDiscounts'],
         'defaultDiscountAdditionalCostPerItemScope': json['defaultDiscountAdditionalCostPerItemScope'] == null ? undefined : json['defaultDiscountAdditionalCostPerItemScope'],
         'key': json['key'] == null ? undefined : json['key'],
         'enableCampaignStateManagement': json['enableCampaignStateManagement'] == null ? undefined : json['enableCampaignStateManagement'],
@@ -220,7 +214,6 @@ export function NewApplicationToJSONTyped(value?: NewApplication | null, ignoreD
         'attributesSettings': AttributesSettingsToJSON(value['attributesSettings']),
         'sandbox': value['sandbox'],
         'enablePartialDiscounts': value['enablePartialDiscounts'],
-        'enablePartialDiscountsForCascadingDiscounts': value['enablePartialDiscountsForCascadingDiscounts'],
         'defaultDiscountAdditionalCostPerItemScope': value['defaultDiscountAdditionalCostPerItemScope'],
         'key': value['key'],
         'enableCampaignStateManagement': value['enableCampaignStateManagement'],

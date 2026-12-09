@@ -14,11 +14,10 @@
 
 
 /**
- * Result of an export job run. A run that has not finished yet has the result `running`.
+ * Result of an export job run.
  * @export
  */
 export const ExportJobLogResult = {
-    Running: 'running',
     Success: 'success',
     Failed: 'failed',
 } as const;

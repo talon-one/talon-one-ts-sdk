@@ -13,6 +13,7 @@ Name | Type
 `timezone` | string
 `enabled` | boolean
 `allowConcurrentRuns` | boolean
+`overrideFilename` | string
 `id` | number
 `accountId` | number
 `status` | [ExportJobStatus](ExportJobStatus.md)
@@ -33,6 +34,7 @@ const example = {
   "timezone": Europe/Berlin,
   "enabled": true,
   "allowConcurrentRuns": null,
+  "overrideFilename": acme-exports,
   "id": 6,
   "accountId": 3886,
   "status": null,

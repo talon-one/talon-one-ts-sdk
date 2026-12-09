@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LoyaltyProgramBlockReference } from './LoyaltyProgramBlockReference';
+import type { UpdateLoyaltyProgramMembershipBlock1Program } from './UpdateLoyaltyProgramMembershipBlock1Program';
 import {
-    LoyaltyProgramBlockReferenceFromJSON,
-    LoyaltyProgramBlockReferenceFromJSONTyped,
-    LoyaltyProgramBlockReferenceToJSON,
-    LoyaltyProgramBlockReferenceToJSONTyped,
-} from './LoyaltyProgramBlockReference';
+    UpdateLoyaltyProgramMembershipBlock1ProgramFromJSON,
+    UpdateLoyaltyProgramMembershipBlock1ProgramFromJSONTyped,
+    UpdateLoyaltyProgramMembershipBlock1ProgramToJSON,
+    UpdateLoyaltyProgramMembershipBlock1ProgramToJSONTyped,
+} from './UpdateLoyaltyProgramMembershipBlock1Program';
 
 /**
  * 
@@ -44,9 +44,9 @@ export interface UpdateLoyaltyProgramMembershipBlock {
      */
     operator: UpdateLoyaltyProgramMembershipBlockOperatorEnum;
     /**
-     * The loyalty program the customer joins.
+     * 
      */
-    program: LoyaltyProgramBlockReference;
+    program: UpdateLoyaltyProgramMembershipBlock1Program;
     /**
      * The date and time the customer joins the program. Cannot be in the future. Accepts one of:
      * - An absolute timestamp in RFC 3339 format (e.g. `2026-01-15T10:00:00Z`). - A reference to a value, such as `{{$Now}}` or an attribute. - A relative time: an object with a `baseline` time, a `duration`, and an `operator`
@@ -98,7 +98,7 @@ export function UpdateLoyaltyProgramMembershipBlockFromJSONTyped(json: any, igno
         'type': json['type'],
         'tags': json['tags'] == null ? undefined : json['tags'],
         'operator': json['operator'],
-        'program': LoyaltyProgramBlockReferenceFromJSON(json['program']),
+        'program': UpdateLoyaltyProgramMembershipBlock1ProgramFromJSON(json['program']),
         'joinDate': json['joinDate'],
     };
 }
@@ -116,7 +116,7 @@ export function UpdateLoyaltyProgramMembershipBlockToJSONTyped(value?: Omit<Upda
         
         'type': value['type'],
         'operator': value['operator'],
-        'program': LoyaltyProgramBlockReferenceToJSON(value['program']),
+        'program': UpdateLoyaltyProgramMembershipBlock1ProgramToJSON(value['program']),
         'joinDate': value['joinDate'],
     };
 }

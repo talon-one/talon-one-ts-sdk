@@ -30,11 +30,11 @@ export interface TierBlockReference {
     /**
      * The minimum amount of points required to enter the tier.
      */
-    readonly minPoints: number;
+    minPoints: number;
     /**
      * 
      */
-    readonly upperLimit?: number;
+    upperLimit?: number;
 }
 
 /**
@@ -69,7 +69,7 @@ export function TierBlockReferenceToJSON(json: any): TierBlockReference {
     return TierBlockReferenceToJSONTyped(json, false);
 }
 
-export function TierBlockReferenceToJSONTyped(value?: Omit<TierBlockReference, 'minPoints'|'upperLimit'> | null, ignoreDiscriminator: boolean = false): any {
+export function TierBlockReferenceToJSONTyped(value?: TierBlockReference | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -78,6 +78,8 @@ export function TierBlockReferenceToJSONTyped(value?: Omit<TierBlockReference, '
         
         'id': value['id'],
         'name': value['name'],
+        'minPoints': value['minPoints'],
+        'upperLimit': value['upperLimit'],
     };
 }
 

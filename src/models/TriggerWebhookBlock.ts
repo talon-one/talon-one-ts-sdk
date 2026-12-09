@@ -85,7 +85,7 @@ export function TriggerWebhookBlockFromJSONTyped(json: any, ignoreDiscriminator:
         'tags': json['tags'] == null ? undefined : json['tags'],
         'webhook': WebhookBlockReferenceFromJSON(json['webhook']),
         'params': json['params'] == null ? undefined : json['params'],
-        'onError': json['onError'] == null ? undefined : (mapValues(json['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockFromJSON))),
+        'onError': json['onError'] == null ? undefined : json['onError'],
     };
 }
 
@@ -103,7 +103,7 @@ export function TriggerWebhookBlockToJSONTyped(value?: Omit<TriggerWebhookBlock,
         'type': value['type'],
         'webhook': WebhookBlockReferenceToJSON(value['webhook']),
         'params': value['params'],
-        'onError': value['onError'] == null ? undefined : (mapValues(value['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockToJSON))),
+        'onError': value['onError'],
     };
 }
 

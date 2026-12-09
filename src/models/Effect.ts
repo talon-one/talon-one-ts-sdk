@@ -12,116 +12,144 @@
  * Do not edit the class manually.
  */
 
-import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
-import { type EffectAcceptCoupon, EffectAcceptCouponFromJSONTyped, EffectAcceptCouponToJSON } from './EffectAcceptCoupon';
-import { type EffectAcceptReferral, EffectAcceptReferralFromJSONTyped, EffectAcceptReferralToJSON } from './EffectAcceptReferral';
-import { type EffectAddFreeItem, EffectAddFreeItemFromJSONTyped, EffectAddFreeItemToJSON } from './EffectAddFreeItem';
-import { type EffectAddLoyaltyPoints, EffectAddLoyaltyPointsFromJSONTyped, EffectAddLoyaltyPointsToJSON } from './EffectAddLoyaltyPoints';
-import { type EffectAddNegativeLoyaltyPoints, EffectAddNegativeLoyaltyPointsFromJSONTyped, EffectAddNegativeLoyaltyPointsToJSON } from './EffectAddNegativeLoyaltyPoints';
-import { type EffectAddToAudience, EffectAddToAudienceFromJSONTyped, EffectAddToAudienceToJSON } from './EffectAddToAudience';
-import { type EffectAwardGiveaway, EffectAwardGiveawayFromJSONTyped, EffectAwardGiveawayToJSON } from './EffectAwardGiveaway';
-import { type EffectBoostLoyaltyTier, EffectBoostLoyaltyTierFromJSONTyped, EffectBoostLoyaltyTierToJSON } from './EffectBoostLoyaltyTier';
-import { type EffectCallApi, EffectCallApiFromJSONTyped, EffectCallApiToJSON } from './EffectCallApi';
-import { type EffectChangeLoyaltyTierLevel, EffectChangeLoyaltyTierLevelFromJSONTyped, EffectChangeLoyaltyTierLevelToJSON } from './EffectChangeLoyaltyTierLevel';
-import { type EffectCouponCreated, EffectCouponCreatedFromJSONTyped, EffectCouponCreatedToJSON } from './EffectCouponCreated';
-import { type EffectCustomEffect, EffectCustomEffectFromJSONTyped, EffectCustomEffectToJSON } from './EffectCustomEffect';
-import { type EffectDeductLoyaltyPoints, EffectDeductLoyaltyPointsFromJSONTyped, EffectDeductLoyaltyPointsToJSON } from './EffectDeductLoyaltyPoints';
-import { type EffectError, EffectErrorFromJSONTyped, EffectErrorToJSON } from './EffectError';
-import { type EffectExtendLoyaltyPointsExpiryDate, EffectExtendLoyaltyPointsExpiryDateFromJSONTyped, EffectExtendLoyaltyPointsExpiryDateToJSON } from './EffectExtendLoyaltyPointsExpiryDate';
-import { type EffectIncreaseAchievementProgress, EffectIncreaseAchievementProgressFromJSONTyped, EffectIncreaseAchievementProgressToJSON } from './EffectIncreaseAchievementProgress';
-import { type EffectIncreaseAchievementProgressPerItem, EffectIncreaseAchievementProgressPerItemFromJSONTyped, EffectIncreaseAchievementProgressPerItemToJSON } from './EffectIncreaseAchievementProgressPerItem';
-import { type EffectJoinLoyaltyProgram, EffectJoinLoyaltyProgramFromJSONTyped, EffectJoinLoyaltyProgramToJSON } from './EffectJoinLoyaltyProgram';
-import { type EffectOffsetNegativeLoyaltyPoints, EffectOffsetNegativeLoyaltyPointsFromJSONTyped, EffectOffsetNegativeLoyaltyPointsToJSON } from './EffectOffsetNegativeLoyaltyPoints';
-import { type EffectRedeemReferral, EffectRedeemReferralFromJSONTyped, EffectRedeemReferralToJSON } from './EffectRedeemReferral';
-import { type EffectReferralCreated, EffectReferralCreatedFromJSONTyped, EffectReferralCreatedToJSON } from './EffectReferralCreated';
-import { type EffectRejectCoupon, EffectRejectCouponFromJSONTyped, EffectRejectCouponToJSON } from './EffectRejectCoupon';
-import { type EffectRejectReferral, EffectRejectReferralFromJSONTyped, EffectRejectReferralToJSON } from './EffectRejectReferral';
-import { type EffectRemoveFromAudience, EffectRemoveFromAudienceFromJSONTyped, EffectRemoveFromAudienceToJSON } from './EffectRemoveFromAudience';
-import { type EffectReserveCoupon, EffectReserveCouponFromJSONTyped, EffectReserveCouponToJSON } from './EffectReserveCoupon';
-import { type EffectRollbackAddedLoyaltyPoints, EffectRollbackAddedLoyaltyPointsFromJSONTyped, EffectRollbackAddedLoyaltyPointsToJSON } from './EffectRollbackAddedLoyaltyPoints';
-import { type EffectRollbackCoupon, EffectRollbackCouponFromJSONTyped, EffectRollbackCouponToJSON } from './EffectRollbackCoupon';
-import { type EffectRollbackDeductedLoyaltyPoints, EffectRollbackDeductedLoyaltyPointsFromJSONTyped, EffectRollbackDeductedLoyaltyPointsToJSON } from './EffectRollbackDeductedLoyaltyPoints';
-import { type EffectRollbackDiscount, EffectRollbackDiscountFromJSONTyped, EffectRollbackDiscountToJSON } from './EffectRollbackDiscount';
-import { type EffectRollbackIncreasedAchievementProgress, EffectRollbackIncreasedAchievementProgressFromJSONTyped, EffectRollbackIncreasedAchievementProgressToJSON } from './EffectRollbackIncreasedAchievementProgress';
-import { type EffectRollbackIncreasedAchievementProgressPerItem, EffectRollbackIncreasedAchievementProgressPerItemFromJSONTyped, EffectRollbackIncreasedAchievementProgressPerItemToJSON } from './EffectRollbackIncreasedAchievementProgressPerItem';
-import { type EffectRollbackReferral, EffectRollbackReferralFromJSONTyped, EffectRollbackReferralToJSON } from './EffectRollbackReferral';
-import { type EffectRollbackTierBoost, EffectRollbackTierBoostFromJSONTyped, EffectRollbackTierBoostToJSON } from './EffectRollbackTierBoost';
-import { type EffectRollbackUseReward, EffectRollbackUseRewardFromJSONTyped, EffectRollbackUseRewardToJSON } from './EffectRollbackUseReward';
-import { type EffectSet, EffectSetFromJSONTyped, EffectSetToJSON } from './EffectSet';
-import { type EffectSetDiscount, EffectSetDiscountFromJSONTyped, EffectSetDiscountToJSON } from './EffectSetDiscount';
-import { type EffectSetDiscountPerAdditionalCost, EffectSetDiscountPerAdditionalCostFromJSONTyped, EffectSetDiscountPerAdditionalCostToJSON } from './EffectSetDiscountPerAdditionalCost';
-import { type EffectSetDiscountPerAdditionalCostPerItem, EffectSetDiscountPerAdditionalCostPerItemFromJSONTyped, EffectSetDiscountPerAdditionalCostPerItemToJSON } from './EffectSetDiscountPerAdditionalCostPerItem';
-import { type EffectSetDiscountPerItem, EffectSetDiscountPerItemFromJSONTyped, EffectSetDiscountPerItemToJSON } from './EffectSetDiscountPerItem';
-import { type EffectSetLoyaltyPointsExpiryDate, EffectSetLoyaltyPointsExpiryDateFromJSONTyped, EffectSetLoyaltyPointsExpiryDateToJSON } from './EffectSetLoyaltyPointsExpiryDate';
-import { type EffectShowBundleMetadata, EffectShowBundleMetadataFromJSONTyped, EffectShowBundleMetadataToJSON } from './EffectShowBundleMetadata';
-import { type EffectShowNotification, EffectShowNotificationFromJSONTyped, EffectShowNotificationToJSON } from './EffectShowNotification';
-import { type EffectStartAchievementProgress, EffectStartAchievementProgressFromJSONTyped, EffectStartAchievementProgressToJSON } from './EffectStartAchievementProgress';
-import { type EffectUnlockReward, EffectUnlockRewardFromJSONTyped, EffectUnlockRewardToJSON } from './EffectUnlockReward';
-import { type EffectUseReward, EffectUseRewardFromJSONTyped, EffectUseRewardToJSON } from './EffectUseReward';
-import { type EffectWillAwardGiveaway, EffectWillAwardGiveawayFromJSONTyped, EffectWillAwardGiveawayToJSON } from './EffectWillAwardGiveaway';
-
+import { mapValues } from '../runtime';
+import { type EffectAcceptCoupon, EffectAcceptCouponFromJSONTyped, EffectAcceptCouponToJSON, EffectAcceptCouponToJSONTyped } from './EffectAcceptCoupon';
+import { type EffectAcceptReferral, EffectAcceptReferralFromJSONTyped, EffectAcceptReferralToJSON, EffectAcceptReferralToJSONTyped } from './EffectAcceptReferral';
+import { type EffectAddFreeItem, EffectAddFreeItemFromJSONTyped, EffectAddFreeItemToJSON, EffectAddFreeItemToJSONTyped } from './EffectAddFreeItem';
+import { type EffectAddLoyaltyPoints, EffectAddLoyaltyPointsFromJSONTyped, EffectAddLoyaltyPointsToJSON, EffectAddLoyaltyPointsToJSONTyped } from './EffectAddLoyaltyPoints';
+import { type EffectAddNegativeLoyaltyPoints, EffectAddNegativeLoyaltyPointsFromJSONTyped, EffectAddNegativeLoyaltyPointsToJSON, EffectAddNegativeLoyaltyPointsToJSONTyped } from './EffectAddNegativeLoyaltyPoints';
+import { type EffectAddToAudience, EffectAddToAudienceFromJSONTyped, EffectAddToAudienceToJSON, EffectAddToAudienceToJSONTyped } from './EffectAddToAudience';
+import { type EffectAwardGiveaway, EffectAwardGiveawayFromJSONTyped, EffectAwardGiveawayToJSON, EffectAwardGiveawayToJSONTyped } from './EffectAwardGiveaway';
+import { type EffectBoostLoyaltyTier, EffectBoostLoyaltyTierFromJSONTyped, EffectBoostLoyaltyTierToJSON, EffectBoostLoyaltyTierToJSONTyped } from './EffectBoostLoyaltyTier';
+import { type EffectCallApi, EffectCallApiFromJSONTyped, EffectCallApiToJSON, EffectCallApiToJSONTyped } from './EffectCallApi';
+import { type EffectChangeLoyaltyTierLevel, EffectChangeLoyaltyTierLevelFromJSONTyped, EffectChangeLoyaltyTierLevelToJSON, EffectChangeLoyaltyTierLevelToJSONTyped } from './EffectChangeLoyaltyTierLevel';
+import { type EffectCouponCreated, EffectCouponCreatedFromJSONTyped, EffectCouponCreatedToJSON, EffectCouponCreatedToJSONTyped } from './EffectCouponCreated';
+import { type EffectCustomEffect, EffectCustomEffectFromJSONTyped, EffectCustomEffectToJSON, EffectCustomEffectToJSONTyped } from './EffectCustomEffect';
+import { type EffectDeductLoyaltyPoints, EffectDeductLoyaltyPointsFromJSONTyped, EffectDeductLoyaltyPointsToJSON, EffectDeductLoyaltyPointsToJSONTyped } from './EffectDeductLoyaltyPoints';
+import { type EffectError, EffectErrorFromJSONTyped, EffectErrorToJSON, EffectErrorToJSONTyped } from './EffectError';
+import { type EffectExtendLoyaltyPointsExpiryDate, EffectExtendLoyaltyPointsExpiryDateFromJSONTyped, EffectExtendLoyaltyPointsExpiryDateToJSON, EffectExtendLoyaltyPointsExpiryDateToJSONTyped } from './EffectExtendLoyaltyPointsExpiryDate';
+import { type EffectIncreaseAchievementProgress, EffectIncreaseAchievementProgressFromJSONTyped, EffectIncreaseAchievementProgressToJSON, EffectIncreaseAchievementProgressToJSONTyped } from './EffectIncreaseAchievementProgress';
+import { type EffectIncreaseAchievementProgressPerItem, EffectIncreaseAchievementProgressPerItemFromJSONTyped, EffectIncreaseAchievementProgressPerItemToJSON, EffectIncreaseAchievementProgressPerItemToJSONTyped } from './EffectIncreaseAchievementProgressPerItem';
+import { type EffectJoinLoyaltyProgram, EffectJoinLoyaltyProgramFromJSONTyped, EffectJoinLoyaltyProgramToJSON, EffectJoinLoyaltyProgramToJSONTyped } from './EffectJoinLoyaltyProgram';
+import { type EffectOffsetNegativeLoyaltyPoints, EffectOffsetNegativeLoyaltyPointsFromJSONTyped, EffectOffsetNegativeLoyaltyPointsToJSON, EffectOffsetNegativeLoyaltyPointsToJSONTyped } from './EffectOffsetNegativeLoyaltyPoints';
+import { type EffectRedeemReferral, EffectRedeemReferralFromJSONTyped, EffectRedeemReferralToJSON, EffectRedeemReferralToJSONTyped } from './EffectRedeemReferral';
+import { type EffectReferralCreated, EffectReferralCreatedFromJSONTyped, EffectReferralCreatedToJSON, EffectReferralCreatedToJSONTyped } from './EffectReferralCreated';
+import { type EffectRejectCoupon, EffectRejectCouponFromJSONTyped, EffectRejectCouponToJSON, EffectRejectCouponToJSONTyped } from './EffectRejectCoupon';
+import { type EffectRejectReferral, EffectRejectReferralFromJSONTyped, EffectRejectReferralToJSON, EffectRejectReferralToJSONTyped } from './EffectRejectReferral';
+import { type EffectRemoveFromAudience, EffectRemoveFromAudienceFromJSONTyped, EffectRemoveFromAudienceToJSON, EffectRemoveFromAudienceToJSONTyped } from './EffectRemoveFromAudience';
+import { type EffectReserveCoupon, EffectReserveCouponFromJSONTyped, EffectReserveCouponToJSON, EffectReserveCouponToJSONTyped } from './EffectReserveCoupon';
+import { type EffectRollbackAddedLoyaltyPoints, EffectRollbackAddedLoyaltyPointsFromJSONTyped, EffectRollbackAddedLoyaltyPointsToJSON, EffectRollbackAddedLoyaltyPointsToJSONTyped } from './EffectRollbackAddedLoyaltyPoints';
+import { type EffectRollbackCoupon, EffectRollbackCouponFromJSONTyped, EffectRollbackCouponToJSON, EffectRollbackCouponToJSONTyped } from './EffectRollbackCoupon';
+import { type EffectRollbackDeductedLoyaltyPoints, EffectRollbackDeductedLoyaltyPointsFromJSONTyped, EffectRollbackDeductedLoyaltyPointsToJSON, EffectRollbackDeductedLoyaltyPointsToJSONTyped } from './EffectRollbackDeductedLoyaltyPoints';
+import { type EffectRollbackDiscount, EffectRollbackDiscountFromJSONTyped, EffectRollbackDiscountToJSON, EffectRollbackDiscountToJSONTyped } from './EffectRollbackDiscount';
+import { type EffectRollbackIncreasedAchievementProgress, EffectRollbackIncreasedAchievementProgressFromJSONTyped, EffectRollbackIncreasedAchievementProgressToJSON, EffectRollbackIncreasedAchievementProgressToJSONTyped } from './EffectRollbackIncreasedAchievementProgress';
+import { type EffectRollbackIncreasedAchievementProgressPerItem, EffectRollbackIncreasedAchievementProgressPerItemFromJSONTyped, EffectRollbackIncreasedAchievementProgressPerItemToJSON, EffectRollbackIncreasedAchievementProgressPerItemToJSONTyped } from './EffectRollbackIncreasedAchievementProgressPerItem';
+import { type EffectRollbackReferral, EffectRollbackReferralFromJSONTyped, EffectRollbackReferralToJSON, EffectRollbackReferralToJSONTyped } from './EffectRollbackReferral';
+import { type EffectRollbackTierBoost, EffectRollbackTierBoostFromJSONTyped, EffectRollbackTierBoostToJSON, EffectRollbackTierBoostToJSONTyped } from './EffectRollbackTierBoost';
+import { type EffectRollbackUseReward, EffectRollbackUseRewardFromJSONTyped, EffectRollbackUseRewardToJSON, EffectRollbackUseRewardToJSONTyped } from './EffectRollbackUseReward';
+import { type EffectSet, EffectSetFromJSONTyped, EffectSetToJSON, EffectSetToJSONTyped } from './EffectSet';
+import { type EffectSetDiscount, EffectSetDiscountFromJSONTyped, EffectSetDiscountToJSON, EffectSetDiscountToJSONTyped } from './EffectSetDiscount';
+import { type EffectSetDiscountPerAdditionalCost, EffectSetDiscountPerAdditionalCostFromJSONTyped, EffectSetDiscountPerAdditionalCostToJSON, EffectSetDiscountPerAdditionalCostToJSONTyped } from './EffectSetDiscountPerAdditionalCost';
+import { type EffectSetDiscountPerAdditionalCostPerItem, EffectSetDiscountPerAdditionalCostPerItemFromJSONTyped, EffectSetDiscountPerAdditionalCostPerItemToJSON, EffectSetDiscountPerAdditionalCostPerItemToJSONTyped } from './EffectSetDiscountPerAdditionalCostPerItem';
+import { type EffectSetDiscountPerItem, EffectSetDiscountPerItemFromJSONTyped, EffectSetDiscountPerItemToJSON, EffectSetDiscountPerItemToJSONTyped } from './EffectSetDiscountPerItem';
+import { type EffectSetLoyaltyPointsExpiryDate, EffectSetLoyaltyPointsExpiryDateFromJSONTyped, EffectSetLoyaltyPointsExpiryDateToJSON, EffectSetLoyaltyPointsExpiryDateToJSONTyped } from './EffectSetLoyaltyPointsExpiryDate';
+import { type EffectShowBundleMetadata, EffectShowBundleMetadataFromJSONTyped, EffectShowBundleMetadataToJSON, EffectShowBundleMetadataToJSONTyped } from './EffectShowBundleMetadata';
+import { type EffectShowNotification, EffectShowNotificationFromJSONTyped, EffectShowNotificationToJSON, EffectShowNotificationToJSONTyped } from './EffectShowNotification';
+import { type EffectStartAchievementProgress, EffectStartAchievementProgressFromJSONTyped, EffectStartAchievementProgressToJSON, EffectStartAchievementProgressToJSONTyped } from './EffectStartAchievementProgress';
+import { type EffectUnlockReward, EffectUnlockRewardFromJSONTyped, EffectUnlockRewardToJSON, EffectUnlockRewardToJSONTyped } from './EffectUnlockReward';
+import { type EffectUseReward, EffectUseRewardFromJSONTyped, EffectUseRewardToJSON, EffectUseRewardToJSONTyped } from './EffectUseReward';
+import { type EffectWillAwardGiveaway, EffectWillAwardGiveawayFromJSONTyped, EffectWillAwardGiveawayToJSON, EffectWillAwardGiveawayToJSONTyped } from './EffectWillAwardGiveaway';
 /**
- * @type Effect
- * 
+ * The base type for all effects. Effect-specific models inherit these shared properties.
  * @export
+ * @interface Effect
  */
-export type Effect = { effectType: 'acceptCoupon' } & EffectAcceptCoupon | { effectType: 'acceptReferral' } & EffectAcceptReferral | { effectType: 'addFreeItem' } & EffectAddFreeItem | { effectType: 'addLoyaltyPoints' } & EffectAddLoyaltyPoints | { effectType: 'addNegativeLoyaltyPoints' } & EffectAddNegativeLoyaltyPoints | { effectType: 'addToAudience' } & EffectAddToAudience | { effectType: 'awardGiveaway' } & EffectAwardGiveaway | { effectType: 'boostLoyaltyTier' } & EffectBoostLoyaltyTier | { effectType: 'callApi' } & EffectCallApi | { effectType: 'changeLoyaltyTierLevel' } & EffectChangeLoyaltyTierLevel | { effectType: 'couponCreated' } & EffectCouponCreated | { effectType: 'customEffect' } & EffectCustomEffect | { effectType: 'deductLoyaltyPoints' } & EffectDeductLoyaltyPoints | { effectType: 'error' } & EffectError | { effectType: 'extendLoyaltyPointsExpiryDate' } & EffectExtendLoyaltyPointsExpiryDate | { effectType: 'increaseAchievementProgress' } & EffectIncreaseAchievementProgress | { effectType: 'increaseAchievementProgressPerItem' } & EffectIncreaseAchievementProgressPerItem | { effectType: 'joinLoyaltyProgram' } & EffectJoinLoyaltyProgram | { effectType: 'offsetNegativeLoyaltyPoints' } & EffectOffsetNegativeLoyaltyPoints | { effectType: 'redeemReferral' } & EffectRedeemReferral | { effectType: 'referralCreated' } & EffectReferralCreated | { effectType: 'rejectCoupon' } & EffectRejectCoupon | { effectType: 'rejectReferral' } & EffectRejectReferral | { effectType: 'removeFromAudience' } & EffectRemoveFromAudience | { effectType: 'reserveCoupon' } & EffectReserveCoupon | { effectType: 'rollbackAddedLoyaltyPoints' } & EffectRollbackAddedLoyaltyPoints | { effectType: 'rollbackCoupon' } & EffectRollbackCoupon | { effectType: 'rollbackDeductedLoyaltyPoints' } & EffectRollbackDeductedLoyaltyPoints | { effectType: 'rollbackDiscount' } & EffectRollbackDiscount | { effectType: 'rollbackIncreasedAchievementProgress' } & EffectRollbackIncreasedAchievementProgress | { effectType: 'rollbackIncreasedAchievementProgressPerItem' } & EffectRollbackIncreasedAchievementProgressPerItem | { effectType: 'rollbackReferral' } & EffectRollbackReferral | { effectType: 'rollbackTierBoost' } & EffectRollbackTierBoost | { effectType: 'rollbackUseReward' } & EffectRollbackUseReward | { effectType: 'set' } & EffectSet | { effectType: 'setDiscount' } & EffectSetDiscount | { effectType: 'setDiscountPerAdditionalCost' } & EffectSetDiscountPerAdditionalCost | { effectType: 'setDiscountPerAdditionalCostPerItem' } & EffectSetDiscountPerAdditionalCostPerItem | { effectType: 'setDiscountPerItem' } & EffectSetDiscountPerItem | { effectType: 'setLoyaltyPointsExpiryDate' } & EffectSetLoyaltyPointsExpiryDate | { effectType: 'showBundleMetadata' } & EffectShowBundleMetadata | { effectType: 'showNotification' } & EffectShowNotification | { effectType: 'startAchievementProgress' } & EffectStartAchievementProgress | { effectType: 'unlockReward' } & EffectUnlockReward | { effectType: 'useReward' } & EffectUseReward | { effectType: 'willAwardGiveaway' } & EffectWillAwardGiveaway;
+export interface Effect {
+    /**
+     * The ID of the experiment that campaign belongs to.
+     */
+    experimentId?: number;
+    /**
+     * The ID of the campaign that triggered this effect.
+     */
+    campaignId: number;
+    /**
+     * The ID of the ruleset that was active in the campaign when this effect was triggered.
+     */
+    rulesetId: number;
+    /**
+     * The position of the rule that triggered this effect within the ruleset.
+     */
+    ruleIndex: number;
+    /**
+     * The name of the rule that triggered this effect.
+     */
+    ruleName: string;
+    /**
+     * See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects).
+     */
+    effectType: string;
+    /**
+     * The ID of the coupon that was being evaluated when this effect was triggered.
+     */
+    triggeredByCoupon?: number;
+    /**
+     * The ID of the catalog item that was being evaluated when this effect was triggered.
+     */
+    triggeredForCatalogItem?: number;
+    /**
+     * The index of the condition that was triggered.
+     */
+    conditionIndex?: number;
+    /**
+     * The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
+     */
+    evaluationGroupID?: number;
+    /**
+     * The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
+     */
+    evaluationGroupMode?: string;
+    /**
+     * The revision ID of the campaign that was used when triggering the effect.
+     */
+    campaignRevisionId?: number;
+    /**
+     * The revision version ID of the campaign that was used when triggering the effect.
+     */
+    campaignRevisionVersionId?: number;
+    /**
+     * The selected price type for the SKU targeted by this effect.
+     */
+    selectedPriceType?: string;
+    /**
+     * The value of the selected price type to apply to the SKU targeted by this effect, before any discounts are applied.
+     */
+    selectedPrice?: number;
+    /**
+     * The reference identifier of the selected price adjustment for this SKU. This is only returned if the `selectedPrice` resulted from a price adjustment.
+     */
+    adjustmentReferenceId?: string;
+    /**
+     * The ID of the reward that was being evaluated when this effect was triggered.
+     */
+    rewardId?: number;
+    /**
+     * The integration ID of the specific customer reward whose usage produced this effect.
+     */
+    rewardIntegrationId?: string;
+}
+
 /**
  * Check if a given object implements the Effect interface.
  */
-export function instanceOfEffect(value: any): value is Effect {
+export function instanceOfEffect(value: object): value is Effect {
     const _v = value as Record<PropertyKey, unknown>;
-    switch (_v['effectType']) {
-        case 'acceptCoupon':
-        case 'acceptReferral':
-        case 'addFreeItem':
-        case 'addLoyaltyPoints':
-        case 'addNegativeLoyaltyPoints':
-        case 'addToAudience':
-        case 'awardGiveaway':
-        case 'boostLoyaltyTier':
-        case 'callApi':
-        case 'changeLoyaltyTierLevel':
-        case 'couponCreated':
-        case 'customEffect':
-        case 'deductLoyaltyPoints':
-        case 'error':
-        case 'extendLoyaltyPointsExpiryDate':
-        case 'increaseAchievementProgress':
-        case 'increaseAchievementProgressPerItem':
-        case 'joinLoyaltyProgram':
-        case 'offsetNegativeLoyaltyPoints':
-        case 'redeemReferral':
-        case 'referralCreated':
-        case 'rejectCoupon':
-        case 'rejectReferral':
-        case 'removeFromAudience':
-        case 'reserveCoupon':
-        case 'rollbackAddedLoyaltyPoints':
-        case 'rollbackCoupon':
-        case 'rollbackDeductedLoyaltyPoints':
-        case 'rollbackDiscount':
-        case 'rollbackIncreasedAchievementProgress':
-        case 'rollbackIncreasedAchievementProgressPerItem':
-        case 'rollbackReferral':
-        case 'rollbackTierBoost':
-        case 'rollbackUseReward':
-        case 'set':
-        case 'setDiscount':
-        case 'setDiscountPerAdditionalCost':
-        case 'setDiscountPerAdditionalCostPerItem':
-        case 'setDiscountPerItem':
-        case 'setLoyaltyPointsExpiryDate':
-        case 'showBundleMetadata':
-        case 'showNotification':
-        case 'startAchievementProgress':
-        case 'unlockReward':
-        case 'useReward':
-        case 'willAwardGiveaway':
-            return true;
-        default:
-            return false;
-    }
+    if (!('campaignId' in _v) || _v['campaignId'] === undefined) return false;
+    if (!('rulesetId' in _v) || _v['rulesetId'] === undefined) return false;
+    if (!('ruleIndex' in _v) || _v['ruleIndex'] === undefined) return false;
+    if (!('ruleName' in _v) || _v['ruleName'] === undefined) return false;
+    if (!('effectType' in _v) || _v['effectType'] === undefined) return false;
+    return true;
 }
 
 export function EffectFromJSON(json: any): Effect {
@@ -132,105 +160,171 @@ export function EffectFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ef
     if (json == null) {
         return json;
     }
-    switch (json['effectType']) {
-        case 'acceptCoupon':
-            return Object.assign({}, EffectAcceptCouponFromJSONTyped(json, true), { effectType: 'acceptCoupon' } as const);
-        case 'acceptReferral':
-            return Object.assign({}, EffectAcceptReferralFromJSONTyped(json, true), { effectType: 'acceptReferral' } as const);
-        case 'addFreeItem':
-            return Object.assign({}, EffectAddFreeItemFromJSONTyped(json, true), { effectType: 'addFreeItem' } as const);
-        case 'addLoyaltyPoints':
-            return Object.assign({}, EffectAddLoyaltyPointsFromJSONTyped(json, true), { effectType: 'addLoyaltyPoints' } as const);
-        case 'addNegativeLoyaltyPoints':
-            return Object.assign({}, EffectAddNegativeLoyaltyPointsFromJSONTyped(json, true), { effectType: 'addNegativeLoyaltyPoints' } as const);
-        case 'addToAudience':
-            return Object.assign({}, EffectAddToAudienceFromJSONTyped(json, true), { effectType: 'addToAudience' } as const);
-        case 'awardGiveaway':
-            return Object.assign({}, EffectAwardGiveawayFromJSONTyped(json, true), { effectType: 'awardGiveaway' } as const);
-        case 'boostLoyaltyTier':
-            return Object.assign({}, EffectBoostLoyaltyTierFromJSONTyped(json, true), { effectType: 'boostLoyaltyTier' } as const);
-        case 'callApi':
-            return Object.assign({}, EffectCallApiFromJSONTyped(json, true), { effectType: 'callApi' } as const);
-        case 'changeLoyaltyTierLevel':
-            return Object.assign({}, EffectChangeLoyaltyTierLevelFromJSONTyped(json, true), { effectType: 'changeLoyaltyTierLevel' } as const);
-        case 'couponCreated':
-            return Object.assign({}, EffectCouponCreatedFromJSONTyped(json, true), { effectType: 'couponCreated' } as const);
-        case 'customEffect':
-            return Object.assign({}, EffectCustomEffectFromJSONTyped(json, true), { effectType: 'customEffect' } as const);
-        case 'deductLoyaltyPoints':
-            return Object.assign({}, EffectDeductLoyaltyPointsFromJSONTyped(json, true), { effectType: 'deductLoyaltyPoints' } as const);
-        case 'error':
-            return Object.assign({}, EffectErrorFromJSONTyped(json, true), { effectType: 'error' } as const);
-        case 'extendLoyaltyPointsExpiryDate':
-            return Object.assign({}, EffectExtendLoyaltyPointsExpiryDateFromJSONTyped(json, true), { effectType: 'extendLoyaltyPointsExpiryDate' } as const);
-        case 'increaseAchievementProgress':
-            return Object.assign({}, EffectIncreaseAchievementProgressFromJSONTyped(json, true), { effectType: 'increaseAchievementProgress' } as const);
-        case 'increaseAchievementProgressPerItem':
-            return Object.assign({}, EffectIncreaseAchievementProgressPerItemFromJSONTyped(json, true), { effectType: 'increaseAchievementProgressPerItem' } as const);
-        case 'joinLoyaltyProgram':
-            return Object.assign({}, EffectJoinLoyaltyProgramFromJSONTyped(json, true), { effectType: 'joinLoyaltyProgram' } as const);
-        case 'offsetNegativeLoyaltyPoints':
-            return Object.assign({}, EffectOffsetNegativeLoyaltyPointsFromJSONTyped(json, true), { effectType: 'offsetNegativeLoyaltyPoints' } as const);
-        case 'redeemReferral':
-            return Object.assign({}, EffectRedeemReferralFromJSONTyped(json, true), { effectType: 'redeemReferral' } as const);
-        case 'referralCreated':
-            return Object.assign({}, EffectReferralCreatedFromJSONTyped(json, true), { effectType: 'referralCreated' } as const);
-        case 'rejectCoupon':
-            return Object.assign({}, EffectRejectCouponFromJSONTyped(json, true), { effectType: 'rejectCoupon' } as const);
-        case 'rejectReferral':
-            return Object.assign({}, EffectRejectReferralFromJSONTyped(json, true), { effectType: 'rejectReferral' } as const);
-        case 'removeFromAudience':
-            return Object.assign({}, EffectRemoveFromAudienceFromJSONTyped(json, true), { effectType: 'removeFromAudience' } as const);
-        case 'reserveCoupon':
-            return Object.assign({}, EffectReserveCouponFromJSONTyped(json, true), { effectType: 'reserveCoupon' } as const);
-        case 'rollbackAddedLoyaltyPoints':
-            return Object.assign({}, EffectRollbackAddedLoyaltyPointsFromJSONTyped(json, true), { effectType: 'rollbackAddedLoyaltyPoints' } as const);
-        case 'rollbackCoupon':
-            return Object.assign({}, EffectRollbackCouponFromJSONTyped(json, true), { effectType: 'rollbackCoupon' } as const);
-        case 'rollbackDeductedLoyaltyPoints':
-            return Object.assign({}, EffectRollbackDeductedLoyaltyPointsFromJSONTyped(json, true), { effectType: 'rollbackDeductedLoyaltyPoints' } as const);
-        case 'rollbackDiscount':
-            return Object.assign({}, EffectRollbackDiscountFromJSONTyped(json, true), { effectType: 'rollbackDiscount' } as const);
-        case 'rollbackIncreasedAchievementProgress':
-            return Object.assign({}, EffectRollbackIncreasedAchievementProgressFromJSONTyped(json, true), { effectType: 'rollbackIncreasedAchievementProgress' } as const);
-        case 'rollbackIncreasedAchievementProgressPerItem':
-            return Object.assign({}, EffectRollbackIncreasedAchievementProgressPerItemFromJSONTyped(json, true), { effectType: 'rollbackIncreasedAchievementProgressPerItem' } as const);
-        case 'rollbackReferral':
-            return Object.assign({}, EffectRollbackReferralFromJSONTyped(json, true), { effectType: 'rollbackReferral' } as const);
-        case 'rollbackTierBoost':
-            return Object.assign({}, EffectRollbackTierBoostFromJSONTyped(json, true), { effectType: 'rollbackTierBoost' } as const);
-        case 'rollbackUseReward':
-            return Object.assign({}, EffectRollbackUseRewardFromJSONTyped(json, true), { effectType: 'rollbackUseReward' } as const);
-        case 'set':
-            return Object.assign({}, EffectSetFromJSONTyped(json, true), { effectType: 'set' } as const);
-        case 'setDiscount':
-            return Object.assign({}, EffectSetDiscountFromJSONTyped(json, true), { effectType: 'setDiscount' } as const);
-        case 'setDiscountPerAdditionalCost':
-            return Object.assign({}, EffectSetDiscountPerAdditionalCostFromJSONTyped(json, true), { effectType: 'setDiscountPerAdditionalCost' } as const);
-        case 'setDiscountPerAdditionalCostPerItem':
-            return Object.assign({}, EffectSetDiscountPerAdditionalCostPerItemFromJSONTyped(json, true), { effectType: 'setDiscountPerAdditionalCostPerItem' } as const);
-        case 'setDiscountPerItem':
-            return Object.assign({}, EffectSetDiscountPerItemFromJSONTyped(json, true), { effectType: 'setDiscountPerItem' } as const);
-        case 'setLoyaltyPointsExpiryDate':
-            return Object.assign({}, EffectSetLoyaltyPointsExpiryDateFromJSONTyped(json, true), { effectType: 'setLoyaltyPointsExpiryDate' } as const);
-        case 'showBundleMetadata':
-            return Object.assign({}, EffectShowBundleMetadataFromJSONTyped(json, true), { effectType: 'showBundleMetadata' } as const);
-        case 'showNotification':
-            return Object.assign({}, EffectShowNotificationFromJSONTyped(json, true), { effectType: 'showNotification' } as const);
-        case 'startAchievementProgress':
-            return Object.assign({}, EffectStartAchievementProgressFromJSONTyped(json, true), { effectType: 'startAchievementProgress' } as const);
-        case 'unlockReward':
-            return Object.assign({}, EffectUnlockRewardFromJSONTyped(json, true), { effectType: 'unlockReward' } as const);
-        case 'useReward':
-            return Object.assign({}, EffectUseRewardFromJSONTyped(json, true), { effectType: 'useReward' } as const);
-        case 'willAwardGiveaway':
-            return Object.assign({}, EffectWillAwardGiveawayFromJSONTyped(json, true), { effectType: 'willAwardGiveaway' } as const);
-        default:
-            return json;
+    if (!ignoreDiscriminator) {
+        if (json['effectType'] === 'acceptCoupon') {
+            return EffectAcceptCouponFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'acceptReferral') {
+            return EffectAcceptReferralFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'addFreeItem') {
+            return EffectAddFreeItemFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'addLoyaltyPoints') {
+            return EffectAddLoyaltyPointsFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'addNegativeLoyaltyPoints') {
+            return EffectAddNegativeLoyaltyPointsFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'addToAudience') {
+            return EffectAddToAudienceFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'awardGiveaway') {
+            return EffectAwardGiveawayFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'boostLoyaltyTier') {
+            return EffectBoostLoyaltyTierFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'callApi') {
+            return EffectCallApiFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'changeLoyaltyTierLevel') {
+            return EffectChangeLoyaltyTierLevelFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'couponCreated') {
+            return EffectCouponCreatedFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'customEffect') {
+            return EffectCustomEffectFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'deductLoyaltyPoints') {
+            return EffectDeductLoyaltyPointsFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'error') {
+            return EffectErrorFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'extendLoyaltyPointsExpiryDate') {
+            return EffectExtendLoyaltyPointsExpiryDateFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'increaseAchievementProgress') {
+            return EffectIncreaseAchievementProgressFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'increaseAchievementProgressPerItem') {
+            return EffectIncreaseAchievementProgressPerItemFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'joinLoyaltyProgram') {
+            return EffectJoinLoyaltyProgramFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'offsetNegativeLoyaltyPoints') {
+            return EffectOffsetNegativeLoyaltyPointsFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'redeemReferral') {
+            return EffectRedeemReferralFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'referralCreated') {
+            return EffectReferralCreatedFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rejectCoupon') {
+            return EffectRejectCouponFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rejectReferral') {
+            return EffectRejectReferralFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'removeFromAudience') {
+            return EffectRemoveFromAudienceFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'reserveCoupon') {
+            return EffectReserveCouponFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rollbackAddedLoyaltyPoints') {
+            return EffectRollbackAddedLoyaltyPointsFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rollbackCoupon') {
+            return EffectRollbackCouponFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rollbackDeductedLoyaltyPoints') {
+            return EffectRollbackDeductedLoyaltyPointsFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rollbackDiscount') {
+            return EffectRollbackDiscountFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rollbackIncreasedAchievementProgress') {
+            return EffectRollbackIncreasedAchievementProgressFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rollbackIncreasedAchievementProgressPerItem') {
+            return EffectRollbackIncreasedAchievementProgressPerItemFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rollbackReferral') {
+            return EffectRollbackReferralFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rollbackTierBoost') {
+            return EffectRollbackTierBoostFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'rollbackUseReward') {
+            return EffectRollbackUseRewardFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'set') {
+            return EffectSetFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'setDiscount') {
+            return EffectSetDiscountFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'setDiscountPerAdditionalCost') {
+            return EffectSetDiscountPerAdditionalCostFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'setDiscountPerAdditionalCostPerItem') {
+            return EffectSetDiscountPerAdditionalCostPerItemFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'setDiscountPerItem') {
+            return EffectSetDiscountPerItemFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'setLoyaltyPointsExpiryDate') {
+            return EffectSetLoyaltyPointsExpiryDateFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'showBundleMetadata') {
+            return EffectShowBundleMetadataFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'showNotification') {
+            return EffectShowNotificationFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'startAchievementProgress') {
+            return EffectStartAchievementProgressFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'unlockReward') {
+            return EffectUnlockRewardFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'useReward') {
+            return EffectUseRewardFromJSONTyped(json, ignoreDiscriminator);
+        }
+        if (json['effectType'] === 'willAwardGiveaway') {
+            return EffectWillAwardGiveawayFromJSONTyped(json, ignoreDiscriminator);
+        }
+
     }
+    return {
+        
+        'experimentId': json['experimentId'] == null ? undefined : json['experimentId'],
+        'campaignId': json['campaignId'],
+        'rulesetId': json['rulesetId'],
+        'ruleIndex': json['ruleIndex'],
+        'ruleName': json['ruleName'],
+        'effectType': json['effectType'],
+        'triggeredByCoupon': json['triggeredByCoupon'] == null ? undefined : json['triggeredByCoupon'],
+        'triggeredForCatalogItem': json['triggeredForCatalogItem'] == null ? undefined : json['triggeredForCatalogItem'],
+        'conditionIndex': json['conditionIndex'] == null ? undefined : json['conditionIndex'],
+        'evaluationGroupID': json['evaluationGroupID'] == null ? undefined : json['evaluationGroupID'],
+        'evaluationGroupMode': json['evaluationGroupMode'] == null ? undefined : json['evaluationGroupMode'],
+        'campaignRevisionId': json['campaignRevisionId'] == null ? undefined : json['campaignRevisionId'],
+        'campaignRevisionVersionId': json['campaignRevisionVersionId'] == null ? undefined : json['campaignRevisionVersionId'],
+        'selectedPriceType': json['selectedPriceType'] == null ? undefined : json['selectedPriceType'],
+        'selectedPrice': json['selectedPrice'] == null ? undefined : json['selectedPrice'],
+        'adjustmentReferenceId': json['adjustmentReferenceId'] == null ? undefined : json['adjustmentReferenceId'],
+        'rewardId': json['rewardId'] == null ? undefined : json['rewardId'],
+        'rewardIntegrationId': json['rewardIntegrationId'] == null ? undefined : json['rewardIntegrationId'],
+    };
 }
 
-export function EffectToJSON(json: any): any {
+export function EffectToJSON(json: any): Effect {
     return EffectToJSONTyped(json, false);
 }
 
@@ -238,101 +332,126 @@ export function EffectToJSONTyped(value?: Effect | null, ignoreDiscriminator: bo
     if (value == null) {
         return value;
     }
-    switch (value['effectType']) {
-        case 'acceptCoupon':
-            return Object.assign({}, EffectAcceptCouponToJSON(value), { 'effectType': 'acceptCoupon' } as const);
-        case 'acceptReferral':
-            return Object.assign({}, EffectAcceptReferralToJSON(value), { 'effectType': 'acceptReferral' } as const);
-        case 'addFreeItem':
-            return Object.assign({}, EffectAddFreeItemToJSON(value), { 'effectType': 'addFreeItem' } as const);
-        case 'addLoyaltyPoints':
-            return Object.assign({}, EffectAddLoyaltyPointsToJSON(value), { 'effectType': 'addLoyaltyPoints' } as const);
-        case 'addNegativeLoyaltyPoints':
-            return Object.assign({}, EffectAddNegativeLoyaltyPointsToJSON(value), { 'effectType': 'addNegativeLoyaltyPoints' } as const);
-        case 'addToAudience':
-            return Object.assign({}, EffectAddToAudienceToJSON(value), { 'effectType': 'addToAudience' } as const);
-        case 'awardGiveaway':
-            return Object.assign({}, EffectAwardGiveawayToJSON(value), { 'effectType': 'awardGiveaway' } as const);
-        case 'boostLoyaltyTier':
-            return Object.assign({}, EffectBoostLoyaltyTierToJSON(value), { 'effectType': 'boostLoyaltyTier' } as const);
-        case 'callApi':
-            return Object.assign({}, EffectCallApiToJSON(value), { 'effectType': 'callApi' } as const);
-        case 'changeLoyaltyTierLevel':
-            return Object.assign({}, EffectChangeLoyaltyTierLevelToJSON(value), { 'effectType': 'changeLoyaltyTierLevel' } as const);
-        case 'couponCreated':
-            return Object.assign({}, EffectCouponCreatedToJSON(value), { 'effectType': 'couponCreated' } as const);
-        case 'customEffect':
-            return Object.assign({}, EffectCustomEffectToJSON(value), { 'effectType': 'customEffect' } as const);
-        case 'deductLoyaltyPoints':
-            return Object.assign({}, EffectDeductLoyaltyPointsToJSON(value), { 'effectType': 'deductLoyaltyPoints' } as const);
-        case 'error':
-            return Object.assign({}, EffectErrorToJSON(value), { 'effectType': 'error' } as const);
-        case 'extendLoyaltyPointsExpiryDate':
-            return Object.assign({}, EffectExtendLoyaltyPointsExpiryDateToJSON(value), { 'effectType': 'extendLoyaltyPointsExpiryDate' } as const);
-        case 'increaseAchievementProgress':
-            return Object.assign({}, EffectIncreaseAchievementProgressToJSON(value), { 'effectType': 'increaseAchievementProgress' } as const);
-        case 'increaseAchievementProgressPerItem':
-            return Object.assign({}, EffectIncreaseAchievementProgressPerItemToJSON(value), { 'effectType': 'increaseAchievementProgressPerItem' } as const);
-        case 'joinLoyaltyProgram':
-            return Object.assign({}, EffectJoinLoyaltyProgramToJSON(value), { 'effectType': 'joinLoyaltyProgram' } as const);
-        case 'offsetNegativeLoyaltyPoints':
-            return Object.assign({}, EffectOffsetNegativeLoyaltyPointsToJSON(value), { 'effectType': 'offsetNegativeLoyaltyPoints' } as const);
-        case 'redeemReferral':
-            return Object.assign({}, EffectRedeemReferralToJSON(value), { 'effectType': 'redeemReferral' } as const);
-        case 'referralCreated':
-            return Object.assign({}, EffectReferralCreatedToJSON(value), { 'effectType': 'referralCreated' } as const);
-        case 'rejectCoupon':
-            return Object.assign({}, EffectRejectCouponToJSON(value), { 'effectType': 'rejectCoupon' } as const);
-        case 'rejectReferral':
-            return Object.assign({}, EffectRejectReferralToJSON(value), { 'effectType': 'rejectReferral' } as const);
-        case 'removeFromAudience':
-            return Object.assign({}, EffectRemoveFromAudienceToJSON(value), { 'effectType': 'removeFromAudience' } as const);
-        case 'reserveCoupon':
-            return Object.assign({}, EffectReserveCouponToJSON(value), { 'effectType': 'reserveCoupon' } as const);
-        case 'rollbackAddedLoyaltyPoints':
-            return Object.assign({}, EffectRollbackAddedLoyaltyPointsToJSON(value), { 'effectType': 'rollbackAddedLoyaltyPoints' } as const);
-        case 'rollbackCoupon':
-            return Object.assign({}, EffectRollbackCouponToJSON(value), { 'effectType': 'rollbackCoupon' } as const);
-        case 'rollbackDeductedLoyaltyPoints':
-            return Object.assign({}, EffectRollbackDeductedLoyaltyPointsToJSON(value), { 'effectType': 'rollbackDeductedLoyaltyPoints' } as const);
-        case 'rollbackDiscount':
-            return Object.assign({}, EffectRollbackDiscountToJSON(value), { 'effectType': 'rollbackDiscount' } as const);
-        case 'rollbackIncreasedAchievementProgress':
-            return Object.assign({}, EffectRollbackIncreasedAchievementProgressToJSON(value), { 'effectType': 'rollbackIncreasedAchievementProgress' } as const);
-        case 'rollbackIncreasedAchievementProgressPerItem':
-            return Object.assign({}, EffectRollbackIncreasedAchievementProgressPerItemToJSON(value), { 'effectType': 'rollbackIncreasedAchievementProgressPerItem' } as const);
-        case 'rollbackReferral':
-            return Object.assign({}, EffectRollbackReferralToJSON(value), { 'effectType': 'rollbackReferral' } as const);
-        case 'rollbackTierBoost':
-            return Object.assign({}, EffectRollbackTierBoostToJSON(value), { 'effectType': 'rollbackTierBoost' } as const);
-        case 'rollbackUseReward':
-            return Object.assign({}, EffectRollbackUseRewardToJSON(value), { 'effectType': 'rollbackUseReward' } as const);
-        case 'set':
-            return Object.assign({}, EffectSetToJSON(value), { 'effectType': 'set' } as const);
-        case 'setDiscount':
-            return Object.assign({}, EffectSetDiscountToJSON(value), { 'effectType': 'setDiscount' } as const);
-        case 'setDiscountPerAdditionalCost':
-            return Object.assign({}, EffectSetDiscountPerAdditionalCostToJSON(value), { 'effectType': 'setDiscountPerAdditionalCost' } as const);
-        case 'setDiscountPerAdditionalCostPerItem':
-            return Object.assign({}, EffectSetDiscountPerAdditionalCostPerItemToJSON(value), { 'effectType': 'setDiscountPerAdditionalCostPerItem' } as const);
-        case 'setDiscountPerItem':
-            return Object.assign({}, EffectSetDiscountPerItemToJSON(value), { 'effectType': 'setDiscountPerItem' } as const);
-        case 'setLoyaltyPointsExpiryDate':
-            return Object.assign({}, EffectSetLoyaltyPointsExpiryDateToJSON(value), { 'effectType': 'setLoyaltyPointsExpiryDate' } as const);
-        case 'showBundleMetadata':
-            return Object.assign({}, EffectShowBundleMetadataToJSON(value), { 'effectType': 'showBundleMetadata' } as const);
-        case 'showNotification':
-            return Object.assign({}, EffectShowNotificationToJSON(value), { 'effectType': 'showNotification' } as const);
-        case 'startAchievementProgress':
-            return Object.assign({}, EffectStartAchievementProgressToJSON(value), { 'effectType': 'startAchievementProgress' } as const);
-        case 'unlockReward':
-            return Object.assign({}, EffectUnlockRewardToJSON(value), { 'effectType': 'unlockReward' } as const);
-        case 'useReward':
-            return Object.assign({}, EffectUseRewardToJSON(value), { 'effectType': 'useReward' } as const);
-        case 'willAwardGiveaway':
-            return Object.assign({}, EffectWillAwardGiveawayToJSON(value), { 'effectType': 'willAwardGiveaway' } as const);
-        default:
-            return value;
+
+    if (!ignoreDiscriminator) {
+        switch (value['effectType']) {
+            case 'acceptCoupon':
+                return EffectAcceptCouponToJSONTyped(value as EffectAcceptCoupon, ignoreDiscriminator);
+            case 'acceptReferral':
+                return EffectAcceptReferralToJSONTyped(value as EffectAcceptReferral, ignoreDiscriminator);
+            case 'addFreeItem':
+                return EffectAddFreeItemToJSONTyped(value as EffectAddFreeItem, ignoreDiscriminator);
+            case 'addLoyaltyPoints':
+                return EffectAddLoyaltyPointsToJSONTyped(value as EffectAddLoyaltyPoints, ignoreDiscriminator);
+            case 'addNegativeLoyaltyPoints':
+                return EffectAddNegativeLoyaltyPointsToJSONTyped(value as EffectAddNegativeLoyaltyPoints, ignoreDiscriminator);
+            case 'addToAudience':
+                return EffectAddToAudienceToJSONTyped(value as EffectAddToAudience, ignoreDiscriminator);
+            case 'awardGiveaway':
+                return EffectAwardGiveawayToJSONTyped(value as EffectAwardGiveaway, ignoreDiscriminator);
+            case 'boostLoyaltyTier':
+                return EffectBoostLoyaltyTierToJSONTyped(value as EffectBoostLoyaltyTier, ignoreDiscriminator);
+            case 'callApi':
+                return EffectCallApiToJSONTyped(value as EffectCallApi, ignoreDiscriminator);
+            case 'changeLoyaltyTierLevel':
+                return EffectChangeLoyaltyTierLevelToJSONTyped(value as EffectChangeLoyaltyTierLevel, ignoreDiscriminator);
+            case 'couponCreated':
+                return EffectCouponCreatedToJSONTyped(value as EffectCouponCreated, ignoreDiscriminator);
+            case 'customEffect':
+                return EffectCustomEffectToJSONTyped(value as EffectCustomEffect, ignoreDiscriminator);
+            case 'deductLoyaltyPoints':
+                return EffectDeductLoyaltyPointsToJSONTyped(value as EffectDeductLoyaltyPoints, ignoreDiscriminator);
+            case 'error':
+                return EffectErrorToJSONTyped(value as EffectError, ignoreDiscriminator);
+            case 'extendLoyaltyPointsExpiryDate':
+                return EffectExtendLoyaltyPointsExpiryDateToJSONTyped(value as EffectExtendLoyaltyPointsExpiryDate, ignoreDiscriminator);
+            case 'increaseAchievementProgress':
+                return EffectIncreaseAchievementProgressToJSONTyped(value as EffectIncreaseAchievementProgress, ignoreDiscriminator);
+            case 'increaseAchievementProgressPerItem':
+                return EffectIncreaseAchievementProgressPerItemToJSONTyped(value as EffectIncreaseAchievementProgressPerItem, ignoreDiscriminator);
+            case 'joinLoyaltyProgram':
+                return EffectJoinLoyaltyProgramToJSONTyped(value as EffectJoinLoyaltyProgram, ignoreDiscriminator);
+            case 'offsetNegativeLoyaltyPoints':
+                return EffectOffsetNegativeLoyaltyPointsToJSONTyped(value as EffectOffsetNegativeLoyaltyPoints, ignoreDiscriminator);
+            case 'redeemReferral':
+                return EffectRedeemReferralToJSONTyped(value as EffectRedeemReferral, ignoreDiscriminator);
+            case 'referralCreated':
+                return EffectReferralCreatedToJSONTyped(value as EffectReferralCreated, ignoreDiscriminator);
+            case 'rejectCoupon':
+                return EffectRejectCouponToJSONTyped(value as EffectRejectCoupon, ignoreDiscriminator);
+            case 'rejectReferral':
+                return EffectRejectReferralToJSONTyped(value as EffectRejectReferral, ignoreDiscriminator);
+            case 'removeFromAudience':
+                return EffectRemoveFromAudienceToJSONTyped(value as EffectRemoveFromAudience, ignoreDiscriminator);
+            case 'reserveCoupon':
+                return EffectReserveCouponToJSONTyped(value as EffectReserveCoupon, ignoreDiscriminator);
+            case 'rollbackAddedLoyaltyPoints':
+                return EffectRollbackAddedLoyaltyPointsToJSONTyped(value as EffectRollbackAddedLoyaltyPoints, ignoreDiscriminator);
+            case 'rollbackCoupon':
+                return EffectRollbackCouponToJSONTyped(value as EffectRollbackCoupon, ignoreDiscriminator);
+            case 'rollbackDeductedLoyaltyPoints':
+                return EffectRollbackDeductedLoyaltyPointsToJSONTyped(value as EffectRollbackDeductedLoyaltyPoints, ignoreDiscriminator);
+            case 'rollbackDiscount':
+                return EffectRollbackDiscountToJSONTyped(value as EffectRollbackDiscount, ignoreDiscriminator);
+            case 'rollbackIncreasedAchievementProgress':
+                return EffectRollbackIncreasedAchievementProgressToJSONTyped(value as EffectRollbackIncreasedAchievementProgress, ignoreDiscriminator);
+            case 'rollbackIncreasedAchievementProgressPerItem':
+                return EffectRollbackIncreasedAchievementProgressPerItemToJSONTyped(value as EffectRollbackIncreasedAchievementProgressPerItem, ignoreDiscriminator);
+            case 'rollbackReferral':
+                return EffectRollbackReferralToJSONTyped(value as EffectRollbackReferral, ignoreDiscriminator);
+            case 'rollbackTierBoost':
+                return EffectRollbackTierBoostToJSONTyped(value as EffectRollbackTierBoost, ignoreDiscriminator);
+            case 'rollbackUseReward':
+                return EffectRollbackUseRewardToJSONTyped(value as EffectRollbackUseReward, ignoreDiscriminator);
+            case 'set':
+                return EffectSetToJSONTyped(value as EffectSet, ignoreDiscriminator);
+            case 'setDiscount':
+                return EffectSetDiscountToJSONTyped(value as EffectSetDiscount, ignoreDiscriminator);
+            case 'setDiscountPerAdditionalCost':
+                return EffectSetDiscountPerAdditionalCostToJSONTyped(value as EffectSetDiscountPerAdditionalCost, ignoreDiscriminator);
+            case 'setDiscountPerAdditionalCostPerItem':
+                return EffectSetDiscountPerAdditionalCostPerItemToJSONTyped(value as EffectSetDiscountPerAdditionalCostPerItem, ignoreDiscriminator);
+            case 'setDiscountPerItem':
+                return EffectSetDiscountPerItemToJSONTyped(value as EffectSetDiscountPerItem, ignoreDiscriminator);
+            case 'setLoyaltyPointsExpiryDate':
+                return EffectSetLoyaltyPointsExpiryDateToJSONTyped(value as EffectSetLoyaltyPointsExpiryDate, ignoreDiscriminator);
+            case 'showBundleMetadata':
+                return EffectShowBundleMetadataToJSONTyped(value as EffectShowBundleMetadata, ignoreDiscriminator);
+            case 'showNotification':
+                return EffectShowNotificationToJSONTyped(value as EffectShowNotification, ignoreDiscriminator);
+            case 'startAchievementProgress':
+                return EffectStartAchievementProgressToJSONTyped(value as EffectStartAchievementProgress, ignoreDiscriminator);
+            case 'unlockReward':
+                return EffectUnlockRewardToJSONTyped(value as EffectUnlockReward, ignoreDiscriminator);
+            case 'useReward':
+                return EffectUseRewardToJSONTyped(value as EffectUseReward, ignoreDiscriminator);
+            case 'willAwardGiveaway':
+                return EffectWillAwardGiveawayToJSONTyped(value as EffectWillAwardGiveaway, ignoreDiscriminator);
+            default:
+                return value;
+        }
     }
+
+    return {
+        
+        'experimentId': value['experimentId'],
+        'campaignId': value['campaignId'],
+        'rulesetId': value['rulesetId'],
+        'ruleIndex': value['ruleIndex'],
+        'ruleName': value['ruleName'],
+        'effectType': value['effectType'],
+        'triggeredByCoupon': value['triggeredByCoupon'],
+        'triggeredForCatalogItem': value['triggeredForCatalogItem'],
+        'conditionIndex': value['conditionIndex'],
+        'evaluationGroupID': value['evaluationGroupID'],
+        'evaluationGroupMode': value['evaluationGroupMode'],
+        'campaignRevisionId': value['campaignRevisionId'],
+        'campaignRevisionVersionId': value['campaignRevisionVersionId'],
+        'selectedPriceType': value['selectedPriceType'],
+        'selectedPrice': value['selectedPrice'],
+        'adjustmentReferenceId': value['adjustmentReferenceId'],
+        'rewardId': value['rewardId'],
+        'rewardIntegrationId': value['rewardIntegrationId'],
+    };
 }
 

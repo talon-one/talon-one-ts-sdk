@@ -27,13 +27,6 @@ import {
     BlockToJSON,
     BlockToJSONTyped,
 } from './Block';
-import type { LoyaltyProgramBlockReference } from './LoyaltyProgramBlockReference';
-import {
-    LoyaltyProgramBlockReferenceFromJSON,
-    LoyaltyProgramBlockReferenceFromJSONTyped,
-    LoyaltyProgramBlockReferenceToJSON,
-    LoyaltyProgramBlockReferenceToJSONTyped,
-} from './LoyaltyProgramBlockReference';
 
 /**
  * 
@@ -66,10 +59,6 @@ export interface CheckTierBlock {
      * The tier to check for.
      */
     tier: TierBlockReference;
-    /**
-     * The loyalty program to which the the tier belongs.
-     */
-    readonly program?: LoyaltyProgramBlockReference;
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
@@ -115,7 +104,6 @@ export function CheckTierBlockFromJSONTyped(json: any, ignoreDiscriminator: bool
         'operator': json['operator'],
         'subledger': json['subledger'],
         'tier': TierBlockReferenceFromJSON(json['tier']),
-        'program': json['program'] == null ? undefined : LoyaltyProgramBlockReferenceFromJSON(json['program']),
         'onFailure': json['onFailure'] == null ? undefined : ((json['onFailure'] as Array<any>).map(BlockFromJSON)),
     };
 }
@@ -124,7 +112,7 @@ export function CheckTierBlockToJSON(json: any): CheckTierBlock {
     return CheckTierBlockToJSONTyped(json, false);
 }
 
-export function CheckTierBlockToJSONTyped(value?: Omit<CheckTierBlock, 'id'|'tags'|'program'> | null, ignoreDiscriminator: boolean = false): any {
+export function CheckTierBlockToJSONTyped(value?: Omit<CheckTierBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
