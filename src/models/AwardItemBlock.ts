@@ -95,7 +95,7 @@ export function AwardItemBlockFromJSONTyped(json: any, ignoreDiscriminator: bool
         'quantity': json['quantity'],
         'partial': json['partial'] == null ? undefined : json['partial'],
         'onFailure': json['onFailure'] == null ? undefined : ((json['onFailure'] as Array<any>).map(BlockFromJSON)),
-        'onError': json['onError'] == null ? undefined : (mapValues(json['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockFromJSON))),
+        'onError': json['onError'] == null ? undefined : json['onError'],
     };
 }
 
@@ -116,7 +116,7 @@ export function AwardItemBlockToJSONTyped(value?: Omit<AwardItemBlock, 'id'|'tag
         'quantity': value['quantity'],
         'partial': value['partial'],
         'onFailure': value['onFailure'] == null ? undefined : ((value['onFailure'] as Array<any>).map(BlockToJSON)),
-        'onError': value['onError'] == null ? undefined : (mapValues(value['onError'], (v0: any) => v0 == null ? v0 : (v0 as Array<any>).map(BlockToJSON))),
+        'onError': value['onError'],
     };
 }
 

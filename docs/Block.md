@@ -17,7 +17,6 @@ Name | Type
 `name` | string
 `value` | [RedeemLoyaltyPointsBlock1Value](RedeemLoyaltyPointsBlock1Value.md)
 `partial` | boolean
-`scope` | string
 `target` | [AwardLoyaltyPointsTarget](AwardLoyaltyPointsTarget.md)
 `excludedFromPriceHistory` | boolean
 `expression` | Array&lt;any&gt;
@@ -28,22 +27,13 @@ Name | Type
 `quantity` | string
 `giveawayPool` | [GiveawayPoolBlockReference](GiveawayPoolBlockReference.md)
 `profile` | string
-`attribute` | [AttributeBlockReference](AttributeBlockReference.md)
-`min` | any
-`max` | any
-`start` | [WithinCheckAttributeBlock1Start](WithinCheckAttributeBlock1Start.md)
-`end` | [WithinCheckAttributeBlock1End](WithinCheckAttributeBlock1End.md)
-`startInclusive` | boolean
-`endInclusive` | boolean
-`timezoneInsensitive` | boolean
-`values` | [LocationCheckAttributeBlock1Values](LocationCheckAttributeBlock1Values.md)
-`count` | any
 `audience` | [AudienceBlockReference](AudienceBlockReference.md)
-`program` | [LoyaltyProgramBlockReference](LoyaltyProgramBlockReference.md)
+`program` | [RedeemLoyaltyPointsBlock1Program](RedeemLoyaltyPointsBlock1Program.md)
 `subledger` | string
 `balance` | string
 `redeem` | boolean
 `achievement` | [AchievementBlockReference](AchievementBlockReference.md)
+`attribute` | [AttributeBlockReference](AttributeBlockReference.md)
 `webhook` | [WebhookBlockReference](WebhookBlockReference.md)
 `params` | { [key: string]: any; }
 `customEffect` | [CustomEffectBlockReference](CustomEffectBlockReference.md)
@@ -85,7 +75,6 @@ const example = {
   "name": Purchase Deduction,
   "value": null,
   "partial": false,
-  "scope": cart,
   "target": null,
   "excludedFromPriceHistory": false,
   "expression": null,
@@ -96,22 +85,13 @@ const example = {
   "quantity": 1,
   "giveawayPool": null,
   "profile": Current,
-  "attribute": null,
-  "min": 10,
-  "max": 100,
-  "start": null,
-  "end": null,
-  "startInclusive": true,
-  "endInclusive": true,
-  "timezoneInsensitive": false,
-  "values": null,
-  "count": 2,
   "audience": null,
   "program": null,
   "subledger": main,
   "balance": current,
   "redeem": true,
   "achievement": null,
+  "attribute": null,
   "webhook": null,
   "params": {template_id=TPL-10293},
   "customEffect": null,

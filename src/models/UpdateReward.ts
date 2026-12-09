@@ -51,9 +51,6 @@ export interface UpdateReward {
     description?: string;
     /**
      * The status of the reward.
-     * 
-     * **Note:** The status can be set to `active` only when the [reward rule](https://docs.talon.one/docs/product/rewards/overview#reward-rule) has at least one effect.
-     * 
      */
     status: UpdateRewardStatusEnum;
     /**

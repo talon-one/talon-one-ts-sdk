@@ -32,10 +32,6 @@ export interface CampaignEligibilityFailureDetails {
      * - `AUDIENCE_NOT_MATCHED`: The campaign was not evaluated because the 
      * customer profile is not a member of any audience that the campaign targets.
      * 
-     * - `STORE_NOT_MATCHED`: The campaign was not evaluated because it is linked
-     * to specific stores, and the session contains no `storeIntegrationId` or the store is not linked
-     * to the campaign.
-     * 
      */
     failureCode: CampaignEligibilityFailureDetailsFailureCodeEnum;
 }
@@ -48,7 +44,6 @@ export const CampaignEligibilityFailureDetailsFailureCodeEnum = {
     AllRulesFailed: 'ALL_RULES_FAILED',
     Skipped: 'SKIPPED',
     AudienceNotMatched: 'AUDIENCE_NOT_MATCHED',
-    StoreNotMatched: 'STORE_NOT_MATCHED',
 } as const;
 export type CampaignEligibilityFailureDetailsFailureCodeEnum = typeof CampaignEligibilityFailureDetailsFailureCodeEnum[keyof typeof CampaignEligibilityFailureDetailsFailureCodeEnum];
 

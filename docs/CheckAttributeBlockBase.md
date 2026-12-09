@@ -14,8 +14,8 @@ Name | Type
 `value` | any
 `min` | any
 `max` | any
-`start` | [CheckAttributeBlockBase1Start](CheckAttributeBlockBase1Start.md)
-`end` | [CheckAttributeBlockBase1End](CheckAttributeBlockBase1End.md)
+`start` | any
+`end` | any
 `startInclusive` | boolean
 `endInclusive` | boolean
 `timezoneInsensitive` | boolean
@@ -38,8 +38,8 @@ const example = {
   "value": 100,
   "min": 10,
   "max": 100,
-  "start": null,
-  "end": null,
+  "start": 2021-09-22T22:00:00Z,
+  "end": 2021-09-22T22:00:00Z,
   "startInclusive": true,
   "endInclusive": true,
   "timezoneInsensitive": false,

@@ -48,15 +48,6 @@ export interface CustomerProfileIntegrationRequestV2 {
      */
     audiencesChanges?: ProfileAudiencesChanges;
     /**
-     * The identifier of the loyalty card linked to this customer profile. You 
-     * can provide only one loyalty card.
-     * 
-     * **Note**: This property is allowed only when the `runRuleEngine` query 
-     * parameter is `true`. Otherwise, the request fails with a `400` error.
-     * 
-     */
-    loyaltyCards?: Array<string>;
-    /**
      * The integration IDs of the unlocked rewards that can be used in this request.
      * 
      */
@@ -103,7 +94,6 @@ export function CustomerProfileIntegrationRequestV2FromJSONTyped(json: any, igno
         'evaluableCampaignIds': json['evaluableCampaignIds'] == null ? undefined : json['evaluableCampaignIds'],
         'responseContent': json['responseContent'] == null ? undefined : json['responseContent'],
         'audiencesChanges': json['audiencesChanges'] == null ? undefined : ProfileAudiencesChangesFromJSON(json['audiencesChanges']),
-        'loyaltyCards': json['loyaltyCards'] == null ? undefined : json['loyaltyCards'],
         'rewardIntegrationIds': json['rewardIntegrationIds'] == null ? undefined : json['rewardIntegrationIds'],
     };
 }
@@ -123,7 +113,6 @@ export function CustomerProfileIntegrationRequestV2ToJSONTyped(value?: CustomerP
         'evaluableCampaignIds': value['evaluableCampaignIds'],
         'responseContent': value['responseContent'],
         'audiencesChanges': ProfileAudiencesChangesToJSON(value['audiencesChanges']),
-        'loyaltyCards': value['loyaltyCards'],
         'rewardIntegrationIds': value['rewardIntegrationIds'],
     };
 }

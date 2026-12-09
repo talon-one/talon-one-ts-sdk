@@ -12,27 +12,55 @@
  * Do not edit the class manually.
  */
 
-import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
-import { type ConnectedToSessionCheckEventBlock, ConnectedToSessionCheckEventBlockFromJSONTyped, ConnectedToSessionCheckEventBlockToJSON } from './ConnectedToSessionCheckEventBlock';
-import { type OfTypeCheckEventBlock, OfTypeCheckEventBlockFromJSONTyped, OfTypeCheckEventBlockToJSON } from './OfTypeCheckEventBlock';
+import { mapValues } from '../runtime';
+import type { Block } from './Block';
+import {
+    BlockFromJSON,
+    BlockFromJSONTyped,
+    BlockToJSON,
+    BlockToJSONTyped,
+} from './Block';
+
 /**
- * @type CheckEventBlock
  * 
  * @export
+ * @interface CheckEventBlock
  */
-export type CheckEventBlock = { operator: 'connectedToSession' } & ConnectedToSessionCheckEventBlock | { operator: 'ofType' } & OfTypeCheckEventBlock;
+export interface CheckEventBlock {
+    /**
+     * Unique identifier for this block.
+     */
+    readonly id?: string;
+    /**
+     * Identifies the block variant and determines which additional properties are present in it.
+     */
+    type: string;
+    /**
+     * Semantic labels attached to this block.
+     */
+    readonly tags?: Array<string>;
+    /**
+     * The event type to check against.
+     */
+    eventType: string;
+    /**
+     * 
+     */
+    matchers?: Array<Block>;
+    /**
+     * Promotion blocks evaluated when this block fails or returns false.
+     */
+    onFailure?: Array<Block>;
+}
+
 /**
  * Check if a given object implements the CheckEventBlock interface.
  */
-export function instanceOfCheckEventBlock(value: any): value is CheckEventBlock {
+export function instanceOfCheckEventBlock(value: object): value is CheckEventBlock {
     const _v = value as Record<PropertyKey, unknown>;
-    switch (_v['operator']) {
-        case 'connectedToSession':
-        case 'ofType':
-            return true;
-        default:
-            return false;
-    }
+    if (!('type' in _v) || _v['type'] === undefined) return false;
+    if (!('eventType' in _v) || _v['eventType'] === undefined) return false;
+    return true;
 }
 
 export function CheckEventBlockFromJSON(json: any): CheckEventBlock {
@@ -43,31 +71,32 @@ export function CheckEventBlockFromJSONTyped(json: any, ignoreDiscriminator: boo
     if (json == null) {
         return json;
     }
-    switch (json['operator']) {
-        case 'connectedToSession':
-            return Object.assign({}, ConnectedToSessionCheckEventBlockFromJSONTyped(json, true), { operator: 'connectedToSession' } as const);
-        case 'ofType':
-            return Object.assign({}, OfTypeCheckEventBlockFromJSONTyped(json, true), { operator: 'ofType' } as const);
-        default:
-            return json;
-    }
+    return {
+        
+        'id': json['id'] == null ? undefined : json['id'],
+        'type': json['type'],
+        'tags': json['tags'] == null ? undefined : json['tags'],
+        'eventType': json['eventType'],
+        'matchers': json['matchers'] == null ? undefined : ((json['matchers'] as Array<any>).map(BlockFromJSON)),
+        'onFailure': json['onFailure'] == null ? undefined : ((json['onFailure'] as Array<any>).map(BlockFromJSON)),
+    };
 }
 
-export function CheckEventBlockToJSON(json: any): any {
+export function CheckEventBlockToJSON(json: any): CheckEventBlock {
     return CheckEventBlockToJSONTyped(json, false);
 }
 
-export function CheckEventBlockToJSONTyped(value?: CheckEventBlock | null, ignoreDiscriminator: boolean = false): any {
+export function CheckEventBlockToJSONTyped(value?: Omit<CheckEventBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-    switch (value['operator']) {
-        case 'connectedToSession':
-            return Object.assign({}, ConnectedToSessionCheckEventBlockToJSON(value), { 'operator': 'connectedToSession' } as const);
-        case 'ofType':
-            return Object.assign({}, OfTypeCheckEventBlockToJSON(value), { 'operator': 'ofType' } as const);
-        default:
-            return value;
-    }
+
+    return {
+        
+        'type': value['type'],
+        'eventType': value['eventType'],
+        'matchers': value['matchers'] == null ? undefined : ((value['matchers'] as Array<any>).map(BlockToJSON)),
+        'onFailure': value['onFailure'] == null ? undefined : ((value['onFailure'] as Array<any>).map(BlockToJSON)),
+    };
 }
 

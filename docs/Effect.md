@@ -1,6 +1,7 @@
 
 # Effect
 
+The base type for all effects. Effect-specific models inherit these shared properties.
 
 ## Properties
 
@@ -24,7 +25,6 @@ Name | Type
 `adjustmentReferenceId` | string
 `rewardId` | number
 `rewardIntegrationId` | string
-`props` | [WillAwardGiveawayEffectProps](WillAwardGiveawayEffectProps.md)
 
 ## Example
 
@@ -38,7 +38,7 @@ const example = {
   "rulesetId": 73,
   "ruleIndex": 2,
   "ruleName": Give 20% discount,
-  "effectType": null,
+  "effectType": rejectCoupon,
   "triggeredByCoupon": 4928,
   "triggeredForCatalogItem": 786,
   "conditionIndex": 786,
@@ -51,7 +51,6 @@ const example = {
   "adjustmentReferenceId": 68851723-e6fa-488f-ace9-112581e6c19b,
   "rewardId": 7,
   "rewardIntegrationId": reward-unlock-123,
-  "props": null,
 } satisfies Effect
 
 console.log(example)

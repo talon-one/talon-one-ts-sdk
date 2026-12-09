@@ -598,19 +598,11 @@ export interface GetCustomerRewardsRequest {
 
 export interface GetCustomerSessionRequest {
     /**
-     * The `integration ID` of the customer session. You set this ID when you
-     * create a customer session.
+     * The `integration ID` of the customer session. You set this ID when you create a customer session.
      * 
-     * You can see existing customer session integration IDs in the Campaign
-     * Manager's **Sessions** menu, or via the
-     * 
-     * [List Application
-     * session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
-     * endpoint.
-     * 
-     * **Notes**:
-     * - There is no length limit for this ID.
-     * - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+     * You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
+     * [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
+     * **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
      * 
      */
     customerSessionId: string;
@@ -1268,15 +1260,10 @@ export interface LinkLoyaltyCardToProfileRequest {
 
 export interface ReopenCustomerSessionRequest {
     /**
-     * The `integration ID` of the customer session. You set this ID when you
-     * create a customer session.
+     * The `integration ID` of the customer session. You set this ID when you create a customer session.
      * 
-     * You can see existing customer session integration IDs in the Campaign
-     * Manager's **Sessions** menu, or via the
-     * 
-     * [List Application
-     * session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
-     * endpoint.
+     * You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
+     * [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
      * 
      */
     customerSessionId: string;
@@ -1288,15 +1275,10 @@ export interface ReopenCustomerSessionRequest {
 
 export interface ReturnCartItemsRequest {
     /**
-     * The `integration ID` of the customer session. You set this ID when you
-     * create a customer session.
+     * The `integration ID` of the customer session. You set this ID when you create a customer session.
      * 
-     * You can see existing customer session integration IDs in the Campaign
-     * Manager's **Sessions** menu, or via the
-     * 
-     * [List Application
-     * session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
-     * endpoint.
+     * You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
+     * [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
      * 
      */
     customerSessionId: string;
@@ -1305,14 +1287,12 @@ export interface ReturnCartItemsRequest {
      */
     returnIntegrationRequest: ReturnIntegrationRequest;
     /**
-     * Indicates whether to persist the changes. Changes are ignored when
-     * `dry=true`.
+     * Indicates whether to persist the changes. Changes are ignored when `dry=true`.
      * 
      */
     dry?: boolean;
     /**
-     * When set to `true`, reevaluates the updated session after items are returned.
-     * Only reevaluates campaigns where `reevaluateOnReturn` is set to `true` and which produced an effect when the session was closed.
+     * When set to `true`, reevaluates the updated session after items are returned. Only reevaluates campaigns where `reevaluateOnReturn` is set to `true` and which produced an effect when the session was closed.
      * 
      */
     runRuleEngine?: boolean;
@@ -1456,17 +1436,11 @@ export interface UpdateCustomerProfileAudiencesRequest {
 export interface UpdateCustomerProfileV2Request {
     /**
      * The integration identifier for this customer profile. Must be:
-     * 
      * - Unique within the deployment.
-     * 
-     * - Stable for the customer. Do not use an ID that the customer can update
-     * themselves. For example, you can use a database ID.
-     * 
+     * - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.
      * 
      * Once set, you cannot update this identifier.
-     * 
-     * **Note**:
-     * It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+     * **Note**: It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
      * 
      */
     integrationId: string;
@@ -1478,8 +1452,7 @@ export interface UpdateCustomerProfileV2Request {
      * Indicates whether to run the Rule Engine.
      * 
      * If `true`, the response includes:
-     * - The effects generated by the triggered campaigns are returned in the
-     * `effects` property.
+     * - The effects generated by the triggered campaigns are returned in the `effects` property.
      * - The created coupons and referral objects.
      * 
      * If `false`:
@@ -1490,11 +1463,9 @@ export interface UpdateCustomerProfileV2Request {
      */
     runRuleEngine?: boolean;
     /**
-     * (Only works when `runRuleEngine=true`) Indicates whether to persist the
-     * changes. Changes are ignored when `dry=true`.
+     * (Only works when `runRuleEngine=true`) Indicates whether to persist the changes. Changes are ignored when `dry=true`.
      * 
-     * When set to `true`, you can use the `evaluableCampaignIds` body property
-     * to select specific campaigns to run.
+     * When set to `true`, you can use the `evaluableCampaignIds` body property to select specific campaigns to run.
      * 
      */
     dry?: boolean;
@@ -1524,19 +1495,11 @@ export interface UpdateCustomerProfilesV2Request {
 
 export interface UpdateCustomerSessionV2Request {
     /**
-     * The `integration ID` of the customer session. You set this ID when you
-     * create a customer session.
+     * The `integration ID` of the customer session. You set this ID when you create a customer session.
      * 
-     * You can see existing customer session integration IDs in the Campaign
-     * Manager's **Sessions** menu, or via the
-     * 
-     * [List Application
-     * session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions)
-     * endpoint.
-     * 
-     * **Notes**:
-     * - There is no length limit for this ID.
-     * - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
+     * You can see existing customer session integration IDs in the Campaign Manager's **Sessions** menu, or via the
+     * [List Application session](https://docs.talon.one/management-api#tag/Customer-data/operation/getApplicationSessions) endpoint.
+     * **Notes**: - There is no length limit for this ID. - It must be URL-encoded. For example, replace spaces with `%20`. [Learn more](https://www.w3schools.com/tags/ref_urlencode.asp).
      * 
      */
     customerSessionId: string;
@@ -1545,18 +1508,14 @@ export interface UpdateCustomerSessionV2Request {
      */
     integrationRequest: IntegrationRequest;
     /**
-     * Indicates whether to persist the changes. Changes are ignored when
-     * `dry=true`.
+     * Indicates whether to persist the changes. Changes are ignored when `dry=true`.
      * 
      * When set to `true`:
-     * - The endpoint considers **only** the payload that you pass when
-     * **closing** the session.
+     * - The endpoint considers **only** the payload that you pass when **closing** the session.
      *   When you do not use the `dry` parameter, the endpoint behaves as a typical PUT endpoint. Each update builds upon the previous ones.
-     * - You can use the `evaluableCampaignIds` body property to select
-     * specific campaigns to run.
+     * - You can use the `evaluableCampaignIds` body property to select specific campaigns to run.
      * 
-     * [See the
-     * docs](https://docs.talon.one/docs/dev/integration-api/dry-requests).
+     * [See the docs](https://docs.talon.one/docs/dev/integration-api/dry-requests).
      * 
      */
     dry?: boolean;
@@ -4142,7 +4101,7 @@ export class IntegrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update the name of the given audience created by a third-party integration. Sending a request to this endpoint does **not** trigger the Rule Engine.   To update the audience\'s members, use the [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint. 
+     * Update the name of the given audience created by a third-party integration. Sending a request to this endpoint does **not** trigger the Rule Engine.  To update the audience\'s members, use the [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint. 
      * Update audience name
      */
     async updateAudienceV2Raw(requestParameters: UpdateAudienceV2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Audience>> {
@@ -4153,7 +4112,7 @@ export class IntegrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Update the name of the given audience created by a third-party integration. Sending a request to this endpoint does **not** trigger the Rule Engine.   To update the audience\'s members, use the [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint. 
+     * Update the name of the given audience created by a third-party integration. Sending a request to this endpoint does **not** trigger the Rule Engine.  To update the audience\'s members, use the [Update customer profile](#tag/Customer-profiles/operation/updateCustomerProfileV2) endpoint. 
      * Update audience name
      */
     async updateAudienceV2(requestParameters: UpdateAudienceV2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Audience> {

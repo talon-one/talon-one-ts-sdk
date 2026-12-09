@@ -96,11 +96,6 @@ export interface UpdateApplication {
      */
     enablePartialDiscounts?: boolean;
     /**
-     * Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both `enablePartialDiscounts` and `enableCascadingDiscounts` are set to `true`.
-     * 
-     */
-    enablePartialDiscountsForCascadingDiscounts?: boolean;
-    /**
      * The default scope to apply `setDiscountPerItem` effects on if no scope was provided with the effect.
      * 
      */
@@ -192,7 +187,6 @@ export function UpdateApplicationFromJSONTyped(json: any, ignoreDiscriminator: b
         'attributesSettings': json['attributesSettings'] == null ? undefined : AttributesSettingsFromJSON(json['attributesSettings']),
         'sandbox': json['sandbox'] == null ? undefined : json['sandbox'],
         'enablePartialDiscounts': json['enablePartialDiscounts'] == null ? undefined : json['enablePartialDiscounts'],
-        'enablePartialDiscountsForCascadingDiscounts': json['enablePartialDiscountsForCascadingDiscounts'] == null ? undefined : json['enablePartialDiscountsForCascadingDiscounts'],
         'defaultDiscountAdditionalCostPerItemScope': json['defaultDiscountAdditionalCostPerItemScope'] == null ? undefined : json['defaultDiscountAdditionalCostPerItemScope'],
         'defaultEvaluationGroupId': json['defaultEvaluationGroupId'] == null ? undefined : json['defaultEvaluationGroupId'],
         'defaultCartItemFilterId': json['defaultCartItemFilterId'] == null ? undefined : json['defaultCartItemFilterId'],
@@ -225,7 +219,6 @@ export function UpdateApplicationToJSONTyped(value?: UpdateApplication | null, i
         'attributesSettings': AttributesSettingsToJSON(value['attributesSettings']),
         'sandbox': value['sandbox'],
         'enablePartialDiscounts': value['enablePartialDiscounts'],
-        'enablePartialDiscountsForCascadingDiscounts': value['enablePartialDiscountsForCascadingDiscounts'],
         'defaultDiscountAdditionalCostPerItemScope': value['defaultDiscountAdditionalCostPerItemScope'],
         'defaultEvaluationGroupId': value['defaultEvaluationGroupId'],
         'defaultCartItemFilterId': value['defaultCartItemFilterId'],

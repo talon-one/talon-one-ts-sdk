@@ -24,7 +24,7 @@ const example = {
   "type": CATALOG_SYNC,
   "triggeredAt": 2020-06-10T09:05:27.993483Z,
   "totalAffectedItems": 1500,
-  "payload": {accountId=1, catalogId=10, catalogVersion=10},
+  "payload": {catalogId=2, catalogVersion=100},
 } satisfies StrikethroughTrigger
 
 console.log(example)

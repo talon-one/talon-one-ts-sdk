@@ -409,6 +409,13 @@ export function parseDate(value: Date | string): Date {
 export function parseDateTime(value: any): Date {
     return new Date(value);
 }
+
+export function mapValues(data: any, fn: (item: any) => any): { [key: string]: any } {
+    const result: { [key: string]: any } = {};
+    for (const key of Object.keys(data)) {
+        result[key] = fn(data[key]);
+    }
+    return result;
 }
 
 type OneOfGuard = (value: object) => boolean;
@@ -469,13 +476,6 @@ export function selectOneOfBestMatch(
     }
 
     return best;
-
-export function mapValues(data: any, fn: (item: any) => any): { [key: string]: any } {
-    const result: { [key: string]: any } = {};
-    for (const key of Object.keys(data)) {
-        result[key] = fn(data[key]);
-    }
-    return result;
 }
 
 // Pass-through serializer for `any`-typed properties in form data. See #1877.
@@ -593,7 +593,7 @@ export function parseContentDispositionFilename(headers: Headers): string | unde
 function decodeExtValue(value: string | undefined): string | undefined {
     const match = value === undefined ? null : /^utf-8'[^']*'(.*)$/i.exec(value);
     try {
-        return match?.[1] !== undefined ? decodeURIComponent(match[1]) : undefined;
+        return match ? decodeURIComponent(match[1]) : undefined;
     } catch {
         return undefined;
     }
@@ -609,9 +609,9 @@ function parseHeaderParameters(value: string): Map<string, string> {
     const parameter = /(?:^|;)\s*([^=;]+?)\s*=\s*(?:"((?:[^"\\]|\\.)*)"?|([^;]*))/g;
     let match: RegExpExecArray | null;
     while ((match = parameter.exec(value)) !== null) {
-        const name = (match[1] ?? '').toLowerCase();
+        const name = match[1].toLowerCase();
         if (!params.has(name)) {
-            params.set(name, match[2] !== undefined ? match[2].replace(/\\(.)/g, '$1') : (match[3] ?? '').trim());
+            params.set(name, match[2] !== undefined ? match[2].replace(/\\(.)/g, '$1') : match[3].trim());
         }
     }
     return params;

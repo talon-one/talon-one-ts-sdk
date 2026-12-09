@@ -1,27 +1,27 @@
 
-# OfTypeCheckEventBlock
+# RedeemLoyaltyPointsBlock1Program
 
-A variant of `CheckEventBlock` for the `ofType` operator, which checks the type of the event.
+The loyalty program whose balance points are deducted from.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`operator` | string
-`eventType` | string
-`matchers` | [Array&lt;Block&gt;](Block.md)
+`id` | number
+`name` | string
+`title` | string
 
 ## Example
 
 ```typescript
-import type { OfTypeCheckEventBlock } from 'talon_one_sdk'
+import type { RedeemLoyaltyPointsBlock1Program } from 'talon_one_sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "operator": ofType,
-  "eventType": profileCreated,
-  "matchers": null,
-} satisfies OfTypeCheckEventBlock
+  "id": 10,
+  "name": MainProgram,
+  "title": Main Loyalty Program,
+} satisfies RedeemLoyaltyPointsBlock1Program
 
 console.log(example)
 
@@ -30,7 +30,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as OfTypeCheckEventBlock
+const exampleParsed = JSON.parse(exampleJSON) as RedeemLoyaltyPointsBlock1Program
 console.log(exampleParsed)
 ```
 

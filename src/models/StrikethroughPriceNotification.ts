@@ -88,7 +88,6 @@ export type StrikethroughPriceNotificationVersionEnum = typeof StrikethroughPric
  */
 export const StrikethroughPriceNotificationNotificationTypeEnum = {
     StrikethroughPrice: 'StrikethroughPrice',
-    PriceAdjustment: 'PriceAdjustment',
 } as const;
 export type StrikethroughPriceNotificationNotificationTypeEnum = typeof StrikethroughPriceNotificationNotificationTypeEnum[keyof typeof StrikethroughPriceNotificationNotificationTypeEnum];
 
@@ -104,6 +103,8 @@ export function instanceOfStrikethroughPriceNotification(value: object): value i
     if (!('trigger' in _v) || _v['trigger'] === undefined) return false;
     if (!('changedItems' in _v) || _v['changedItems'] === undefined) return false;
     if ((!('notificationType' in _v) && !('NotificationType' in _v)) || (_v['notificationType'] === undefined && _v['NotificationType'] === undefined)) return false;
+    if (_v['notificationType'] !== 'StrikethroughPrice' && _v['NotificationType'] !== 'StrikethroughPrice') return false;
+    
     if (!('sentAt' in _v) || _v['sentAt'] === undefined) return false;
     return true;
 }

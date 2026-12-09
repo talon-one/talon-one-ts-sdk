@@ -59,25 +59,6 @@ export interface AwardDiscountBlock {
      */
     partial: boolean;
     /**
-     * The scope the discount applies to. Determined by the `target`.
-     * 
-     * 
-     * For a `cart` target, the discount applies to the whole session:
-     * - `item` applies to the cart items only.
-     * - `additionalCost` applies to the additional costs only.
-     * - `cart` applies to both cart items and additional costs.
-     * 
-     * For per-item targets (`allItems`, `selector`, `globalFilter`, and `bundle`), the discount applies to each matched item:
-     * - `item` applies to the item's price, excluding its additional costs.
-     * - `additionalCost` applies to the item's additional costs only.
-     * - `cart` applies to the item's price and its additional costs.
-     * 
-     * 
-     * If omitted, the Application's default discount scope is used. Not supported for prorated targets or for
-     * the `additionalCost` target.
-     */
-    scope?: AwardDiscountBlockScopeEnum;
-    /**
      * 
      */
     target: AwardDiscountTarget;
@@ -86,18 +67,6 @@ export interface AwardDiscountBlock {
      */
     excludedFromPriceHistory?: boolean;
 }
-
-
-/**
- * @export
- */
-export const AwardDiscountBlockScopeEnum = {
-    Item: 'item',
-    Cart: 'cart',
-    AdditionalCost: 'additionalCost',
-} as const;
-export type AwardDiscountBlockScopeEnum = typeof AwardDiscountBlockScopeEnum[keyof typeof AwardDiscountBlockScopeEnum];
-
 
 /**
  * Check if a given object implements the AwardDiscountBlock interface.
@@ -128,7 +97,6 @@ export function AwardDiscountBlockFromJSONTyped(json: any, ignoreDiscriminator: 
         'name': json['name'],
         'value': AwardDiscountBlock1ValueFromJSON(json['value']),
         'partial': json['partial'],
-        'scope': json['scope'] == null ? undefined : json['scope'],
         'target': AwardDiscountTargetFromJSON(json['target']),
         'excludedFromPriceHistory': json['excludedFromPriceHistory'] == null ? undefined : json['excludedFromPriceHistory'],
     };
@@ -149,7 +117,6 @@ export function AwardDiscountBlockToJSONTyped(value?: Omit<AwardDiscountBlock, '
         'name': value['name'],
         'value': AwardDiscountBlock1ValueToJSON(value['value']),
         'partial': value['partial'],
-        'scope': value['scope'],
         'target': AwardDiscountTargetToJSON(value['target']),
         'excludedFromPriceHistory': value['excludedFromPriceHistory'],
     };

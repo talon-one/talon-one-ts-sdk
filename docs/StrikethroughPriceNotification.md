@@ -31,7 +31,7 @@ const example = {
   "totalBatches": 10,
   "trigger": null,
   "changedItems": null,
-  "notificationType": StrikethroughPrice,
+  "notificationType": null,
   "sentAt": null,
 } satisfies StrikethroughPriceNotification
 

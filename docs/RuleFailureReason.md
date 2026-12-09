@@ -23,11 +23,6 @@ Name | Type
 `details` | string
 `evaluationGroupID` | number
 `evaluationGroupMode` | string
-`budgetAction` | string
-`budgetLimit` | number
-`budgetCounter` | number
-`budgetDelta` | number
-`budgetEntities` | Array&lt;string&gt;
 
 ## Example
 
@@ -52,11 +47,6 @@ const example = {
   "details": null,
   "evaluationGroupID": 3,
   "evaluationGroupMode": stackable,
-  "budgetAction": setDiscount,
-  "budgetLimit": 10000,
-  "budgetCounter": 9000,
-  "budgetDelta": 2000,
-  "budgetEntities": [Campaign, Profile],
 } satisfies RuleFailureReason
 
 console.log(example)
