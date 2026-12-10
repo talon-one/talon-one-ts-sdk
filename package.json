@@ -1,6 +1,6 @@
 {
   "name": "talon_one_sdk",
-  "version": "26.25.0",
+  "version": "99.99.0",
   "description": "Talon.One SDK for TypeScript",
   "author": "Talon.One",
   "repository": {
@@ -14,6 +14,7 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsc && tsc -p tsconfig.esm.json",
+    "typecheck": "tsc --project tsconfig.esm.json",
     "prepare": "npm run build"
   },
   "devDependencies": {

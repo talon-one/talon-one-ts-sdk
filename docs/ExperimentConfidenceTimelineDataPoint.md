@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `date` | Date
 `confidence` | [ExperimentVariantResultConfidence](ExperimentVariantResultConfidence.md)
+`variantConfidences` | [Array&lt;ExperimentVariantConfidence&gt;](ExperimentVariantConfidence.md)
 
 ## Example
 
@@ -18,6 +19,7 @@ import type { ExperimentConfidenceTimelineDataPoint } from 'talon_one_sdk'
 const example = {
   "date": 2024-01-15T00:00:00+07:00,
   "confidence": null,
+  "variantConfidences": null,
 } satisfies ExperimentConfidenceTimelineDataPoint
 
 console.log(example)
