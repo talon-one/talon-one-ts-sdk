@@ -388,6 +388,7 @@ docs/ExperimentSegmentInsightVariant.md
 docs/ExperimentSegmentInsights.md
 docs/ExperimentVariant.md
 docs/ExperimentVariantAllocation.md
+docs/ExperimentVariantConfidence.md
 docs/ExperimentVariantResult.md
 docs/ExperimentVariantResultConfidence.md
 docs/ExperimentVerdict.md
@@ -1393,6 +1394,7 @@ src/models/ExperimentSegmentInsightVariant.ts
 src/models/ExperimentSegmentInsights.ts
 src/models/ExperimentVariant.ts
 src/models/ExperimentVariantAllocation.ts
+src/models/ExperimentVariantConfidence.ts
 src/models/ExperimentVariantResult.ts
 src/models/ExperimentVariantResultConfidence.ts
 src/models/ExperimentVerdict.ts

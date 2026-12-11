@@ -13,18 +13,58 @@
  */
 
 import { mapValues } from '../runtime';
+import type { Block } from './Block';
+import {
+    BlockFromJSON,
+    BlockFromJSONTyped,
+    BlockToJSON,
+    BlockToJSONTyped,
+} from './Block';
+
 /**
- * A variant of `CheckEventBlock` for the `connectedToSession` operator, which checks whether the event has a connected session.
+ * 
  * @export
  * @interface ConnectedToSessionCheckEventBlock
  */
 export interface ConnectedToSessionCheckEventBlock {
     /**
+     * Unique identifier for this block.
+     */
+    readonly id?: string;
+    /**
+     * A block discriminator of type `checkEvent`.
+     */
+    type: ConnectedToSessionCheckEventBlockTypeEnum;
+    /**
+     * Semantic labels attached to this block.
+     */
+    readonly tags?: Array<string>;
+    /**
      * The operator applied to the event. Must be `connectedToSession`.
      */
-    operator?: ConnectedToSessionCheckEventBlockOperatorEnum;
+    operator: ConnectedToSessionCheckEventBlockOperatorEnum;
+    /**
+     * The event type to check against. Required for `ofType` and not allowed for `connectedToSession`.
+     */
+    eventType?: string;
+    /**
+     * Conditions on the event's attributes. All must pass. A bare `attribute` name refers to an event attribute. Not allowed for `connectedToSession`. In requests, each must be a `checkAttribute` block without `onFailure`.
+     */
+    matchers?: Array<Block>;
+    /**
+     * Promotion blocks evaluated when this block fails or returns false.
+     */
+    onFailure?: Array<Block>;
 }
 
+
+/**
+ * @export
+ */
+export const ConnectedToSessionCheckEventBlockTypeEnum = {
+    CheckEvent: 'checkEvent',
+} as const;
+export type ConnectedToSessionCheckEventBlockTypeEnum = typeof ConnectedToSessionCheckEventBlockTypeEnum[keyof typeof ConnectedToSessionCheckEventBlockTypeEnum];
 
 /**
  * @export
@@ -40,6 +80,12 @@ export type ConnectedToSessionCheckEventBlockOperatorEnum = typeof ConnectedToSe
  */
 export function instanceOfConnectedToSessionCheckEventBlock(value: object): value is ConnectedToSessionCheckEventBlock {
     const _v = value as Record<PropertyKey, unknown>;
+    if (!('type' in _v) || _v['type'] === undefined) return false;
+    if (_v['type'] !== 'checkEvent') return false;
+    
+    if (!('operator' in _v) || _v['operator'] === undefined) return false;
+    if (_v['operator'] !== 'connectedToSession') return false;
+    
     return true;
 }
 
@@ -53,7 +99,13 @@ export function ConnectedToSessionCheckEventBlockFromJSONTyped(json: any, ignore
     }
     return {
         
-        'operator': json['operator'] == null ? undefined : json['operator'],
+        'id': json['id'] == null ? undefined : json['id'],
+        'type': json['type'],
+        'tags': json['tags'] == null ? undefined : json['tags'],
+        'operator': json['operator'],
+        'eventType': json['eventType'] == null ? undefined : json['eventType'],
+        'matchers': json['matchers'] == null ? undefined : ((json['matchers'] as Array<any>).map(BlockFromJSON)),
+        'onFailure': json['onFailure'] == null ? undefined : ((json['onFailure'] as Array<any>).map(BlockFromJSON)),
     };
 }
 
@@ -61,14 +113,18 @@ export function ConnectedToSessionCheckEventBlockToJSON(json: any): ConnectedToS
     return ConnectedToSessionCheckEventBlockToJSONTyped(json, false);
 }
 
-export function ConnectedToSessionCheckEventBlockToJSONTyped(value?: ConnectedToSessionCheckEventBlock | null, ignoreDiscriminator: boolean = false): any {
+export function ConnectedToSessionCheckEventBlockToJSONTyped(value?: Omit<ConnectedToSessionCheckEventBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
+        'type': value['type'],
         'operator': value['operator'],
+        'eventType': value['eventType'],
+        'matchers': value['matchers'] == null ? undefined : ((value['matchers'] as Array<any>).map(BlockToJSON)),
+        'onFailure': value['onFailure'] == null ? undefined : ((value['onFailure'] as Array<any>).map(BlockToJSON)),
     };
 }
 
