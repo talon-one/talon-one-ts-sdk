@@ -15,6 +15,7 @@
 import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
 import { type ConnectedToSessionCheckEventBlock, ConnectedToSessionCheckEventBlockFromJSONTyped, ConnectedToSessionCheckEventBlockToJSON } from './ConnectedToSessionCheckEventBlock';
 import { type OfTypeCheckEventBlock, OfTypeCheckEventBlockFromJSONTyped, OfTypeCheckEventBlockToJSON } from './OfTypeCheckEventBlock';
+
 /**
  * @type CheckEventBlock
  * 

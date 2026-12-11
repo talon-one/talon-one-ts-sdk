@@ -20,6 +20,13 @@ import {
     ExperimentVariantResultConfidenceToJSON,
     ExperimentVariantResultConfidenceToJSONTyped,
 } from './ExperimentVariantResultConfidence';
+import type { ExperimentVariantConfidence } from './ExperimentVariantConfidence';
+import {
+    ExperimentVariantConfidenceFromJSON,
+    ExperimentVariantConfidenceFromJSONTyped,
+    ExperimentVariantConfidenceToJSON,
+    ExperimentVariantConfidenceToJSONTyped,
+} from './ExperimentVariantConfidence';
 
 /**
  * 
@@ -32,9 +39,14 @@ export interface ExperimentConfidenceTimelineDataPoint {
      */
     date: Date;
     /**
-     * 
+     * **Deprecated.** Use `variantConfidences` instead. Still returned for backwards compatibility, but only covers the baseline variant and the first test variant. Confidence for any other variants is not included.
+     * @deprecated
      */
     confidence: ExperimentVariantResultConfidence;
+    /**
+     * Per-variant confidence relative to the baseline variant (`order: 0`), with one entry per test variant. Empty until there is sufficient data for all test variants.
+     */
+    variantConfidences?: Array<ExperimentVariantConfidence>;
 }
 
 /**
@@ -59,6 +71,7 @@ export function ExperimentConfidenceTimelineDataPointFromJSONTyped(json: any, ig
         
         'date': (json['date'] == null ? json['date'] : parseDateTime(json['date'])),
         'confidence': ExperimentVariantResultConfidenceFromJSON(json['confidence']),
+        'variantConfidences': json['variantConfidences'] == null ? undefined : ((json['variantConfidences'] as Array<any>).map(ExperimentVariantConfidenceFromJSON)),
     };
 }
 
@@ -75,6 +88,7 @@ export function ExperimentConfidenceTimelineDataPointToJSONTyped(value?: Experim
         
         'date': value['date'] == null ? undefined : serializeDateTime(value['date']),
         'confidence': ExperimentVariantResultConfidenceToJSON(value['confidence']),
+        'variantConfidences': value['variantConfidences'] == null ? undefined : ((value['variantConfidences'] as Array<any>).map(ExperimentVariantConfidenceToJSON)),
     };
 }
 
