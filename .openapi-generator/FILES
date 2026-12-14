@@ -388,7 +388,6 @@ docs/ExperimentSegmentInsightVariant.md
 docs/ExperimentSegmentInsights.md
 docs/ExperimentVariant.md
 docs/ExperimentVariantAllocation.md
-docs/ExperimentVariantConfidence.md
 docs/ExperimentVariantResult.md
 docs/ExperimentVariantResultConfidence.md
 docs/ExperimentVerdict.md
@@ -563,8 +562,8 @@ docs/ListGiveawaysPool200Response.md
 docs/ListStores200Response.md
 docs/ListWithCountCheckAttributeBlock.md
 docs/LocationCheckAttributeBlock.md
-docs/LocationCheckAttributeBlock1Values.md
-docs/LocationCheckAttributeBlock1ValuesOneOfInner.md
+docs/LocationCheckAttributeBlockValues.md
+docs/LocationCheckAttributeBlockValuesOneOfInner.md
 docs/LoginParams.md
 docs/Loyalty.md
 docs/LoyaltyAddedDeductedPointsBalancesNotification.md
@@ -1008,8 +1007,8 @@ docs/WebhookBlockReference.md
 docs/WebhookWithOutgoingIntegrationDetails.md
 docs/WillAwardGiveawayEffectProps.md
 docs/WithinCheckAttributeBlock.md
-docs/WithinCheckAttributeBlock1End.md
-docs/WithinCheckAttributeBlock1Start.md
+docs/WithinCheckAttributeBlockEnd.md
+docs/WithinCheckAttributeBlockStart.md
 example.ts
 package.json
 src/apis/IntegrationApi.ts
@@ -1394,7 +1393,6 @@ src/models/ExperimentSegmentInsightVariant.ts
 src/models/ExperimentSegmentInsights.ts
 src/models/ExperimentVariant.ts
 src/models/ExperimentVariantAllocation.ts
-src/models/ExperimentVariantConfidence.ts
 src/models/ExperimentVariantResult.ts
 src/models/ExperimentVariantResultConfidence.ts
 src/models/ExperimentVerdict.ts
@@ -1568,8 +1566,8 @@ src/models/ListGiveawaysPool200Response.ts
 src/models/ListStores200Response.ts
 src/models/ListWithCountCheckAttributeBlock.ts
 src/models/LocationCheckAttributeBlock.ts
-src/models/LocationCheckAttributeBlock1Values.ts
-src/models/LocationCheckAttributeBlock1ValuesOneOfInner.ts
+src/models/LocationCheckAttributeBlockValues.ts
+src/models/LocationCheckAttributeBlockValuesOneOfInner.ts
 src/models/LoginParams.ts
 src/models/Loyalty.ts
 src/models/LoyaltyAddedDeductedPointsBalancesNotification.ts
@@ -2012,8 +2010,8 @@ src/models/WebhookBlockReference.ts
 src/models/WebhookWithOutgoingIntegrationDetails.ts
 src/models/WillAwardGiveawayEffectProps.ts
 src/models/WithinCheckAttributeBlock.ts
-src/models/WithinCheckAttributeBlock1End.ts
-src/models/WithinCheckAttributeBlock1Start.ts
+src/models/WithinCheckAttributeBlockEnd.ts
+src/models/WithinCheckAttributeBlockStart.ts
 src/models/index.ts
 src/runtime.ts
 tsconfig.esm.json

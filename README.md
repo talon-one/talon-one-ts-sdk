@@ -821,7 +821,6 @@ All URIs are relative to *https://yourbaseurl.talon.one*
 - [ExperimentSegmentInsights](docs/ExperimentSegmentInsights.md)
 - [ExperimentVariant](docs/ExperimentVariant.md)
 - [ExperimentVariantAllocation](docs/ExperimentVariantAllocation.md)
-- [ExperimentVariantConfidence](docs/ExperimentVariantConfidence.md)
 - [ExperimentVariantResult](docs/ExperimentVariantResult.md)
 - [ExperimentVariantResultConfidence](docs/ExperimentVariantResultConfidence.md)
 - [ExperimentVerdict](docs/ExperimentVerdict.md)
@@ -995,8 +994,8 @@ All URIs are relative to *https://yourbaseurl.talon.one*
 - [ListStores200Response](docs/ListStores200Response.md)
 - [ListWithCountCheckAttributeBlock](docs/ListWithCountCheckAttributeBlock.md)
 - [LocationCheckAttributeBlock](docs/LocationCheckAttributeBlock.md)
-- [LocationCheckAttributeBlock1Values](docs/LocationCheckAttributeBlock1Values.md)
-- [LocationCheckAttributeBlock1ValuesOneOfInner](docs/LocationCheckAttributeBlock1ValuesOneOfInner.md)
+- [LocationCheckAttributeBlockValues](docs/LocationCheckAttributeBlockValues.md)
+- [LocationCheckAttributeBlockValuesOneOfInner](docs/LocationCheckAttributeBlockValuesOneOfInner.md)
 - [LoginParams](docs/LoginParams.md)
 - [Loyalty](docs/Loyalty.md)
 - [LoyaltyAddedDeductedPointsBalancesNotification](docs/LoyaltyAddedDeductedPointsBalancesNotification.md)
@@ -1439,8 +1438,8 @@ All URIs are relative to *https://yourbaseurl.talon.one*
 - [WebhookWithOutgoingIntegrationDetails](docs/WebhookWithOutgoingIntegrationDetails.md)
 - [WillAwardGiveawayEffectProps](docs/WillAwardGiveawayEffectProps.md)
 - [WithinCheckAttributeBlock](docs/WithinCheckAttributeBlock.md)
-- [WithinCheckAttributeBlock1End](docs/WithinCheckAttributeBlock1End.md)
-- [WithinCheckAttributeBlock1Start](docs/WithinCheckAttributeBlock1Start.md)
+- [WithinCheckAttributeBlockEnd](docs/WithinCheckAttributeBlockEnd.md)
+- [WithinCheckAttributeBlockStart](docs/WithinCheckAttributeBlockStart.md)
 
 ### Authorization
 

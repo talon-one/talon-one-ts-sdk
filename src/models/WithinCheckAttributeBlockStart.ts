@@ -24,9 +24,9 @@ import {
 /**
  * The start of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `["month", "day"]` or `["hour", "minute"]`. With `["hour", "minute"]`, `time` must be an RFC3339 timestamp.
  * @export
- * @interface WithinCheckAttributeBlock1Start
+ * @interface WithinCheckAttributeBlockStart
  */
-export interface WithinCheckAttributeBlock1Start {
+export interface WithinCheckAttributeBlockStart {
     /**
      * The time to compare.
      */
@@ -38,20 +38,20 @@ export interface WithinCheckAttributeBlock1Start {
 }
 
 /**
- * Check if a given object implements the WithinCheckAttributeBlock1Start interface.
+ * Check if a given object implements the WithinCheckAttributeBlockStart interface.
  */
-export function instanceOfWithinCheckAttributeBlock1Start(value: object): value is WithinCheckAttributeBlock1Start {
+export function instanceOfWithinCheckAttributeBlockStart(value: object): value is WithinCheckAttributeBlockStart {
     const _v = value as Record<PropertyKey, unknown>;
     if (!('time' in _v) || _v['time'] === undefined) return false;
     if (!('components' in _v) || _v['components'] === undefined) return false;
     return true;
 }
 
-export function WithinCheckAttributeBlock1StartFromJSON(json: any): WithinCheckAttributeBlock1Start {
-    return WithinCheckAttributeBlock1StartFromJSONTyped(json, false);
+export function WithinCheckAttributeBlockStartFromJSON(json: any): WithinCheckAttributeBlockStart {
+    return WithinCheckAttributeBlockStartFromJSONTyped(json, false);
 }
 
-export function WithinCheckAttributeBlock1StartFromJSONTyped(json: any, ignoreDiscriminator: boolean): WithinCheckAttributeBlock1Start {
+export function WithinCheckAttributeBlockStartFromJSONTyped(json: any, ignoreDiscriminator: boolean): WithinCheckAttributeBlockStart {
     if (json == null) {
         return json;
     }
@@ -62,11 +62,11 @@ export function WithinCheckAttributeBlock1StartFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function WithinCheckAttributeBlock1StartToJSON(json: any): WithinCheckAttributeBlock1Start {
-    return WithinCheckAttributeBlock1StartToJSONTyped(json, false);
+export function WithinCheckAttributeBlockStartToJSON(json: any): WithinCheckAttributeBlockStart {
+    return WithinCheckAttributeBlockStartToJSONTyped(json, false);
 }
 
-export function WithinCheckAttributeBlock1StartToJSONTyped(value?: WithinCheckAttributeBlock1Start | null, ignoreDiscriminator: boolean = false): any {
+export function WithinCheckAttributeBlockStartToJSONTyped(value?: WithinCheckAttributeBlockStart | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

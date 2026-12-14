@@ -24,9 +24,9 @@ import {
 /**
  * The end of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `["month", "day"]` or `["hour", "minute"]`. With `["hour", "minute"]`, `time` must be an RFC3339 timestamp.
  * @export
- * @interface WithinCheckAttributeBlock1End
+ * @interface WithinCheckAttributeBlockEnd
  */
-export interface WithinCheckAttributeBlock1End {
+export interface WithinCheckAttributeBlockEnd {
     /**
      * The time to compare.
      */
@@ -38,20 +38,20 @@ export interface WithinCheckAttributeBlock1End {
 }
 
 /**
- * Check if a given object implements the WithinCheckAttributeBlock1End interface.
+ * Check if a given object implements the WithinCheckAttributeBlockEnd interface.
  */
-export function instanceOfWithinCheckAttributeBlock1End(value: object): value is WithinCheckAttributeBlock1End {
+export function instanceOfWithinCheckAttributeBlockEnd(value: object): value is WithinCheckAttributeBlockEnd {
     const _v = value as Record<PropertyKey, unknown>;
     if (!('time' in _v) || _v['time'] === undefined) return false;
     if (!('components' in _v) || _v['components'] === undefined) return false;
     return true;
 }
 
-export function WithinCheckAttributeBlock1EndFromJSON(json: any): WithinCheckAttributeBlock1End {
-    return WithinCheckAttributeBlock1EndFromJSONTyped(json, false);
+export function WithinCheckAttributeBlockEndFromJSON(json: any): WithinCheckAttributeBlockEnd {
+    return WithinCheckAttributeBlockEndFromJSONTyped(json, false);
 }
 
-export function WithinCheckAttributeBlock1EndFromJSONTyped(json: any, ignoreDiscriminator: boolean): WithinCheckAttributeBlock1End {
+export function WithinCheckAttributeBlockEndFromJSONTyped(json: any, ignoreDiscriminator: boolean): WithinCheckAttributeBlockEnd {
     if (json == null) {
         return json;
     }
@@ -62,11 +62,11 @@ export function WithinCheckAttributeBlock1EndFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function WithinCheckAttributeBlock1EndToJSON(json: any): WithinCheckAttributeBlock1End {
-    return WithinCheckAttributeBlock1EndToJSONTyped(json, false);
+export function WithinCheckAttributeBlockEndToJSON(json: any): WithinCheckAttributeBlockEnd {
+    return WithinCheckAttributeBlockEndToJSONTyped(json, false);
 }
 
-export function WithinCheckAttributeBlock1EndToJSONTyped(value?: WithinCheckAttributeBlock1End | null, ignoreDiscriminator: boolean = false): any {
+export function WithinCheckAttributeBlockEndToJSONTyped(value?: WithinCheckAttributeBlockEnd | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

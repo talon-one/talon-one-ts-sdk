@@ -13,74 +13,39 @@
  */
 
 import { mapValues } from '../runtime';
-import type { WithinCheckAttributeBlock1Start } from './WithinCheckAttributeBlock1Start';
+import type { WithinCheckAttributeBlockStart } from './WithinCheckAttributeBlockStart';
 import {
-    WithinCheckAttributeBlock1StartFromJSON,
-    WithinCheckAttributeBlock1StartFromJSONTyped,
-    WithinCheckAttributeBlock1StartToJSON,
-    WithinCheckAttributeBlock1StartToJSONTyped,
-} from './WithinCheckAttributeBlock1Start';
-import type { Block } from './Block';
+    WithinCheckAttributeBlockStartFromJSON,
+    WithinCheckAttributeBlockStartFromJSONTyped,
+    WithinCheckAttributeBlockStartToJSON,
+    WithinCheckAttributeBlockStartToJSONTyped,
+} from './WithinCheckAttributeBlockStart';
+import type { WithinCheckAttributeBlockEnd } from './WithinCheckAttributeBlockEnd';
 import {
-    BlockFromJSON,
-    BlockFromJSONTyped,
-    BlockToJSON,
-    BlockToJSONTyped,
-} from './Block';
-import type { WithinCheckAttributeBlock1End } from './WithinCheckAttributeBlock1End';
-import {
-    WithinCheckAttributeBlock1EndFromJSON,
-    WithinCheckAttributeBlock1EndFromJSONTyped,
-    WithinCheckAttributeBlock1EndToJSON,
-    WithinCheckAttributeBlock1EndToJSONTyped,
-} from './WithinCheckAttributeBlock1End';
+    WithinCheckAttributeBlockEndFromJSON,
+    WithinCheckAttributeBlockEndFromJSONTyped,
+    WithinCheckAttributeBlockEndToJSON,
+    WithinCheckAttributeBlockEndToJSONTyped,
+} from './WithinCheckAttributeBlockEnd';
 
 /**
- * 
+ * Variant of `CheckAttributeBlock` for the `within` and `not(within)` operators, which require both a start and end value.
  * @export
  * @interface WithinCheckAttributeBlock
  */
 export interface WithinCheckAttributeBlock {
     /**
-     * Unique identifier for this block.
-     */
-    readonly id?: string;
-    /**
-     * A block discriminator of type `checkAttribute`.
-     */
-    type: WithinCheckAttributeBlockTypeEnum;
-    /**
-     * Semantic labels attached to this block.
-     */
-    readonly tags?: Array<string>;
-    /**
      * The range comparison operator. Must be `within` or `not(within)`.
      */
-    operator: WithinCheckAttributeBlockOperatorEnum;
-    /**
-     * The attribute path identifier (e.g. "$Session.Total"), or a `MaskedTime` object for a day-of-week check.
-     */
-    attribute: any | null;
-    /**
-     * The comparison value for scalar operators. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.
-     */
-    value?: any | null;
-    /**
-     * The minimum value allowed for the `between` operator.
-     */
-    min?: any | null;
-    /**
-     * The maximum value allowed for the `between` operator.
-     */
-    max?: any | null;
+    operator?: WithinCheckAttributeBlockOperatorEnum;
     /**
      * 
      */
-    start: WithinCheckAttributeBlock1Start;
+    start: WithinCheckAttributeBlockStart;
     /**
      * 
      */
-    end: WithinCheckAttributeBlock1End;
+    end: WithinCheckAttributeBlockEnd;
     /**
      * Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
      */
@@ -93,28 +58,8 @@ export interface WithinCheckAttributeBlock {
      * Only `false` is valid for `within` and `not(within)`. Omitting it has the same effect.
      */
     timezoneInsensitive?: boolean;
-    /**
-     * The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.
-     */
-    values?: any | null;
-    /**
-     * The count threshold for `containsAtLeast` and `containsExactly` operators.
-     */
-    count?: any | null;
-    /**
-     * Promotion blocks evaluated when this block fails or returns false.
-     */
-    onFailure?: Array<Block>;
 }
 
-
-/**
- * @export
- */
-export const WithinCheckAttributeBlockTypeEnum = {
-    CheckAttribute: 'checkAttribute',
-} as const;
-export type WithinCheckAttributeBlockTypeEnum = typeof WithinCheckAttributeBlockTypeEnum[keyof typeof WithinCheckAttributeBlockTypeEnum];
 
 /**
  * @export
@@ -131,11 +76,6 @@ export type WithinCheckAttributeBlockOperatorEnum = typeof WithinCheckAttributeB
  */
 export function instanceOfWithinCheckAttributeBlock(value: object): value is WithinCheckAttributeBlock {
     const _v = value as Record<PropertyKey, unknown>;
-    if (!('type' in _v) || _v['type'] === undefined) return false;
-    if (_v['type'] !== 'checkAttribute') return false;
-    
-    if (!('operator' in _v) || _v['operator'] === undefined) return false;
-    if (!('attribute' in _v) || _v['attribute'] === undefined) return false;
     if (!('start' in _v) || _v['start'] === undefined) return false;
     if (!('end' in _v) || _v['end'] === undefined) return false;
     return true;
@@ -151,22 +91,12 @@ export function WithinCheckAttributeBlockFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'type': json['type'],
-        'tags': json['tags'] == null ? undefined : json['tags'],
-        'operator': json['operator'],
-        'attribute': json['attribute'],
-        'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
-        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : json['min'],
-        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : json['max'],
-        'start': WithinCheckAttributeBlock1StartFromJSON(json['start']),
-        'end': WithinCheckAttributeBlock1EndFromJSON(json['end']),
+        'operator': json['operator'] == null ? undefined : json['operator'],
+        'start': WithinCheckAttributeBlockStartFromJSON(json['start']),
+        'end': WithinCheckAttributeBlockEndFromJSON(json['end']),
         'startInclusive': json['startInclusive'] == null ? undefined : json['startInclusive'],
         'endInclusive': json['endInclusive'] == null ? undefined : json['endInclusive'],
         'timezoneInsensitive': json['timezoneInsensitive'] == null ? undefined : json['timezoneInsensitive'],
-        'values': json['values'] === undefined ? undefined : json['values'] === null ? null : json['values'],
-        'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
-        'onFailure': json['onFailure'] == null ? undefined : ((json['onFailure'] as Array<any>).map(BlockFromJSON)),
     };
 }
 
@@ -174,27 +104,19 @@ export function WithinCheckAttributeBlockToJSON(json: any): WithinCheckAttribute
     return WithinCheckAttributeBlockToJSONTyped(json, false);
 }
 
-export function WithinCheckAttributeBlockToJSONTyped(value?: Omit<WithinCheckAttributeBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {
+export function WithinCheckAttributeBlockToJSONTyped(value?: WithinCheckAttributeBlock | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'type': value['type'],
         'operator': value['operator'],
-        'attribute': value['attribute'],
-        'value': value['value'],
-        'min': value['min'],
-        'max': value['max'],
-        'start': WithinCheckAttributeBlock1StartToJSON(value['start']),
-        'end': WithinCheckAttributeBlock1EndToJSON(value['end']),
+        'start': WithinCheckAttributeBlockStartToJSON(value['start']),
+        'end': WithinCheckAttributeBlockEndToJSON(value['end']),
         'startInclusive': value['startInclusive'],
         'endInclusive': value['endInclusive'],
         'timezoneInsensitive': value['timezoneInsensitive'],
-        'values': value['values'],
-        'count': value['count'],
-        'onFailure': value['onFailure'] == null ? undefined : ((value['onFailure'] as Array<any>).map(BlockToJSON)),
     };
 }
 

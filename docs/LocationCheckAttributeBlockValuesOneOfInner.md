@@ -1,26 +1,24 @@
 
-# ExperimentVariantConfidence
+# LocationCheckAttributeBlockValuesOneOfInner
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`variantId` | number
-`order` | number
-`confidence` | [ExperimentVariantResultConfidence](ExperimentVariantResultConfidence.md)
+`name` | string
+`geometry` | [GeoJSONGeometry](GeoJSONGeometry.md)
 
 ## Example
 
 ```typescript
-import type { ExperimentVariantConfidence } from 'talon_one_sdk'
+import type { LocationCheckAttributeBlockValuesOneOfInner } from 'talon_one_sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "variantId": 2,
-  "order": 1,
-  "confidence": null,
-} satisfies ExperimentVariantConfidence
+  "name": Berlin district,
+  "geometry": null,
+} satisfies LocationCheckAttributeBlockValuesOneOfInner
 
 console.log(example)
 
@@ -29,7 +27,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as ExperimentVariantConfidence
+const exampleParsed = JSON.parse(exampleJSON) as LocationCheckAttributeBlockValuesOneOfInner
 console.log(exampleParsed)
 ```
 

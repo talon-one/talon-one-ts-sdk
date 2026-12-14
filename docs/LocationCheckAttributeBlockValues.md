@@ -1,5 +1,5 @@
 
-# LocationCheckAttributeBlock1Values
+# LocationCheckAttributeBlockValues
 
 The geometric areas to check the location against.
 
@@ -11,11 +11,11 @@ Name | Type
 ## Example
 
 ```typescript
-import type { LocationCheckAttributeBlock1Values } from 'talon_one_sdk'
+import type { LocationCheckAttributeBlockValues } from 'talon_one_sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-} satisfies LocationCheckAttributeBlock1Values
+} satisfies LocationCheckAttributeBlockValues
 
 console.log(example)
 
@@ -24,7 +24,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as LocationCheckAttributeBlock1Values
+const exampleParsed = JSON.parse(exampleJSON) as LocationCheckAttributeBlockValues
 console.log(exampleParsed)
 ```
 

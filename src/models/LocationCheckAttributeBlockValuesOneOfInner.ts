@@ -24,9 +24,9 @@ import {
 /**
  * 
  * @export
- * @interface LocationCheckAttributeBlock1ValuesOneOfInner
+ * @interface LocationCheckAttributeBlockValuesOneOfInner
  */
-export interface LocationCheckAttributeBlock1ValuesOneOfInner {
+export interface LocationCheckAttributeBlockValuesOneOfInner {
     /**
      * A human-readable label for this location.
      */
@@ -38,19 +38,19 @@ export interface LocationCheckAttributeBlock1ValuesOneOfInner {
 }
 
 /**
- * Check if a given object implements the LocationCheckAttributeBlock1ValuesOneOfInner interface.
+ * Check if a given object implements the LocationCheckAttributeBlockValuesOneOfInner interface.
  */
-export function instanceOfLocationCheckAttributeBlock1ValuesOneOfInner(value: object): value is LocationCheckAttributeBlock1ValuesOneOfInner {
+export function instanceOfLocationCheckAttributeBlockValuesOneOfInner(value: object): value is LocationCheckAttributeBlockValuesOneOfInner {
     const _v = value as Record<PropertyKey, unknown>;
     if (!('geometry' in _v) || _v['geometry'] === undefined) return false;
     return true;
 }
 
-export function LocationCheckAttributeBlock1ValuesOneOfInnerFromJSON(json: any): LocationCheckAttributeBlock1ValuesOneOfInner {
-    return LocationCheckAttributeBlock1ValuesOneOfInnerFromJSONTyped(json, false);
+export function LocationCheckAttributeBlockValuesOneOfInnerFromJSON(json: any): LocationCheckAttributeBlockValuesOneOfInner {
+    return LocationCheckAttributeBlockValuesOneOfInnerFromJSONTyped(json, false);
 }
 
-export function LocationCheckAttributeBlock1ValuesOneOfInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): LocationCheckAttributeBlock1ValuesOneOfInner {
+export function LocationCheckAttributeBlockValuesOneOfInnerFromJSONTyped(json: any, ignoreDiscriminator: boolean): LocationCheckAttributeBlockValuesOneOfInner {
     if (json == null) {
         return json;
     }
@@ -61,11 +61,11 @@ export function LocationCheckAttributeBlock1ValuesOneOfInnerFromJSONTyped(json: 
     };
 }
 
-export function LocationCheckAttributeBlock1ValuesOneOfInnerToJSON(json: any): LocationCheckAttributeBlock1ValuesOneOfInner {
-    return LocationCheckAttributeBlock1ValuesOneOfInnerToJSONTyped(json, false);
+export function LocationCheckAttributeBlockValuesOneOfInnerToJSON(json: any): LocationCheckAttributeBlockValuesOneOfInner {
+    return LocationCheckAttributeBlockValuesOneOfInnerToJSONTyped(json, false);
 }
 
-export function LocationCheckAttributeBlock1ValuesOneOfInnerToJSONTyped(value?: LocationCheckAttributeBlock1ValuesOneOfInner | null, ignoreDiscriminator: boolean = false): any {
+export function LocationCheckAttributeBlockValuesOneOfInnerToJSONTyped(value?: LocationCheckAttributeBlockValuesOneOfInner | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

@@ -31,12 +31,12 @@ Name | Type
 `attribute` | [AttributeBlockReference](AttributeBlockReference.md)
 `min` | any
 `max` | any
-`start` | [WithinCheckAttributeBlock1Start](WithinCheckAttributeBlock1Start.md)
-`end` | [WithinCheckAttributeBlock1End](WithinCheckAttributeBlock1End.md)
+`start` | [WithinCheckAttributeBlockStart](WithinCheckAttributeBlockStart.md)
+`end` | [WithinCheckAttributeBlockEnd](WithinCheckAttributeBlockEnd.md)
 `startInclusive` | boolean
 `endInclusive` | boolean
 `timezoneInsensitive` | boolean
-`values` | [LocationCheckAttributeBlock1Values](LocationCheckAttributeBlock1Values.md)
+`values` | [LocationCheckAttributeBlockValues](LocationCheckAttributeBlockValues.md)
 `count` | any
 `audience` | [AudienceBlockReference](AudienceBlockReference.md)
 `program` | [LoyaltyProgramBlockReference](LoyaltyProgramBlockReference.md)

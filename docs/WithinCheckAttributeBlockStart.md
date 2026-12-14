@@ -1,7 +1,7 @@
 
-# WithinCheckAttributeBlock1End
+# WithinCheckAttributeBlockStart
 
-The end of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"]`, `time` must be an RFC3339 timestamp.
+The start of the range for `within` and `not(within)`. A time (RFC3339 timestamp, attribute reference, or relative or rounded time object) or a `MaskedTime` object. The values for `start` and `end` must both be times, or both be `MaskedTime` objects with the same `components`, either `[\"month\", \"day\"]` or `[\"hour\", \"minute\"]`. With `[\"hour\", \"minute\"]`, `time` must be an RFC3339 timestamp.
 
 ## Properties
 
@@ -13,13 +13,13 @@ Name | Type
 ## Example
 
 ```typescript
-import type { WithinCheckAttributeBlock1End } from 'talon_one_sdk'
+import type { WithinCheckAttributeBlockStart } from 'talon_one_sdk'
 
 // TODO: Update the object below with actual values
 const example = {
   "time": 2024-05-01T00:00:00Z,
   "components": [year, month, day],
-} satisfies WithinCheckAttributeBlock1End
+} satisfies WithinCheckAttributeBlockStart
 
 console.log(example)
 
@@ -28,7 +28,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as WithinCheckAttributeBlock1End
+const exampleParsed = JSON.parse(exampleJSON) as WithinCheckAttributeBlockStart
 console.log(exampleParsed)
 ```
 

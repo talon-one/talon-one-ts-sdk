@@ -13,58 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
-import type { CheckAttributeBlockBase1End } from './CheckAttributeBlockBase1End';
-import {
-    CheckAttributeBlockBase1EndFromJSON,
-    CheckAttributeBlockBase1EndFromJSONTyped,
-    CheckAttributeBlockBase1EndToJSON,
-    CheckAttributeBlockBase1EndToJSONTyped,
-} from './CheckAttributeBlockBase1End';
-import type { Block } from './Block';
-import {
-    BlockFromJSON,
-    BlockFromJSONTyped,
-    BlockToJSON,
-    BlockToJSONTyped,
-} from './Block';
-import type { CheckAttributeBlockBase1Start } from './CheckAttributeBlockBase1Start';
-import {
-    CheckAttributeBlockBase1StartFromJSON,
-    CheckAttributeBlockBase1StartFromJSONTyped,
-    CheckAttributeBlockBase1StartToJSON,
-    CheckAttributeBlockBase1StartToJSONTyped,
-} from './CheckAttributeBlockBase1Start';
-
 /**
- * 
+ * Variant of `CheckAttributeBlock` for the `between` operator, which requires both a minimum and maximum value.
  * @export
  * @interface BetweenCheckAttributeBlock
  */
 export interface BetweenCheckAttributeBlock {
     /**
-     * Unique identifier for this block.
-     */
-    readonly id?: string;
-    /**
-     * A block discriminator of type `checkAttribute`.
-     */
-    type: BetweenCheckAttributeBlockTypeEnum;
-    /**
-     * Semantic labels attached to this block.
-     */
-    readonly tags?: Array<string>;
-    /**
      * The range comparison operator. Must be `between`.
      */
-    operator: BetweenCheckAttributeBlockOperatorEnum;
-    /**
-     * The attribute path identifier (e.g. "$Session.Total"), or a `MaskedTime` object for a day-of-week check.
-     */
-    attribute: any | null;
-    /**
-     * The comparison value for scalar operators. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.
-     */
-    value?: any | null;
+    operator?: BetweenCheckAttributeBlockOperatorEnum;
     /**
      * The minimum value allowed for the `between` operator.
      */
@@ -73,48 +31,8 @@ export interface BetweenCheckAttributeBlock {
      * The maximum value allowed for the `between` operator.
      */
     max: any | null;
-    /**
-     * 
-     */
-    start?: CheckAttributeBlockBase1Start;
-    /**
-     * 
-     */
-    end?: CheckAttributeBlockBase1End;
-    /**
-     * Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
-     */
-    startInclusive?: boolean;
-    /**
-     * Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
-     */
-    endInclusive?: boolean;
-    /**
-     * Whether to compare times without converting them to the time zone of the Application. Applies to `equals` and `not(equals)` with a `MaskedTime` object (default `false`) or an RFC3339 timestamp (default `true`). `oneOf` and `not(oneOf)` with a list of `MaskedTime` objects ignore this property and do not convert time zones. Must be `false` or omitted for `within` and `not(within)`.
-     */
-    timezoneInsensitive?: boolean;
-    /**
-     * The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.
-     */
-    values?: any | null;
-    /**
-     * The count threshold for `containsAtLeast` and `containsExactly` operators.
-     */
-    count?: any | null;
-    /**
-     * Promotion blocks evaluated when this block fails or returns false.
-     */
-    onFailure?: Array<Block>;
 }
 
-
-/**
- * @export
- */
-export const BetweenCheckAttributeBlockTypeEnum = {
-    CheckAttribute: 'checkAttribute',
-} as const;
-export type BetweenCheckAttributeBlockTypeEnum = typeof BetweenCheckAttributeBlockTypeEnum[keyof typeof BetweenCheckAttributeBlockTypeEnum];
 
 /**
  * @export
@@ -130,13 +48,6 @@ export type BetweenCheckAttributeBlockOperatorEnum = typeof BetweenCheckAttribut
  */
 export function instanceOfBetweenCheckAttributeBlock(value: object): value is BetweenCheckAttributeBlock {
     const _v = value as Record<PropertyKey, unknown>;
-    if (!('type' in _v) || _v['type'] === undefined) return false;
-    if (_v['type'] !== 'checkAttribute') return false;
-    
-    if (!('operator' in _v) || _v['operator'] === undefined) return false;
-    if (_v['operator'] !== 'between') return false;
-    
-    if (!('attribute' in _v) || _v['attribute'] === undefined) return false;
     if (!('min' in _v) || _v['min'] === undefined) return false;
     if (!('max' in _v) || _v['max'] === undefined) return false;
     return true;
@@ -152,22 +63,9 @@ export function BetweenCheckAttributeBlockFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'type': json['type'],
-        'tags': json['tags'] == null ? undefined : json['tags'],
-        'operator': json['operator'],
-        'attribute': json['attribute'],
-        'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
+        'operator': json['operator'] == null ? undefined : json['operator'],
         'min': json['min'],
         'max': json['max'],
-        'start': json['start'] == null ? undefined : CheckAttributeBlockBase1StartFromJSON(json['start']),
-        'end': json['end'] == null ? undefined : CheckAttributeBlockBase1EndFromJSON(json['end']),
-        'startInclusive': json['startInclusive'] == null ? undefined : json['startInclusive'],
-        'endInclusive': json['endInclusive'] == null ? undefined : json['endInclusive'],
-        'timezoneInsensitive': json['timezoneInsensitive'] == null ? undefined : json['timezoneInsensitive'],
-        'values': json['values'] === undefined ? undefined : json['values'] === null ? null : json['values'],
-        'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
-        'onFailure': json['onFailure'] == null ? undefined : ((json['onFailure'] as Array<any>).map(BlockFromJSON)),
     };
 }
 
@@ -175,27 +73,16 @@ export function BetweenCheckAttributeBlockToJSON(json: any): BetweenCheckAttribu
     return BetweenCheckAttributeBlockToJSONTyped(json, false);
 }
 
-export function BetweenCheckAttributeBlockToJSONTyped(value?: Omit<BetweenCheckAttributeBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {
+export function BetweenCheckAttributeBlockToJSONTyped(value?: BetweenCheckAttributeBlock | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'type': value['type'],
         'operator': value['operator'],
-        'attribute': value['attribute'],
-        'value': value['value'],
         'min': value['min'],
         'max': value['max'],
-        'start': CheckAttributeBlockBase1StartToJSON(value['start']),
-        'end': CheckAttributeBlockBase1EndToJSON(value['end']),
-        'startInclusive': value['startInclusive'],
-        'endInclusive': value['endInclusive'],
-        'timezoneInsensitive': value['timezoneInsensitive'],
-        'values': value['values'],
-        'count': value['count'],
-        'onFailure': value['onFailure'] == null ? undefined : ((value['onFailure'] as Array<any>).map(BlockToJSON)),
     };
 }
 
