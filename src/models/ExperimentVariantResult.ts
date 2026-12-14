@@ -13,14 +13,6 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ExperimentVariantResultConfidence } from './ExperimentVariantResultConfidence';
-import {
-    ExperimentVariantResultConfidenceFromJSON,
-    ExperimentVariantResultConfidenceFromJSONTyped,
-    ExperimentVariantResultConfidenceToJSON,
-    ExperimentVariantResultConfidenceToJSONTyped,
-} from './ExperimentVariantResultConfidence';
-
 /**
  * 
  * @export
@@ -40,17 +32,9 @@ export interface ExperimentVariantResult {
      */
     variantWeight?: number;
     /**
-     * The position of this variant in the experiment. The variant with `order: 0` is the baseline (primary) variant.
-     */
-    order?: number;
-    /**
      * Calculated flag if the variant is the winner.
      */
     isWinner?: boolean;
-    /**
-     * The statistical confidence of this variant's performance relative to the baseline variant (`order: 0`). Absent for the baseline variant itself.
-     */
-    confidence?: ExperimentVariantResultConfidence;
     /**
      * The total, pre-discount value of all items purchased in a customer session.
      */
@@ -64,11 +48,11 @@ export interface ExperimentVariantResult {
      */
     avgItemsPerSession?: number;
     /**
-     * The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions.
+     * The average customer session value, calculated by dividing the revenue value by the number of sessions.
      */
     avgSessionValue?: number;
     /**
-     * The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions.
+     * The average customer session value, calculated by dividing the revenue value by the number of sessions.
      */
     avgDiscountedSessionValue?: number;
     /**
@@ -102,9 +86,7 @@ export function ExperimentVariantResultFromJSONTyped(json: any, ignoreDiscrimina
         'variantId': json['variantId'] == null ? undefined : json['variantId'],
         'variantName': json['variantName'] == null ? undefined : json['variantName'],
         'variantWeight': json['variantWeight'] == null ? undefined : json['variantWeight'],
-        'order': json['order'] == null ? undefined : json['order'],
         'isWinner': json['isWinner'] == null ? undefined : json['isWinner'],
-        'confidence': json['confidence'] == null ? undefined : ExperimentVariantResultConfidenceFromJSON(json['confidence']),
         'totalRevenue': json['totalRevenue'] == null ? undefined : json['totalRevenue'],
         'sessionsCount': json['sessionsCount'] == null ? undefined : json['sessionsCount'],
         'avgItemsPerSession': json['avgItemsPerSession'] == null ? undefined : json['avgItemsPerSession'],
@@ -129,9 +111,7 @@ export function ExperimentVariantResultToJSONTyped(value?: ExperimentVariantResu
         'variantId': value['variantId'],
         'variantName': value['variantName'],
         'variantWeight': value['variantWeight'],
-        'order': value['order'],
         'isWinner': value['isWinner'],
-        'confidence': ExperimentVariantResultConfidenceToJSON(value['confidence']),
         'totalRevenue': value['totalRevenue'],
         'sessionsCount': value['sessionsCount'],
         'avgItemsPerSession': value['avgItemsPerSession'],

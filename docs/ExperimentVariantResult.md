@@ -9,9 +9,7 @@ Name | Type
 `variantId` | number
 `variantName` | string
 `variantWeight` | number
-`order` | number
 `isWinner` | boolean
-`confidence` | [ExperimentVariantResultConfidence](ExperimentVariantResultConfidence.md)
 `totalRevenue` | number
 `sessionsCount` | number
 `avgItemsPerSession` | number
@@ -30,9 +28,7 @@ const example = {
   "variantId": 1,
   "variantName": Variant A,
   "variantWeight": 50,
-  "order": 0,
   "isWinner": true,
-  "confidence": null,
   "totalRevenue": 100,
   "sessionsCount": 100,
   "avgItemsPerSession": 100,

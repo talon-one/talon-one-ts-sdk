@@ -409,6 +409,7 @@ export function parseDate(value: Date | string): Date {
 export function parseDateTime(value: any): Date {
     return new Date(value);
 }
+}
 
 type OneOfGuard = (value: object) => boolean;
 type OneOfMapper = (value: any, ignoreDiscriminator: boolean) => any;
@@ -468,7 +469,6 @@ export function selectOneOfBestMatch(
     }
 
     return best;
-}
 
 export function mapValues(data: any, fn: (item: any) => any): { [key: string]: any } {
     const result: { [key: string]: any } = {};

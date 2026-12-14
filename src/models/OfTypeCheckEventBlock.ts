@@ -22,27 +22,15 @@ import {
 } from './Block';
 
 /**
- * 
+ * A variant of `CheckEventBlock` for the `ofType` operator, which checks the type of the event.
  * @export
  * @interface OfTypeCheckEventBlock
  */
 export interface OfTypeCheckEventBlock {
     /**
-     * Unique identifier for this block.
-     */
-    readonly id?: string;
-    /**
-     * A block discriminator of type `checkEvent`.
-     */
-    type: OfTypeCheckEventBlockTypeEnum;
-    /**
-     * Semantic labels attached to this block.
-     */
-    readonly tags?: Array<string>;
-    /**
      * The operator applied to the event. Must be `ofType`.
      */
-    operator: OfTypeCheckEventBlockOperatorEnum;
+    operator?: OfTypeCheckEventBlockOperatorEnum;
     /**
      * The event type to check against.
      */
@@ -51,20 +39,8 @@ export interface OfTypeCheckEventBlock {
      * Conditions on the event's attributes. All must pass. A bare `attribute` name refers to an event attribute. In requests, each must be a `checkAttribute` block without `onFailure`.
      */
     matchers?: Array<Block>;
-    /**
-     * Promotion blocks evaluated when this block fails or returns false.
-     */
-    onFailure?: Array<Block>;
 }
 
-
-/**
- * @export
- */
-export const OfTypeCheckEventBlockTypeEnum = {
-    CheckEvent: 'checkEvent',
-} as const;
-export type OfTypeCheckEventBlockTypeEnum = typeof OfTypeCheckEventBlockTypeEnum[keyof typeof OfTypeCheckEventBlockTypeEnum];
 
 /**
  * @export
@@ -80,12 +56,6 @@ export type OfTypeCheckEventBlockOperatorEnum = typeof OfTypeCheckEventBlockOper
  */
 export function instanceOfOfTypeCheckEventBlock(value: object): value is OfTypeCheckEventBlock {
     const _v = value as Record<PropertyKey, unknown>;
-    if (!('type' in _v) || _v['type'] === undefined) return false;
-    if (_v['type'] !== 'checkEvent') return false;
-    
-    if (!('operator' in _v) || _v['operator'] === undefined) return false;
-    if (_v['operator'] !== 'ofType') return false;
-    
     if (!('eventType' in _v) || _v['eventType'] === undefined) return false;
     return true;
 }
@@ -100,13 +70,9 @@ export function OfTypeCheckEventBlockFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'id': json['id'] == null ? undefined : json['id'],
-        'type': json['type'],
-        'tags': json['tags'] == null ? undefined : json['tags'],
-        'operator': json['operator'],
+        'operator': json['operator'] == null ? undefined : json['operator'],
         'eventType': json['eventType'],
         'matchers': json['matchers'] == null ? undefined : ((json['matchers'] as Array<any>).map(BlockFromJSON)),
-        'onFailure': json['onFailure'] == null ? undefined : ((json['onFailure'] as Array<any>).map(BlockFromJSON)),
     };
 }
 
@@ -114,18 +80,16 @@ export function OfTypeCheckEventBlockToJSON(json: any): OfTypeCheckEventBlock {
     return OfTypeCheckEventBlockToJSONTyped(json, false);
 }
 
-export function OfTypeCheckEventBlockToJSONTyped(value?: Omit<OfTypeCheckEventBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {
+export function OfTypeCheckEventBlockToJSONTyped(value?: OfTypeCheckEventBlock | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
 
     return {
         
-        'type': value['type'],
         'operator': value['operator'],
         'eventType': value['eventType'],
         'matchers': value['matchers'] == null ? undefined : ((value['matchers'] as Array<any>).map(BlockToJSON)),
-        'onFailure': value['onFailure'] == null ? undefined : ((value['onFailure'] as Array<any>).map(BlockToJSON)),
     };
 }
 

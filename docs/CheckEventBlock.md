@@ -24,7 +24,7 @@ const example = {
   "id": a1b2c3d4-e5f6-7890-abcd-ef1234567890,
   "type": checkEvent,
   "tags": null,
-  "operator": connectedToSession,
+  "operator": ofType,
   "eventType": profileCreated,
   "matchers": null,
   "onFailure": null,
