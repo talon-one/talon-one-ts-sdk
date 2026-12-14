@@ -821,7 +821,6 @@ All URIs are relative to *https://yourbaseurl.talon.one*
 - [ExperimentSegmentInsights](docs/ExperimentSegmentInsights.md)
 - [ExperimentVariant](docs/ExperimentVariant.md)
 - [ExperimentVariantAllocation](docs/ExperimentVariantAllocation.md)
-- [ExperimentVariantConfidence](docs/ExperimentVariantConfidence.md)
 - [ExperimentVariantResult](docs/ExperimentVariantResult.md)
 - [ExperimentVariantResultConfidence](docs/ExperimentVariantResultConfidence.md)
 - [ExperimentVerdict](docs/ExperimentVerdict.md)

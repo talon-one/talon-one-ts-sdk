@@ -378,7 +378,6 @@ export * from './ExperimentSegmentInsightVariant';
 export * from './ExperimentSegmentInsights';
 export * from './ExperimentVariant';
 export * from './ExperimentVariantAllocation';
-export * from './ExperimentVariantConfidence';
 export * from './ExperimentVariantResult';
 export * from './ExperimentVariantResultConfidence';
 export * from './ExperimentVerdict';
