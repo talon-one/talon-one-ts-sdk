@@ -38,7 +38,7 @@ const example = {
   "rulesetId": 73,
   "ruleIndex": 2,
   "ruleName": Give 20% discount,
-  "effectType": null,
+  "effectType": acceptCoupon,
   "triggeredByCoupon": 4928,
   "triggeredForCatalogItem": 786,
   "conditionIndex": 786,
