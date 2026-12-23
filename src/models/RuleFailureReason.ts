@@ -84,7 +84,22 @@ export interface RuleFailureReason {
      */
     evaluationGroupMode?: string;
     /**
-     * The limitable action of the budget limit that was reached.
+     * The limitable action of the budget limit that was reached. For example:
+     * - `setDiscount`
+     * - `setDiscountEffect`
+     * - `createCoupon`
+     * - `redeemCoupon`
+     * - `createReferral`
+     * - `redeemReferral`
+     * - `createLoyaltyPoints`
+     * - `createLoyaltyPointsEffect`
+     * - `redeemLoyaltyPoints`
+     * - `redeemLoyaltyPointsEffect`
+     * - `awardGiveaway`
+     * - `customEffect`
+     * - `callApi`
+     * - `addFreeItemEffect`
+     * 
      */
     budgetAction?: string;
     /**

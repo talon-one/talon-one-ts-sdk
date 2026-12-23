@@ -1,13 +1,14 @@
 
 # ExportJobDestination
 
+Identifies where an export job writes its output. The `type` field selects the destination.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
 `type` | string
-`compression` | string
+`compression` | [ExportJobDestinationCompression](ExportJobDestinationCompression.md)
 `path` | string
 `bucket` | string
 
@@ -18,10 +19,10 @@ import type { ExportJobDestination } from 'talon_one_sdk'
 
 // TODO: Update the object below with actual values
 const example = {
-  "type": gcs,
-  "compression": gzip,
+  "type": null,
+  "compression": null,
   "path": exports/loyalty,
-  "bucket": acme-exports,
+  "bucket": client-exports,
 } satisfies ExportJobDestination
 
 console.log(example)

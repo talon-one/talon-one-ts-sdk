@@ -12,59 +12,30 @@
  * Do not edit the class manually.
  */
 
-import { mapValues } from '../runtime';
-/**
- * 
- * @export
- * @interface ExportJobDestination
- */
-export interface ExportJobDestination {
-    /**
-     * Destination type can be Google Cloud Storage (gcs) or file.
-     */
-    type: ExportJobDestinationTypeEnum;
-    /**
-     * Compression applied to the exported file.
-     */
-    compression?: ExportJobDestinationCompressionEnum;
-    /**
-     * Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs.
-     */
-    path?: string;
-    /**
-     * GCS bucket name for storage. Absent for file.
-     */
-    bucket?: string;
-}
-
+import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import { type ExportJobDestinationFile, ExportJobDestinationFileFromJSONTyped, ExportJobDestinationFileToJSON } from './ExportJobDestinationFile';
+import { type ExportJobDestinationGCS, ExportJobDestinationGCSFromJSONTyped, ExportJobDestinationGCSToJSON } from './ExportJobDestinationGCS';
+import { type ExportJobDestinationS3, ExportJobDestinationS3FromJSONTyped, ExportJobDestinationS3ToJSON } from './ExportJobDestinationS3';
 
 /**
+ * @type ExportJobDestination
+ * Identifies where an export job writes its output. The `type` field selects the destination.
  * @export
  */
-export const ExportJobDestinationTypeEnum = {
-    Gcs: 'gcs',
-    File: 'file',
-} as const;
-export type ExportJobDestinationTypeEnum = typeof ExportJobDestinationTypeEnum[keyof typeof ExportJobDestinationTypeEnum];
-
-/**
- * @export
- */
-export const ExportJobDestinationCompressionEnum = {
-    Zip: 'zip',
-    Gzip: 'gzip',
-    None: 'none',
-} as const;
-export type ExportJobDestinationCompressionEnum = typeof ExportJobDestinationCompressionEnum[keyof typeof ExportJobDestinationCompressionEnum];
-
-
+export type ExportJobDestination = { type: 'file' } & ExportJobDestinationFile | { type: 'gcs' } & ExportJobDestinationGCS | { type: 's3' } & ExportJobDestinationS3;
 /**
  * Check if a given object implements the ExportJobDestination interface.
  */
-export function instanceOfExportJobDestination(value: object): value is ExportJobDestination {
+export function instanceOfExportJobDestination(value: any): value is ExportJobDestination {
     const _v = value as Record<PropertyKey, unknown>;
-    if (!('type' in _v) || _v['type'] === undefined) return false;
-    return true;
+    switch (_v['type']) {
+        case 'file':
+        case 'gcs':
+        case 's3':
+            return true;
+        default:
+            return false;
+    }
 }
 
 export function ExportJobDestinationFromJSON(json: any): ExportJobDestination {
@@ -75,16 +46,19 @@ export function ExportJobDestinationFromJSONTyped(json: any, ignoreDiscriminator
     if (json == null) {
         return json;
     }
-    return {
-        
-        'type': json['type'],
-        'compression': json['compression'] == null ? undefined : json['compression'],
-        'path': json['path'] == null ? undefined : json['path'],
-        'bucket': json['bucket'] == null ? undefined : json['bucket'],
-    };
+    switch (json['type']) {
+        case 'file':
+            return Object.assign({}, ExportJobDestinationFileFromJSONTyped(json, true), { type: 'file' } as const);
+        case 'gcs':
+            return Object.assign({}, ExportJobDestinationGCSFromJSONTyped(json, true), { type: 'gcs' } as const);
+        case 's3':
+            return Object.assign({}, ExportJobDestinationS3FromJSONTyped(json, true), { type: 's3' } as const);
+        default:
+            return json;
+    }
 }
 
-export function ExportJobDestinationToJSON(json: any): ExportJobDestination {
+export function ExportJobDestinationToJSON(json: any): any {
     return ExportJobDestinationToJSONTyped(json, false);
 }
 
@@ -92,13 +66,15 @@ export function ExportJobDestinationToJSONTyped(value?: ExportJobDestination | n
     if (value == null) {
         return value;
     }
-
-    return {
-        
-        'type': value['type'],
-        'compression': value['compression'],
-        'path': value['path'],
-        'bucket': value['bucket'],
-    };
+    switch (value['type']) {
+        case 'file':
+            return Object.assign({}, ExportJobDestinationFileToJSON(value), { 'type': 'file' } as const);
+        case 'gcs':
+            return Object.assign({}, ExportJobDestinationGCSToJSON(value), { 'type': 'gcs' } as const);
+        case 's3':
+            return Object.assign({}, ExportJobDestinationS3ToJSON(value), { 'type': 's3' } as const);
+        default:
+            return value;
+    }
 }
 

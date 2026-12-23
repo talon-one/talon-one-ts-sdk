@@ -36,7 +36,22 @@ export interface LimitCounter {
      */
     id: number;
     /**
-     * The limitable action of the limit counter.
+     * The limitable action of the limit counter. For example:
+     * - `setDiscount`
+     * - `setDiscountEffect`
+     * - `createCoupon`
+     * - `redeemCoupon`
+     * - `createReferral`
+     * - `redeemReferral`
+     * - `createLoyaltyPoints`
+     * - `createLoyaltyPointsEffect`
+     * - `redeemLoyaltyPoints`
+     * - `redeemLoyaltyPointsEffect`
+     * - `awardGiveaway`
+     * - `customEffect`
+     * - `callApi`
+     * - `addFreeItemEffect`
+     * 
      */
     action: string;
     /**

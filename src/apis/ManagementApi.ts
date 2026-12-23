@@ -1644,6 +1644,24 @@ export interface ExportLoyaltyBalanceRequest {
      * > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
+     * > [!note] **Spent points and `endDate`**<br>
+     * > The `spentBalance` column is calculated differently depending on `endDate`:
+     * > - If you do not set `endDate`, or set it to within 1 minute of the time the request
+     * >   is processed, `spentBalance` is a net value: the points deducted minus the points
+     * >   reimbursed, for example, when a closed customer session is reopened. This matches
+     * >   the spent points shown in the Campaign Manager and returned by the
+     * >   [Get customer's loyalty balances](https://docs.talon.one/integration-api#tag/Loyalty/operation/getLoyaltyBalances)
+     * >   endpoint without `endDate`.
+     * > - If you set `endDate` to a time more than 1 minute before or after the time the request
+     * >   is processed, `spentBalance` is a gross value: all points deducted up to `endDate`,
+     * >   without subtracting reimbursements.
+     * >
+     * > For example, a customer redeems 75 points in a customer session. The session is closed,
+     * > reopened, and closed again, so the ledger contains two deductions of 75 points and one
+     * > reimbursement of 75 points. Without `endDate`, `spentBalance` is `75`. With `endDate` set
+     * > to a time after these events, for example, `2024-05-31T00:00:00Z`, and more than 1 minute
+     * > away from the time the request is processed, `spentBalance` is `150`.
+     * 
      */
     endDate?: Date;
     /**
@@ -1679,7 +1697,25 @@ export interface ExportLoyaltyBalancesRequest {
      * > - This must be an RFC3339 timestamp string.
      * > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
-     * > - This parameter does not affect the `currentTier` field in the CSV file, which shows the customer's tier at the time of export.
+     * > - If the customer is assigned to a tier for the ledger, `currentTier` in the CSV file is that tier regardless of `endDate`. Otherwise, `currentTier` is the highest tier that the customer qualifies for based on `currentBalance` on `endDate`. Changing `endDate` can change this balance and the tier shown.
+     * 
+     * > [!note] **Spent points and `endDate`**<br>
+     * > The `spentBalance` column is calculated differently depending on `endDate`:
+     * > - If you do not set `endDate`, or set it to within 1 minute of the time the request
+     * >   is processed, `spentBalance` is a net value: the points deducted minus the points
+     * >   reimbursed, for example, when a closed customer session is reopened. This matches
+     * >   the spent points shown in the Campaign Manager and returned by the
+     * >   [Get customer's loyalty balances](https://docs.talon.one/integration-api#tag/Loyalty/operation/getLoyaltyBalances)
+     * >   endpoint without `endDate`.
+     * > - If you set `endDate` to a time more than 1 minute before or after the time the request
+     * >   is processed, `spentBalance` is a gross value: all points deducted up to `endDate`,
+     * >   without subtracting reimbursements.
+     * >
+     * > For example, a customer redeems 75 points in a customer session. The session is closed,
+     * > reopened, and closed again, so the ledger contains two deductions of 75 points and one
+     * > reimbursement of 75 points. Without `endDate`, `spentBalance` is `75`. With `endDate` set
+     * > to a time after these events, for example, `2024-05-31T00:00:00Z`, and more than 1 minute
+     * > away from the time the request is processed, `spentBalance` is `150`.
      * 
      */
     endDate?: Date;
@@ -1727,6 +1763,20 @@ export interface ExportLoyaltyCardBalancesRequest {
      * > - This must be an RFC3339 timestamp string.
      * > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
+     * 
+     * > [!note] **Spent points and `endDate`**<br>
+     * > The `spentBalance` column is calculated differently depending on whether you set `endDate`:
+     * > - Without `endDate`, `spentBalance` is a net value: the points deducted minus the points
+     * >   reimbursed, for example, when a closed customer session is reopened.
+     * > - With `endDate`, `spentBalance` is a gross value: all points deducted up to `endDate`,
+     * >   without subtracting reimbursements. This applies even when `endDate` is close to
+     * >   the current time.
+     * >
+     * > For example, a customer redeems 75 points from a loyalty card in a customer session. The
+     * > session is closed, reopened, and closed again, so the ledger contains two deductions of
+     * > 75 points and one reimbursement of 75 points. Without `endDate`, `spentBalance` is `75`.
+     * > With `endDate` set to a time after these events, for example, `2024-05-31T00:00:00Z`,
+     * > `spentBalance` is `150`.
      * 
      */
     endDate?: Date;
@@ -3437,6 +3487,20 @@ export interface GetLoyaltyLedgerBalancesRequest {
      * > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
+     * > [!note] **Spent points and `endDate`**<br>
+     * > `spentPoints` is calculated differently depending on whether you set `endDate`:
+     * > - Without `endDate`, `spentPoints` is a net value: the points deducted minus the points
+     * >   reimbursed, for example, when a closed customer session is reopened. This matches
+     * >   the spent points shown in the Campaign Manager.
+     * > - With `endDate`, `spentPoints` is a gross value: all points deducted up to `endDate`,
+     * >   without subtracting reimbursements. This applies even when `endDate` is close to
+     * >   the current time.
+     * >
+     * > For example, a customer redeems 75 points in a customer session. The session is closed,
+     * > reopened, and closed again, so the ledger contains two deductions of 75 points and one
+     * > reimbursement of 75 points. Without `endDate`, `spentPoints` is `75`. With `endDate` set
+     * > to a time after these events, for example, `2024-05-31T00:00:00Z`, `spentPoints` is `150`.
+     * 
      */
     endDate?: Date;
     /**
@@ -3448,12 +3512,16 @@ export interface GetLoyaltyLedgerBalancesRequest {
      * 
      * When set to `true`, the response includes information about the current tier and the number of points required to move to next tier.
      * 
+     * Cannot be combined with `endDate`.
+     * 
      */
     includeTiers?: boolean;
     /**
      * Indicates whether the customer's projected tier information is included in the response.
      * 
      * When set to `true`, the response includes information about the customer's active points and the name of the projected tier.
+     * 
+     * Cannot be combined with `endDate`.
      * 
      * **Note** We recommend filtering by `subledgerId` for better performance.
      * 
@@ -8656,7 +8724,7 @@ export class ManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * Download a CSV file containing the balance of each customer in the loyalty program.  > [!tip] If the exported CSV file is too large to view, you can > [split it into multiple files](https://www.google.com/search?q=split+CSV+into+multiple+files).  The generated file contains the following columns:  - `loyaltyProgramID`: The ID of the loyalty program. - `loyaltySubledger`: The name of the subledger, when applicable. - `profileIntegrationID`: The integration ID of the customer profile. - `currentBalance`: The current point balance. - `pendingBalance`: The number of pending points. - `expiredBalance`: The number of expired points. - `spentBalance`: The number of spent points. - `currentTier`: The tier that the customer is in at the time of the export. - `negativeBalance`: The number of negative points. Only contains a value when requested via `balances` and the program uses negative points. 
+     * Download a CSV file containing the balance of each customer in the loyalty program.  > [!tip] If the exported CSV file is too large to view, you can > [split it into multiple files](https://www.google.com/search?q=split+CSV+into+multiple+files).  The generated file contains the following columns:  - `loyaltyProgramID`: The ID of the loyalty program. - `loyaltySubledger`: The name of the subledger, when applicable. - `profileIntegrationID`: The integration ID of the customer profile. - `currentBalance`: The current point balance. - `pendingBalance`: The number of pending points. - `expiredBalance`: The number of expired points. - `spentBalance`: The number of spent points. - `currentTier`: The tier of the customer based on their loyalty points. Tier boosts, which temporarily move a customer to a higher tier, are not included.   - If the loyalty program uses immediate tier downgrades, `currentTier` is the highest tier that the customer qualifies for based on `currentBalance`. The field is empty if the customer does not qualify for any tier.   - If the loyalty program uses scheduled tier downgrades, `currentTier` is the tier that the customer is assigned to for the ledger when the export runs.   - If the loyalty program uses scheduled tier downgrades but the customer is not assigned to any tier, `currentTier` is the highest tier that the customer qualifies for based on `currentBalance`. The field is empty if the customer does not qualify for any tier. - `negativeBalance`: The number of negative points. Only contains a value when requested via `balances` and the program uses negative points.  For more information about loyalty tiers, see [Using loyalty tiers](https://docs.talon.one/docs/product/loyalty-programs/profile-based/using-loyalty-tiers). 
      * Export customer loyalty balances
      */
     async exportLoyaltyBalancesRaw(requestParameters: ExportLoyaltyBalancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
@@ -8671,7 +8739,7 @@ export class ManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * Download a CSV file containing the balance of each customer in the loyalty program.  > [!tip] If the exported CSV file is too large to view, you can > [split it into multiple files](https://www.google.com/search?q=split+CSV+into+multiple+files).  The generated file contains the following columns:  - `loyaltyProgramID`: The ID of the loyalty program. - `loyaltySubledger`: The name of the subledger, when applicable. - `profileIntegrationID`: The integration ID of the customer profile. - `currentBalance`: The current point balance. - `pendingBalance`: The number of pending points. - `expiredBalance`: The number of expired points. - `spentBalance`: The number of spent points. - `currentTier`: The tier that the customer is in at the time of the export. - `negativeBalance`: The number of negative points. Only contains a value when requested via `balances` and the program uses negative points. 
+     * Download a CSV file containing the balance of each customer in the loyalty program.  > [!tip] If the exported CSV file is too large to view, you can > [split it into multiple files](https://www.google.com/search?q=split+CSV+into+multiple+files).  The generated file contains the following columns:  - `loyaltyProgramID`: The ID of the loyalty program. - `loyaltySubledger`: The name of the subledger, when applicable. - `profileIntegrationID`: The integration ID of the customer profile. - `currentBalance`: The current point balance. - `pendingBalance`: The number of pending points. - `expiredBalance`: The number of expired points. - `spentBalance`: The number of spent points. - `currentTier`: The tier of the customer based on their loyalty points. Tier boosts, which temporarily move a customer to a higher tier, are not included.   - If the loyalty program uses immediate tier downgrades, `currentTier` is the highest tier that the customer qualifies for based on `currentBalance`. The field is empty if the customer does not qualify for any tier.   - If the loyalty program uses scheduled tier downgrades, `currentTier` is the tier that the customer is assigned to for the ledger when the export runs.   - If the loyalty program uses scheduled tier downgrades but the customer is not assigned to any tier, `currentTier` is the highest tier that the customer qualifies for based on `currentBalance`. The field is empty if the customer does not qualify for any tier. - `negativeBalance`: The number of negative points. Only contains a value when requested via `balances` and the program uses negative points.  For more information about loyalty tiers, see [Using loyalty tiers](https://docs.talon.one/docs/product/loyalty-programs/profile-based/using-loyalty-tiers). 
      * Export customer loyalty balances
      */
     async exportLoyaltyBalances(requestParameters: ExportLoyaltyBalancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
@@ -8719,7 +8787,7 @@ export class ManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * Download a CSV file containing the balances of all cards in the loyalty program.  > [!tip] If the exported CSV file is too large to view, you can > [split it into multiple files](https://www.google.com/search?q=split+CSV+into+multiple+files).  The CSV file contains the following columns: - `loyaltyProgramID`: The ID of the loyalty program. - `loyaltySubledger`: The name of the subdleger, when applicatble. - `cardIdentifier`: The identifier of the loyalty card, which must match the regular expression `^[A-Za-z0-9._%+@-]+$`. - `cardState`:The state of the loyalty card. It can be `active` or `inactive`. - `currentBalance`: The current point balance. - `pendingBalance`: The number of pending points. - `expiredBalance`: The number of expired points. - `spentBalance`: The number of spent points. 
+     * Download a CSV file containing the balances of all cards in the loyalty program.  > [!tip] If the exported CSV file is too large to view, you can > [split it into multiple files](https://www.google.com/search?q=split+CSV+into+multiple+files).  The CSV file contains the following columns: - `loyaltyProgramID`: The ID of the loyalty program. - `loyaltySubledger`: The name of the subdleger, when applicatble. - `cardIdentifier`: The identifier of the loyalty card, which must match the regular expression `^[A-Za-z0-9._%+@-]+$`. - `cardState`:The state of the loyalty card. It can be `active` or `inactive`. - `currentBalance`: The current point balance. - `pendingBalance`: The number of pending points. - `expiredBalance`: The number of expired points. - `spentBalance`: The number of spent points. Depending on `endDate`, this is a net value   (reimbursements subtracted) or a gross value (reimbursements not subtracted). See `endDate`. 
      * Export all card transaction logs
      */
     async exportLoyaltyCardBalancesRaw(requestParameters: ExportLoyaltyCardBalancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
@@ -8734,7 +8802,7 @@ export class ManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * Download a CSV file containing the balances of all cards in the loyalty program.  > [!tip] If the exported CSV file is too large to view, you can > [split it into multiple files](https://www.google.com/search?q=split+CSV+into+multiple+files).  The CSV file contains the following columns: - `loyaltyProgramID`: The ID of the loyalty program. - `loyaltySubledger`: The name of the subdleger, when applicatble. - `cardIdentifier`: The identifier of the loyalty card, which must match the regular expression `^[A-Za-z0-9._%+@-]+$`. - `cardState`:The state of the loyalty card. It can be `active` or `inactive`. - `currentBalance`: The current point balance. - `pendingBalance`: The number of pending points. - `expiredBalance`: The number of expired points. - `spentBalance`: The number of spent points. 
+     * Download a CSV file containing the balances of all cards in the loyalty program.  > [!tip] If the exported CSV file is too large to view, you can > [split it into multiple files](https://www.google.com/search?q=split+CSV+into+multiple+files).  The CSV file contains the following columns: - `loyaltyProgramID`: The ID of the loyalty program. - `loyaltySubledger`: The name of the subdleger, when applicatble. - `cardIdentifier`: The identifier of the loyalty card, which must match the regular expression `^[A-Za-z0-9._%+@-]+$`. - `cardState`:The state of the loyalty card. It can be `active` or `inactive`. - `currentBalance`: The current point balance. - `pendingBalance`: The number of pending points. - `expiredBalance`: The number of expired points. - `spentBalance`: The number of spent points. Depending on `endDate`, this is a net value   (reimbursements subtracted) or a gross value (reimbursements not subtracted). See `endDate`. 
      * Export all card transaction logs
      */
     async exportLoyaltyCardBalances(requestParameters: ExportLoyaltyCardBalancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {

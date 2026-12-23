@@ -398,6 +398,10 @@ docs/ExpiringPointsData.md
 docs/Export.md
 docs/ExportJob.md
 docs/ExportJobDestination.md
+docs/ExportJobDestinationCompression.md
+docs/ExportJobDestinationFile.md
+docs/ExportJobDestinationGCS.md
+docs/ExportJobDestinationS3.md
 docs/ExportJobLog.md
 docs/ExportJobLogResult.md
 docs/ExportJobStatus.md
@@ -512,12 +516,16 @@ docs/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.md
 docs/IntegrationHubEventRecord.md
 docs/IntegrationHubEventStatusUpdate.md
 docs/IntegrationHubEventType.md
+docs/IntegrationHubExpiringPointsJobParams.md
 docs/IntegrationHubFlow.md
 docs/IntegrationHubFlowConfig.md
 docs/IntegrationHubFlowConfigResponse.md
 docs/IntegrationHubFlowResponse.md
 docs/IntegrationHubFlowWithConfig.md
 docs/IntegrationHubInstance.md
+docs/IntegrationHubJobCreated.md
+docs/IntegrationHubJobParams.md
+docs/IntegrationHubJobStatus.md
 docs/IntegrationHubPaginatedEventPayload.md
 docs/IntegrationHubPaginatedEventPayloadDataInner.md
 docs/IntegrationProfileEntity.md
@@ -609,6 +617,7 @@ docs/LoyaltyProgramLedgers.md
 docs/LoyaltyProgramTransaction.md
 docs/LoyaltySubLedger.md
 docs/LoyaltyTier.md
+docs/LoyaltyTransactionReference.md
 docs/MCPCompleteOAuthSession.md
 docs/MCPKey.md
 docs/MCPOAuthClient.md
@@ -684,6 +693,7 @@ docs/NewExportJob.md
 docs/NewExternalInvitation.md
 docs/NewGiveawaysPool.md
 docs/NewIntegrationHubCoupons.md
+docs/NewIntegrationHubJob.md
 docs/NewInternalAudience.md
 docs/NewInvitation.md
 docs/NewInviteEmail.md
@@ -988,6 +998,8 @@ docs/UpdateRiskNotification.md
 docs/UpdateRole.md
 docs/UpdateStore.md
 docs/UpdateSupportRequest.md
+docs/UpdateTierBlock.md
+docs/UpdateTierBlock1Program.md
 docs/UpdateUser.md
 docs/UseRewardEffectProps.md
 docs/User.md
@@ -1404,6 +1416,10 @@ src/models/ExpiringPointsData.ts
 src/models/Export.ts
 src/models/ExportJob.ts
 src/models/ExportJobDestination.ts
+src/models/ExportJobDestinationCompression.ts
+src/models/ExportJobDestinationFile.ts
+src/models/ExportJobDestinationGCS.ts
+src/models/ExportJobDestinationS3.ts
 src/models/ExportJobLog.ts
 src/models/ExportJobLogResult.ts
 src/models/ExportJobStatus.ts
@@ -1517,12 +1533,16 @@ src/models/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.
 src/models/IntegrationHubEventRecord.ts
 src/models/IntegrationHubEventStatusUpdate.ts
 src/models/IntegrationHubEventType.ts
+src/models/IntegrationHubExpiringPointsJobParams.ts
 src/models/IntegrationHubFlow.ts
 src/models/IntegrationHubFlowConfig.ts
 src/models/IntegrationHubFlowConfigResponse.ts
 src/models/IntegrationHubFlowResponse.ts
 src/models/IntegrationHubFlowWithConfig.ts
 src/models/IntegrationHubInstance.ts
+src/models/IntegrationHubJobCreated.ts
+src/models/IntegrationHubJobParams.ts
+src/models/IntegrationHubJobStatus.ts
 src/models/IntegrationHubPaginatedEventPayload.ts
 src/models/IntegrationHubPaginatedEventPayloadDataInner.ts
 src/models/IntegrationProfileEntity.ts
@@ -1614,6 +1634,7 @@ src/models/LoyaltyProgramLedgers.ts
 src/models/LoyaltyProgramTransaction.ts
 src/models/LoyaltySubLedger.ts
 src/models/LoyaltyTier.ts
+src/models/LoyaltyTransactionReference.ts
 src/models/MCPCompleteOAuthSession.ts
 src/models/MCPKey.ts
 src/models/MCPOAuthClient.ts
@@ -1688,6 +1709,7 @@ src/models/NewExportJob.ts
 src/models/NewExternalInvitation.ts
 src/models/NewGiveawaysPool.ts
 src/models/NewIntegrationHubCoupons.ts
+src/models/NewIntegrationHubJob.ts
 src/models/NewInternalAudience.ts
 src/models/NewInvitation.ts
 src/models/NewInviteEmail.ts
@@ -1992,6 +2014,8 @@ src/models/UpdateRiskNotification.ts
 src/models/UpdateRole.ts
 src/models/UpdateStore.ts
 src/models/UpdateSupportRequest.ts
+src/models/UpdateTierBlock.ts
+src/models/UpdateTierBlock1Program.ts
 src/models/UpdateUser.ts
 src/models/UseRewardEffectProps.ts
 src/models/User.ts

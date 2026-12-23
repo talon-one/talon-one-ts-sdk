@@ -39,7 +39,7 @@ Name | Type
 `values` | [LocationCheckAttributeBlock1Values](LocationCheckAttributeBlock1Values.md)
 `count` | any
 `audience` | [AudienceBlockReference](AudienceBlockReference.md)
-`program` | [LoyaltyProgramBlockReference](LoyaltyProgramBlockReference.md)
+`program` | [UpdateTierBlock1Program](UpdateTierBlock1Program.md)
 `subledger` | string
 `balance` | string
 `redeem` | boolean
@@ -67,6 +67,7 @@ Name | Type
 `awaitsActivation` | boolean
 `validityDuration` | string
 `pendingDuration` | string
+`reason` | string
 
 ## Example
 
@@ -78,7 +79,7 @@ const example = {
   "id": a1b2c3d4-e5f6-7890-abcd-ef1234567890,
   "type": null,
   "tags": null,
-  "operator": member,
+  "operator": boost,
   "blocks": null,
   "onFailure": null,
   "onError": null,
@@ -135,6 +136,7 @@ const example = {
   "awaitsActivation": false,
   "validityDuration": 30D,
   "pendingDuration": 3D,
+  "reason": Subscription to newsletter,
 } satisfies Block
 
 console.log(example)
