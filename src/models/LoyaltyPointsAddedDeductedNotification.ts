@@ -13,6 +13,14 @@
  */
 
 import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime';
+import type { LoyaltyTransactionReference } from './LoyaltyTransactionReference';
+import {
+    LoyaltyTransactionReferenceFromJSON,
+    LoyaltyTransactionReferenceFromJSONTyped,
+    LoyaltyTransactionReferenceToJSON,
+    LoyaltyTransactionReferenceToJSONTyped,
+} from './LoyaltyTransactionReference';
+
 /**
  * 
  * @export
@@ -98,6 +106,20 @@ export interface LoyaltyPointsAddedDeductedNotification {
      * 
      */
     validityDuration?: string;
+    /**
+     * The addition transactions from which points were subtracted in the points 
+     * deduction, in the order that the transactions were used. This property is 
+     * returned only for deductions.
+     * 
+     */
+    referenceTransactions?: Array<LoyaltyTransactionReference>;
+    /**
+     * The number of deducted points that exceeded the active points balance 
+     * and were recorded as negative points. This property is returned only when 
+     * negative points are enabled and the deduction created negative points.
+     * 
+     */
+    negativeAmount?: number;
 }
 
 
@@ -177,6 +199,8 @@ export function LoyaltyPointsAddedDeductedNotificationFromJSONTyped(json: any, i
         'created': json['Created'] == null ? undefined : (parseDateTime(json['Created'])),
         'awaitsActivation': json['AwaitsActivation'] == null ? undefined : json['AwaitsActivation'],
         'validityDuration': json['ValidityDuration'] == null ? undefined : json['ValidityDuration'],
+        'referenceTransactions': json['ReferenceTransactions'] == null ? undefined : ((json['ReferenceTransactions'] as Array<any>).map(LoyaltyTransactionReferenceFromJSON)),
+        'negativeAmount': json['NegativeAmount'] == null ? undefined : json['NegativeAmount'],
     };
 }
 
@@ -208,6 +232,8 @@ export function LoyaltyPointsAddedDeductedNotificationToJSONTyped(value?: Loyalt
         'Created': value['created'] == null ? value['created'] : serializeDateTime(value['created']),
         'AwaitsActivation': value['awaitsActivation'],
         'ValidityDuration': value['validityDuration'],
+        'ReferenceTransactions': value['referenceTransactions'] == null ? undefined : ((value['referenceTransactions'] as Array<any>).map(LoyaltyTransactionReferenceToJSON)),
+        'NegativeAmount': value['negativeAmount'],
     };
 }
 

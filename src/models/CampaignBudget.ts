@@ -20,11 +20,21 @@ import { mapValues } from '../runtime';
  */
 export interface CampaignBudget {
     /**
-     * The limitable action to which this limit applies. For example:
+     * The limitable action to which this [budget limit](https://docs.talon.one/docs/product/campaigns/settings/manage-campaign-budgets) applies. For example:
      * - `setDiscount`
      * - `setDiscountEffect`
-     * - `redeemCoupon`
      * - `createCoupon`
+     * - `redeemCoupon`
+     * - `createReferral`
+     * - `redeemReferral`
+     * - `createLoyaltyPoints`
+     * - `createLoyaltyPointsEffect`
+     * - `redeemLoyaltyPoints`
+     * - `redeemLoyaltyPointsEffect`
+     * - `awardGiveaway`
+     * - `customEffect`
+     * - `callApi`
+     * - `addFreeItemEffect`
      * 
      */
     action: string;

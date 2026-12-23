@@ -648,6 +648,20 @@ export interface GetLoyaltyBalancesRequest {
      * > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
+     * > [!note] **Spent points and `endDate`**<br>
+     * > The `spentPoints` property is calculated differently depending on whether you set `endDate`:
+     * > - Without `endDate`, `spentPoints` is a net value: the points deducted minus the points
+     * >   reimbursed, for example, when a closed customer session is reopened. This matches
+     * >   the spent points shown in the Campaign Manager.
+     * > - With `endDate`, `spentPoints` is a gross value: all points deducted up to `endDate`,
+     * >   without subtracting reimbursements. This applies even when `endDate` is close to
+     * >   the current time.
+     * >
+     * > For example, a customer redeems 75 points in a customer session. The session is closed,
+     * > reopened, and closed again, so the ledger contains two deductions of 75 points and one
+     * > reimbursement of 75 points. Without `endDate`, `spentPoints` is `75`. With `endDate` set
+     * > to a time after these events, for example, `2024-05-31T00:00:00Z`, `spentPoints` is `150`.
+     * 
      */
     endDate?: Date;
     /**
@@ -659,12 +673,16 @@ export interface GetLoyaltyBalancesRequest {
      * 
      * When set to `true`, the response includes information about the current tier and the number of points required to move to next tier.
      * 
+     * Cannot be combined with `endDate`.
+     * 
      */
     includeTiers?: boolean;
     /**
      * Indicates whether the customer's projected tier information is included in the response.
      * 
      * When set to `true`, the response includes information about the customer's active points and the name of the projected tier.
+     * 
+     * Cannot be combined with `endDate`.
      * 
      * **Note** We recommend filtering by `subledgerId` for better performance.
      * 
@@ -700,6 +718,20 @@ export interface GetLoyaltyCardBalancesRequest {
      * > - This must be an RFC3339 timestamp string.
      * > - You can include a time component in your string, for example, `T23:59:59` to specify the end of the day. The time zone setting
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
+     * 
+     * > [!note] **Spent points and `endDate`**<br>
+     * > `spentPoints` is calculated differently depending on whether you set `endDate`:
+     * > - Without `endDate`, `spentPoints` is a net value: the points deducted minus the points
+     * >   reimbursed, for example, when a closed customer session is reopened. This matches
+     * >   the spent points shown in the Campaign Manager.
+     * > - With `endDate`, `spentPoints` is a gross value: all points deducted up to `endDate`,
+     * >   without subtracting reimbursements. This applies even when `endDate` is close to
+     * >   the current time.
+     * >
+     * > For example, a customer redeems 75 points in a customer session. The session is closed,
+     * > reopened, and closed again, so the ledger contains two deductions of 75 points and one
+     * > reimbursement of 75 points. Without `endDate`, `spentPoints` is `75`. With `endDate` set
+     * > to a time after these events, for example, `2024-05-31T00:00:00Z`, `spentPoints` is `150`.
      * 
      */
     endDate?: Date;

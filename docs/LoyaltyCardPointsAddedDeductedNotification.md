@@ -25,6 +25,7 @@ Name | Type
 `created` | Date
 `awaitsActivation` | boolean
 `validityDuration` | string
+`referenceTransactions` | [Array&lt;LoyaltyTransactionReference&gt;](LoyaltyTransactionReference.md)
 
 ## Example
 
@@ -52,6 +53,7 @@ const example = {
   "created": 2023-01-24T14:15:22Z,
   "awaitsActivation": false,
   "validityDuration": 30D,
+  "referenceTransactions": null,
 } satisfies LoyaltyCardPointsAddedDeductedNotification
 
 console.log(example)
