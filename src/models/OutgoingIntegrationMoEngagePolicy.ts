@@ -66,8 +66,8 @@ export function OutgoingIntegrationMoEngagePolicyFromJSONTyped(json: any, ignore
     };
 }
 
-export function OutgoingIntegrationMoEngagePolicyToJSON(json: any): OutgoingIntegrationMoEngagePolicy {
-    return OutgoingIntegrationMoEngagePolicyToJSONTyped(json, false);
+export function OutgoingIntegrationMoEngagePolicyToJSON(value?: OutgoingIntegrationMoEngagePolicy | null): any {
+    return OutgoingIntegrationMoEngagePolicyToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationMoEngagePolicyToJSONTyped(value?: OutgoingIntegrationMoEngagePolicy | null, ignoreDiscriminator: boolean = false): any {

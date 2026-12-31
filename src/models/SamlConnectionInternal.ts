@@ -54,8 +54,8 @@ export function SamlConnectionInternalFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function SamlConnectionInternalToJSON(json: any): SamlConnectionInternal {
-    return SamlConnectionInternalToJSONTyped(json, false);
+export function SamlConnectionInternalToJSON(value?: SamlConnectionInternal | null): any {
+    return SamlConnectionInternalToJSONTyped(value, false);
 }
 
 export function SamlConnectionInternalToJSONTyped(value?: SamlConnectionInternal | null, ignoreDiscriminator: boolean = false): any {

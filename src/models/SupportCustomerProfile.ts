@@ -80,8 +80,8 @@ export function SupportCustomerProfileFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function SupportCustomerProfileToJSON(json: any): SupportCustomerProfile {
-    return SupportCustomerProfileToJSONTyped(json, false);
+export function SupportCustomerProfileToJSON(value?: SupportCustomerProfile | null): any {
+    return SupportCustomerProfileToJSONTyped(value, false);
 }
 
 export function SupportCustomerProfileToJSONTyped(value?: SupportCustomerProfile | null, ignoreDiscriminator: boolean = false): any {

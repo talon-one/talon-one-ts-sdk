@@ -74,8 +74,8 @@ export function ApplicationApiHealthFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function ApplicationApiHealthToJSON(json: any): ApplicationApiHealth {
-    return ApplicationApiHealthToJSONTyped(json, false);
+export function ApplicationApiHealthToJSON(value?: ApplicationApiHealth | null): any {
+    return ApplicationApiHealthToJSONTyped(value, false);
 }
 
 export function ApplicationApiHealthToJSONTyped(value?: ApplicationApiHealth | null, ignoreDiscriminator: boolean = false): any {

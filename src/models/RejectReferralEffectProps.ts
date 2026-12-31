@@ -45,15 +45,15 @@ export interface RejectReferralEffectProps {
     /**
      * The index of the condition that caused the rejection of the referral.
      */
-    conditionIndex?: number;
+    conditionIndex?: number | undefined;
     /**
      * The index of the effect that caused the rejection of the referral.
      */
-    effectIndex?: number;
+    effectIndex?: number | undefined;
     /**
      * More details about the failure.
      */
-    details?: string;
+    details?: string | undefined;
     /**
      * The reason why the campaign the referral belongs to was excluded during [campaign evaluation](https://docs.talon.one/docs/product/applications/manage-campaign-evaluation), when `rejectionReason` was `CouponPartOfNotTriggeredCampaign`.
      * Its possible values are:
@@ -62,7 +62,7 @@ export interface RejectReferralEffectProps {
      * - `CampaignIsNotFirst`: The campaign was not evaluated because another campaign in a [First campaign](https://docs.talon.one/docs/product/applications/manage-campaign-evaluation#set-campaign-evaluation-mode) group was picked and evaluated first.
      * - `CampaignNotInEvaluationSet`: The campaign did not meet other evaluation requirements, for example, because the referral is part of an archived campaign.
      */
-    campaignExclusionReason?: string;
+    campaignExclusionReason?: string | undefined;
 }
 
 /**
@@ -94,8 +94,8 @@ export function RejectReferralEffectPropsFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RejectReferralEffectPropsToJSON(json: any): RejectReferralEffectProps {
-    return RejectReferralEffectPropsToJSONTyped(json, false);
+export function RejectReferralEffectPropsToJSON(value?: RejectReferralEffectProps | null): any {
+    return RejectReferralEffectPropsToJSONTyped(value, false);
 }
 
 export function RejectReferralEffectPropsToJSONTyped(value?: RejectReferralEffectProps | null, ignoreDiscriminator: boolean = false): any {

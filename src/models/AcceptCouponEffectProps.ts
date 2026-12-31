@@ -54,8 +54,8 @@ export function AcceptCouponEffectPropsFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function AcceptCouponEffectPropsToJSON(json: any): AcceptCouponEffectProps {
-    return AcceptCouponEffectPropsToJSONTyped(json, false);
+export function AcceptCouponEffectPropsToJSON(value?: AcceptCouponEffectProps | null): any {
+    return AcceptCouponEffectPropsToJSONTyped(value, false);
 }
 
 export function AcceptCouponEffectPropsToJSONTyped(value?: AcceptCouponEffectProps | null, ignoreDiscriminator: boolean = false): any {

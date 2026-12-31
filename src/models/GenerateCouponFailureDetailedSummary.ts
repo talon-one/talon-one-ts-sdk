@@ -38,7 +38,7 @@ export interface GenerateCouponFailureDetailedSummary {
     /**
      * The language of the summary.
      */
-    language?: string;
+    language?: string | undefined;
 }
 
 /**
@@ -71,8 +71,8 @@ export function GenerateCouponFailureDetailedSummaryFromJSONTyped(json: any, ign
     };
 }
 
-export function GenerateCouponFailureDetailedSummaryToJSON(json: any): GenerateCouponFailureDetailedSummary {
-    return GenerateCouponFailureDetailedSummaryToJSONTyped(json, false);
+export function GenerateCouponFailureDetailedSummaryToJSON(value?: GenerateCouponFailureDetailedSummary | null): any {
+    return GenerateCouponFailureDetailedSummaryToJSONTyped(value, false);
 }
 
 export function GenerateCouponFailureDetailedSummaryToJSONTyped(value?: GenerateCouponFailureDetailedSummary | null, ignoreDiscriminator: boolean = false): any {

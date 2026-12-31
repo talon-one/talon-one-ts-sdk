@@ -67,14 +67,14 @@ export interface CustomerSessionV2 {
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
     /**
      * When using the `dry` query parameter, use this property to list the campaign to be evaluated by the Rule Engine.
      * 
      * These campaigns will be evaluated, even if they are disabled, allowing you to test specific campaigns before activating them.
      * 
      */
-    evaluableCampaignIds?: Array<number>;
+    evaluableCampaignIds?: Array<number> | undefined;
     /**
      * Any coupon codes entered.
      * 
@@ -84,7 +84,7 @@ export interface CustomerSessionV2 {
      * - In requests where `dry=false`, providing an empty array discards any previous coupons. To avoid this, omit the parameter entirely.
      * 
      */
-    couponCodes?: Array<string>;
+    couponCodes?: Array<string> | undefined;
     /**
      * Any referral code entered.
      * 
@@ -94,16 +94,16 @@ export interface CustomerSessionV2 {
      * - In requests where `dry=false`, providing an empty value discards the previous referral code. To avoid this, omit the parameter entirely.
      * 
      */
-    referralCode?: string;
+    referralCode?: string | undefined;
     /**
      * Identifier of a loyalty card.
      */
-    loyaltyCards?: Array<string>;
+    loyaltyCards?: Array<string> | undefined;
     /**
      * The integration IDs of the unlocked rewards that can be used in this session.
      * 
      */
-    rewardIntegrationIds?: Array<string>;
+    rewardIntegrationIds?: Array<string> | undefined;
     /**
      * Indicates the current state of the session. Sessions can be created as `open` or `closed`. The state transitions are:
      * 
@@ -128,7 +128,7 @@ export interface CustomerSessionV2 {
      * The experiment variant allocations to add to this session.
      * 
      */
-    experimentVariantAllocations?: Array<ExperimentVariantAllocation>;
+    experimentVariantAllocations?: Array<ExperimentVariantAllocation> | undefined;
     /**
      * Use this property to set a value for the additional costs of this session, such as a shipping cost.
      * 
@@ -136,7 +136,7 @@ export interface CustomerSessionV2 {
      * before you set them with this property. See [Managing additional costs](https://docs.talon.one/docs/product/account/dev-tools/managing-additional-costs).
      * 
      */
-    additionalCosts?: { [key: string]: AdditionalCost; };
+    additionalCosts?: { [key: string]: AdditionalCost; } | undefined;
     /**
      * Session custom identifiers that you can set limits on or use inside your rules.
      * 
@@ -151,7 +151,7 @@ export interface CustomerSessionV2 {
      * - We recommend passing an anonymized (hashed) version of the identifier value.
      * 
      */
-    identifiers?: Array<string>;
+    identifiers?: Array<string> | undefined;
     /**
      * Use this property to set a value for the attributes of your choice. Attributes represent any information to attach to your session, like the shipping city.
      * 
@@ -263,8 +263,8 @@ export function CustomerSessionV2FromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CustomerSessionV2ToJSON(json: any): CustomerSessionV2 {
-    return CustomerSessionV2ToJSONTyped(json, false);
+export function CustomerSessionV2ToJSON(value?: Omit<CustomerSessionV2, 'cartItemAdditionalCostTotal'> | null): any {
+    return CustomerSessionV2ToJSONTyped(value, false);
 }
 
 export function CustomerSessionV2ToJSONTyped(value?: Omit<CustomerSessionV2, 'cartItemAdditionalCostTotal'> | null, ignoreDiscriminator: boolean = false): any {

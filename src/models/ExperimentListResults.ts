@@ -30,7 +30,7 @@ export interface ExperimentListResults {
     /**
      * 
      */
-    results?: Array<ExperimentResult>;
+    results?: Array<ExperimentResult> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function ExperimentListResultsFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ExperimentListResultsToJSON(json: any): ExperimentListResults {
-    return ExperimentListResultsToJSONTyped(json, false);
+export function ExperimentListResultsToJSON(value?: ExperimentListResults | null): any {
+    return ExperimentListResultsToJSONTyped(value, false);
 }
 
 export function ExperimentListResultsToJSONTyped(value?: ExperimentListResults | null, ignoreDiscriminator: boolean = false): any {

@@ -59,7 +59,7 @@ export interface StrikethroughChangedItem {
      *       The keys correspond to the `priceType` names.
      * 
      */
-    prices?: { [key: string]: PriceDetail; };
+    prices?: { [key: string]: PriceDetail; } | undefined;
     /**
      * The evaluation time of the changed item.
      */
@@ -67,7 +67,7 @@ export interface StrikethroughChangedItem {
     /**
      * 
      */
-    effects?: Array<StrikethroughEffect>;
+    effects?: Array<StrikethroughEffect> | undefined;
 }
 
 /**
@@ -105,8 +105,8 @@ export function StrikethroughChangedItemFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function StrikethroughChangedItemToJSON(json: any): StrikethroughChangedItem {
-    return StrikethroughChangedItemToJSONTyped(json, false);
+export function StrikethroughChangedItemToJSON(value?: StrikethroughChangedItem | null): any {
+    return StrikethroughChangedItemToJSONTyped(value, false);
 }
 
 export function StrikethroughChangedItemToJSONTyped(value?: StrikethroughChangedItem | null, ignoreDiscriminator: boolean = false): any {

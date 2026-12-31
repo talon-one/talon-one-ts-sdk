@@ -32,7 +32,7 @@ export interface DeleteLoyaltyTransactionsRequest {
      * To specify the main ledger, provide an empty string ("").
      * 
      */
-    subledgerIds?: Array<string> | null;
+    subledgerIds?: Array<string> | null | undefined;
 }
 
 
@@ -70,8 +70,8 @@ export function DeleteLoyaltyTransactionsRequestFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function DeleteLoyaltyTransactionsRequestToJSON(json: any): DeleteLoyaltyTransactionsRequest {
-    return DeleteLoyaltyTransactionsRequestToJSONTyped(json, false);
+export function DeleteLoyaltyTransactionsRequestToJSON(value?: DeleteLoyaltyTransactionsRequest | null): any {
+    return DeleteLoyaltyTransactionsRequestToJSONTyped(value, false);
 }
 
 export function DeleteLoyaltyTransactionsRequestToJSONTyped(value?: DeleteLoyaltyTransactionsRequest | null, ignoreDiscriminator: boolean = false): any {

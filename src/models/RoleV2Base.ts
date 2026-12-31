@@ -30,19 +30,19 @@ export interface RoleV2Base {
     /**
      * Name of the role.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Description of the role.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The permissions that this role gives.
      */
-    permissions?: RoleV2Permissions;
+    permissions?: RoleV2Permissions | undefined;
     /**
      * A list of user IDs the role is assigned to.
      */
-    members?: Array<number>;
+    members?: Array<number> | undefined;
 }
 
 /**
@@ -70,8 +70,8 @@ export function RoleV2BaseFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function RoleV2BaseToJSON(json: any): RoleV2Base {
-    return RoleV2BaseToJSONTyped(json, false);
+export function RoleV2BaseToJSON(value?: RoleV2Base | null): any {
+    return RoleV2BaseToJSONTyped(value, false);
 }
 
 export function RoleV2BaseToJSONTyped(value?: RoleV2Base | null, ignoreDiscriminator: boolean = false): any {

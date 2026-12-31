@@ -50,27 +50,27 @@ export interface Account {
     /**
      * The name of your booked plan.
      */
-    planName?: string;
+    planName?: string | undefined;
     /**
      * The point in time at which your current plan expires.
      */
-    planExpires?: Date;
+    planExpires?: Date | undefined;
     /**
      * The maximum number of Applications covered by your plan.
      */
-    applicationLimit?: number;
+    applicationLimit?: number | undefined;
     /**
      * The maximum number of Campaign Manager Users covered by your plan.
      */
-    userLimit?: number;
+    userLimit?: number | undefined;
     /**
      * The maximum number of Campaigns covered by your plan.
      */
-    campaignLimit?: number;
+    campaignLimit?: number | undefined;
     /**
      * The maximum number of Integration API calls covered by your plan per billing period.
      */
-    apiLimit?: number;
+    apiLimit?: number | undefined;
     /**
      * The current number of Applications in your account.
      */
@@ -90,7 +90,7 @@ export interface Account {
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 
@@ -154,8 +154,8 @@ export function AccountFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
     };
 }
 
-export function AccountToJSON(json: any): Account {
-    return AccountToJSONTyped(json, false);
+export function AccountToJSON(value?: Account | null): any {
+    return AccountToJSONTyped(value, false);
 }
 
 export function AccountToJSONTyped(value?: Account | null, ignoreDiscriminator: boolean = false): any {

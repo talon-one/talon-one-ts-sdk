@@ -40,11 +40,11 @@ export interface SetDiscountEffectProps {
      * 
      * **Note:** [Cascading discounts](https://docs.talon.one/docs/product/applications/manage-general-settings#cascading-discounts) must be enabled for this property to be returned.
      */
-    scope?: string;
+    scope?: string | undefined;
     /**
      * _(Partial discounts enabled only)_ The monetary value of the discount to be applied without considering budget limitations.
      */
-    desiredValue?: number;
+    desiredValue?: number | undefined;
 }
 
 /**
@@ -74,8 +74,8 @@ export function SetDiscountEffectPropsFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function SetDiscountEffectPropsToJSON(json: any): SetDiscountEffectProps {
-    return SetDiscountEffectPropsToJSONTyped(json, false);
+export function SetDiscountEffectPropsToJSON(value?: SetDiscountEffectProps | null): any {
+    return SetDiscountEffectPropsToJSONTyped(value, false);
 }
 
 export function SetDiscountEffectPropsToJSONTyped(value?: SetDiscountEffectProps | null, ignoreDiscriminator: boolean = false): any {

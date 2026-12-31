@@ -48,8 +48,8 @@ export function MCPCompleteOAuthSessionFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function MCPCompleteOAuthSessionToJSON(json: any): MCPCompleteOAuthSession {
-    return MCPCompleteOAuthSessionToJSONTyped(json, false);
+export function MCPCompleteOAuthSessionToJSON(value?: MCPCompleteOAuthSession | null): any {
+    return MCPCompleteOAuthSessionToJSONTyped(value, false);
 }
 
 export function MCPCompleteOAuthSessionToJSONTyped(value?: MCPCompleteOAuthSession | null, ignoreDiscriminator: boolean = false): any {

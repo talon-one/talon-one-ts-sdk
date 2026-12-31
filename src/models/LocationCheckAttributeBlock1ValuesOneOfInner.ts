@@ -30,7 +30,7 @@ export interface LocationCheckAttributeBlock1ValuesOneOfInner {
     /**
      * A human-readable label for this location.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * 
      */
@@ -61,8 +61,8 @@ export function LocationCheckAttributeBlock1ValuesOneOfInnerFromJSONTyped(json: 
     };
 }
 
-export function LocationCheckAttributeBlock1ValuesOneOfInnerToJSON(json: any): LocationCheckAttributeBlock1ValuesOneOfInner {
-    return LocationCheckAttributeBlock1ValuesOneOfInnerToJSONTyped(json, false);
+export function LocationCheckAttributeBlock1ValuesOneOfInnerToJSON(value?: LocationCheckAttributeBlock1ValuesOneOfInner | null): any {
+    return LocationCheckAttributeBlock1ValuesOneOfInnerToJSONTyped(value, false);
 }
 
 export function LocationCheckAttributeBlock1ValuesOneOfInnerToJSONTyped(value?: LocationCheckAttributeBlock1ValuesOneOfInner | null, ignoreDiscriminator: boolean = false): any {

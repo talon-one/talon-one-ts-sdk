@@ -22,11 +22,11 @@ export interface CampaignDetail {
     /**
      * The ID of the campaign that references the application cart item filter.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * A user-facing name for this campaign.
      */
-    campaignName?: string;
+    campaignName?: string | undefined;
 }
 
 /**
@@ -52,8 +52,8 @@ export function CampaignDetailFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function CampaignDetailToJSON(json: any): CampaignDetail {
-    return CampaignDetailToJSONTyped(json, false);
+export function CampaignDetailToJSON(value?: CampaignDetail | null): any {
+    return CampaignDetailToJSONTyped(value, false);
 }
 
 export function CampaignDetailToJSONTyped(value?: CampaignDetail | null, ignoreDiscriminator: boolean = false): any {

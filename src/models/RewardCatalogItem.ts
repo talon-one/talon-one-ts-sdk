@@ -52,11 +52,11 @@ export interface RewardCatalogItem {
     /**
      * The customer-facing description of the reward.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The loyalty points required to activate the reward.
      */
-    pointsRequired?: Array<RewardPointsRequired>;
+    pointsRequired?: Array<RewardPointsRequired> | undefined;
     /**
      * Customer-facing rule metadata for the reward.
      */
@@ -66,7 +66,7 @@ export interface RewardCatalogItem {
      * includes a `profileIntegrationId` or `loyaltyCardId`.
      * 
      */
-    eligibility?: RewardEligibility;
+    eligibility?: RewardEligibility | undefined;
     /**
      * The duration for which the customer rewards unlocked from this reward remain active, relative to when the customer reward was unlocked.
      * 
@@ -90,7 +90,7 @@ export interface RewardCatalogItem {
      * This field is not returned in combination with `expiryDate`. If both `validityDuration` and `expiryDate` are not returned, customer rewards have unlimited validity.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
     /**
      * Expiry date of the customer rewards unlocked from this reward. Customer
      * rewards never expire if this is omitted and `validityDuration` is not set.
@@ -99,7 +99,7 @@ export interface RewardCatalogItem {
      * - This field is not returned in combination with `validityDuration`.
      * 
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
 }
 
 /**
@@ -134,8 +134,8 @@ export function RewardCatalogItemFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function RewardCatalogItemToJSON(json: any): RewardCatalogItem {
-    return RewardCatalogItemToJSONTyped(json, false);
+export function RewardCatalogItemToJSON(value?: RewardCatalogItem | null): any {
+    return RewardCatalogItemToJSONTyped(value, false);
 }
 
 export function RewardCatalogItemToJSONTyped(value?: RewardCatalogItem | null, ignoreDiscriminator: boolean = false): any {

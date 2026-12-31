@@ -42,11 +42,11 @@ export interface LedgerTransactionLogEntryManagementAPI {
     /**
      * ID of the customer session where the transaction occurred.
      */
-    customerSessionId?: string;
+    customerSessionId?: string | undefined;
     /**
      * The integration ID of the store where the transaction occurred. Only set for transactions created by a customer session or event that referenced a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
     /**
      * Type of transaction. Possible values:
      *   - `addition`: Signifies added points.
@@ -88,29 +88,29 @@ export interface LedgerTransactionLogEntryManagementAPI {
     /**
      * The ID of the ruleset containing the rule that triggered this effect.
      */
-    rulesetId?: number;
+    rulesetId?: number | undefined;
     /**
      * The name of the rule that triggered this effect.
      */
-    ruleName?: string;
+    ruleName?: string | undefined;
     /**
      * The flags of the transaction, when applicable. The `createsNegativeBalance`  flag indicates whether the transaction results in a negative balance.
      */
-    flags?: LoyaltyLedgerEntryFlags;
+    flags?: LoyaltyLedgerEntryFlags | undefined;
     /**
      * The duration for which the points remain active, relative to the activation date.
      * 
      * **Note**: This only applies to points for which `awaitsActivation` is `true` and `expiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
     /**
      * UUIDs of the addition transactions from which this subtraction deducted
      * loyalty points. Only returned when `includeReferences` is `true` and
      * the transaction has references.
      * 
      */
-    referenceTransactionUUIDs?: Array<string>;
+    referenceTransactionUUIDs?: Array<string> | undefined;
 }
 
 
@@ -172,8 +172,8 @@ export function LedgerTransactionLogEntryManagementAPIFromJSONTyped(json: any, i
     };
 }
 
-export function LedgerTransactionLogEntryManagementAPIToJSON(json: any): LedgerTransactionLogEntryManagementAPI {
-    return LedgerTransactionLogEntryManagementAPIToJSONTyped(json, false);
+export function LedgerTransactionLogEntryManagementAPIToJSON(value?: LedgerTransactionLogEntryManagementAPI | null): any {
+    return LedgerTransactionLogEntryManagementAPIToJSONTyped(value, false);
 }
 
 export function LedgerTransactionLogEntryManagementAPIToJSONTyped(value?: LedgerTransactionLogEntryManagementAPI | null, ignoreDiscriminator: boolean = false): any {

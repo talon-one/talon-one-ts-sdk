@@ -110,8 +110,8 @@ export function LoyaltyDashboardDataFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function LoyaltyDashboardDataToJSON(json: any): LoyaltyDashboardData {
-    return LoyaltyDashboardDataToJSONTyped(json, false);
+export function LoyaltyDashboardDataToJSON(value?: LoyaltyDashboardData | null): any {
+    return LoyaltyDashboardDataToJSONTyped(value, false);
 }
 
 export function LoyaltyDashboardDataToJSONTyped(value?: LoyaltyDashboardData | null, ignoreDiscriminator: boolean = false): any {

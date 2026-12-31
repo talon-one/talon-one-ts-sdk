@@ -36,6 +36,7 @@ export function instanceOfOutboundLogsDataInner(value: any): value is OutboundLo
     }
 }
 
+
 export function OutboundLogsDataInnerFromJSON(json: any): OutboundLogsDataInner {
     return OutboundLogsDataInnerFromJSONTyped(json, false);
 }
@@ -54,8 +55,8 @@ export function OutboundLogsDataInnerFromJSONTyped(json: any, ignoreDiscriminato
     }
 }
 
-export function OutboundLogsDataInnerToJSON(json: any): any {
-    return OutboundLogsDataInnerToJSONTyped(json, false);
+export function OutboundLogsDataInnerToJSON(value?: OutboundLogsDataInner | null): any {
+    return OutboundLogsDataInnerToJSONTyped(value, false);
 }
 
 export function OutboundLogsDataInnerToJSONTyped(value?: OutboundLogsDataInner | null, ignoreDiscriminator: boolean = false): any {

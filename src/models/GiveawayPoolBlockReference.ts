@@ -26,7 +26,7 @@ export interface GiveawayPoolBlockReference {
     /**
      * The display name of the giveaway pool.
      */
-    readonly name?: string;
+    readonly name?: string | undefined;
 }
 
 /**
@@ -53,8 +53,8 @@ export function GiveawayPoolBlockReferenceFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function GiveawayPoolBlockReferenceToJSON(json: any): GiveawayPoolBlockReference {
-    return GiveawayPoolBlockReferenceToJSONTyped(json, false);
+export function GiveawayPoolBlockReferenceToJSON(value?: Omit<GiveawayPoolBlockReference, 'name'> | null): any {
+    return GiveawayPoolBlockReferenceToJSONTyped(value, false);
 }
 
 export function GiveawayPoolBlockReferenceToJSONTyped(value?: Omit<GiveawayPoolBlockReference, 'name'> | null, ignoreDiscriminator: boolean = false): any {

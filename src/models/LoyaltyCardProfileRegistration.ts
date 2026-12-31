@@ -54,8 +54,8 @@ export function LoyaltyCardProfileRegistrationFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function LoyaltyCardProfileRegistrationToJSON(json: any): LoyaltyCardProfileRegistration {
-    return LoyaltyCardProfileRegistrationToJSONTyped(json, false);
+export function LoyaltyCardProfileRegistrationToJSON(value?: LoyaltyCardProfileRegistration | null): any {
+    return LoyaltyCardProfileRegistrationToJSONTyped(value, false);
 }
 
 export function LoyaltyCardProfileRegistrationToJSONTyped(value?: LoyaltyCardProfileRegistration | null, ignoreDiscriminator: boolean = false): any {

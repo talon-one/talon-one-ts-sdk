@@ -36,6 +36,7 @@ export function instanceOfCheckEventBlock(value: any): value is CheckEventBlock 
     }
 }
 
+
 export function CheckEventBlockFromJSON(json: any): CheckEventBlock {
     return CheckEventBlockFromJSONTyped(json, false);
 }
@@ -54,8 +55,8 @@ export function CheckEventBlockFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
 }
 
-export function CheckEventBlockToJSON(json: any): any {
-    return CheckEventBlockToJSONTyped(json, false);
+export function CheckEventBlockToJSON(value?: CheckEventBlock | null): any {
+    return CheckEventBlockToJSONTyped(value, false);
 }
 
 export function CheckEventBlockToJSONTyped(value?: CheckEventBlock | null, ignoreDiscriminator: boolean = false): any {

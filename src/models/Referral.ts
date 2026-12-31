@@ -30,11 +30,11 @@ export interface Referral {
     /**
      * Timestamp at which point the referral code becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the referral code. Referral never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The number of times a referral code can be used. `0` means no limit but any campaign usage limits will still apply.
      * 
@@ -51,15 +51,15 @@ export interface Referral {
     /**
      * An optional Integration ID of the Friend's Profile.
      */
-    friendProfileIntegrationId?: string;
+    friendProfileIntegrationId?: string | undefined;
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The ID of the Import which created this referral.
      */
-    importId?: number;
+    importId?: number | undefined;
     /**
      * The referral code.
      */
@@ -71,7 +71,7 @@ export interface Referral {
     /**
      * The ID of the batch the referrals belong to.
      */
-    batchId?: string;
+    batchId?: string | undefined;
 }
 
 /**
@@ -115,8 +115,8 @@ export function ReferralFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function ReferralToJSON(json: any): Referral {
-    return ReferralToJSONTyped(json, false);
+export function ReferralToJSON(value?: Referral | null): any {
+    return ReferralToJSONTyped(value, false);
 }
 
 export function ReferralToJSONTyped(value?: Referral | null, ignoreDiscriminator: boolean = false): any {

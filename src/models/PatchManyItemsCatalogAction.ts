@@ -30,18 +30,18 @@ export interface PatchManyItemsCatalogAction {
     /**
      * Price of the item.
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * The list of filters used to select the items to patch, joined by `AND`.
      * 
      * **Note:** Every item in the catalog will be modified if there are no filters.
      * 
      */
-    filters?: Array<CatalogActionFilter>;
+    filters?: Array<CatalogActionFilter> | undefined;
     /**
      * The attributes of the items to patch.
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 /**
@@ -68,8 +68,8 @@ export function PatchManyItemsCatalogActionFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function PatchManyItemsCatalogActionToJSON(json: any): PatchManyItemsCatalogAction {
-    return PatchManyItemsCatalogActionToJSONTyped(json, false);
+export function PatchManyItemsCatalogActionToJSON(value?: PatchManyItemsCatalogAction | null): any {
+    return PatchManyItemsCatalogActionToJSONTyped(value, false);
 }
 
 export function PatchManyItemsCatalogActionToJSONTyped(value?: PatchManyItemsCatalogAction | null, ignoreDiscriminator: boolean = false): any {

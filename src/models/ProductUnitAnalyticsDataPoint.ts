@@ -80,8 +80,8 @@ export function ProductUnitAnalyticsDataPointFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function ProductUnitAnalyticsDataPointToJSON(json: any): ProductUnitAnalyticsDataPoint {
-    return ProductUnitAnalyticsDataPointToJSONTyped(json, false);
+export function ProductUnitAnalyticsDataPointToJSON(value?: ProductUnitAnalyticsDataPoint | null): any {
+    return ProductUnitAnalyticsDataPointToJSONTyped(value, false);
 }
 
 export function ProductUnitAnalyticsDataPointToJSONTyped(value?: ProductUnitAnalyticsDataPoint | null, ignoreDiscriminator: boolean = false): any {

@@ -48,8 +48,8 @@ export function SelectorValueMapRefFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function SelectorValueMapRefToJSON(json: any): SelectorValueMapRef {
-    return SelectorValueMapRefToJSONTyped(json, false);
+export function SelectorValueMapRefToJSON(value?: SelectorValueMapRef | null): any {
+    return SelectorValueMapRefToJSONTyped(value, false);
 }
 
 export function SelectorValueMapRefToJSONTyped(value?: SelectorValueMapRef | null, ignoreDiscriminator: boolean = false): any {

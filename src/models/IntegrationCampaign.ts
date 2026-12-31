@@ -42,19 +42,19 @@ export interface IntegrationCampaign {
     /**
      * A detailed description of the campaign.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Timestamp when the campaign will become active.
      */
-    startTime?: Date;
+    startTime?: Date | undefined;
     /**
      * Timestamp when the campaign will become inactive.
      */
-    endTime?: Date;
+    endTime?: Date | undefined;
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The state of the campaign.
      * 
@@ -75,11 +75,11 @@ export interface IntegrationCampaign {
     /**
      * A list of store IDs linked to this campaign.
      */
-    linkedStoreIds?: Array<number>;
+    linkedStoreIds?: Array<number> | undefined;
     /**
      * A list of audience IDs linked to this campaign.
      */
-    linkedAudienceIds?: Array<number>;
+    linkedAudienceIds?: Array<number> | undefined;
 }
 
 
@@ -149,8 +149,8 @@ export function IntegrationCampaignFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function IntegrationCampaignToJSON(json: any): IntegrationCampaign {
-    return IntegrationCampaignToJSONTyped(json, false);
+export function IntegrationCampaignToJSON(value?: IntegrationCampaign | null): any {
+    return IntegrationCampaignToJSONTyped(value, false);
 }
 
 export function IntegrationCampaignToJSONTyped(value?: IntegrationCampaign | null, ignoreDiscriminator: boolean = false): any {

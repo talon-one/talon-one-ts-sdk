@@ -62,8 +62,8 @@ export function PriceHistoryResponseFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function PriceHistoryResponseToJSON(json: any): PriceHistoryResponse {
-    return PriceHistoryResponseToJSONTyped(json, false);
+export function PriceHistoryResponseToJSON(value?: PriceHistoryResponse | null): any {
+    return PriceHistoryResponseToJSONTyped(value, false);
 }
 
 export function PriceHistoryResponseToJSONTyped(value?: PriceHistoryResponse | null, ignoreDiscriminator: boolean = false): any {

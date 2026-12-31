@@ -48,8 +48,8 @@ export function NotificationActivationFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function NotificationActivationToJSON(json: any): NotificationActivation {
-    return NotificationActivationToJSONTyped(json, false);
+export function NotificationActivationToJSON(value?: NotificationActivation | null): any {
+    return NotificationActivationToJSONTyped(value, false);
 }
 
 export function NotificationActivationToJSONTyped(value?: NotificationActivation | null, ignoreDiscriminator: boolean = false): any {

@@ -65,8 +65,8 @@ export function SortSelectorStepFieldFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function SortSelectorStepFieldToJSON(json: any): SortSelectorStepField {
-    return SortSelectorStepFieldToJSONTyped(json, false);
+export function SortSelectorStepFieldToJSON(value?: SortSelectorStepField | null): any {
+    return SortSelectorStepFieldToJSONTyped(value, false);
 }
 
 export function SortSelectorStepFieldToJSONTyped(value?: SortSelectorStepField | null, ignoreDiscriminator: boolean = false): any {

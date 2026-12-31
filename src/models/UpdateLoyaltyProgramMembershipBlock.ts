@@ -30,7 +30,7 @@ export interface UpdateLoyaltyProgramMembershipBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -38,7 +38,7 @@ export interface UpdateLoyaltyProgramMembershipBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The action to perform. `join` adds the customer to the loyalty program.
      */
@@ -103,8 +103,8 @@ export function UpdateLoyaltyProgramMembershipBlockFromJSONTyped(json: any, igno
     };
 }
 
-export function UpdateLoyaltyProgramMembershipBlockToJSON(json: any): UpdateLoyaltyProgramMembershipBlock {
-    return UpdateLoyaltyProgramMembershipBlockToJSONTyped(json, false);
+export function UpdateLoyaltyProgramMembershipBlockToJSON(value?: Omit<UpdateLoyaltyProgramMembershipBlock, 'id'|'tags'> | null): any {
+    return UpdateLoyaltyProgramMembershipBlockToJSONTyped(value, false);
 }
 
 export function UpdateLoyaltyProgramMembershipBlockToJSONTyped(value?: Omit<UpdateLoyaltyProgramMembershipBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

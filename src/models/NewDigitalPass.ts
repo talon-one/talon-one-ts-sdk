@@ -38,7 +38,7 @@ export interface NewDigitalPass {
      *  and [linked to a customer profile](https://docs.talon.one/integration-api#tag/Loyalty-cards/operation/linkLoyaltyCardToProfile).
      * 
      */
-    loyaltyCardId?: string;
+    loyaltyCardId?: string | undefined;
     /**
      * The wallet platform the pass is generated for. Possible values:
      * 
@@ -56,7 +56,7 @@ export interface NewDigitalPass {
      * If the template requires a value that is missing, the request fails with a `422` error.
      * 
      */
-    attributes?: { [key: string]: string; };
+    attributes?: { [key: string]: string; } | undefined;
 }
 
 
@@ -101,8 +101,8 @@ export function NewDigitalPassFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function NewDigitalPassToJSON(json: any): NewDigitalPass {
-    return NewDigitalPassToJSONTyped(json, false);
+export function NewDigitalPassToJSON(value?: NewDigitalPass | null): any {
+    return NewDigitalPassToJSONTyped(value, false);
 }
 
 export function NewDigitalPassToJSONTyped(value?: NewDigitalPass | null, ignoreDiscriminator: boolean = false): any {

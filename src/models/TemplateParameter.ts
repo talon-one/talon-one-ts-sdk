@@ -34,11 +34,11 @@ export interface TemplateParameter {
     /**
      * The minimum value allowed for this parameter.
      */
-    minValue?: number;
+    minValue?: number | undefined;
     /**
      * The maximum value allowed for this parameter.
      */
-    maxValue?: number;
+    maxValue?: number | undefined;
     /**
      * A human-readable description of the parameter shown when creating campaigns from the template.
      */
@@ -46,7 +46,7 @@ export interface TemplateParameter {
     /**
      * The ID of the attribute linked to this parameter. Omitted when the parameter is not linked to an attribute.
      */
-    attribute?: number;
+    attribute?: number | undefined;
 }
 
 /**
@@ -81,8 +81,8 @@ export function TemplateParameterFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function TemplateParameterToJSON(json: any): TemplateParameter {
-    return TemplateParameterToJSONTyped(json, false);
+export function TemplateParameterToJSON(value?: TemplateParameter | null): any {
+    return TemplateParameterToJSONTyped(value, false);
 }
 
 export function TemplateParameterToJSONTyped(value?: TemplateParameter | null, ignoreDiscriminator: boolean = false): any {

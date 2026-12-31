@@ -62,8 +62,8 @@ export function GetLoyaltyProgramProfileLedgerTransactions200ResponseFromJSONTyp
     };
 }
 
-export function GetLoyaltyProgramProfileLedgerTransactions200ResponseToJSON(json: any): GetLoyaltyProgramProfileLedgerTransactions200Response {
-    return GetLoyaltyProgramProfileLedgerTransactions200ResponseToJSONTyped(json, false);
+export function GetLoyaltyProgramProfileLedgerTransactions200ResponseToJSON(value?: GetLoyaltyProgramProfileLedgerTransactions200Response | null): any {
+    return GetLoyaltyProgramProfileLedgerTransactions200ResponseToJSONTyped(value, false);
 }
 
 export function GetLoyaltyProgramProfileLedgerTransactions200ResponseToJSONTyped(value?: GetLoyaltyProgramProfileLedgerTransactions200Response | null, ignoreDiscriminator: boolean = false): any {

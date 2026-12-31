@@ -38,30 +38,30 @@ export interface PendingActivePointsData {
     /**
      * The date and time the loyalty points become active.
      */
-    activeOn?: Date;
+    activeOn?: Date | undefined;
     /**
      * The date and time the loyalty points expire.
      */
-    expireOn?: Date;
+    expireOn?: Date | undefined;
     /**
      * The integration ID of the session through which the points were earned.
      */
-    sessionIntegrationID?: string;
+    sessionIntegrationID?: string | undefined;
     /**
      * The timestamp when the loyalty transaction occurred.
      */
-    created?: Date;
+    created?: Date | undefined;
     /**
      * Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
     /**
      * The duration for which the points remain active, relative to the activation date.
      * 
      * **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpireOn` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
 }
 
 /**
@@ -99,8 +99,8 @@ export function PendingActivePointsDataFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function PendingActivePointsDataToJSON(json: any): PendingActivePointsData {
-    return PendingActivePointsDataToJSONTyped(json, false);
+export function PendingActivePointsDataToJSON(value?: PendingActivePointsData | null): any {
+    return PendingActivePointsDataToJSONTyped(value, false);
 }
 
 export function PendingActivePointsDataToJSONTyped(value?: PendingActivePointsData | null, ignoreDiscriminator: boolean = false): any {

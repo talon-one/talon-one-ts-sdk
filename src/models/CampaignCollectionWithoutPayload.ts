@@ -38,7 +38,7 @@ export interface CampaignCollectionWithoutPayload {
     /**
      * A short description of the purpose of this collection.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The name of this collection.
      */
@@ -46,7 +46,7 @@ export interface CampaignCollectionWithoutPayload {
     /**
      * ID of the user who last updated this effect if available.
      */
-    modifiedBy?: number;
+    modifiedBy?: number | undefined;
     /**
      * ID of the user who created this effect.
      */
@@ -54,11 +54,11 @@ export interface CampaignCollectionWithoutPayload {
     /**
      * The ID of the Application that owns this entity.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * The ID of the campaign that owns this entity.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
 }
 
 /**
@@ -98,8 +98,8 @@ export function CampaignCollectionWithoutPayloadFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function CampaignCollectionWithoutPayloadToJSON(json: any): CampaignCollectionWithoutPayload {
-    return CampaignCollectionWithoutPayloadToJSONTyped(json, false);
+export function CampaignCollectionWithoutPayloadToJSON(value?: CampaignCollectionWithoutPayload | null): any {
+    return CampaignCollectionWithoutPayloadToJSONTyped(value, false);
 }
 
 export function CampaignCollectionWithoutPayloadToJSONTyped(value?: CampaignCollectionWithoutPayload | null, ignoreDiscriminator: boolean = false): any {

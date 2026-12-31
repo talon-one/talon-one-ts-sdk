@@ -54,8 +54,8 @@ export function UpdateAttributeEffectPropsFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function UpdateAttributeEffectPropsToJSON(json: any): UpdateAttributeEffectProps {
-    return UpdateAttributeEffectPropsToJSONTyped(json, false);
+export function UpdateAttributeEffectPropsToJSON(value?: UpdateAttributeEffectProps | null): any {
+    return UpdateAttributeEffectPropsToJSONTyped(value, false);
 }
 
 export function UpdateAttributeEffectPropsToJSONTyped(value?: UpdateAttributeEffectProps | null, ignoreDiscriminator: boolean = false): any {

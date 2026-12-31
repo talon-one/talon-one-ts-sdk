@@ -41,11 +41,11 @@ export interface NewLoyaltyProgram {
     /**
      * Description of our Loyalty Program.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list containing the IDs of all applications that are subscribed to this Loyalty Program.
      */
-    subscribedApplications?: Array<number>;
+    subscribedApplications?: Array<number> | undefined;
     /**
      * The default duration after which new loyalty points should expire. Can be 'unlimited' or a specific time.
      * The time format is a number followed by one letter indicating the time unit, like '30s', '40m', '1h', '5D', '7W', or 10M'. These rounding suffixes are also supported:
@@ -71,7 +71,7 @@ export interface NewLoyaltyProgram {
      * This property is only used when `cardBased` is `true`.
      * 
      */
-    usersPerCardLimit?: number;
+    usersPerCardLimit?: number | undefined;
     /**
      * Indicates if this program is a live or sandbox program. Programs of a given type can only be connected to Applications of the same type.
      */
@@ -85,7 +85,7 @@ export interface NewLoyaltyProgram {
      *   - `points_earned`: The customer joins the loyalty program when they earn loyalty points for the first time.
      * 
      */
-    programJoinPolicy?: NewLoyaltyProgramProgramJoinPolicyEnum;
+    programJoinPolicy?: NewLoyaltyProgramProgramJoinPolicyEnum | undefined;
     /**
      * The policy that defines how tier expiration, used to reevaluate the customer's current tier, is determined.
      *  - `tier_start_date`: The tier expiration is relative to when the customer joined the current tier.
@@ -94,14 +94,14 @@ export interface NewLoyaltyProgram {
      *  - `absolute_expiration`: The tier is reevaluated at the start of each tier cycle. For this policy, it is required to provide a `tierCycleStartDate`.
      * 
      */
-    tiersExpirationPolicy?: NewLoyaltyProgramTiersExpirationPolicyEnum;
+    tiersExpirationPolicy?: NewLoyaltyProgramTiersExpirationPolicyEnum | undefined;
     /**
      * Timestamp at which the tier cycle starts for all customers in the loyalty program.
      * 
      * **Note**: This is only required when the tier expiration policy is set to `absolute_expiration`.
      * 
      */
-    tierCycleStartDate?: Date;
+    tierCycleStartDate?: Date | undefined;
     /**
      * The amount of time after which the tier expires and is reevaluated.
      * 
@@ -123,18 +123,18 @@ export interface NewLoyaltyProgram {
      * - `_U` for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.
      * 
      */
-    tiersExpireIn?: string;
+    tiersExpireIn?: string | undefined;
     /**
      * The policy that defines how customer tiers are downgraded in the loyalty program after tier reevaluation.
      *  - `one_down`: If the customer doesn't have enough points to stay in the current tier, they are downgraded by one tier.
      *  - `balance_based`: The customer's tier is reevaluated based on the amount of active points they have at the moment.
      * 
      */
-    tiersDowngradePolicy?: NewLoyaltyProgramTiersDowngradePolicyEnum;
+    tiersDowngradePolicy?: NewLoyaltyProgramTiersDowngradePolicyEnum | undefined;
     /**
      * 
      */
-    cardCodeSettings?: CodeGeneratorSettings;
+    cardCodeSettings?: CodeGeneratorSettings | undefined;
     /**
      * The policy that defines the rollback of points in case of a partially returned, cancelled, or reopened [customer session](https://docs.talon.one/docs/dev/concepts/entities/customer-sessions).
      * - `only_pending`: Only pending points can be rolled back.
@@ -142,7 +142,7 @@ export interface NewLoyaltyProgram {
      * - `unlimited`: Allows negative balance without any limit.
      * 
      */
-    returnPolicy?: NewLoyaltyProgramReturnPolicyEnum;
+    returnPolicy?: NewLoyaltyProgramReturnPolicyEnum | undefined;
     /**
      * The internal name for the Loyalty Program. This is an immutable value.
      */
@@ -150,7 +150,7 @@ export interface NewLoyaltyProgram {
     /**
      * The tiers in this loyalty program.
      */
-    tiers?: Array<NewLoyaltyTier>;
+    tiers?: Array<NewLoyaltyTier> | undefined;
     /**
      * A string containing an IANA timezone descriptor.
      */
@@ -254,8 +254,8 @@ export function NewLoyaltyProgramFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function NewLoyaltyProgramToJSON(json: any): NewLoyaltyProgram {
-    return NewLoyaltyProgramToJSONTyped(json, false);
+export function NewLoyaltyProgramToJSON(value?: NewLoyaltyProgram | null): any {
+    return NewLoyaltyProgramToJSONTyped(value, false);
 }
 
 export function NewLoyaltyProgramToJSONTyped(value?: NewLoyaltyProgram | null, ignoreDiscriminator: boolean = false): any {

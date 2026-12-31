@@ -30,7 +30,7 @@ export interface CheckLoyaltyCardBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -38,7 +38,7 @@ export interface CheckLoyaltyCardBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * An indicator of how the block compares its elements.
      */
@@ -46,7 +46,7 @@ export interface CheckLoyaltyCardBlock {
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -88,8 +88,8 @@ export function CheckLoyaltyCardBlockFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function CheckLoyaltyCardBlockToJSON(json: any): CheckLoyaltyCardBlock {
-    return CheckLoyaltyCardBlockToJSONTyped(json, false);
+export function CheckLoyaltyCardBlockToJSON(value?: Omit<CheckLoyaltyCardBlock, 'id'|'tags'> | null): any {
+    return CheckLoyaltyCardBlockToJSONTyped(value, false);
 }
 
 export function CheckLoyaltyCardBlockToJSONTyped(value?: Omit<CheckLoyaltyCardBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

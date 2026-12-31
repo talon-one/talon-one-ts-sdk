@@ -60,8 +60,8 @@ export function AdjustmentDetailsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function AdjustmentDetailsToJSON(json: any): AdjustmentDetails {
-    return AdjustmentDetailsToJSONTyped(json, false);
+export function AdjustmentDetailsToJSON(value?: AdjustmentDetails | null): any {
+    return AdjustmentDetailsToJSONTyped(value, false);
 }
 
 export function AdjustmentDetailsToJSONTyped(value?: AdjustmentDetails | null, ignoreDiscriminator: boolean = false): any {

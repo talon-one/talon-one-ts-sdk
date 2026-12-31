@@ -22,7 +22,7 @@ export interface ScimServiceProviderConfigResponseChangePassword {
     /**
      * Indicates whether the service provider supports password changes via the SCIM API.
      */
-    supported?: boolean;
+    supported?: boolean | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function ScimServiceProviderConfigResponseChangePasswordFromJSONTyped(jso
     };
 }
 
-export function ScimServiceProviderConfigResponseChangePasswordToJSON(json: any): ScimServiceProviderConfigResponseChangePassword {
-    return ScimServiceProviderConfigResponseChangePasswordToJSONTyped(json, false);
+export function ScimServiceProviderConfigResponseChangePasswordToJSON(value?: ScimServiceProviderConfigResponseChangePassword | null): any {
+    return ScimServiceProviderConfigResponseChangePasswordToJSONTyped(value, false);
 }
 
 export function ScimServiceProviderConfigResponseChangePasswordToJSONTyped(value?: ScimServiceProviderConfigResponseChangePassword | null, ignoreDiscriminator: boolean = false): any {

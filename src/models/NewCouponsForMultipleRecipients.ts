@@ -28,28 +28,28 @@ export interface NewCouponsForMultipleRecipients {
      * The total discount value that the code can give. Typically used to represent a gift card value.
      * 
      */
-    discountLimit?: number;
+    discountLimit?: number | undefined;
     /**
      * The number of reservations that can be made with this coupon code.
      * 
      */
-    reservationLimit?: number;
+    reservationLimit?: number | undefined;
     /**
      * Timestamp at which point the coupon becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the coupon. Coupon never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The batch ID that all coupons created by the request will bear. If omitted, a batch ID is generated automatically.
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The integration IDs for recipients.
      */
@@ -59,12 +59,12 @@ export interface NewCouponsForMultipleRecipients {
      * characters is equivalent to the `[A-Z, 0-9]` regular expression.
      * 
      */
-    validCharacters?: Array<string>;
+    validCharacters?: Array<string> | undefined;
     /**
      * The pattern used to generate coupon codes. The character `#` is a placeholder and is replaced by a random character from the `validCharacters` set.
      * 
      */
-    couponPattern?: string;
+    couponPattern?: string | undefined;
 }
 
 /**
@@ -100,8 +100,8 @@ export function NewCouponsForMultipleRecipientsFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function NewCouponsForMultipleRecipientsToJSON(json: any): NewCouponsForMultipleRecipients {
-    return NewCouponsForMultipleRecipientsToJSONTyped(json, false);
+export function NewCouponsForMultipleRecipientsToJSON(value?: NewCouponsForMultipleRecipients | null): any {
+    return NewCouponsForMultipleRecipientsToJSONTyped(value, false);
 }
 
 export function NewCouponsForMultipleRecipientsToJSONTyped(value?: NewCouponsForMultipleRecipients | null, ignoreDiscriminator: boolean = false): any {

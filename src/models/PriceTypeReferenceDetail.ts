@@ -34,7 +34,7 @@ export interface PriceTypeReferenceDetail {
     /**
      * The ID of the Application that contains the entity that references the price type.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
 }
 
 
@@ -77,8 +77,8 @@ export function PriceTypeReferenceDetailFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function PriceTypeReferenceDetailToJSON(json: any): PriceTypeReferenceDetail {
-    return PriceTypeReferenceDetailToJSONTyped(json, false);
+export function PriceTypeReferenceDetailToJSON(value?: PriceTypeReferenceDetail | null): any {
+    return PriceTypeReferenceDetailToJSONTyped(value, false);
 }
 
 export function PriceTypeReferenceDetailToJSONTyped(value?: PriceTypeReferenceDetail | null, ignoreDiscriminator: boolean = false): any {

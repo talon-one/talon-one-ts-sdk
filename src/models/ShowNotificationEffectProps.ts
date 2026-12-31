@@ -69,8 +69,8 @@ export function ShowNotificationEffectPropsFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ShowNotificationEffectPropsToJSON(json: any): ShowNotificationEffectProps {
-    return ShowNotificationEffectPropsToJSONTyped(json, false);
+export function ShowNotificationEffectPropsToJSON(value?: ShowNotificationEffectProps | null): any {
+    return ShowNotificationEffectPropsToJSONTyped(value, false);
 }
 
 export function ShowNotificationEffectPropsToJSONTyped(value?: ShowNotificationEffectProps | null, ignoreDiscriminator: boolean = false): any {

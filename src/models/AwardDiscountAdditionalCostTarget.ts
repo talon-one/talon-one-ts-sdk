@@ -87,8 +87,8 @@ export function AwardDiscountAdditionalCostTargetFromJSONTyped(json: any, ignore
     };
 }
 
-export function AwardDiscountAdditionalCostTargetToJSON(json: any): AwardDiscountAdditionalCostTarget {
-    return AwardDiscountAdditionalCostTargetToJSONTyped(json, false);
+export function AwardDiscountAdditionalCostTargetToJSON(value?: AwardDiscountAdditionalCostTarget | null): any {
+    return AwardDiscountAdditionalCostTargetToJSONTyped(value, false);
 }
 
 export function AwardDiscountAdditionalCostTargetToJSONTyped(value?: AwardDiscountAdditionalCostTarget | null, ignoreDiscriminator: boolean = false): any {

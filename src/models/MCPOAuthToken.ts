@@ -84,8 +84,8 @@ export function MCPOAuthTokenFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function MCPOAuthTokenToJSON(json: any): MCPOAuthToken {
-    return MCPOAuthTokenToJSONTyped(json, false);
+export function MCPOAuthTokenToJSON(value?: MCPOAuthToken | null): any {
+    return MCPOAuthTokenToJSONTyped(value, false);
 }
 
 export function MCPOAuthTokenToJSONTyped(value?: MCPOAuthToken | null, ignoreDiscriminator: boolean = false): any {

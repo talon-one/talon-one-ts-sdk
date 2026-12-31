@@ -34,7 +34,7 @@ export interface Change {
     /**
      * ID of application associated with change.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * API endpoint on which the change was initiated.
      */
@@ -42,15 +42,15 @@ export interface Change {
     /**
      * Resource before the change occurred.
      */
-    old?: object;
+    old?: object | undefined;
     /**
      * Resource after the change occurred.
      */
-    _new?: object;
+    _new?: object | undefined;
     /**
      * ID of management key used to perform changes.
      */
-    managementKeyId?: number;
+    managementKeyId?: number | undefined;
 }
 
 /**
@@ -86,8 +86,8 @@ export function ChangeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ch
     };
 }
 
-export function ChangeToJSON(json: any): Change {
-    return ChangeToJSONTyped(json, false);
+export function ChangeToJSON(value?: Change | null): any {
+    return ChangeToJSONTyped(value, false);
 }
 
 export function ChangeToJSONTyped(value?: Change | null, ignoreDiscriminator: boolean = false): any {

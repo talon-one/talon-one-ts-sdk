@@ -62,8 +62,8 @@ export function WillAwardGiveawayEffectPropsFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function WillAwardGiveawayEffectPropsToJSON(json: any): WillAwardGiveawayEffectProps {
-    return WillAwardGiveawayEffectPropsToJSONTyped(json, false);
+export function WillAwardGiveawayEffectPropsToJSON(value?: WillAwardGiveawayEffectProps | null): any {
+    return WillAwardGiveawayEffectPropsToJSONTyped(value, false);
 }
 
 export function WillAwardGiveawayEffectPropsToJSONTyped(value?: WillAwardGiveawayEffectProps | null, ignoreDiscriminator: boolean = false): any {

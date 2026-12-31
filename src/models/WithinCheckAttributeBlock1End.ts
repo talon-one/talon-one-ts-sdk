@@ -62,8 +62,8 @@ export function WithinCheckAttributeBlock1EndFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function WithinCheckAttributeBlock1EndToJSON(json: any): WithinCheckAttributeBlock1End {
-    return WithinCheckAttributeBlock1EndToJSONTyped(json, false);
+export function WithinCheckAttributeBlock1EndToJSON(value?: WithinCheckAttributeBlock1End | null): any {
+    return WithinCheckAttributeBlock1EndToJSONTyped(value, false);
 }
 
 export function WithinCheckAttributeBlock1EndToJSONTyped(value?: WithinCheckAttributeBlock1End | null, ignoreDiscriminator: boolean = false): any {

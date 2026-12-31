@@ -66,8 +66,8 @@ export function AddPriceAdjustmentCatalogActionFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function AddPriceAdjustmentCatalogActionToJSON(json: any): AddPriceAdjustmentCatalogAction {
-    return AddPriceAdjustmentCatalogActionToJSONTyped(json, false);
+export function AddPriceAdjustmentCatalogActionToJSON(value?: AddPriceAdjustmentCatalogAction | null): any {
+    return AddPriceAdjustmentCatalogActionToJSONTyped(value, false);
 }
 
 export function AddPriceAdjustmentCatalogActionToJSONTyped(value?: AddPriceAdjustmentCatalogAction | null, ignoreDiscriminator: boolean = false): any {

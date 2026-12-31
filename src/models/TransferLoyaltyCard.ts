@@ -28,7 +28,7 @@ export interface TransferLoyaltyCard {
      * Reason for transferring and blocking the loyalty card.
      * 
      */
-    blockReason?: string;
+    blockReason?: string | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function TransferLoyaltyCardFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function TransferLoyaltyCardToJSON(json: any): TransferLoyaltyCard {
-    return TransferLoyaltyCardToJSONTyped(json, false);
+export function TransferLoyaltyCardToJSON(value?: TransferLoyaltyCard | null): any {
+    return TransferLoyaltyCardToJSONTyped(value, false);
 }
 
 export function TransferLoyaltyCardToJSONTyped(value?: TransferLoyaltyCard | null, ignoreDiscriminator: boolean = false): any {

@@ -62,8 +62,8 @@ export function CreateCoupons200ResponseFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function CreateCoupons200ResponseToJSON(json: any): CreateCoupons200Response {
-    return CreateCoupons200ResponseToJSONTyped(json, false);
+export function CreateCoupons200ResponseToJSON(value?: CreateCoupons200Response | null): any {
+    return CreateCoupons200ResponseToJSONTyped(value, false);
 }
 
 export function CreateCoupons200ResponseToJSONTyped(value?: CreateCoupons200Response | null, ignoreDiscriminator: boolean = false): any {

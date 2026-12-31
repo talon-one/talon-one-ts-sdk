@@ -30,7 +30,7 @@ export interface BaseNotifications {
     /**
      * List of notifications.
      */
-    data?: Array<BaseNotification>;
+    data?: Array<BaseNotification> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function BaseNotificationsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function BaseNotificationsToJSON(json: any): BaseNotifications {
-    return BaseNotificationsToJSONTyped(json, false);
+export function BaseNotificationsToJSON(value?: BaseNotifications | null): any {
+    return BaseNotificationsToJSONTyped(value, false);
 }
 
 export function BaseNotificationsToJSONTyped(value?: BaseNotifications | null, ignoreDiscriminator: boolean = false): any {

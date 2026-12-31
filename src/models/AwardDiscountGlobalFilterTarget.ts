@@ -30,7 +30,7 @@ export interface AwardDiscountGlobalFilterTarget {
     /**
      * Whether to distribute the discount proportionally across the matched items.
      */
-    prorated?: boolean;
+    prorated?: boolean | undefined;
 }
 
 
@@ -71,8 +71,8 @@ export function AwardDiscountGlobalFilterTargetFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function AwardDiscountGlobalFilterTargetToJSON(json: any): AwardDiscountGlobalFilterTarget {
-    return AwardDiscountGlobalFilterTargetToJSONTyped(json, false);
+export function AwardDiscountGlobalFilterTargetToJSON(value?: AwardDiscountGlobalFilterTarget | null): any {
+    return AwardDiscountGlobalFilterTargetToJSONTyped(value, false);
 }
 
 export function AwardDiscountGlobalFilterTargetToJSONTyped(value?: AwardDiscountGlobalFilterTarget | null, ignoreDiscriminator: boolean = false): any {

@@ -41,30 +41,30 @@ export interface UpdateCampaign {
     /**
      * A detailed description of the campaign.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Timestamp when the campaign will become active.
      */
-    startTime?: Date;
+    startTime?: Date | undefined;
     /**
      * Timestamp when the campaign will become inactive.
      */
-    endTime?: Date;
+    endTime?: Date | undefined;
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * A disabled or archived campaign is not evaluated for rules or coupons.
      * 
      */
-    state?: UpdateCampaignStateEnum;
+    state?: UpdateCampaignStateEnum | undefined;
     /**
      * [ID of Ruleset](https://docs.talon.one/management-api#tag/Campaigns/operation/getRulesets) this
      * campaign applies on customer session evaluation.
      * 
      */
-    activeRulesetId?: number;
+    activeRulesetId?: number | undefined;
     /**
      * A list of tags for the campaign.
      */
@@ -72,7 +72,7 @@ export interface UpdateCampaign {
     /**
      * Indicates whether this campaign should be reevaluated when a customer returns an item.
      */
-    reevaluateOnReturn?: boolean;
+    reevaluateOnReturn?: boolean | undefined;
     /**
      * A list of features for the campaign.
      */
@@ -80,11 +80,11 @@ export interface UpdateCampaign {
     /**
      * 
      */
-    couponSettings?: CodeGeneratorSettings;
+    couponSettings?: CodeGeneratorSettings | undefined;
     /**
      * 
      */
-    referralSettings?: CodeGeneratorSettings;
+    referralSettings?: CodeGeneratorSettings | undefined;
     /**
      * The set of limits that will operate for this campaign.
      */
@@ -93,18 +93,18 @@ export interface UpdateCampaign {
      * The IDs of the [campaign groups](https://docs.talon.one/docs/product/account/account-settings/managing-campaign-groups) this campaign belongs to.
      * 
      */
-    campaignGroups?: Array<number>;
+    campaignGroups?: Array<number> | undefined;
     /**
      * The ID of the campaign evaluation group the campaign belongs to.
      */
-    evaluationGroupId?: number;
+    evaluationGroupId?: number | undefined;
     /**
      * The campaign type. Possible type values:
      *   - `cartItem`: Type of campaign that can apply effects only to cart items.
      *   - `advanced`: Type of campaign that can apply effects to customer sessions and cart items.
      * 
      */
-    type?: UpdateCampaignTypeEnum;
+    type?: UpdateCampaignTypeEnum | undefined;
     /**
      * A list of store IDs that you want to link to the campaign.
      * 
@@ -116,11 +116,11 @@ export interface UpdateCampaign {
      * > - Use of this property is limited to 50 stores. To link more than 50 stores, upload them via a CSV file.
      * 
      */
-    linkedStoreIds?: Array<number>;
+    linkedStoreIds?: Array<number> | undefined;
     /**
      * Arbitrary properties associated with coupons in this campaign.
      */
-    couponAttributes?: object;
+    couponAttributes?: object | undefined;
 }
 
 
@@ -201,8 +201,8 @@ export function UpdateCampaignFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function UpdateCampaignToJSON(json: any): UpdateCampaign {
-    return UpdateCampaignToJSONTyped(json, false);
+export function UpdateCampaignToJSON(value?: UpdateCampaign | null): any {
+    return UpdateCampaignToJSONTyped(value, false);
 }
 
 export function UpdateCampaignToJSONTyped(value?: UpdateCampaign | null, ignoreDiscriminator: boolean = false): any {

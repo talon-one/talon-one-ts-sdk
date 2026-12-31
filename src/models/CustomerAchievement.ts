@@ -76,14 +76,14 @@ export interface CustomerAchievement {
      * **Note:** It is an RFC3339 timestamp string.
      * 
      */
-    fixedStartDate?: Date;
+    fixedStartDate?: Date | undefined;
     /**
      * The achievement's end date. If defined, customers cannot participate in the achievement after this date.
      * 
      * **Note:** It is an RFC3339 timestamp string.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * When `true`, customer progress can be rolled back in completed achievements.
      */
@@ -92,7 +92,7 @@ export interface CustomerAchievement {
      * This property is **deprecated**. Use `referencedByCampaigns` instead. This field contains the first campaign ID from the related `referencedByCampaigns`, and is omitted when `referencedByCampaigns` is empty.
      * @deprecated
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * The IDs of the campaigns that reference this achievement, in ascending order.
      */
@@ -104,7 +104,7 @@ export interface CustomerAchievement {
     /**
      * 
      */
-    currentProgress?: AchievementProgress;
+    currentProgress?: AchievementProgress | undefined;
 }
 
 
@@ -173,8 +173,8 @@ export function CustomerAchievementFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CustomerAchievementToJSON(json: any): CustomerAchievement {
-    return CustomerAchievementToJSONTyped(json, false);
+export function CustomerAchievementToJSON(value?: CustomerAchievement | null): any {
+    return CustomerAchievementToJSONTyped(value, false);
 }
 
 export function CustomerAchievementToJSONTyped(value?: CustomerAchievement | null, ignoreDiscriminator: boolean = false): any {

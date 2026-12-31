@@ -54,8 +54,8 @@ export function AccountDashboardStatisticLoyaltyPointsFromJSONTyped(json: any, i
     };
 }
 
-export function AccountDashboardStatisticLoyaltyPointsToJSON(json: any): AccountDashboardStatisticLoyaltyPoints {
-    return AccountDashboardStatisticLoyaltyPointsToJSONTyped(json, false);
+export function AccountDashboardStatisticLoyaltyPointsToJSON(value?: AccountDashboardStatisticLoyaltyPoints | null): any {
+    return AccountDashboardStatisticLoyaltyPointsToJSONTyped(value, false);
 }
 
 export function AccountDashboardStatisticLoyaltyPointsToJSONTyped(value?: AccountDashboardStatisticLoyaltyPoints | null, ignoreDiscriminator: boolean = false): any {

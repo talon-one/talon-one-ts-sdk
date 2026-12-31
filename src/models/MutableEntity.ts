@@ -48,8 +48,8 @@ export function MutableEntityFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function MutableEntityToJSON(json: any): MutableEntity {
-    return MutableEntityToJSONTyped(json, false);
+export function MutableEntityToJSON(value?: MutableEntity | null): any {
+    return MutableEntityToJSONTyped(value, false);
 }
 
 export function MutableEntityToJSONTyped(value?: MutableEntity | null, ignoreDiscriminator: boolean = false): any {

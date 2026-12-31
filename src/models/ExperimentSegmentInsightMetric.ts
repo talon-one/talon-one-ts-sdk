@@ -75,8 +75,8 @@ export function ExperimentSegmentInsightMetricFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function ExperimentSegmentInsightMetricToJSON(json: any): ExperimentSegmentInsightMetric {
-    return ExperimentSegmentInsightMetricToJSONTyped(json, false);
+export function ExperimentSegmentInsightMetricToJSON(value?: ExperimentSegmentInsightMetric | null): any {
+    return ExperimentSegmentInsightMetricToJSONTyped(value, false);
 }
 
 export function ExperimentSegmentInsightMetricToJSONTyped(value?: ExperimentSegmentInsightMetric | null, ignoreDiscriminator: boolean = false): any {

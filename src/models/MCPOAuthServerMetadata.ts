@@ -50,7 +50,7 @@ export interface MCPOAuthServerMetadata {
     /**
      * List of supported client authentication methods at the token endpoint. Public clients use `none`; confidential clients use `client_secret_post` or `client_secret_basic`.
      */
-    tokenEndpointAuthMethodsSupported?: Array<string>;
+    tokenEndpointAuthMethodsSupported?: Array<string> | undefined;
 }
 
 /**
@@ -89,8 +89,8 @@ export function MCPOAuthServerMetadataFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function MCPOAuthServerMetadataToJSON(json: any): MCPOAuthServerMetadata {
-    return MCPOAuthServerMetadataToJSONTyped(json, false);
+export function MCPOAuthServerMetadataToJSON(value?: MCPOAuthServerMetadata | null): any {
+    return MCPOAuthServerMetadataToJSONTyped(value, false);
 }
 
 export function MCPOAuthServerMetadataToJSONTyped(value?: MCPOAuthServerMetadata | null, ignoreDiscriminator: boolean = false): any {

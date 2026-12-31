@@ -35,15 +35,15 @@ export interface AddItemCatalogAction {
     /**
      * Price of the item.
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * The attributes of the item to add.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * 
      */
-    product?: Product;
+    product?: Product | undefined;
     /**
      * Indicates whether to replace the attributes of the item if the same SKU exists.
      * 
@@ -52,7 +52,7 @@ export interface AddItemCatalogAction {
      *   - If you do not provide a new `product` value, the `product` value is set to `null`.
      * 
      */
-    replaceIfExists?: boolean;
+    replaceIfExists?: boolean | undefined;
 }
 
 /**
@@ -82,8 +82,8 @@ export function AddItemCatalogActionFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function AddItemCatalogActionToJSON(json: any): AddItemCatalogAction {
-    return AddItemCatalogActionToJSONTyped(json, false);
+export function AddItemCatalogActionToJSON(value?: AddItemCatalogAction | null): any {
+    return AddItemCatalogActionToJSONTyped(value, false);
 }
 
 export function AddItemCatalogActionToJSONTyped(value?: AddItemCatalogAction | null, ignoreDiscriminator: boolean = false): any {

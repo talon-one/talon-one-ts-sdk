@@ -54,27 +54,27 @@ export interface StrikethroughEffect {
     /**
      * The start of the time frame where the effect is active in UTC.
      */
-    startTime?: Date;
+    startTime?: Date | undefined;
     /**
      * The end of the time frame where the effect is active in UTC.
      */
-    endTime?: Date;
+    endTime?: Date | undefined;
     /**
      * The selected price type for this cart item (e.g. the price for members only).
      */
-    selectedPriceType?: string;
+    selectedPriceType?: string | undefined;
     /**
      * The value of the selected price type to apply to the SKU targeted by this effect, before any discounts are applied.
      */
-    selectedPrice?: number;
+    selectedPrice?: number | undefined;
     /**
      * The reference identifier of the selected price adjustment for this cart item.
      */
-    adjustmentReferenceId?: string;
+    adjustmentReferenceId?: string | undefined;
     /**
      * A list of entities (e.g. audiences) targeted by this effect.
      */
-    targets?: Array<LabelTarget>;
+    targets?: Array<LabelTarget> | undefined;
 }
 
 /**
@@ -116,8 +116,8 @@ export function StrikethroughEffectFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function StrikethroughEffectToJSON(json: any): StrikethroughEffect {
-    return StrikethroughEffectToJSONTyped(json, false);
+export function StrikethroughEffectToJSON(value?: StrikethroughEffect | null): any {
+    return StrikethroughEffectToJSONTyped(value, false);
 }
 
 export function StrikethroughEffectToJSONTyped(value?: StrikethroughEffect | null, ignoreDiscriminator: boolean = false): any {

@@ -30,18 +30,18 @@ export interface Tier {
     /**
      * Date and time when the customer moved to this tier. This value uses the loyalty program's time zone setting.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Date when tier level expires in the RFC3339 format (in the Loyalty Program's timezone).
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The policy that defines how customer tiers are downgraded in the loyalty program after tier reevaluation.
      *  - `one_down`: If the customer doesn't have enough points to stay in the current tier, they are downgraded by one tier.
      *  - `balance_based`: The customer's tier is reevaluated based on the amount of active points they have at the moment.
      * 
      */
-    downgradePolicy?: TierDowngradePolicyEnum;
+    downgradePolicy?: TierDowngradePolicyEnum | undefined;
     /**
      * Indicates whether the customer's current tier was determined based on their
      * points balance or a temporary boost.
@@ -50,12 +50,12 @@ export interface Tier {
      * - `boost`: A temporary tier boost is in effect where the customer is in a higher tier than their points-based tier. The boost expires after a set duration and the customer returns to their points-based tier.
      * 
      */
-    source?: TierSourceEnum;
+    source?: TierSourceEnum | undefined;
     /**
      * The reason for the tier assignment.
      * 
      */
-    reason?: string;
+    reason?: string | undefined;
 }
 
 
@@ -108,8 +108,8 @@ export function TierFromJSONTyped(json: any, ignoreDiscriminator: boolean): Tier
     };
 }
 
-export function TierToJSON(json: any): Tier {
-    return TierToJSONTyped(json, false);
+export function TierToJSON(value?: Tier | null): any {
+    return TierToJSONTyped(value, false);
 }
 
 export function TierToJSONTyped(value?: Tier | null, ignoreDiscriminator: boolean = false): any {

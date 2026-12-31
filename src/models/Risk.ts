@@ -47,7 +47,7 @@ export interface Risk {
     /**
      * The ID of the Application this risk belongs to. Absent for global metrics.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * The triage lifecycle status of this risk.
      */
@@ -79,25 +79,25 @@ export interface Risk {
     /**
      * Human-readable description of the detected anomaly.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The reason this risk was discarded. Only present on discarded risks.
      */
-    discardReason?: RiskDiscardReasonEnum;
+    discardReason?: RiskDiscardReasonEnum | undefined;
     /**
      * The free-text details of the latest reclassification action: the description
      * for resolving confirmed risks, or the details for discarding risks.
      * 
      */
-    statusComment?: string;
+    statusComment?: string | undefined;
     /**
      * The ID of the user who performed the latest reclassification action.
      */
-    statusChangedBy?: number;
+    statusChangedBy?: number | undefined;
     /**
      * The time of the latest reclassification action.
      */
-    statusChangedAt?: Date;
+    statusChangedAt?: Date | undefined;
     /**
      * Timestamp of the most recent update.
      */
@@ -218,8 +218,8 @@ export function RiskFromJSONTyped(json: any, ignoreDiscriminator: boolean): Risk
     };
 }
 
-export function RiskToJSON(json: any): Risk {
-    return RiskToJSONTyped(json, false);
+export function RiskToJSON(value?: Risk | null): any {
+    return RiskToJSONTyped(value, false);
 }
 
 export function RiskToJSONTyped(value?: Risk | null, ignoreDiscriminator: boolean = false): any {

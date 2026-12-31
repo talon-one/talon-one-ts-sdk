@@ -33,15 +33,15 @@ export interface AchievementAdditionalProperties {
      * **Note**: This is not available if the user has been deleted.
      * 
      */
-    createdBy?: string;
+    createdBy?: string | undefined;
     /**
      * Indicates if a customer has made progress in the achievement.
      */
-    hasProgress?: boolean;
+    hasProgress?: boolean | undefined;
     /**
      * The status of the achievement.
      */
-    status?: AchievementAdditionalPropertiesStatusEnum;
+    status?: AchievementAdditionalPropertiesStatusEnum | undefined;
 }
 
 
@@ -85,8 +85,8 @@ export function AchievementAdditionalPropertiesFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function AchievementAdditionalPropertiesToJSON(json: any): AchievementAdditionalProperties {
-    return AchievementAdditionalPropertiesToJSONTyped(json, false);
+export function AchievementAdditionalPropertiesToJSON(value?: AchievementAdditionalProperties | null): any {
+    return AchievementAdditionalPropertiesToJSONTyped(value, false);
 }
 
 export function AchievementAdditionalPropertiesToJSONTyped(value?: AchievementAdditionalProperties | null, ignoreDiscriminator: boolean = false): any {

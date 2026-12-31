@@ -80,8 +80,8 @@ export function GiveawayPoolNotificationFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function GiveawayPoolNotificationToJSON(json: any): GiveawayPoolNotification {
-    return GiveawayPoolNotificationToJSONTyped(json, false);
+export function GiveawayPoolNotificationToJSON(value?: GiveawayPoolNotification | null): any {
+    return GiveawayPoolNotificationToJSONTyped(value, false);
 }
 
 export function GiveawayPoolNotificationToJSONTyped(value?: GiveawayPoolNotification | null, ignoreDiscriminator: boolean = false): any {

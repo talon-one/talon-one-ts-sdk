@@ -44,7 +44,7 @@ export interface ScalarCheckAttributeBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * A block discriminator of type `checkAttribute`.
      */
@@ -52,7 +52,7 @@ export interface ScalarCheckAttributeBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The comparison operator applied to the attribute.
      */
@@ -68,43 +68,43 @@ export interface ScalarCheckAttributeBlock {
     /**
      * The minimum value allowed for the `between` operator.
      */
-    min?: any | null;
+    min?: any | null | undefined;
     /**
      * The maximum value allowed for the `between` operator.
      */
-    max?: any | null;
+    max?: any | null | undefined;
     /**
      * 
      */
-    start?: CheckAttributeBlockBase1Start;
+    start?: CheckAttributeBlockBase1Start | undefined;
     /**
      * 
      */
-    end?: CheckAttributeBlockBase1End;
+    end?: CheckAttributeBlockBase1End | undefined;
     /**
      * Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
      */
-    startInclusive?: boolean;
+    startInclusive?: boolean | undefined;
     /**
      * Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
      */
-    endInclusive?: boolean;
+    endInclusive?: boolean | undefined;
     /**
      * Whether to compare times without converting them to the time zone of the Application. Applies to `equals` and `not(equals)` with a `MaskedTime` object (default `false`) or an RFC3339 timestamp (default `true`). `oneOf` and `not(oneOf)` with a list of `MaskedTime` objects ignore this property and do not convert time zones. Must be `false` or omitted for `within` and `not(within)`.
      */
-    timezoneInsensitive?: boolean;
+    timezoneInsensitive?: boolean | undefined;
     /**
      * The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.
      */
-    values?: any | null;
+    values?: any | null | undefined;
     /**
      * The count threshold for `containsAtLeast` and `containsExactly` operators.
      */
-    count?: any | null;
+    count?: any | null | undefined;
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -184,8 +184,8 @@ export function ScalarCheckAttributeBlockFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function ScalarCheckAttributeBlockToJSON(json: any): ScalarCheckAttributeBlock {
-    return ScalarCheckAttributeBlockToJSONTyped(json, false);
+export function ScalarCheckAttributeBlockToJSON(value?: Omit<ScalarCheckAttributeBlock, 'id'|'tags'> | null): any {
+    return ScalarCheckAttributeBlockToJSONTyped(value, false);
 }
 
 export function ScalarCheckAttributeBlockToJSONTyped(value?: Omit<ScalarCheckAttributeBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

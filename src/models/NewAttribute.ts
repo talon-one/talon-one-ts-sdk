@@ -26,7 +26,7 @@ export interface NewAttribute {
     /**
      * 
      */
-    eventType?: string;
+    eventType?: string | undefined;
     /**
      * The attribute name that will be used in API requests and Talang. E.g. if `name == "region"` then you would set the region attribute by including an `attributes.region` property in your request payload.
      */
@@ -50,13 +50,13 @@ export interface NewAttribute {
     /**
      * Whether or not this attribute has an allowed list of values associated with it.
      */
-    hasAllowedList?: boolean;
+    hasAllowedList?: boolean | undefined;
     /**
      * Whether or not this attribute's value is restricted by suggestions (`suggestions` property)
      * or by an allowed list of value (`hasAllowedList` property).
      * 
      */
-    restrictedBySuggestions?: boolean;
+    restrictedBySuggestions?: boolean | undefined;
     /**
      * Whether or not this attribute can be edited.
      */
@@ -64,18 +64,18 @@ export interface NewAttribute {
     /**
      * A list of the IDs of the applications where this attribute is available.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
     /**
      * A list of the IDs of the catalogs where this attribute is available.
      */
-    subscribedCatalogsIds?: Array<number>;
+    subscribedCatalogsIds?: Array<number> | undefined;
     /**
      * A list of allowed subscription types for this attribute.
      * 
      * **Note:** This only applies to attributes associated with the `CartItem` entity.
      * 
      */
-    allowedSubscriptions?: Array<NewAttributeAllowedSubscriptionsEnum>;
+    allowedSubscriptions?: Array<NewAttributeAllowedSubscriptionsEnum> | undefined;
 }
 
 
@@ -164,8 +164,8 @@ export function NewAttributeFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function NewAttributeToJSON(json: any): NewAttribute {
-    return NewAttributeToJSONTyped(json, false);
+export function NewAttributeToJSON(value?: NewAttribute | null): any {
+    return NewAttributeToJSONTyped(value, false);
 }
 
 export function NewAttributeToJSONTyped(value?: NewAttribute | null, ignoreDiscriminator: boolean = false): any {

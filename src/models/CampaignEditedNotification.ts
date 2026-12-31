@@ -38,7 +38,7 @@ export interface CampaignEditedNotification {
     /**
      * A list of campaign notification data.
      */
-    data?: Array<CampaignEditedNotificationItem>;
+    data?: Array<CampaignEditedNotificationItem> | undefined;
 }
 
 
@@ -79,8 +79,8 @@ export function CampaignEditedNotificationFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function CampaignEditedNotificationToJSON(json: any): CampaignEditedNotification {
-    return CampaignEditedNotificationToJSONTyped(json, false);
+export function CampaignEditedNotificationToJSON(value?: CampaignEditedNotification | null): any {
+    return CampaignEditedNotificationToJSONTyped(value, false);
 }
 
 export function CampaignEditedNotificationToJSONTyped(value?: CampaignEditedNotification | null, ignoreDiscriminator: boolean = false): any {

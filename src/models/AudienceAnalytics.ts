@@ -22,11 +22,11 @@ export interface AudienceAnalytics {
     /**
      * The ID of the audience.
      */
-    audienceId?: number;
+    audienceId?: number | undefined;
     /**
      * The member count of the audience.
      */
-    membersCount?: number;
+    membersCount?: number | undefined;
 }
 
 /**
@@ -52,8 +52,8 @@ export function AudienceAnalyticsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function AudienceAnalyticsToJSON(json: any): AudienceAnalytics {
-    return AudienceAnalyticsToJSONTyped(json, false);
+export function AudienceAnalyticsToJSON(value?: AudienceAnalytics | null): any {
+    return AudienceAnalyticsToJSONTyped(value, false);
 }
 
 export function AudienceAnalyticsToJSONTyped(value?: AudienceAnalytics | null, ignoreDiscriminator: boolean = false): any {

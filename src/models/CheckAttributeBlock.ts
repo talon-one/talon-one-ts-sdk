@@ -72,6 +72,7 @@ export function instanceOfCheckAttributeBlock(value: any): value is CheckAttribu
     }
 }
 
+
 export function CheckAttributeBlockFromJSON(json: any): CheckAttributeBlock {
     return CheckAttributeBlockFromJSONTyped(json, false);
 }
@@ -152,8 +153,8 @@ export function CheckAttributeBlockFromJSONTyped(json: any, ignoreDiscriminator:
     }
 }
 
-export function CheckAttributeBlockToJSON(json: any): any {
-    return CheckAttributeBlockToJSONTyped(json, false);
+export function CheckAttributeBlockToJSON(value?: CheckAttributeBlock | null): any {
+    return CheckAttributeBlockToJSONTyped(value, false);
 }
 
 export function CheckAttributeBlockToJSONTyped(value?: CheckAttributeBlock | null, ignoreDiscriminator: boolean = false): any {

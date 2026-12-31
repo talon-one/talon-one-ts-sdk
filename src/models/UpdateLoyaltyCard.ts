@@ -28,13 +28,13 @@ export interface UpdateLoyaltyCard {
      * Reason for transferring and blocking the loyalty card.
      * 
      */
-    blockReason?: string;
+    blockReason?: string | undefined;
     /**
      * Set values for the [custom attributes](https://docs.talon.one/docs/dev/concepts/attributes#custom-attributes) of a loyalty card.
      * These attributes must be created in the Campaign Manager before their values can be updated through this endpoint.
      * 
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 /**
@@ -62,8 +62,8 @@ export function UpdateLoyaltyCardFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function UpdateLoyaltyCardToJSON(json: any): UpdateLoyaltyCard {
-    return UpdateLoyaltyCardToJSONTyped(json, false);
+export function UpdateLoyaltyCardToJSON(value?: UpdateLoyaltyCard | null): any {
+    return UpdateLoyaltyCardToJSONTyped(value, false);
 }
 
 export function UpdateLoyaltyCardToJSONTyped(value?: UpdateLoyaltyCard | null, ignoreDiscriminator: boolean = false): any {

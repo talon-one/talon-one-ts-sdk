@@ -32,7 +32,7 @@ export interface NewApplicationAPIKey {
      * from your own integration layer.
      * 
      */
-    platform?: NewApplicationAPIKeyPlatformEnum;
+    platform?: NewApplicationAPIKeyPlatformEnum | undefined;
     /**
      * The API key type. Can be empty or `staging`.
      * 
@@ -41,12 +41,12 @@ export interface NewApplicationAPIKey {
      * When using the _Update customer profile_ endpoint with a staging API key, the query parameter `runRuleEngine` must be `true`.
      * 
      */
-    type?: NewApplicationAPIKeyTypeEnum;
+    type?: NewApplicationAPIKeyTypeEnum | undefined;
     /**
      * A time offset in nanoseconds associated with the API key. When making a request using the API key, rule evaluation is based on a date that is calculated by adding the offset to the current date.
      * 
      */
-    timeOffset?: number;
+    timeOffset?: number | undefined;
     /**
      * ID of the API Key.
      */
@@ -140,8 +140,8 @@ export function NewApplicationAPIKeyFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function NewApplicationAPIKeyToJSON(json: any): NewApplicationAPIKey {
-    return NewApplicationAPIKeyToJSONTyped(json, false);
+export function NewApplicationAPIKeyToJSON(value?: NewApplicationAPIKey | null): any {
+    return NewApplicationAPIKeyToJSONTyped(value, false);
 }
 
 export function NewApplicationAPIKeyToJSONTyped(value?: NewApplicationAPIKey | null, ignoreDiscriminator: boolean = false): any {

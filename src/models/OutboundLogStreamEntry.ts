@@ -38,6 +38,7 @@ export function instanceOfOutboundLogStreamEntry(value: any): value is OutboundL
     }
 }
 
+
 export function OutboundLogStreamEntryFromJSON(json: any): OutboundLogStreamEntry {
     return OutboundLogStreamEntryFromJSONTyped(json, false);
 }
@@ -58,8 +59,8 @@ export function OutboundLogStreamEntryFromJSONTyped(json: any, ignoreDiscriminat
     }
 }
 
-export function OutboundLogStreamEntryToJSON(json: any): any {
-    return OutboundLogStreamEntryToJSONTyped(json, false);
+export function OutboundLogStreamEntryToJSON(value?: OutboundLogStreamEntry | null): any {
+    return OutboundLogStreamEntryToJSONTyped(value, false);
 }
 
 export function OutboundLogStreamEntryToJSONTyped(value?: OutboundLogStreamEntry | null, ignoreDiscriminator: boolean = false): any {

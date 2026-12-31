@@ -30,19 +30,19 @@ export interface RoleV2RolesGroup {
     /**
      * A map of the link between the Application, campaign, or draft campaign-related permission set and the Application ID the permissions apply to.
      */
-    applications?: { [key: string]: RoleV2ApplicationDetails; };
+    applications?: { [key: string]: RoleV2ApplicationDetails; } | undefined;
     /**
      * A map of the link between the loyalty program-related permission set and the loyalty program ID the permissions apply to.
      */
-    loyaltyPrograms?: { [key: string]: string; };
+    loyaltyPrograms?: { [key: string]: string; } | undefined;
     /**
      * A map of the link between the campaign access group-related permission set and the campaign access group ID the permissions apply to.
      */
-    campaignAccessGroups?: { [key: string]: string; };
+    campaignAccessGroups?: { [key: string]: string; } | undefined;
     /**
      * Name of the account-level permission set.
      */
-    account?: string;
+    account?: string | undefined;
 }
 
 /**
@@ -70,8 +70,8 @@ export function RoleV2RolesGroupFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function RoleV2RolesGroupToJSON(json: any): RoleV2RolesGroup {
-    return RoleV2RolesGroupToJSONTyped(json, false);
+export function RoleV2RolesGroupToJSON(value?: RoleV2RolesGroup | null): any {
+    return RoleV2RolesGroupToJSONTyped(value, false);
 }
 
 export function RoleV2RolesGroupToJSONTyped(value?: RoleV2RolesGroup | null, ignoreDiscriminator: boolean = false): any {

@@ -62,8 +62,8 @@ export function GenerateRuleTitleFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function GenerateRuleTitleToJSON(json: any): GenerateRuleTitle {
-    return GenerateRuleTitleToJSONTyped(json, false);
+export function GenerateRuleTitleToJSON(value?: GenerateRuleTitle | null): any {
+    return GenerateRuleTitleToJSONTyped(value, false);
 }
 
 export function GenerateRuleTitleToJSONTyped(value?: GenerateRuleTitle | null, ignoreDiscriminator: boolean = false): any {

@@ -48,8 +48,8 @@ export function RemoveItemCatalogActionFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function RemoveItemCatalogActionToJSON(json: any): RemoveItemCatalogAction {
-    return RemoveItemCatalogActionToJSONTyped(json, false);
+export function RemoveItemCatalogActionToJSON(value?: RemoveItemCatalogAction | null): any {
+    return RemoveItemCatalogActionToJSONTyped(value, false);
 }
 
 export function RemoveItemCatalogActionToJSONTyped(value?: RemoveItemCatalogAction | null, ignoreDiscriminator: boolean = false): any {

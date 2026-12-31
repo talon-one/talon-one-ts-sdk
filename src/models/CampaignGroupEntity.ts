@@ -22,7 +22,7 @@ export interface CampaignGroupEntity {
     /**
      * The IDs of the campaign groups that own this entity.
      */
-    campaignGroups?: Array<number>;
+    campaignGroups?: Array<number> | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function CampaignGroupEntityFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CampaignGroupEntityToJSON(json: any): CampaignGroupEntity {
-    return CampaignGroupEntityToJSONTyped(json, false);
+export function CampaignGroupEntityToJSON(value?: CampaignGroupEntity | null): any {
+    return CampaignGroupEntityToJSONTyped(value, false);
 }
 
 export function CampaignGroupEntityToJSONTyped(value?: CampaignGroupEntity | null, ignoreDiscriminator: boolean = false): any {

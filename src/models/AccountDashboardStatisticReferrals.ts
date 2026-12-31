@@ -54,8 +54,8 @@ export function AccountDashboardStatisticReferralsFromJSONTyped(json: any, ignor
     };
 }
 
-export function AccountDashboardStatisticReferralsToJSON(json: any): AccountDashboardStatisticReferrals {
-    return AccountDashboardStatisticReferralsToJSONTyped(json, false);
+export function AccountDashboardStatisticReferralsToJSON(value?: AccountDashboardStatisticReferrals | null): any {
+    return AccountDashboardStatisticReferralsToJSONTyped(value, false);
 }
 
 export function AccountDashboardStatisticReferralsToJSONTyped(value?: AccountDashboardStatisticReferrals | null, ignoreDiscriminator: boolean = false): any {

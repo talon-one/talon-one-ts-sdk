@@ -49,24 +49,24 @@ export interface ApplicationEvent {
     /**
      * The globally unique Talon.One ID of the customer that created this entity.
      */
-    profileId?: number;
+    profileId?: number | undefined;
     /**
      * The ID of the store.
      */
-    storeId?: number;
+    storeId?: number | undefined;
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
     /**
      * The unique ID of the event. Only one event with this ID can be registered.
      * 
      */
-    integrationId?: string;
+    integrationId?: string | undefined;
     /**
      * The globally unique Talon.One ID of the session that contains this event.
      */
-    sessionId?: number;
+    sessionId?: number | undefined;
     /**
      * The name of the event. Must be a [custom event](https://docs.talon.one/docs/dev/concepts/entities/events#custom-events), not a built-in event.
      */
@@ -82,7 +82,7 @@ export interface ApplicationEvent {
     /**
      * An array containing the rule failure reasons which happened during this event.
      */
-    ruleFailureReasons?: Array<RuleFailureReason>;
+    ruleFailureReasons?: Array<RuleFailureReason> | undefined;
 }
 
 /**
@@ -124,8 +124,8 @@ export function ApplicationEventFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ApplicationEventToJSON(json: any): ApplicationEvent {
-    return ApplicationEventToJSONTyped(json, false);
+export function ApplicationEventToJSON(value?: ApplicationEvent | null): any {
+    return ApplicationEventToJSONTyped(value, false);
 }
 
 export function ApplicationEventToJSONTyped(value?: ApplicationEvent | null, ignoreDiscriminator: boolean = false): any {

@@ -36,6 +36,7 @@ export function instanceOfCampaignSetNode(value: any): value is CampaignSetNode 
     }
 }
 
+
 export function CampaignSetNodeFromJSON(json: any): CampaignSetNode {
     return CampaignSetNodeFromJSONTyped(json, false);
 }
@@ -54,8 +55,8 @@ export function CampaignSetNodeFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
 }
 
-export function CampaignSetNodeToJSON(json: any): any {
-    return CampaignSetNodeToJSONTyped(json, false);
+export function CampaignSetNodeToJSON(value?: CampaignSetNode | null): any {
+    return CampaignSetNodeToJSONTyped(value, false);
 }
 
 export function CampaignSetNodeToJSONTyped(value?: CampaignSetNode | null, ignoreDiscriminator: boolean = false): any {

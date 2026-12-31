@@ -44,7 +44,7 @@ export interface TriggerCustomEffectBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -52,7 +52,7 @@ export interface TriggerCustomEffectBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The custom effect to trigger.
      */
@@ -60,7 +60,7 @@ export interface TriggerCustomEffectBlock {
     /**
      * The custom effect's parameters, in configured order. Each property name is the parameter's title, lowercased with spaces replaced by underscores (for example, `Order ID` becomes `order_id`); falls back to `param_0`, `param_1`, and so on if a title is blank or collides with another.
      */
-    params?: { [key: string]: any; };
+    params?: { [key: string]: any; } | undefined;
     /**
      * 
      */
@@ -68,7 +68,7 @@ export interface TriggerCustomEffectBlock {
     /**
      * Named error handlers evaluated when a specific error occurs.
      */
-    onError?: { [key: string]: Array<Block>; };
+    onError?: { [key: string]: Array<Block>; } | undefined;
 }
 
 /**
@@ -102,8 +102,8 @@ export function TriggerCustomEffectBlockFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function TriggerCustomEffectBlockToJSON(json: any): TriggerCustomEffectBlock {
-    return TriggerCustomEffectBlockToJSONTyped(json, false);
+export function TriggerCustomEffectBlockToJSON(value?: Omit<TriggerCustomEffectBlock, 'id'|'tags'> | null): any {
+    return TriggerCustomEffectBlockToJSONTyped(value, false);
 }
 
 export function TriggerCustomEffectBlockToJSONTyped(value?: Omit<TriggerCustomEffectBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

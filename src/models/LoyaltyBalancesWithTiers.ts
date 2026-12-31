@@ -30,11 +30,11 @@ export interface LoyaltyBalancesWithTiers {
     /**
      * 
      */
-    balance?: LoyaltyBalanceWithTier;
+    balance?: LoyaltyBalanceWithTier | undefined;
     /**
      * Map of the loyalty balances of the subledgers of a ledger.
      */
-    subledgerBalances?: { [key: string]: LoyaltyBalanceWithTier; };
+    subledgerBalances?: { [key: string]: LoyaltyBalanceWithTier; } | undefined;
 }
 
 /**
@@ -60,8 +60,8 @@ export function LoyaltyBalancesWithTiersFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function LoyaltyBalancesWithTiersToJSON(json: any): LoyaltyBalancesWithTiers {
-    return LoyaltyBalancesWithTiersToJSONTyped(json, false);
+export function LoyaltyBalancesWithTiersToJSON(value?: LoyaltyBalancesWithTiers | null): any {
+    return LoyaltyBalancesWithTiersToJSONTyped(value, false);
 }
 
 export function LoyaltyBalancesWithTiersToJSONTyped(value?: LoyaltyBalancesWithTiers | null, ignoreDiscriminator: boolean = false): any {

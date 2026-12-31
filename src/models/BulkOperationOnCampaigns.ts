@@ -34,7 +34,7 @@ export interface BulkOperationOnCampaigns {
      * **Note:** It must be an RFC3339 timestamp string.
      * 
      */
-    activateAt?: Date;
+    activateAt?: Date | undefined;
 }
 
 
@@ -75,8 +75,8 @@ export function BulkOperationOnCampaignsFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function BulkOperationOnCampaignsToJSON(json: any): BulkOperationOnCampaigns {
-    return BulkOperationOnCampaignsToJSONTyped(json, false);
+export function BulkOperationOnCampaignsToJSON(value?: BulkOperationOnCampaigns | null): any {
+    return BulkOperationOnCampaignsToJSONTyped(value, false);
 }
 
 export function BulkOperationOnCampaignsToJSONTyped(value?: BulkOperationOnCampaigns | null, ignoreDiscriminator: boolean = false): any {

@@ -58,8 +58,8 @@ export function CouponCreatedEffectPropsFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function CouponCreatedEffectPropsToJSON(json: any): CouponCreatedEffectProps {
-    return CouponCreatedEffectPropsToJSONTyped(json, false);
+export function CouponCreatedEffectPropsToJSON(value?: CouponCreatedEffectProps | null): any {
+    return CouponCreatedEffectPropsToJSONTyped(value, false);
 }
 
 export function CouponCreatedEffectPropsToJSONTyped(value?: CouponCreatedEffectProps | null, ignoreDiscriminator: boolean = false): any {

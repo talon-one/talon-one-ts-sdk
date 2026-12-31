@@ -30,11 +30,11 @@ export interface NewPriceType {
     /**
      * A description of the price type.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of the IDs of the audiences targeted by this price type.
      */
-    targetedAudiencesIds?: Array<number>;
+    targetedAudiencesIds?: Array<number> | undefined;
 }
 
 /**
@@ -64,8 +64,8 @@ export function NewPriceTypeFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function NewPriceTypeToJSON(json: any): NewPriceType {
-    return NewPriceTypeToJSONTyped(json, false);
+export function NewPriceTypeToJSON(value?: NewPriceType | null): any {
+    return NewPriceTypeToJSONTyped(value, false);
 }
 
 export function NewPriceTypeToJSONTyped(value?: NewPriceType | null, ignoreDiscriminator: boolean = false): any {

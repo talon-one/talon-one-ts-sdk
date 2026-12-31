@@ -30,7 +30,7 @@ export interface OutgoingIntegrationTemplates {
     /**
      * The list of templates for a given outgoing integration type.
      */
-    data?: Array<OutgoingIntegrationTemplate>;
+    data?: Array<OutgoingIntegrationTemplate> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function OutgoingIntegrationTemplatesFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function OutgoingIntegrationTemplatesToJSON(json: any): OutgoingIntegrationTemplates {
-    return OutgoingIntegrationTemplatesToJSONTyped(json, false);
+export function OutgoingIntegrationTemplatesToJSON(value?: OutgoingIntegrationTemplates | null): any {
+    return OutgoingIntegrationTemplatesToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationTemplatesToJSONTyped(value?: OutgoingIntegrationTemplates | null, ignoreDiscriminator: boolean = false): any {

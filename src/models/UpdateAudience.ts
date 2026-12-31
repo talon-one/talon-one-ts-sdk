@@ -26,7 +26,7 @@ export interface UpdateAudience {
     /**
      * A list of the IDs of the Applications that are connected to this audience.
      */
-    subscribedApplicationsIds?: Set<number>;
+    subscribedApplicationsIds?: Set<number> | undefined;
 }
 
 /**
@@ -53,8 +53,8 @@ export function UpdateAudienceFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function UpdateAudienceToJSON(json: any): UpdateAudience {
-    return UpdateAudienceToJSONTyped(json, false);
+export function UpdateAudienceToJSON(value?: UpdateAudience | null): any {
+    return UpdateAudienceToJSONTyped(value, false);
 }
 
 export function UpdateAudienceToJSONTyped(value?: UpdateAudience | null, ignoreDiscriminator: boolean = false): any {

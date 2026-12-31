@@ -26,11 +26,11 @@ export interface NewGiveawaysPool {
     /**
      * The description of this giveaway pool.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of the IDs of the Applications that this giveaway pool is enabled for.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
     /**
      * Indicates if this program is a live or sandbox program. Programs of a given type can only be connected to Applications of the same type.
      */
@@ -64,8 +64,8 @@ export function NewGiveawaysPoolFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function NewGiveawaysPoolToJSON(json: any): NewGiveawaysPool {
-    return NewGiveawaysPoolToJSONTyped(json, false);
+export function NewGiveawaysPoolToJSON(value?: NewGiveawaysPool | null): any {
+    return NewGiveawaysPoolToJSONTyped(value, false);
 }
 
 export function NewGiveawaysPoolToJSONTyped(value?: NewGiveawaysPool | null, ignoreDiscriminator: boolean = false): any {

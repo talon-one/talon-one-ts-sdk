@@ -27,6 +27,7 @@ export function instanceOfCreateCouponBlock1DiscountLimit(value: any): value is 
     return true;
 }
 
+
 export function CreateCouponBlock1DiscountLimitFromJSON(json: any): CreateCouponBlock1DiscountLimit {
     return CreateCouponBlock1DiscountLimitFromJSONTyped(json, false);
 }
@@ -44,8 +45,8 @@ export function CreateCouponBlock1DiscountLimitFromJSONTyped(json: any, ignoreDi
     return {} as any;
 }
 
-export function CreateCouponBlock1DiscountLimitToJSON(json: any): any {
-    return CreateCouponBlock1DiscountLimitToJSONTyped(json, false);
+export function CreateCouponBlock1DiscountLimitToJSON(value?: CreateCouponBlock1DiscountLimit | null): any {
+    return CreateCouponBlock1DiscountLimitToJSONTyped(value, false);
 }
 
 export function CreateCouponBlock1DiscountLimitToJSONTyped(value?: CreateCouponBlock1DiscountLimit | null, ignoreDiscriminator: boolean = false): any {

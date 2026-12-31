@@ -45,7 +45,9 @@ export interface AchievementStatusEntry {
     /**
      * The internal name of the achievement used in API requests.
      * 
-     * **Note**: The name should start with a letter. This cannot be changed after the achievement has been created.
+     * 
+     * **Note**: The name should start with a letter. This cannot be changed
+     * after the achievement has been created.
      * 
      */
     name: string;
@@ -58,93 +60,145 @@ export interface AchievementStatusEntry {
      */
     description: string;
     /**
-     * The required number of actions or the transactional milestone to complete the achievement.
+     * The required number of actions or the transactional milestone to complete
+     * the achievement.
+     * 
      */
     target: number;
     /**
-     * The relative duration after which the achievement ends and resets for a particular customer profile.
+     * The relative duration after which the achievement ends and resets for a
+     * particular customer profile.
+     * 
      * 
      * **Note**: The `period` does not start when the achievement is created.
      * 
-     * The period is a **positive real number** followed by one letter indicating the time unit.
+     * 
+     * The period is a **positive real number** followed by one letter indicating
+     * the time unit.
+     * 
      * 
      * Examples: `30s`, `40m`, `1h`, `5D`, `7W`, `10M`, `15Y`.
      * 
+     * 
      * Available units:
      * 
+     * 
      * - `s`: seconds
+     * 
      * - `m`: minutes
+     * 
      * - `h`: hours
+     * 
      * - `D`: days
+     * 
      * - `W`: weeks
+     * 
      * - `M`: months
+     * 
      * - `Y`: years
      * 
-     * You can also round certain units down to the beginning of period and up to the end of period.:
+     * 
+     * You can also round certain units down to the beginning of period and up to
+     * the end of period.:
+     * 
      * - `_D` for rounding down days only. Signifies the start of the day.
+     * 
      * Example: `30D_D`
-     * - `_U` for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.
+     * 
+     * - `_U` for rounding up days, weeks, months and years. Signifies the end of
+     * the day, week, month or year.
+     * 
      * Example: `23W_U`
      * 
-     * **Note**: You can either use the round down and round up option or set an absolute period.
+     * 
+     * **Note**: You can either use the round down and round up option or set an
+     * absolute period.
+     * 
+     * - Required when `recurrencePolicy` is `on_expiration`, or when
+     * `recurrencePolicy` is `no_recurrence` and `activationPolicy` is
+     * `user_action`.
+     * - Must not be set when `recurrencePolicy` is `on_completion`, or when
+     * `recurrencePolicy` is `no_recurrence` and `activationPolicy` is
+     * `fixed_schedule`.
      * 
      */
-    period?: string;
+    period?: string | undefined;
     /**
      * 
      * @deprecated
      */
-    periodEndOverride?: TimePoint;
+    periodEndOverride?: TimePoint | undefined;
     /**
      * The policy that determines if and how the achievement recurs.
+     * 
      * - `no_recurrence`: The achievement can be completed only once.
-     * - `on_expiration`: The achievement resets after it expires and becomes available again.
+     * - `on_expiration`: The achievement resets after it expires and becomes
+     * available again.
      * - `on_completion`: When the customer progress status reaches `completed`, the achievement resets and becomes available again.
      * 
      */
-    recurrencePolicy?: AchievementStatusEntryRecurrencePolicyEnum;
+    recurrencePolicy?: AchievementStatusEntryRecurrencePolicyEnum | undefined;
     /**
      * The policy that determines how the achievement starts, ends, or resets.
-     * - `user_action`: The achievement ends or resets relative to when the customer started the achievement.
-     * - `fixed_schedule`: The achievement starts, ends, or resets for all customers following a fixed schedule.
+     * 
+     * - `user_action`: The achievement ends or resets relative to when the
+     *   customer started the achievement.
+     * - `fixed_schedule`: The achievement starts, ends, or resets for all
+     *   customers following a fixed schedule.
+     * 
+     * **Note**: When `recurrencePolicy` is `on_completion`, `activationPolicy`
+     * must be `user_action`.
      * 
      */
-    activationPolicy?: AchievementStatusEntryActivationPolicyEnum;
+    activationPolicy?: AchievementStatusEntryActivationPolicyEnum | undefined;
     /**
-     * The achievement's start date when `activationPolicy` is set to `fixed_schedule`.
+     * The achievement's start date when `activationPolicy` is set to
+     * `fixed_schedule`.
      * 
-     * **Note:** It must be an RFC3339 timestamp string.
+     * - Required when `activationPolicy` is `fixed_schedule`.
+     * - Must not be set when `activationPolicy` is `user_action` or
+     *   `recurrencePolicy` is `on_completion`.
+     * - Must be an RFC3339 timestamp string.
      * 
      */
-    fixedStartDate?: Date;
+    fixedStartDate?: Date | undefined;
     /**
-     * The achievement's end date. If defined, customers cannot participate in the achievement after this date.
+     * The achievement's end date. If defined, customers cannot participate in
+     * the achievement after this date.
      * 
-     * **Note:** It must be an RFC3339 timestamp string.
+     * 
+     * - Required when `recurrencePolicy` is `no_recurrence` and
+     *   `activationPolicy` is `fixed_schedule`.
+     * - Must not be set when `recurrencePolicy` is `on_completion`.
+     * - Must be in the future and, if `fixedStartDate` is set, after
+     * `fixedStartDate`.
+     * - Must be an RFC3339 timestamp string.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * When `true`, customer progress can be rolled back in completed achievements.
+     * Must not be set to `true` when `recurrencePolicy` is `on_completion`.
+     * 
      */
-    allowRollbackAfterCompletion?: boolean;
+    allowRollbackAfterCompletion?: boolean | undefined;
     /**
-     * This property is **deprecated**. Use `referencedByCampaigns` instead. This field contains the first campaign ID from the related `referencedByCampaigns`, and is omitted when `referencedByCampaigns` is empty.
+     * This property is **deprecated**. Use `campaignIds` instead. This field contains the first campaign ID from `campaignIds`, and is omitted when `campaignIds` is empty.
      * @deprecated
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * The IDs of the campaigns that reference this achievement, in ascending order.
      */
-    campaignIds?: Array<number>;
+    campaignIds?: Array<number> | undefined;
     /**
      * The status of the achievement.
      */
-    status?: AchievementStatusEntryStatusEnum;
+    status?: AchievementStatusEntryStatusEnum | undefined;
     /**
      * 
      */
-    currentProgress?: AchievementProgress;
+    currentProgress?: AchievementProgress | undefined;
 }
 
 
@@ -221,8 +275,8 @@ export function AchievementStatusEntryFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function AchievementStatusEntryToJSON(json: any): AchievementStatusEntry {
-    return AchievementStatusEntryToJSONTyped(json, false);
+export function AchievementStatusEntryToJSON(value?: AchievementStatusEntry | null): any {
+    return AchievementStatusEntryToJSONTyped(value, false);
 }
 
 export function AchievementStatusEntryToJSONTyped(value?: AchievementStatusEntry | null, ignoreDiscriminator: boolean = false): any {

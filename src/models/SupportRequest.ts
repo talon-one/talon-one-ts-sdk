@@ -30,15 +30,15 @@ export interface SupportRequest {
     /**
      * Identifier of the campaign where the coupon or gift card is created.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * Identifier of the loyalty program where the points are added or deducted.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * ID of the subledger the points are added to or deducted from. Must be combined with `loyaltyProgramId`. The subledger must already exist in the given loyalty program.
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * Email address of the customer support agent who created the support request.
      */
@@ -58,7 +58,7 @@ export interface SupportRequest {
     /**
      * Requested monetary balance of the gift card or the number of loyalty points to be added or deducted.
      */
-    requestValue?: number;
+    requestValue?: number | undefined;
     /**
      * Notes attached to the support request.
      */
@@ -70,19 +70,19 @@ export interface SupportRequest {
     /**
      * Timestamp when the request was approved or rejected.
      */
-    processedAt?: Date;
+    processedAt?: Date | undefined;
     /**
      * Notes attached by the admin when rejecting or approving a request.
      */
-    processingNote?: string;
+    processingNote?: string | undefined;
     /**
      * Email address of the admin who approved or rejected the support request.
      */
-    processedByUser?: string;
+    processedByUser?: string | undefined;
     /**
      * Coupon code associated with the approved support request.
      */
-    couponCode?: string;
+    couponCode?: string | undefined;
 }
 
 
@@ -154,8 +154,8 @@ export function SupportRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function SupportRequestToJSON(json: any): SupportRequest {
-    return SupportRequestToJSONTyped(json, false);
+export function SupportRequestToJSON(value?: SupportRequest | null): any {
+    return SupportRequestToJSONTyped(value, false);
 }
 
 export function SupportRequestToJSONTyped(value?: SupportRequest | null, ignoreDiscriminator: boolean = false): any {

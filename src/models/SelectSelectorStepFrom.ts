@@ -26,6 +26,7 @@ export function instanceOfSelectSelectorStepFrom(value: any): value is SelectSel
     return true;
 }
 
+
 export function SelectSelectorStepFromFromJSON(json: any): SelectSelectorStepFrom {
     return SelectSelectorStepFromFromJSONTyped(json, false);
 }
@@ -43,8 +44,8 @@ export function SelectSelectorStepFromFromJSONTyped(json: any, ignoreDiscriminat
     return {} as any;
 }
 
-export function SelectSelectorStepFromToJSON(json: any): any {
-    return SelectSelectorStepFromToJSONTyped(json, false);
+export function SelectSelectorStepFromToJSON(value?: SelectSelectorStepFrom | null): any {
+    return SelectSelectorStepFromToJSONTyped(value, false);
 }
 
 export function SelectSelectorStepFromToJSONTyped(value?: SelectSelectorStepFrom | null, ignoreDiscriminator: boolean = false): any {

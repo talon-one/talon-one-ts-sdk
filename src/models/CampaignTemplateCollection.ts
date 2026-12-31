@@ -26,7 +26,7 @@ export interface CampaignTemplateCollection {
     /**
      * A short description of the purpose of this collection.
      */
-    description?: string;
+    description?: string | undefined;
 }
 
 /**
@@ -53,8 +53,8 @@ export function CampaignTemplateCollectionFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function CampaignTemplateCollectionToJSON(json: any): CampaignTemplateCollection {
-    return CampaignTemplateCollectionToJSONTyped(json, false);
+export function CampaignTemplateCollectionToJSON(value?: CampaignTemplateCollection | null): any {
+    return CampaignTemplateCollectionToJSONTyped(value, false);
 }
 
 export function CampaignTemplateCollectionToJSONTyped(value?: CampaignTemplateCollection | null, ignoreDiscriminator: boolean = false): any {

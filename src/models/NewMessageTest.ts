@@ -30,7 +30,7 @@ export interface NewMessageTest {
     /**
      * List of API HTTP headers for the given message.
      */
-    headers?: { [key: string]: string; };
+    headers?: { [key: string]: string; } | undefined;
     /**
      * API method for this message.
      */
@@ -42,21 +42,21 @@ export interface NewMessageTest {
     /**
      * API payload of this message.
      */
-    payload?: string;
+    payload?: string | undefined;
     /**
      * Array of template argument definitions.
      */
-    params?: Array<TemplateArgDef>;
+    params?: Array<TemplateArgDef> | undefined;
     /**
      * The IDs of the Applications in which this webhook is available.
      * An empty array means the webhook is available in `All Applications`.
      * 
      */
-    applicationIds?: Array<number>;
+    applicationIds?: Array<number> | undefined;
     /**
      * The ID of the credential that this webhook is using.
      */
-    authenticationId?: number;
+    authenticationId?: number | undefined;
 }
 
 
@@ -103,8 +103,8 @@ export function NewMessageTestFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function NewMessageTestToJSON(json: any): NewMessageTest {
-    return NewMessageTestToJSONTyped(json, false);
+export function NewMessageTestToJSON(value?: NewMessageTest | null): any {
+    return NewMessageTestToJSONTyped(value, false);
 }
 
 export function NewMessageTestToJSONTyped(value?: NewMessageTest | null, ignoreDiscriminator: boolean = false): any {

@@ -48,8 +48,8 @@ export function ProductFromJSONTyped(json: any, ignoreDiscriminator: boolean): P
     };
 }
 
-export function ProductToJSON(json: any): Product {
-    return ProductToJSONTyped(json, false);
+export function ProductToJSON(value?: Product | null): any {
+    return ProductToJSONTyped(value, false);
 }
 
 export function ProductToJSONTyped(value?: Product | null, ignoreDiscriminator: boolean = false): any {

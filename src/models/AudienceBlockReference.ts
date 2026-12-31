@@ -26,7 +26,7 @@ export interface AudienceBlockReference {
     /**
      * The display name of the audience.
      */
-    readonly name?: string;
+    readonly name?: string | undefined;
     /**
      * The Talon.One-supported [3rd-party platform](https://docs.talon.one/docs/dev/technology-partners/overview) that this audience was created in.
      * 
@@ -35,14 +35,14 @@ export interface AudienceBlockReference {
      * **Note:** If you do not integrate with any of these platforms, do not use this property.
      * 
      */
-    integration?: string;
+    integration?: string | undefined;
     /**
      * The ID of this audience in the third-party integration.
      * 
      * **Note:** To create an audience that doesn't come from a 3rd party platform, do not use this property.
      * 
      */
-    integrationId?: string;
+    integrationId?: string | undefined;
 }
 
 /**
@@ -71,8 +71,8 @@ export function AudienceBlockReferenceFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function AudienceBlockReferenceToJSON(json: any): AudienceBlockReference {
-    return AudienceBlockReferenceToJSONTyped(json, false);
+export function AudienceBlockReferenceToJSON(value?: Omit<AudienceBlockReference, 'name'> | null): any {
+    return AudienceBlockReferenceToJSONTyped(value, false);
 }
 
 export function AudienceBlockReferenceToJSONTyped(value?: Omit<AudienceBlockReference, 'name'> | null, ignoreDiscriminator: boolean = false): any {

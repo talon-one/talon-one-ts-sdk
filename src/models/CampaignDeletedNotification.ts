@@ -38,7 +38,7 @@ export interface CampaignDeletedNotification {
     /**
      * A list of campaign notification data.
      */
-    data?: Array<CampaignDeletedNotificationItem>;
+    data?: Array<CampaignDeletedNotificationItem> | undefined;
 }
 
 
@@ -79,8 +79,8 @@ export function CampaignDeletedNotificationFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function CampaignDeletedNotificationToJSON(json: any): CampaignDeletedNotification {
-    return CampaignDeletedNotificationToJSONTyped(json, false);
+export function CampaignDeletedNotificationToJSON(value?: CampaignDeletedNotification | null): any {
+    return CampaignDeletedNotificationToJSONTyped(value, false);
 }
 
 export function CampaignDeletedNotificationToJSONTyped(value?: CampaignDeletedNotification | null, ignoreDiscriminator: boolean = false): any {

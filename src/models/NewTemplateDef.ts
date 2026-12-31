@@ -34,11 +34,11 @@ export interface NewTemplateDef {
     /**
      * A short description of the template that will be shown in the rule editor.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Extended help text for the template.
      */
-    help?: string;
+    help?: string | undefined;
     /**
      * Used for grouping templates in the rule editor sidebar.
      */
@@ -54,7 +54,7 @@ export interface NewTemplateDef {
     /**
      * A flag to control exposure in Rule Builder.
      */
-    expose?: boolean;
+    expose?: boolean | undefined;
 }
 
 /**
@@ -89,8 +89,8 @@ export function NewTemplateDefFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function NewTemplateDefToJSON(json: any): NewTemplateDef {
-    return NewTemplateDefToJSONTyped(json, false);
+export function NewTemplateDefToJSON(value?: NewTemplateDef | null): any {
+    return NewTemplateDefToJSONTyped(value, false);
 }
 
 export function NewTemplateDefToJSONTyped(value?: NewTemplateDef | null, ignoreDiscriminator: boolean = false): any {

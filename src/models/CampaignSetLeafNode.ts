@@ -66,8 +66,8 @@ export function CampaignSetLeafNodeFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CampaignSetLeafNodeToJSON(json: any): CampaignSetLeafNode {
-    return CampaignSetLeafNodeToJSONTyped(json, false);
+export function CampaignSetLeafNodeToJSON(value?: CampaignSetLeafNode | null): any {
+    return CampaignSetLeafNodeToJSONTyped(value, false);
 }
 
 export function CampaignSetLeafNodeToJSONTyped(value?: CampaignSetLeafNode | null, ignoreDiscriminator: boolean = false): any {

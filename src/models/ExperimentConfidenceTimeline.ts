@@ -57,8 +57,8 @@ export function ExperimentConfidenceTimelineFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function ExperimentConfidenceTimelineToJSON(json: any): ExperimentConfidenceTimeline {
-    return ExperimentConfidenceTimelineToJSONTyped(json, false);
+export function ExperimentConfidenceTimelineToJSON(value?: ExperimentConfidenceTimeline | null): any {
+    return ExperimentConfidenceTimelineToJSONTyped(value, false);
 }
 
 export function ExperimentConfidenceTimelineToJSONTyped(value?: ExperimentConfidenceTimeline | null, ignoreDiscriminator: boolean = false): any {

@@ -22,7 +22,7 @@ export interface CouponValue {
     /**
      * The coupon code.
      */
-    value?: string;
+    value?: string | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function CouponValueFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function CouponValueToJSON(json: any): CouponValue {
-    return CouponValueToJSONTyped(json, false);
+export function CouponValueToJSON(value?: CouponValue | null): any {
+    return CouponValueToJSONTyped(value, false);
 }
 
 export function CouponValueToJSONTyped(value?: CouponValue | null, ignoreDiscriminator: boolean = false): any {

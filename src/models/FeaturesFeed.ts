@@ -22,11 +22,11 @@ export interface FeaturesFeed {
     /**
      * 
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * 
      */
-    pubDate?: string;
+    pubDate?: string | undefined;
 }
 
 /**
@@ -52,8 +52,8 @@ export function FeaturesFeedFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function FeaturesFeedToJSON(json: any): FeaturesFeed {
-    return FeaturesFeedToJSONTyped(json, false);
+export function FeaturesFeedToJSON(value?: FeaturesFeed | null): any {
+    return FeaturesFeedToJSONTyped(value, false);
 }
 
 export function FeaturesFeedToJSONTyped(value?: FeaturesFeed | null, ignoreDiscriminator: boolean = false): any {

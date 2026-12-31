@@ -38,7 +38,7 @@ export interface CampaignRulesetChangedNotification {
     /**
      * A list of campaign notification data.
      */
-    data?: Array<CampaignRulesetChangedNotificationItem>;
+    data?: Array<CampaignRulesetChangedNotificationItem> | undefined;
 }
 
 
@@ -79,8 +79,8 @@ export function CampaignRulesetChangedNotificationFromJSONTyped(json: any, ignor
     };
 }
 
-export function CampaignRulesetChangedNotificationToJSON(json: any): CampaignRulesetChangedNotification {
-    return CampaignRulesetChangedNotificationToJSONTyped(json, false);
+export function CampaignRulesetChangedNotificationToJSON(value?: CampaignRulesetChangedNotification | null): any {
+    return CampaignRulesetChangedNotificationToJSONTyped(value, false);
 }
 
 export function CampaignRulesetChangedNotificationToJSONTyped(value?: CampaignRulesetChangedNotification | null, ignoreDiscriminator: boolean = false): any {

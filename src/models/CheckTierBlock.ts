@@ -44,7 +44,7 @@ export interface CheckTierBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -52,7 +52,7 @@ export interface CheckTierBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * An indicator of how the block compares its elements.
      */
@@ -69,11 +69,11 @@ export interface CheckTierBlock {
     /**
      * The loyalty program to which the the tier belongs.
      */
-    readonly program?: LoyaltyProgramBlockReference;
+    readonly program?: LoyaltyProgramBlockReference | undefined;
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -120,8 +120,8 @@ export function CheckTierBlockFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function CheckTierBlockToJSON(json: any): CheckTierBlock {
-    return CheckTierBlockToJSONTyped(json, false);
+export function CheckTierBlockToJSON(value?: Omit<CheckTierBlock, 'id'|'tags'|'program'> | null): any {
+    return CheckTierBlockToJSONTyped(value, false);
 }
 
 export function CheckTierBlockToJSONTyped(value?: Omit<CheckTierBlock, 'id'|'tags'|'program'> | null, ignoreDiscriminator: boolean = false): any {

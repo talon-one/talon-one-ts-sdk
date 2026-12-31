@@ -37,7 +37,7 @@ export interface UpdateLoyaltyPointsExpiryBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -45,7 +45,7 @@ export interface UpdateLoyaltyPointsExpiryBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * `setTo` sets the expiry to an exact date; `laterBy` extends the current expiry by a relative duration.
      */
@@ -69,7 +69,7 @@ export interface UpdateLoyaltyPointsExpiryBlock {
     /**
      * Blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -128,8 +128,8 @@ export function UpdateLoyaltyPointsExpiryBlockFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function UpdateLoyaltyPointsExpiryBlockToJSON(json: any): UpdateLoyaltyPointsExpiryBlock {
-    return UpdateLoyaltyPointsExpiryBlockToJSONTyped(json, false);
+export function UpdateLoyaltyPointsExpiryBlockToJSON(value?: Omit<UpdateLoyaltyPointsExpiryBlock, 'id'|'tags'> | null): any {
+    return UpdateLoyaltyPointsExpiryBlockToJSONTyped(value, false);
 }
 
 export function UpdateLoyaltyPointsExpiryBlockToJSONTyped(value?: Omit<UpdateLoyaltyPointsExpiryBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

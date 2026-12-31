@@ -40,7 +40,7 @@ export interface SetDiscountPerAdditionalCostPerItemEffectProps {
     /**
      * The index of the item unit in its line item.
      */
-    subPosition?: number;
+    subPosition?: number | undefined;
     /**
      * The API name of the additional cost to be discounted.
      */
@@ -48,7 +48,7 @@ export interface SetDiscountPerAdditionalCostPerItemEffectProps {
     /**
      * _[(Partial discounts enabled only)](https://docs.talon.one/docs/product/applications/manage-general-settings#partial-discounts)_. The monetary value of the discount to be applied to the additional cost without considering budget limitations.
      */
-    desiredValue?: number;
+    desiredValue?: number | undefined;
 }
 
 /**
@@ -84,8 +84,8 @@ export function SetDiscountPerAdditionalCostPerItemEffectPropsFromJSONTyped(json
     };
 }
 
-export function SetDiscountPerAdditionalCostPerItemEffectPropsToJSON(json: any): SetDiscountPerAdditionalCostPerItemEffectProps {
-    return SetDiscountPerAdditionalCostPerItemEffectPropsToJSONTyped(json, false);
+export function SetDiscountPerAdditionalCostPerItemEffectPropsToJSON(value?: SetDiscountPerAdditionalCostPerItemEffectProps | null): any {
+    return SetDiscountPerAdditionalCostPerItemEffectPropsToJSONTyped(value, false);
 }
 
 export function SetDiscountPerAdditionalCostPerItemEffectPropsToJSONTyped(value?: SetDiscountPerAdditionalCostPerItemEffectProps | null, ignoreDiscriminator: boolean = false): any {

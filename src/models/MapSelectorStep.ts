@@ -66,8 +66,8 @@ export function MapSelectorStepFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function MapSelectorStepToJSON(json: any): MapSelectorStep {
-    return MapSelectorStepToJSONTyped(json, false);
+export function MapSelectorStepToJSON(value?: MapSelectorStep | null): any {
+    return MapSelectorStepToJSONTyped(value, false);
 }
 
 export function MapSelectorStepToJSONTyped(value?: MapSelectorStep | null, ignoreDiscriminator: boolean = false): any {

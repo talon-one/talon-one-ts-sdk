@@ -26,7 +26,7 @@ export interface UpdatePriceType {
     /**
      * A description of the price type.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of the IDs of the audiences targeted by this price type.
      */
@@ -59,8 +59,8 @@ export function UpdatePriceTypeFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function UpdatePriceTypeToJSON(json: any): UpdatePriceType {
-    return UpdatePriceTypeToJSONTyped(json, false);
+export function UpdatePriceTypeToJSON(value?: UpdatePriceType | null): any {
+    return UpdatePriceTypeToJSONTyped(value, false);
 }
 
 export function UpdatePriceTypeToJSONTyped(value?: UpdatePriceType | null, ignoreDiscriminator: boolean = false): any {

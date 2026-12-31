@@ -42,6 +42,7 @@ export function instanceOfAwardLoyaltyPointsTarget(value: any): value is AwardLo
     }
 }
 
+
 export function AwardLoyaltyPointsTargetFromJSON(json: any): AwardLoyaltyPointsTarget {
     return AwardLoyaltyPointsTargetFromJSONTyped(json, false);
 }
@@ -66,8 +67,8 @@ export function AwardLoyaltyPointsTargetFromJSONTyped(json: any, ignoreDiscrimin
     }
 }
 
-export function AwardLoyaltyPointsTargetToJSON(json: any): any {
-    return AwardLoyaltyPointsTargetToJSONTyped(json, false);
+export function AwardLoyaltyPointsTargetToJSON(value?: AwardLoyaltyPointsTarget | null): any {
+    return AwardLoyaltyPointsTargetToJSONTyped(value, false);
 }
 
 export function AwardLoyaltyPointsTargetToJSONTyped(value?: AwardLoyaltyPointsTarget | null, ignoreDiscriminator: boolean = false): any {

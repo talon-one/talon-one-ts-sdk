@@ -22,7 +22,7 @@ export interface TalangAttribute {
     /**
      * The name of the entity of the attribute.
      */
-    entity?: TalangAttributeEntityEnum;
+    entity?: TalangAttributeEntityEnum | undefined;
     /**
      * The attribute name that will be used in API requests and Talang. E.g. if `name == "region"` then you would set the region attribute by including an `attributes.region` property in your request payload.
      * 
@@ -31,7 +31,7 @@ export interface TalangAttribute {
     /**
      * The name of the attribute that is displayed to the user in the Campaign Manager.
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * The talang type of the attribute.
      */
@@ -39,7 +39,7 @@ export interface TalangAttribute {
     /**
      * A description of the attribute.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Indicates whether the attribute is visible in the UI or not.
      */
@@ -55,7 +55,7 @@ export interface TalangAttribute {
     /**
      * Examples of values that can be assigned to the attribute.
      */
-    exampleValue?: Array<string>;
+    exampleValue?: Array<string> | undefined;
 }
 
 
@@ -133,8 +133,8 @@ export function TalangAttributeFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function TalangAttributeToJSON(json: any): TalangAttribute {
-    return TalangAttributeToJSONTyped(json, false);
+export function TalangAttributeToJSON(value?: TalangAttribute | null): any {
+    return TalangAttributeToJSONTyped(value, false);
 }
 
 export function TalangAttributeToJSONTyped(value?: TalangAttribute | null, ignoreDiscriminator: boolean = false): any {

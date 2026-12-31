@@ -112,8 +112,8 @@ export function LibraryAttributeFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function LibraryAttributeToJSON(json: any): LibraryAttribute {
-    return LibraryAttributeToJSONTyped(json, false);
+export function LibraryAttributeToJSON(value?: LibraryAttribute | null): any {
+    return LibraryAttributeToJSONTyped(value, false);
 }
 
 export function LibraryAttributeToJSONTyped(value?: LibraryAttribute | null, ignoreDiscriminator: boolean = false): any {

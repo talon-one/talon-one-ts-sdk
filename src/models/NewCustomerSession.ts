@@ -33,15 +33,15 @@ export interface NewCustomerSession {
      * **Note:** If the customer does not yet have a known `profileId`, we recommend you use a guest `profileId`.
      * 
      */
-    profileId?: string;
+    profileId?: string | undefined;
     /**
      * Any coupon code entered.
      */
-    coupon?: string;
+    coupon?: string | undefined;
     /**
      * Any referral code entered.
      */
-    referral?: string;
+    referral?: string | undefined;
     /**
      * Indicates the current state of the session. Sessions can be created as `open` or `closed`. The state transitions are:
      * 
@@ -53,11 +53,11 @@ export interface NewCustomerSession {
      * For more information, see [Customer session states](https://docs.talon.one/docs/dev/concepts/entities/customer-sessions).
      * 
      */
-    state?: NewCustomerSessionStateEnum;
+    state?: NewCustomerSessionStateEnum | undefined;
     /**
      * Serialized JSON representation.
      */
-    cartItems?: Array<CartItem>;
+    cartItems?: Array<CartItem> | undefined;
     /**
      * Session custom identifiers that you can set limits on or use inside your rules.
      * 
@@ -65,16 +65,16 @@ export interface NewCustomerSession {
      * and limit discounts abuse in case of customers creating multiple accounts. See the [tutorial](https://docs.talon.one/docs/dev/tutorials/using-identifiers).
      * 
      */
-    identifiers?: Array<string>;
+    identifiers?: Array<string> | undefined;
     /**
      * The total sum of the cart in one session.
      */
-    total?: number;
+    total?: number | undefined;
     /**
      * A key-value map of the sessions attributes. The potentially valid attributes are configured in your accounts developer settings.
      * 
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 
@@ -119,8 +119,8 @@ export function NewCustomerSessionFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function NewCustomerSessionToJSON(json: any): NewCustomerSession {
-    return NewCustomerSessionToJSONTyped(json, false);
+export function NewCustomerSessionToJSON(value?: NewCustomerSession | null): any {
+    return NewCustomerSessionToJSONTyped(value, false);
 }
 
 export function NewCustomerSessionToJSONTyped(value?: NewCustomerSession | null, ignoreDiscriminator: boolean = false): any {

@@ -52,7 +52,7 @@ export interface NewReward {
     /**
      * A description of the reward.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The IDs of the Applications this reward is connected to. 
      * 
@@ -72,7 +72,7 @@ export interface NewReward {
      * and `bindings` are not supported.
      * 
      */
-    eligibilityConditions?: Rule;
+    eligibilityConditions?: Rule | undefined;
     /**
      * Rule to apply.
      * 
@@ -81,11 +81,11 @@ export interface NewReward {
      * top-level `bindings` field.
      * 
      */
-    rule?: Rule;
+    rule?: Rule | undefined;
     /**
      * A list of named variables created before the reward's rules are evaluated. Each binding pairs a name with a talang expression. The expression is evaluated once and its result is available by name in any rule condition or effect. Bindings must be defined outside of individual rules.
      */
-    bindings?: Array<Binding>;
+    bindings?: Array<Binding> | undefined;
     /**
      * The loyalty points required to activate the reward. Each object defines the specific
      * loyalty program and subledger from which points are deducted when activating the reward.
@@ -94,7 +94,7 @@ export interface NewReward {
      * always created.
      * 
      */
-    pointsRequired?: Array<RewardPointsRequired>;
+    pointsRequired?: Array<RewardPointsRequired> | undefined;
     /**
      * The duration for which the customer rewards unlocked from this reward remain active, relative to when the customer reward was unlocked.
      * 
@@ -118,7 +118,7 @@ export interface NewReward {
      * This field cannot be used in combination with `expiryDate`. If both `validityDuration` and `expiryDate` are not set, customer rewards have unlimited validity.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
     /**
      * Expiry date of the customer rewards unlocked from this reward. Customer
      * rewards never expire if this is omitted and `validityDuration` is not set.
@@ -128,7 +128,7 @@ export interface NewReward {
      * - This field cannot be used in combination with `validityDuration`.
      * 
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
 }
 
 /**
@@ -167,8 +167,8 @@ export function NewRewardFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function NewRewardToJSON(json: any): NewReward {
-    return NewRewardToJSONTyped(json, false);
+export function NewRewardToJSON(value?: NewReward | null): any {
+    return NewRewardToJSONTyped(value, false);
 }
 
 export function NewRewardToJSONTyped(value?: NewReward | null, ignoreDiscriminator: boolean = false): any {

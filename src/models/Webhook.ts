@@ -52,7 +52,7 @@ export interface Webhook {
     /**
      * A description of the webhook.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Indicates if the webhook is a draft.
      */
@@ -72,7 +72,7 @@ export interface Webhook {
     /**
      * API payload (supports templating using parameters) for this webhook.
      */
-    payload?: string;
+    payload?: string | undefined;
     /**
      * Array of template argument definitions.
      */
@@ -84,7 +84,7 @@ export interface Webhook {
     /**
      * The ID of the credential that this webhook is using.
      */
-    authenticationId?: number;
+    authenticationId?: number | undefined;
 }
 
 
@@ -147,8 +147,8 @@ export function WebhookFromJSONTyped(json: any, ignoreDiscriminator: boolean): W
     };
 }
 
-export function WebhookToJSON(json: any): Webhook {
-    return WebhookToJSONTyped(json, false);
+export function WebhookToJSON(value?: Webhook | null): any {
+    return WebhookToJSONTyped(value, false);
 }
 
 export function WebhookToJSONTyped(value?: Webhook | null, ignoreDiscriminator: boolean = false): any {

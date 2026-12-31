@@ -54,8 +54,8 @@ export function GetApplicationEventTypes200ResponseFromJSONTyped(json: any, igno
     };
 }
 
-export function GetApplicationEventTypes200ResponseToJSON(json: any): GetApplicationEventTypes200Response {
-    return GetApplicationEventTypes200ResponseToJSONTyped(json, false);
+export function GetApplicationEventTypes200ResponseToJSON(value?: GetApplicationEventTypes200Response | null): any {
+    return GetApplicationEventTypes200ResponseToJSONTyped(value, false);
 }
 
 export function GetApplicationEventTypes200ResponseToJSONTyped(value?: GetApplicationEventTypes200Response | null, ignoreDiscriminator: boolean = false): any {

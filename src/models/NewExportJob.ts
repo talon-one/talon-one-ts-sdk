@@ -53,15 +53,15 @@ export interface NewExportJob {
     /**
      * A string containing an IANA timezone descriptor.
      */
-    timezone?: string;
+    timezone?: string | undefined;
     /**
      * Whether the export job is enabled.
      */
-    enabled?: boolean;
+    enabled?: boolean | undefined;
     /**
      * Whether to allow concurrent runs of the job.
      */
-    allowConcurrentRuns?: boolean;
+    allowConcurrentRuns?: boolean | undefined;
 }
 
 
@@ -98,8 +98,8 @@ export function NewExportJobFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function NewExportJobToJSON(json: any): NewExportJob {
-    return NewExportJobToJSONTyped(json, false);
+export function NewExportJobToJSON(value?: NewExportJob | null): any {
+    return NewExportJobToJSONTyped(value, false);
 }
 
 export function NewExportJobToJSONTyped(value?: NewExportJob | null, ignoreDiscriminator: boolean = false): any {

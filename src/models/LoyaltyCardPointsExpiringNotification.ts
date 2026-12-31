@@ -80,8 +80,8 @@ export function LoyaltyCardPointsExpiringNotificationFromJSONTyped(json: any, ig
     };
 }
 
-export function LoyaltyCardPointsExpiringNotificationToJSON(json: any): LoyaltyCardPointsExpiringNotification {
-    return LoyaltyCardPointsExpiringNotificationToJSONTyped(json, false);
+export function LoyaltyCardPointsExpiringNotificationToJSON(value?: LoyaltyCardPointsExpiringNotification | null): any {
+    return LoyaltyCardPointsExpiringNotificationToJSONTyped(value, false);
 }
 
 export function LoyaltyCardPointsExpiringNotificationToJSONTyped(value?: LoyaltyCardPointsExpiringNotification | null, ignoreDiscriminator: boolean = false): any {

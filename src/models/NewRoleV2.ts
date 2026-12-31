@@ -38,11 +38,11 @@ export interface NewRoleV2 {
     /**
      * The permissions that this role gives.
      */
-    permissions?: RoleV2Permissions;
+    permissions?: RoleV2Permissions | undefined;
     /**
      * A list of user IDs the role is assigned to.
      */
-    members?: Array<number>;
+    members?: Array<number> | undefined;
 }
 
 /**
@@ -72,8 +72,8 @@ export function NewRoleV2FromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function NewRoleV2ToJSON(json: any): NewRoleV2 {
-    return NewRoleV2ToJSONTyped(json, false);
+export function NewRoleV2ToJSON(value?: NewRoleV2 | null): any {
+    return NewRoleV2ToJSONTyped(value, false);
 }
 
 export function NewRoleV2ToJSONTyped(value?: NewRoleV2 | null, ignoreDiscriminator: boolean = false): any {

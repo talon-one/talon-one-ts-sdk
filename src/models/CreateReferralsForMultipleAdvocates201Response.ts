@@ -62,8 +62,8 @@ export function CreateReferralsForMultipleAdvocates201ResponseFromJSONTyped(json
     };
 }
 
-export function CreateReferralsForMultipleAdvocates201ResponseToJSON(json: any): CreateReferralsForMultipleAdvocates201Response {
-    return CreateReferralsForMultipleAdvocates201ResponseToJSONTyped(json, false);
+export function CreateReferralsForMultipleAdvocates201ResponseToJSON(value?: CreateReferralsForMultipleAdvocates201Response | null): any {
+    return CreateReferralsForMultipleAdvocates201ResponseToJSONTyped(value, false);
 }
 
 export function CreateReferralsForMultipleAdvocates201ResponseToJSONTyped(value?: CreateReferralsForMultipleAdvocates201Response | null, ignoreDiscriminator: boolean = false): any {

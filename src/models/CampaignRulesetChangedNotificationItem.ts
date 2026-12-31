@@ -53,19 +53,19 @@ export interface CampaignRulesetChangedNotificationItem {
     /**
      * The old ruleset, if the ruleset was changed.
      */
-    oldRuleset?: Ruleset;
+    oldRuleset?: Ruleset | undefined;
     /**
      * The previous details of the placeholders before the ruleset was changed.
      */
-    oldPlaceholders?: Array<PlaceholderDetails>;
+    oldPlaceholders?: Array<PlaceholderDetails> | undefined;
     /**
      * The current ruleset.
      */
-    ruleset?: Ruleset;
+    ruleset?: Ruleset | undefined;
     /**
      * The current details of the [placeholders](https://docs.talon.one/docs/product/campaigns/templates/create-templates#use-placeholders) in the campaign.
      */
-    placeholders?: Array<PlaceholderDetails>;
+    placeholders?: Array<PlaceholderDetails> | undefined;
 }
 
 /**
@@ -97,8 +97,8 @@ export function CampaignRulesetChangedNotificationItemFromJSONTyped(json: any, i
     };
 }
 
-export function CampaignRulesetChangedNotificationItemToJSON(json: any): CampaignRulesetChangedNotificationItem {
-    return CampaignRulesetChangedNotificationItemToJSONTyped(json, false);
+export function CampaignRulesetChangedNotificationItemToJSON(value?: CampaignRulesetChangedNotificationItem | null): any {
+    return CampaignRulesetChangedNotificationItemToJSONTyped(value, false);
 }
 
 export function CampaignRulesetChangedNotificationItemToJSONTyped(value?: CampaignRulesetChangedNotificationItem | null, ignoreDiscriminator: boolean = false): any {

@@ -23,25 +23,25 @@ export interface CouponConstraints {
      * The number of times the coupon code can be redeemed. `0` means unlimited redemptions but any campaign usage limits will still apply.
      * 
      */
-    usageLimit?: number;
+    usageLimit?: number | undefined;
     /**
      * The total discount value that the code can give. Typically used to represent a gift card value.
      * 
      */
-    discountLimit?: number;
+    discountLimit?: number | undefined;
     /**
      * The number of reservations that can be made with this coupon code.
      * 
      */
-    reservationLimit?: number;
+    reservationLimit?: number | undefined;
     /**
      * Timestamp at which point the coupon becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the coupon. Coupon never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
 }
 
 /**
@@ -70,8 +70,8 @@ export function CouponConstraintsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CouponConstraintsToJSON(json: any): CouponConstraints {
-    return CouponConstraintsToJSONTyped(json, false);
+export function CouponConstraintsToJSON(value?: CouponConstraints | null): any {
+    return CouponConstraintsToJSONTyped(value, false);
 }
 
 export function CouponConstraintsToJSONTyped(value?: CouponConstraints | null, ignoreDiscriminator: boolean = false): any {

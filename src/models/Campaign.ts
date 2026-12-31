@@ -68,15 +68,15 @@ export interface Campaign {
     /**
      * Timestamp when the campaign will become active.
      */
-    startTime?: Date;
+    startTime?: Date | undefined;
     /**
      * Timestamp when the campaign will become inactive.
      */
-    endTime?: Date;
+    endTime?: Date | undefined;
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * A disabled or archived campaign is not evaluated for rules or coupons.
      * 
@@ -87,7 +87,7 @@ export interface Campaign {
      * campaign applies on customer session evaluation.
      * 
      */
-    activeRulesetId?: number;
+    activeRulesetId?: number | undefined;
     /**
      * A list of tags for the campaign.
      */
@@ -103,11 +103,11 @@ export interface Campaign {
     /**
      * 
      */
-    couponSettings?: CodeGeneratorSettings;
+    couponSettings?: CodeGeneratorSettings | undefined;
     /**
      * 
      */
-    referralSettings?: CodeGeneratorSettings;
+    referralSettings?: CodeGeneratorSettings | undefined;
     /**
      * The set of [budget limits](https://docs.talon.one/docs/product/campaigns/settings/managing-campaign-budgets) for this campaign.
      * 
@@ -117,7 +117,7 @@ export interface Campaign {
      * The IDs of the [campaign groups](https://docs.talon.one/docs/product/account/managing-campaign-groups) this campaign belongs to.
      * 
      */
-    campaignGroups?: Array<number>;
+    campaignGroups?: Array<number> | undefined;
     /**
      * The campaign type. Possible type values:
      *   - `cartItem`: Type of campaign that can apply effects only to cart items.
@@ -133,11 +133,11 @@ export interface Campaign {
      * that references a linked store.
      * 
      */
-    linkedStoreIds?: Array<number>;
+    linkedStoreIds?: Array<number> | undefined;
     /**
      * Arbitrary properties associated with coupons in this campaign.
      */
-    couponAttributes?: object;
+    couponAttributes?: object | undefined;
     /**
      * A list of all the budgets that are defined by this campaign and their usage.
      * 
@@ -145,134 +145,134 @@ export interface Campaign {
      * not counted until they are defined.
      * 
      */
-    budgets?: Array<CampaignBudget>;
+    budgets?: Array<CampaignBudget> | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Number of coupons redeemed in the campaign.
      * 
      * @deprecated
      */
-    couponRedemptionCount?: number;
+    couponRedemptionCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Number of referral codes redeemed in the campaign.
      * 
      * @deprecated
      */
-    referralRedemptionCount?: number;
+    referralRedemptionCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total amount of discounts redeemed in the campaign.
      * 
      * @deprecated
      */
-    discountCount?: number;
+    discountCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of times discounts were redeemed in this campaign.
      * 
      * @deprecated
      */
-    discountEffectCount?: number;
+    discountEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of coupons created by rules in this campaign.
      * 
      * @deprecated
      */
-    couponCreationCount?: number;
+    couponCreationCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of custom effects triggered by rules in this campaign.
      * 
      * @deprecated
      */
-    customEffectCount?: number;
+    customEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of referrals created by rules in this campaign.
      * 
      * @deprecated
      */
-    referralCreationCount?: number;
+    referralCreationCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of times the [add free item effect](https://docs.talon.one/docs/dev/integration-api/api-effects#addfreeitem) can be triggered in this campaign.
      * 
      * @deprecated
      */
-    addFreeItemEffectCount?: number;
+    addFreeItemEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of giveaways awarded by rules in this campaign.
      * 
      * @deprecated
      */
-    awardedGiveawaysCount?: number;
+    awardedGiveawaysCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of loyalty points created by rules in this campaign.
      * 
      * @deprecated
      */
-    createdLoyaltyPointsCount?: number;
+    createdLoyaltyPointsCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of loyalty point creation effects triggered by rules in this campaign.
      * 
      * @deprecated
      */
-    createdLoyaltyPointsEffectCount?: number;
+    createdLoyaltyPointsEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of loyalty points redeemed by rules in this campaign.
      * 
      * @deprecated
      */
-    redeemedLoyaltyPointsCount?: number;
+    redeemedLoyaltyPointsCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of loyalty point redemption effects triggered by rules in this campaign.
      * 
      * @deprecated
      */
-    redeemedLoyaltyPointsEffectCount?: number;
+    redeemedLoyaltyPointsEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of webhooks triggered by rules in this campaign.
      * 
      * @deprecated
      */
-    callApiEffectCount?: number;
+    callApiEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of reserve coupon effects triggered by rules in this campaign.
      * 
      * @deprecated
      */
-    reservecouponEffectCount?: number;
+    reservecouponEffectCount?: number | undefined;
     /**
      * Timestamp of the most recent event received by this campaign.
      */
-    lastActivity?: Date;
+    lastActivity?: Date | undefined;
     /**
      * Timestamp of the most recent update to the campaign's property. Updates to external entities used in this campaign
      * are **not** registered by this property, such as collection or coupon updates.
      * 
      */
-    updated?: Date;
+    updated?: Date | undefined;
     /**
      * Name of the user who created this campaign if available.
      */
-    createdBy?: string;
+    createdBy?: string | undefined;
     /**
      * Name of the user who last updated this campaign if available.
      */
-    updatedBy?: string;
+    updatedBy?: string | undefined;
     /**
      * The ID of the Campaign Template this Campaign was created from.
      */
-    templateId?: number;
+    templateId?: number | undefined;
     /**
      * The campaign state displayed in the Campaign Manager.
      */
@@ -284,45 +284,45 @@ export interface Campaign {
     /**
      * A list of value map IDs for the campaign.
      */
-    valueMapsIds?: Array<number>;
+    valueMapsIds?: Array<number> | undefined;
     /**
      * The ID of the Experiment this Campaign is part of.
      */
-    experimentId?: number;
+    experimentId?: number | undefined;
     /**
      * The campaign revision state displayed in the Campaign Manager.
      */
-    revisionFrontendState?: CampaignRevisionFrontendStateEnum;
+    revisionFrontendState?: CampaignRevisionFrontendStateEnum | undefined;
     /**
      * ID of the revision that was last activated on this campaign.
      * 
      */
-    activeRevisionId?: number;
+    activeRevisionId?: number | undefined;
     /**
      * ID of the revision version that is active on the campaign.
      * 
      */
-    activeRevisionVersionId?: number;
+    activeRevisionVersionId?: number | undefined;
     /**
      * Incrementing number representing how many revisions have been activated on this campaign. Starts from `0` for a new campaign.
      * 
      */
-    version?: number;
+    version?: number | undefined;
     /**
      * ID of the revision currently being modified for the campaign.
      * 
      */
-    currentRevisionId?: number;
+    currentRevisionId?: number | undefined;
     /**
      * ID of the latest version applied on the current revision.
      * 
      */
-    currentRevisionVersionId?: number;
+    currentRevisionVersionId?: number | undefined;
     /**
      * Flag for determining whether we use current revision when sending requests with staging API key.
      * 
      */
-    stageRevision?: boolean;
+    stageRevision?: boolean | undefined;
 }
 
 
@@ -470,8 +470,8 @@ export function CampaignFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function CampaignToJSON(json: any): Campaign {
-    return CampaignToJSONTyped(json, false);
+export function CampaignToJSON(value?: Campaign | null): any {
+    return CampaignToJSONTyped(value, false);
 }
 
 export function CampaignToJSONTyped(value?: Campaign | null, ignoreDiscriminator: boolean = false): any {

@@ -37,7 +37,7 @@ export interface UpdateTierBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -45,7 +45,7 @@ export interface UpdateTierBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The action to perform.
      */
@@ -53,7 +53,7 @@ export interface UpdateTierBlock {
     /**
      * 
      */
-    program?: UpdateTierBlock1Program;
+    program?: UpdateTierBlock1Program | undefined;
     /**
      * The name of the subledger to update the tier in, if subledgers are enabled for the loyalty program. Can be empty if this block boosts the tier in the loyalty program's main ledger instead of a subledger.
      */
@@ -121,8 +121,8 @@ export function UpdateTierBlockFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function UpdateTierBlockToJSON(json: any): UpdateTierBlock {
-    return UpdateTierBlockToJSONTyped(json, false);
+export function UpdateTierBlockToJSON(value?: Omit<UpdateTierBlock, 'id'|'tags'> | null): any {
+    return UpdateTierBlockToJSONTyped(value, false);
 }
 
 export function UpdateTierBlockToJSONTyped(value?: Omit<UpdateTierBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

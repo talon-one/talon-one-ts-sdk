@@ -48,8 +48,8 @@ export function AsyncCouponCreationResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function AsyncCouponCreationResponseToJSON(json: any): AsyncCouponCreationResponse {
-    return AsyncCouponCreationResponseToJSONTyped(json, false);
+export function AsyncCouponCreationResponseToJSON(value?: AsyncCouponCreationResponse | null): any {
+    return AsyncCouponCreationResponseToJSONTyped(value, false);
 }
 
 export function AsyncCouponCreationResponseToJSONTyped(value?: AsyncCouponCreationResponse | null, ignoreDiscriminator: boolean = false): any {

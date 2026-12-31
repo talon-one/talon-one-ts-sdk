@@ -60,8 +60,8 @@ export function AwardDiscountCartTargetFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function AwardDiscountCartTargetToJSON(json: any): AwardDiscountCartTarget {
-    return AwardDiscountCartTargetToJSONTyped(json, false);
+export function AwardDiscountCartTargetToJSON(value?: AwardDiscountCartTarget | null): any {
+    return AwardDiscountCartTargetToJSONTyped(value, false);
 }
 
 export function AwardDiscountCartTargetToJSONTyped(value?: AwardDiscountCartTarget | null, ignoreDiscriminator: boolean = false): any {

@@ -30,15 +30,15 @@ export interface OutgoingIntegrationType {
     /**
      * Description of the outgoing integration.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Category of the outgoing integration.
      */
-    category?: string;
+    category?: string | undefined;
     /**
      * Http link to the outgoing integration's documentation.
      */
-    documentationLink?: string;
+    documentationLink?: string | undefined;
 }
 
 /**
@@ -69,8 +69,8 @@ export function OutgoingIntegrationTypeFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function OutgoingIntegrationTypeToJSON(json: any): OutgoingIntegrationType {
-    return OutgoingIntegrationTypeToJSONTyped(json, false);
+export function OutgoingIntegrationTypeToJSON(value?: OutgoingIntegrationType | null): any {
+    return OutgoingIntegrationTypeToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationTypeToJSONTyped(value?: OutgoingIntegrationType | null, ignoreDiscriminator: boolean = false): any {

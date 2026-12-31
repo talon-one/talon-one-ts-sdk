@@ -22,11 +22,11 @@ export interface GenerateRuleTitleRule {
     /**
      * An array of effectful Talang expressions in arrays that will be evaluated when a rule matches.
      */
-    effects?: Array<object>;
+    effects?: Array<object> | undefined;
     /**
      * A Talang expression that will be evaluated in the context of the given event.
      */
-    condition?: Array<any>;
+    condition?: Array<any> | undefined;
 }
 
 /**
@@ -52,8 +52,8 @@ export function GenerateRuleTitleRuleFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function GenerateRuleTitleRuleToJSON(json: any): GenerateRuleTitleRule {
-    return GenerateRuleTitleRuleToJSONTyped(json, false);
+export function GenerateRuleTitleRuleToJSON(value?: GenerateRuleTitleRule | null): any {
+    return GenerateRuleTitleRuleToJSONTyped(value, false);
 }
 
 export function GenerateRuleTitleRuleToJSONTyped(value?: GenerateRuleTitleRule | null, ignoreDiscriminator: boolean = false): any {

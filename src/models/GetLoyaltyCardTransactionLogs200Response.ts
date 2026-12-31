@@ -62,8 +62,8 @@ export function GetLoyaltyCardTransactionLogs200ResponseFromJSONTyped(json: any,
     };
 }
 
-export function GetLoyaltyCardTransactionLogs200ResponseToJSON(json: any): GetLoyaltyCardTransactionLogs200Response {
-    return GetLoyaltyCardTransactionLogs200ResponseToJSONTyped(json, false);
+export function GetLoyaltyCardTransactionLogs200ResponseToJSON(value?: GetLoyaltyCardTransactionLogs200Response | null): any {
+    return GetLoyaltyCardTransactionLogs200ResponseToJSONTyped(value, false);
 }
 
 export function GetLoyaltyCardTransactionLogs200ResponseToJSONTyped(value?: GetLoyaltyCardTransactionLogs200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -80,8 +80,8 @@ export function TierWillDowngradeNotificationFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function TierWillDowngradeNotificationToJSON(json: any): TierWillDowngradeNotification {
-    return TierWillDowngradeNotificationToJSONTyped(json, false);
+export function TierWillDowngradeNotificationToJSON(value?: TierWillDowngradeNotification | null): any {
+    return TierWillDowngradeNotificationToJSONTyped(value, false);
 }
 
 export function TierWillDowngradeNotificationToJSONTyped(value?: TierWillDowngradeNotification | null, ignoreDiscriminator: boolean = false): any {

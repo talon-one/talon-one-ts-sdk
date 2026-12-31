@@ -22,16 +22,16 @@ export interface NewReferral {
     /**
      * Timestamp at which point the referral code becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the referral code. Referral never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The number of times a referral code can be used. `0` means no limit but any campaign usage limits will still apply.
      * 
      */
-    usageLimit?: number;
+    usageLimit?: number | undefined;
     /**
      * ID of the campaign from which the referral received the referral code.
      */
@@ -43,11 +43,11 @@ export interface NewReferral {
     /**
      * An optional Integration ID of the Friend's Profile.
      */
-    friendProfileIntegrationId?: string;
+    friendProfileIntegrationId?: string | undefined;
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 /**
@@ -80,8 +80,8 @@ export function NewReferralFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function NewReferralToJSON(json: any): NewReferral {
-    return NewReferralToJSONTyped(json, false);
+export function NewReferralToJSON(value?: NewReferral | null): any {
+    return NewReferralToJSONTyped(value, false);
 }
 
 export function NewReferralToJSONTyped(value?: NewReferral | null, ignoreDiscriminator: boolean = false): any {

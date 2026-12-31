@@ -62,8 +62,8 @@ export function GetAccessLogsWithoutTotalCount200ResponseFromJSONTyped(json: any
     };
 }
 
-export function GetAccessLogsWithoutTotalCount200ResponseToJSON(json: any): GetAccessLogsWithoutTotalCount200Response {
-    return GetAccessLogsWithoutTotalCount200ResponseToJSONTyped(json, false);
+export function GetAccessLogsWithoutTotalCount200ResponseToJSON(value?: GetAccessLogsWithoutTotalCount200Response | null): any {
+    return GetAccessLogsWithoutTotalCount200ResponseToJSONTyped(value, false);
 }
 
 export function GetAccessLogsWithoutTotalCount200ResponseToJSONTyped(value?: GetAccessLogsWithoutTotalCount200Response | null, ignoreDiscriminator: boolean = false): any {

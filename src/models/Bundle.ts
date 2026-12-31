@@ -22,7 +22,7 @@ export interface Bundle {
     /**
      * An identifier derived from the bundle content.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * The name of the bundle.
      */
@@ -42,7 +42,7 @@ export interface Bundle {
     /**
      * Attribute names that the bundled items must share.
      */
-    matchers?: Array<string>;
+    matchers?: Array<string> | undefined;
 }
 
 
@@ -88,8 +88,8 @@ export function BundleFromJSONTyped(json: any, ignoreDiscriminator: boolean): Bu
     };
 }
 
-export function BundleToJSON(json: any): Bundle {
-    return BundleToJSONTyped(json, false);
+export function BundleToJSON(value?: Omit<Bundle, 'id'> | null): any {
+    return BundleToJSONTyped(value, false);
 }
 
 export function BundleToJSONTyped(value?: Omit<Bundle, 'id'> | null, ignoreDiscriminator: boolean = false): any {

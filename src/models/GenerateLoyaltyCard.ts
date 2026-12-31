@@ -22,21 +22,21 @@ export interface GenerateLoyaltyCard {
     /**
      * Status of the loyalty card.
      */
-    status?: GenerateLoyaltyCardStatusEnum;
+    status?: GenerateLoyaltyCardStatusEnum | undefined;
     /**
      * Integration IDs of the customer profiles linked to the card.
      */
-    customerProfileIds?: Array<string>;
+    customerProfileIds?: Array<string> | undefined;
     /**
      * The identifier of the loyalty card, which must match the regular expression `^[A-Za-z0-9._%+@-]+$`.
      * 
      */
-    cardIdentifier?: string;
+    cardIdentifier?: string | undefined;
     /**
      * Set values for the [custom attributes](https://docs.talon.one/docs/dev/concepts/attributes#custom-attributes) of a loyalty card. These attributes must be created in the Campaign Manager before their values can be updated through this endpoint.
      * 
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 
@@ -75,8 +75,8 @@ export function GenerateLoyaltyCardFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function GenerateLoyaltyCardToJSON(json: any): GenerateLoyaltyCard {
-    return GenerateLoyaltyCardToJSONTyped(json, false);
+export function GenerateLoyaltyCardToJSON(value?: GenerateLoyaltyCard | null): any {
+    return GenerateLoyaltyCardToJSONTyped(value, false);
 }
 
 export function GenerateLoyaltyCardToJSONTyped(value?: GenerateLoyaltyCard | null, ignoreDiscriminator: boolean = false): any {

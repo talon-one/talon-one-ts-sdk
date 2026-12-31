@@ -54,8 +54,8 @@ export function ExperimentVariantAllocationFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ExperimentVariantAllocationToJSON(json: any): ExperimentVariantAllocation {
-    return ExperimentVariantAllocationToJSONTyped(json, false);
+export function ExperimentVariantAllocationToJSON(value?: ExperimentVariantAllocation | null): any {
+    return ExperimentVariantAllocationToJSONTyped(value, false);
 }
 
 export function ExperimentVariantAllocationToJSONTyped(value?: ExperimentVariantAllocation | null, ignoreDiscriminator: boolean = false): any {

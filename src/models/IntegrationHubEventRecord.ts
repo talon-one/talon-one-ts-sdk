@@ -38,11 +38,11 @@ export interface IntegrationHubEventRecord {
     /**
      * Name of the integration.
      */
-    integrationName?: string;
+    integrationName?: string | undefined;
     /**
      * Name of the integration instance.
      */
-    instanceName?: string;
+    instanceName?: string | undefined;
     /**
      * 
      */
@@ -54,11 +54,11 @@ export interface IntegrationHubEventRecord {
     /**
      * Timestamp when the event was processed.
      */
-    processedAt?: Date;
+    processedAt?: Date | undefined;
     /**
      * Timestamp when the event was delivered.
      */
-    deliveredAt?: Date;
+    deliveredAt?: Date | undefined;
     /**
      * Timestamp after which the event is scheduled to be processed.
      */
@@ -114,8 +114,8 @@ export function IntegrationHubEventRecordFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function IntegrationHubEventRecordToJSON(json: any): IntegrationHubEventRecord {
-    return IntegrationHubEventRecordToJSONTyped(json, false);
+export function IntegrationHubEventRecordToJSON(value?: IntegrationHubEventRecord | null): any {
+    return IntegrationHubEventRecordToJSONTyped(value, false);
 }
 
 export function IntegrationHubEventRecordToJSONTyped(value?: IntegrationHubEventRecord | null, ignoreDiscriminator: boolean = false): any {

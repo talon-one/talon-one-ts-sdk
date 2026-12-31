@@ -41,19 +41,19 @@ export interface BaseCampaign {
     /**
      * A detailed description of the campaign.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Timestamp when the campaign will become active.
      */
-    startTime?: Date;
+    startTime?: Date | undefined;
     /**
      * Timestamp when the campaign will become inactive.
      */
-    endTime?: Date;
+    endTime?: Date | undefined;
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * A disabled or archived campaign is not evaluated for rules or coupons.
      * 
@@ -64,7 +64,7 @@ export interface BaseCampaign {
      * campaign applies on customer session evaluation.
      * 
      */
-    activeRulesetId?: number;
+    activeRulesetId?: number | undefined;
     /**
      * A list of tags for the campaign.
      */
@@ -72,7 +72,7 @@ export interface BaseCampaign {
     /**
      * Indicates whether this campaign should be reevaluated when a customer returns an item.
      */
-    reevaluateOnReturn?: boolean;
+    reevaluateOnReturn?: boolean | undefined;
     /**
      * The features enabled in this campaign.
      */
@@ -80,11 +80,11 @@ export interface BaseCampaign {
     /**
      * 
      */
-    couponSettings?: CodeGeneratorSettings;
+    couponSettings?: CodeGeneratorSettings | undefined;
     /**
      * 
      */
-    referralSettings?: CodeGeneratorSettings;
+    referralSettings?: CodeGeneratorSettings | undefined;
     /**
      * The set of [budget limits](https://docs.talon.one/docs/product/campaigns/settings/managing-campaign-budgets) for this campaign.
      * 
@@ -94,14 +94,14 @@ export interface BaseCampaign {
      * The IDs of the [campaign groups](https://docs.talon.one/docs/product/account/managing-campaign-groups) this campaign belongs to.
      * 
      */
-    campaignGroups?: Array<number>;
+    campaignGroups?: Array<number> | undefined;
     /**
      * The campaign type. Possible type values:
      *   - `cartItem`: Type of campaign that can apply effects only to cart items.
      *   - `advanced`: Type of campaign that can apply effects to customer sessions and cart items.
      * 
      */
-    type?: BaseCampaignTypeEnum;
+    type?: BaseCampaignTypeEnum | undefined;
     /**
      * A list of store IDs that you want to link to the campaign.
      * 
@@ -110,11 +110,11 @@ export interface BaseCampaign {
      * that references a linked store.
      * 
      */
-    linkedStoreIds?: Array<number>;
+    linkedStoreIds?: Array<number> | undefined;
     /**
      * Arbitrary properties associated with coupons in this campaign.
      */
-    couponAttributes?: object;
+    couponAttributes?: object | undefined;
 }
 
 
@@ -195,8 +195,8 @@ export function BaseCampaignFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function BaseCampaignToJSON(json: any): BaseCampaign {
-    return BaseCampaignToJSONTyped(json, false);
+export function BaseCampaignToJSON(value?: BaseCampaign | null): any {
+    return BaseCampaignToJSONTyped(value, false);
 }
 
 export function BaseCampaignToJSONTyped(value?: BaseCampaign | null, ignoreDiscriminator: boolean = false): any {

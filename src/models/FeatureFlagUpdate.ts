@@ -54,8 +54,8 @@ export function FeatureFlagUpdateFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function FeatureFlagUpdateToJSON(json: any): FeatureFlagUpdate {
-    return FeatureFlagUpdateToJSONTyped(json, false);
+export function FeatureFlagUpdateToJSON(value?: FeatureFlagUpdate | null): any {
+    return FeatureFlagUpdateToJSONTyped(value, false);
 }
 
 export function FeatureFlagUpdateToJSONTyped(value?: FeatureFlagUpdate | null, ignoreDiscriminator: boolean = false): any {

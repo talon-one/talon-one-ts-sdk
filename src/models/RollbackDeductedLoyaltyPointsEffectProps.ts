@@ -48,11 +48,11 @@ export interface RollbackDeductedLoyaltyPointsEffectProps {
     /**
      * The date after which the reimbursed points will be valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * The date after which the reimbursed points will expire.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The identifier of this loyalty point transaction.
      */
@@ -60,7 +60,7 @@ export interface RollbackDeductedLoyaltyPointsEffectProps {
     /**
      * The identifier of the card from which these points were originally deducted.
      */
-    cardIdentifier?: string;
+    cardIdentifier?: string | undefined;
 }
 
 /**
@@ -97,8 +97,8 @@ export function RollbackDeductedLoyaltyPointsEffectPropsFromJSONTyped(json: any,
     };
 }
 
-export function RollbackDeductedLoyaltyPointsEffectPropsToJSON(json: any): RollbackDeductedLoyaltyPointsEffectProps {
-    return RollbackDeductedLoyaltyPointsEffectPropsToJSONTyped(json, false);
+export function RollbackDeductedLoyaltyPointsEffectPropsToJSON(value?: RollbackDeductedLoyaltyPointsEffectProps | null): any {
+    return RollbackDeductedLoyaltyPointsEffectPropsToJSONTyped(value, false);
 }
 
 export function RollbackDeductedLoyaltyPointsEffectPropsToJSONTyped(value?: RollbackDeductedLoyaltyPointsEffectProps | null, ignoreDiscriminator: boolean = false): any {

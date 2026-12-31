@@ -86,8 +86,8 @@ export function SelectorFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function SelectorToJSON(json: any): Selector {
-    return SelectorToJSONTyped(json, false);
+export function SelectorToJSON(value?: Selector | null): any {
+    return SelectorToJSONTyped(value, false);
 }
 
 export function SelectorToJSONTyped(value?: Selector | null, ignoreDiscriminator: boolean = false): any {

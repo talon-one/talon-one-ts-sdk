@@ -54,8 +54,8 @@ export function CartItemFilterTemplateFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function CartItemFilterTemplateToJSON(json: any): CartItemFilterTemplate {
-    return CartItemFilterTemplateToJSONTyped(json, false);
+export function CartItemFilterTemplateToJSON(value?: CartItemFilterTemplate | null): any {
+    return CartItemFilterTemplateToJSONTyped(value, false);
 }
 
 export function CartItemFilterTemplateToJSONTyped(value?: CartItemFilterTemplate | null, ignoreDiscriminator: boolean = false): any {

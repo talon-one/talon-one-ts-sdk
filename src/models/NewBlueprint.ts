@@ -41,19 +41,19 @@ export interface NewBlueprint {
     /**
      * A longer, more detailed description of the blueprint.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Category used to group blueprints.
      */
-    category?: NewBlueprintCategoryEnum;
+    category?: NewBlueprintCategoryEnum | undefined;
     /**
      * Array of rules to store in this blueprint. Rules should only contain title (no description, as description is at the blueprint level). At least one rule or cart item filter is required.
      */
-    rules?: Array<CatalogRule>;
+    rules?: Array<CatalogRule> | undefined;
     /**
      * Array of cart item filters to store in this blueprint. If not provided, will be extracted from the rules. Cart item filters should only contain name (no description, as description is at the blueprint level).
      */
-    cartItemFilters?: Array<CartItemFilterTemplate>;
+    cartItemFilters?: Array<CartItemFilterTemplate> | undefined;
 }
 
 
@@ -96,8 +96,8 @@ export function NewBlueprintFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function NewBlueprintToJSON(json: any): NewBlueprint {
-    return NewBlueprintToJSONTyped(json, false);
+export function NewBlueprintToJSON(value?: NewBlueprint | null): any {
+    return NewBlueprintToJSONTyped(value, false);
 }
 
 export function NewBlueprintToJSONTyped(value?: NewBlueprint | null, ignoreDiscriminator: boolean = false): any {

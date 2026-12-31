@@ -26,15 +26,15 @@ export interface NewInternalAudience {
     /**
      * Indicates if this is a live or sandbox Application.
      */
-    sandbox?: boolean;
+    sandbox?: boolean | undefined;
     /**
      * A description of the audience.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of the IDs of the Applications that are connected to this audience.
      */
-    subscribedApplicationsIds?: Set<number>;
+    subscribedApplicationsIds?: Set<number> | undefined;
 }
 
 /**
@@ -63,8 +63,8 @@ export function NewInternalAudienceFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function NewInternalAudienceToJSON(json: any): NewInternalAudience {
-    return NewInternalAudienceToJSONTyped(json, false);
+export function NewInternalAudienceToJSON(value?: NewInternalAudience | null): any {
+    return NewInternalAudienceToJSONTyped(value, false);
 }
 
 export function NewInternalAudienceToJSONTyped(value?: NewInternalAudience | null, ignoreDiscriminator: boolean = false): any {

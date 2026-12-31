@@ -54,8 +54,8 @@ export function EntityWithTalangVisibleIDFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function EntityWithTalangVisibleIDToJSON(json: any): EntityWithTalangVisibleID {
-    return EntityWithTalangVisibleIDToJSONTyped(json, false);
+export function EntityWithTalangVisibleIDToJSON(value?: EntityWithTalangVisibleID | null): any {
+    return EntityWithTalangVisibleIDToJSONTyped(value, false);
 }
 
 export function EntityWithTalangVisibleIDToJSONTyped(value?: EntityWithTalangVisibleID | null, ignoreDiscriminator: boolean = false): any {

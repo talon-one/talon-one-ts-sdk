@@ -51,27 +51,27 @@ export interface RulesetV2 {
     /**
      * Internal ID of this entity.
      */
-    readonly id?: number;
+    readonly id?: number | undefined;
     /**
      * The time this entity was created.
      */
-    readonly created?: Date;
+    readonly created?: Date | undefined;
     /**
      * The ID of the user that created this ruleset.
      */
-    readonly userId?: number;
+    readonly userId?: number | undefined;
     /**
      * The ID of the campaign that owns this entity.
      */
-    readonly campaignId?: number;
+    readonly campaignId?: number | undefined;
     /**
      * The ID of the campaign template that owns this entity.
      */
-    readonly templateId?: number;
+    readonly templateId?: number | undefined;
     /**
      * Timestamp indicating when this ruleset was activated.
      */
-    readonly activatedAt?: Date;
+    readonly activatedAt?: Date | undefined;
     /**
      * Set of promotion rules.
      */
@@ -79,19 +79,19 @@ export interface RulesetV2 {
     /**
      * Set of strikethrough rules.
      */
-    strikethroughRules?: Array<RuleV2>;
+    strikethroughRules?: Array<RuleV2> | undefined;
     /**
      * Variable bindings of type selector.
      */
-    readonly selectors?: Array<Selector>;
+    readonly selectors?: Array<Selector> | undefined;
     /**
      * Variable bindings of type bundle.
      */
-    bundles?: Array<Bundle>;
+    bundles?: Array<Bundle> | undefined;
     /**
      * Variable bindings of type template parameter.
      */
-    parameters?: Array<TemplateParameter>;
+    parameters?: Array<TemplateParameter> | undefined;
 }
 
 /**
@@ -127,8 +127,8 @@ export function RulesetV2FromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function RulesetV2ToJSON(json: any): RulesetV2 {
-    return RulesetV2ToJSONTyped(json, false);
+export function RulesetV2ToJSON(value?: Omit<RulesetV2, 'id'|'created'|'userId'|'campaignId'|'templateId'|'activatedAt'|'selectors'> | null): any {
+    return RulesetV2ToJSONTyped(value, false);
 }
 
 export function RulesetV2ToJSONTyped(value?: Omit<RulesetV2, 'id'|'created'|'userId'|'campaignId'|'templateId'|'activatedAt'|'selectors'> | null, ignoreDiscriminator: boolean = false): any {

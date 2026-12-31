@@ -34,7 +34,7 @@ export interface TierBlockReference {
     /**
      * 
      */
-    readonly upperLimit?: number;
+    readonly upperLimit?: number | undefined;
 }
 
 /**
@@ -65,8 +65,8 @@ export function TierBlockReferenceFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function TierBlockReferenceToJSON(json: any): TierBlockReference {
-    return TierBlockReferenceToJSONTyped(json, false);
+export function TierBlockReferenceToJSON(value?: Omit<TierBlockReference, 'minPoints'|'upperLimit'> | null): any {
+    return TierBlockReferenceToJSONTyped(value, false);
 }
 
 export function TierBlockReferenceToJSONTyped(value?: Omit<TierBlockReference, 'minPoints'|'upperLimit'> | null, ignoreDiscriminator: boolean = false): any {

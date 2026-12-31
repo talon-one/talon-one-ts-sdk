@@ -66,8 +66,8 @@ export function AwardLoyaltyPointsGlobalFilterTargetFromJSONTyped(json: any, ign
     };
 }
 
-export function AwardLoyaltyPointsGlobalFilterTargetToJSON(json: any): AwardLoyaltyPointsGlobalFilterTarget {
-    return AwardLoyaltyPointsGlobalFilterTargetToJSONTyped(json, false);
+export function AwardLoyaltyPointsGlobalFilterTargetToJSON(value?: AwardLoyaltyPointsGlobalFilterTarget | null): any {
+    return AwardLoyaltyPointsGlobalFilterTargetToJSONTyped(value, false);
 }
 
 export function AwardLoyaltyPointsGlobalFilterTargetToJSONTyped(value?: AwardLoyaltyPointsGlobalFilterTarget | null, ignoreDiscriminator: boolean = false): any {

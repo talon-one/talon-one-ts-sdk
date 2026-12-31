@@ -62,8 +62,8 @@ export function NewAppWideCouponDeletionJobFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function NewAppWideCouponDeletionJobToJSON(json: any): NewAppWideCouponDeletionJob {
-    return NewAppWideCouponDeletionJobToJSONTyped(json, false);
+export function NewAppWideCouponDeletionJobToJSON(value?: NewAppWideCouponDeletionJob | null): any {
+    return NewAppWideCouponDeletionJobToJSONTyped(value, false);
 }
 
 export function NewAppWideCouponDeletionJobToJSONTyped(value?: NewAppWideCouponDeletionJob | null, ignoreDiscriminator: boolean = false): any {

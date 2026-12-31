@@ -66,8 +66,8 @@ export function ExperimentSegmentInsightVariantFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function ExperimentSegmentInsightVariantToJSON(json: any): ExperimentSegmentInsightVariant {
-    return ExperimentSegmentInsightVariantToJSONTyped(json, false);
+export function ExperimentSegmentInsightVariantToJSON(value?: ExperimentSegmentInsightVariant | null): any {
+    return ExperimentSegmentInsightVariantToJSONTyped(value, false);
 }
 
 export function ExperimentSegmentInsightVariantToJSONTyped(value?: ExperimentSegmentInsightVariant | null, ignoreDiscriminator: boolean = false): any {

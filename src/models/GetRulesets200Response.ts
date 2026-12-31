@@ -62,8 +62,8 @@ export function GetRulesets200ResponseFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function GetRulesets200ResponseToJSON(json: any): GetRulesets200Response {
-    return GetRulesets200ResponseToJSONTyped(json, false);
+export function GetRulesets200ResponseToJSON(value?: GetRulesets200Response | null): any {
+    return GetRulesets200ResponseToJSONTyped(value, false);
 }
 
 export function GetRulesets200ResponseToJSONTyped(value?: GetRulesets200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -44,7 +44,7 @@ export interface CreateCouponBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -52,7 +52,7 @@ export interface CreateCouponBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * 
      */
@@ -68,32 +68,32 @@ export interface CreateCouponBlock {
     /**
      * 
      */
-    usageLimit?: CreateCouponBlock1UsageLimit;
+    usageLimit?: CreateCouponBlock1UsageLimit | undefined;
     /**
      * 
      */
-    discountLimit?: CreateCouponBlock1DiscountLimit;
+    discountLimit?: CreateCouponBlock1DiscountLimit | undefined;
     /**
      * Timestamp at which point the coupon becomes valid.
      */
-    startDate?: any | null;
+    startDate?: any | null | undefined;
     /**
      * Expiration date of the coupon. Coupon never expires if this is omitted.
      */
-    expiryDate?: any | null;
+    expiryDate?: any | null | undefined;
     /**
      * Custom attributes associated with this coupon code.
      */
-    attributes?: any | null;
+    attributes?: any | null | undefined;
     /**
      * Characters used to generate the random parts of a code.
      */
-    validCharacters?: string;
+    validCharacters?: string | undefined;
     /**
      * The pattern used to generate codes, such as coupon codes, referral codes, and loyalty cards. The character `#` is a placeholder and is replaced by a random character from the `validCharacters` set.
      * 
      */
-    pattern?: string;
+    pattern?: string | undefined;
 }
 
 /**
@@ -134,8 +134,8 @@ export function CreateCouponBlockFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CreateCouponBlockToJSON(json: any): CreateCouponBlock {
-    return CreateCouponBlockToJSONTyped(json, false);
+export function CreateCouponBlockToJSON(value?: Omit<CreateCouponBlock, 'id'|'tags'> | null): any {
+    return CreateCouponBlockToJSONTyped(value, false);
 }
 
 export function CreateCouponBlockToJSONTyped(value?: Omit<CreateCouponBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

@@ -45,10 +45,10 @@ export function ExportJobDestinationCompressionFromJSONTyped(json: any, ignoreDi
 }
 
 export function ExportJobDestinationCompressionToJSON(value?: ExportJobDestinationCompression | null): any {
-    return value as any;
+    return ExportJobDestinationCompressionToJSONTyped(value, false);
 }
 
-export function ExportJobDestinationCompressionToJSONTyped(value: any, ignoreDiscriminator: boolean): ExportJobDestinationCompression {
-    return value as ExportJobDestinationCompression;
+export function ExportJobDestinationCompressionToJSONTyped(value?: ExportJobDestinationCompression | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

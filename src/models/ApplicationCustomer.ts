@@ -72,11 +72,11 @@ export interface ApplicationCustomer {
      * 
      * @deprecated
      */
-    loyaltyMemberships?: Array<LoyaltyMembership>;
+    loyaltyMemberships?: Array<LoyaltyMembership> | undefined;
     /**
      * The audiences the customer belongs to.
      */
-    audienceMemberships?: Array<AudienceMembership>;
+    audienceMemberships?: Array<AudienceMembership> | undefined;
     /**
      * Timestamp of the most recent event received from this customer.
      * This field is updated on calls that trigger the Rule Engine and that are
@@ -91,15 +91,15 @@ export interface ApplicationCustomer {
      * An indicator of whether the customer is part of a sandbox or live Application. See the [docs](https://docs.talon.one/docs/product/applications/overview#application-environments).
      * 
      */
-    sandbox?: boolean;
+    sandbox?: boolean | undefined;
     /**
      * The Integration ID of the Customer Profile that referred this Customer in the Application.
      */
-    advocateIntegrationId?: string;
+    advocateIntegrationId?: string | undefined;
     /**
      * The dates on which the customer joined the profile-based loyalty programs they are part of. Returned only when the `withLoyaltyMemberships` query parameter is `true`.
      */
-    loyaltyProgramJoinDates?: Array<LoyaltyMembership>;
+    loyaltyProgramJoinDates?: Array<LoyaltyMembership> | undefined;
 }
 
 /**
@@ -144,8 +144,8 @@ export function ApplicationCustomerFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ApplicationCustomerToJSON(json: any): ApplicationCustomer {
-    return ApplicationCustomerToJSONTyped(json, false);
+export function ApplicationCustomerToJSON(value?: ApplicationCustomer | null): any {
+    return ApplicationCustomerToJSONTyped(value, false);
 }
 
 export function ApplicationCustomerToJSONTyped(value?: ApplicationCustomer | null, ignoreDiscriminator: boolean = false): any {

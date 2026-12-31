@@ -62,8 +62,8 @@ export function GetCouponsWithoutTotalCount200ResponseFromJSONTyped(json: any, i
     };
 }
 
-export function GetCouponsWithoutTotalCount200ResponseToJSON(json: any): GetCouponsWithoutTotalCount200Response {
-    return GetCouponsWithoutTotalCount200ResponseToJSONTyped(json, false);
+export function GetCouponsWithoutTotalCount200ResponseToJSON(value?: GetCouponsWithoutTotalCount200Response | null): any {
+    return GetCouponsWithoutTotalCount200ResponseToJSONTyped(value, false);
 }
 
 export function GetCouponsWithoutTotalCount200ResponseToJSONTyped(value?: GetCouponsWithoutTotalCount200Response | null, ignoreDiscriminator: boolean = false): any {

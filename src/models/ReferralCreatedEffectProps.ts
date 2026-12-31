@@ -48,8 +48,8 @@ export function ReferralCreatedEffectPropsFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ReferralCreatedEffectPropsToJSON(json: any): ReferralCreatedEffectProps {
-    return ReferralCreatedEffectPropsToJSONTyped(json, false);
+export function ReferralCreatedEffectPropsToJSON(value?: ReferralCreatedEffectProps | null): any {
+    return ReferralCreatedEffectPropsToJSONTyped(value, false);
 }
 
 export function ReferralCreatedEffectPropsToJSONTyped(value?: ReferralCreatedEffectProps | null, ignoreDiscriminator: boolean = false): any {

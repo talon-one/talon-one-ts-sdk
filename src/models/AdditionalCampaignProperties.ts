@@ -34,134 +34,134 @@ export interface AdditionalCampaignProperties {
      * not counted until they are defined.
      * 
      */
-    budgets?: Array<CampaignBudget>;
+    budgets?: Array<CampaignBudget> | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Number of coupons redeemed in the campaign.
      * 
      * @deprecated
      */
-    couponRedemptionCount?: number;
+    couponRedemptionCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Number of referral codes redeemed in the campaign.
      * 
      * @deprecated
      */
-    referralRedemptionCount?: number;
+    referralRedemptionCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total amount of discounts redeemed in the campaign.
      * 
      * @deprecated
      */
-    discountCount?: number;
+    discountCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of times discounts were redeemed in this campaign.
      * 
      * @deprecated
      */
-    discountEffectCount?: number;
+    discountEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of coupons created by rules in this campaign.
      * 
      * @deprecated
      */
-    couponCreationCount?: number;
+    couponCreationCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of custom effects triggered by rules in this campaign.
      * 
      * @deprecated
      */
-    customEffectCount?: number;
+    customEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of referrals created by rules in this campaign.
      * 
      * @deprecated
      */
-    referralCreationCount?: number;
+    referralCreationCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of times the [add free item effect](https://docs.talon.one/docs/dev/integration-api/api-effects#addfreeitem) can be triggered in this campaign.
      * 
      * @deprecated
      */
-    addFreeItemEffectCount?: number;
+    addFreeItemEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of giveaways awarded by rules in this campaign.
      * 
      * @deprecated
      */
-    awardedGiveawaysCount?: number;
+    awardedGiveawaysCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of loyalty points created by rules in this campaign.
      * 
      * @deprecated
      */
-    createdLoyaltyPointsCount?: number;
+    createdLoyaltyPointsCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of loyalty point creation effects triggered by rules in this campaign.
      * 
      * @deprecated
      */
-    createdLoyaltyPointsEffectCount?: number;
+    createdLoyaltyPointsEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of loyalty points redeemed by rules in this campaign.
      * 
      * @deprecated
      */
-    redeemedLoyaltyPointsCount?: number;
+    redeemedLoyaltyPointsCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of loyalty point redemption effects triggered by rules in this campaign.
      * 
      * @deprecated
      */
-    redeemedLoyaltyPointsEffectCount?: number;
+    redeemedLoyaltyPointsEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of webhooks triggered by rules in this campaign.
      * 
      * @deprecated
      */
-    callApiEffectCount?: number;
+    callApiEffectCount?: number | undefined;
     /**
      * This property is **deprecated**. The count should be available under *budgets* property.
      * Total number of reserve coupon effects triggered by rules in this campaign.
      * 
      * @deprecated
      */
-    reservecouponEffectCount?: number;
+    reservecouponEffectCount?: number | undefined;
     /**
      * Timestamp of the most recent event received by this campaign.
      */
-    lastActivity?: Date;
+    lastActivity?: Date | undefined;
     /**
      * Timestamp of the most recent update to the campaign's property. Updates to external entities used in this campaign
      * are **not** registered by this property, such as collection or coupon updates.
      * 
      */
-    updated?: Date;
+    updated?: Date | undefined;
     /**
      * Name of the user who created this campaign if available.
      */
-    createdBy?: string;
+    createdBy?: string | undefined;
     /**
      * Name of the user who last updated this campaign if available.
      */
-    updatedBy?: string;
+    updatedBy?: string | undefined;
     /**
      * The ID of the Campaign Template this Campaign was created from.
      */
-    templateId?: number;
+    templateId?: number | undefined;
     /**
      * The campaign state displayed in the Campaign Manager.
      */
@@ -173,11 +173,11 @@ export interface AdditionalCampaignProperties {
     /**
      * A list of value map IDs for the campaign.
      */
-    valueMapsIds?: Array<number>;
+    valueMapsIds?: Array<number> | undefined;
     /**
      * The ID of the Experiment this Campaign is part of.
      */
-    experimentId?: number;
+    experimentId?: number | undefined;
 }
 
 
@@ -243,8 +243,8 @@ export function AdditionalCampaignPropertiesFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function AdditionalCampaignPropertiesToJSON(json: any): AdditionalCampaignProperties {
-    return AdditionalCampaignPropertiesToJSONTyped(json, false);
+export function AdditionalCampaignPropertiesToJSON(value?: AdditionalCampaignProperties | null): any {
+    return AdditionalCampaignPropertiesToJSONTyped(value, false);
 }
 
 export function AdditionalCampaignPropertiesToJSONTyped(value?: AdditionalCampaignProperties | null, ignoreDiscriminator: boolean = false): any {

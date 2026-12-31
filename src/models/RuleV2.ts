@@ -30,11 +30,11 @@ export interface RuleV2 {
     /**
      * Unique identifier of the rule.
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * ID of the parent rule, if any.
      */
-    parentId?: string;
+    parentId?: string | undefined;
     /**
      * A short description of the rule.
      */
@@ -42,7 +42,7 @@ export interface RuleV2 {
     /**
      * A longer description of the rule.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The condition and effect blocks that make up this rule.
      */
@@ -77,8 +77,8 @@ export function RuleV2FromJSONTyped(json: any, ignoreDiscriminator: boolean): Ru
     };
 }
 
-export function RuleV2ToJSON(json: any): RuleV2 {
-    return RuleV2ToJSONTyped(json, false);
+export function RuleV2ToJSON(value?: RuleV2 | null): any {
+    return RuleV2ToJSONTyped(value, false);
 }
 
 export function RuleV2ToJSONTyped(value?: RuleV2 | null, ignoreDiscriminator: boolean = false): any {

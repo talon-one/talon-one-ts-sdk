@@ -48,8 +48,8 @@ export function CollectionItemFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function CollectionItemToJSON(json: any): CollectionItem {
-    return CollectionItemToJSONTyped(json, false);
+export function CollectionItemToJSON(value?: CollectionItem | null): any {
+    return CollectionItemToJSONTyped(value, false);
 }
 
 export function CollectionItemToJSONTyped(value?: CollectionItem | null, ignoreDiscriminator: boolean = false): any {

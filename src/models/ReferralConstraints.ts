@@ -22,16 +22,16 @@ export interface ReferralConstraints {
     /**
      * Timestamp at which point the referral code becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the referral code. Referral never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The number of times a referral code can be used. `0` means no limit but any campaign usage limits will still apply.
      * 
      */
-    usageLimit?: number;
+    usageLimit?: number | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function ReferralConstraintsFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ReferralConstraintsToJSON(json: any): ReferralConstraints {
-    return ReferralConstraintsToJSONTyped(json, false);
+export function ReferralConstraintsToJSON(value?: ReferralConstraints | null): any {
+    return ReferralConstraintsToJSONTyped(value, false);
 }
 
 export function ReferralConstraintsToJSONTyped(value?: ReferralConstraints | null, ignoreDiscriminator: boolean = false): any {

@@ -81,7 +81,7 @@ export interface StartAchievementProgressEffectProps {
      * 
      * For [on-completion achievements](https://docs.talon.one/docs/product/achievements/overview#recurring-on-completion-achievements), this effect generates a unique ID for each iteration.
      */
-    progressTrackerId?: number;
+    progressTrackerId?: number | undefined;
     /**
      * The target value to complete the achievement.
      */
@@ -95,7 +95,7 @@ export interface StartAchievementProgressEffectProps {
      * 
      * Only returned for achievements that have a fixed end date. [On-completion achievements](https://docs.talon.one/docs/product/achievements/overview#recurring-on-completion-achievements) have no end date.
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
 }
 
 /**
@@ -129,8 +129,8 @@ export function StartAchievementProgressEffectPropsFromJSONTyped(json: any, igno
     };
 }
 
-export function StartAchievementProgressEffectPropsToJSON(json: any): StartAchievementProgressEffectProps {
-    return StartAchievementProgressEffectPropsToJSONTyped(json, false);
+export function StartAchievementProgressEffectPropsToJSON(value?: StartAchievementProgressEffectProps | null): any {
+    return StartAchievementProgressEffectPropsToJSONTyped(value, false);
 }
 
 export function StartAchievementProgressEffectPropsToJSONTyped(value?: StartAchievementProgressEffectProps | null, ignoreDiscriminator: boolean = false): any {

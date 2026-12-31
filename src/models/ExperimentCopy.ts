@@ -63,8 +63,8 @@ export function ExperimentCopyFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function ExperimentCopyToJSON(json: any): ExperimentCopy {
-    return ExperimentCopyToJSONTyped(json, false);
+export function ExperimentCopyToJSON(value?: ExperimentCopy | null): any {
+    return ExperimentCopyToJSONTyped(value, false);
 }
 
 export function ExperimentCopyToJSONTyped(value?: ExperimentCopy | null, ignoreDiscriminator: boolean = false): any {

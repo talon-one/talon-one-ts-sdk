@@ -46,7 +46,7 @@ export interface UnlockRewardEffectProps {
      * profiles linked to it.
      * 
      */
-    loyaltyCardId?: string;
+    loyaltyCardId?: string | undefined;
 }
 
 /**
@@ -81,8 +81,8 @@ export function UnlockRewardEffectPropsFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function UnlockRewardEffectPropsToJSON(json: any): UnlockRewardEffectProps {
-    return UnlockRewardEffectPropsToJSONTyped(json, false);
+export function UnlockRewardEffectPropsToJSON(value?: UnlockRewardEffectProps | null): any {
+    return UnlockRewardEffectPropsToJSONTyped(value, false);
 }
 
 export function UnlockRewardEffectPropsToJSONTyped(value?: UnlockRewardEffectProps | null, ignoreDiscriminator: boolean = false): any {

@@ -34,19 +34,19 @@ export interface IntegrationCampaignBase {
     /**
      * A detailed description of the campaign.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Timestamp when the campaign will become active.
      */
-    startTime?: Date;
+    startTime?: Date | undefined;
     /**
      * Timestamp when the campaign will become inactive.
      */
-    endTime?: Date;
+    endTime?: Date | undefined;
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The state of the campaign.
      * 
@@ -125,8 +125,8 @@ export function IntegrationCampaignBaseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function IntegrationCampaignBaseToJSON(json: any): IntegrationCampaignBase {
-    return IntegrationCampaignBaseToJSONTyped(json, false);
+export function IntegrationCampaignBaseToJSON(value?: IntegrationCampaignBase | null): any {
+    return IntegrationCampaignBaseToJSONTyped(value, false);
 }
 
 export function IntegrationCampaignBaseToJSONTyped(value?: IntegrationCampaignBase | null, ignoreDiscriminator: boolean = false): any {

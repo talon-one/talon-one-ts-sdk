@@ -48,8 +48,8 @@ export function NewPasswordEmailFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function NewPasswordEmailToJSON(json: any): NewPasswordEmail {
-    return NewPasswordEmailToJSONTyped(json, false);
+export function NewPasswordEmailToJSON(value?: NewPasswordEmail | null): any {
+    return NewPasswordEmailToJSONTyped(value, false);
 }
 
 export function NewPasswordEmailToJSONTyped(value?: NewPasswordEmail | null, ignoreDiscriminator: boolean = false): any {

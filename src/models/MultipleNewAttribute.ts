@@ -30,7 +30,7 @@ export interface MultipleNewAttribute {
     /**
      * 
      */
-    attributes?: Array<NewAttribute>;
+    attributes?: Array<NewAttribute> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function MultipleNewAttributeFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function MultipleNewAttributeToJSON(json: any): MultipleNewAttribute {
-    return MultipleNewAttributeToJSONTyped(json, false);
+export function MultipleNewAttributeToJSON(value?: MultipleNewAttribute | null): any {
+    return MultipleNewAttributeToJSONTyped(value, false);
 }
 
 export function MultipleNewAttributeToJSONTyped(value?: MultipleNewAttribute | null, ignoreDiscriminator: boolean = false): any {

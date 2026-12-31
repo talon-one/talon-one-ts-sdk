@@ -56,8 +56,8 @@ export function EmbeddedAnalyticsConfigurationFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function EmbeddedAnalyticsConfigurationToJSON(json: any): EmbeddedAnalyticsConfiguration {
-    return EmbeddedAnalyticsConfigurationToJSONTyped(json, false);
+export function EmbeddedAnalyticsConfigurationToJSON(value?: EmbeddedAnalyticsConfiguration | null): any {
+    return EmbeddedAnalyticsConfigurationToJSONTyped(value, false);
 }
 
 export function EmbeddedAnalyticsConfigurationToJSONTyped(value?: EmbeddedAnalyticsConfiguration | null, ignoreDiscriminator: boolean = false): any {

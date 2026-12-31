@@ -48,10 +48,10 @@ export function IntegrationHubEventTypeFromJSONTyped(json: any, ignoreDiscrimina
 }
 
 export function IntegrationHubEventTypeToJSON(value?: IntegrationHubEventType | null): any {
-    return value as any;
+    return IntegrationHubEventTypeToJSONTyped(value, false);
 }
 
-export function IntegrationHubEventTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): IntegrationHubEventType {
-    return value as IntegrationHubEventType;
+export function IntegrationHubEventTypeToJSONTyped(value?: IntegrationHubEventType | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

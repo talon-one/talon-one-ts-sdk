@@ -54,23 +54,23 @@ export interface IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotific
     /**
      * 
      */
-    oldTier?: string;
+    oldTier?: string | undefined;
     /**
      * 
      */
-    pointsRequiredToTheNextTier?: number;
+    pointsRequiredToTheNextTier?: number | undefined;
     /**
      * 
      */
-    nextTier?: string;
+    nextTier?: string | undefined;
     /**
      * 
      */
-    tierExpirationDate?: Date;
+    tierExpirationDate?: Date | undefined;
     /**
      * 
      */
-    timestampOfTierChange?: Date;
+    timestampOfTierChange?: Date | undefined;
     /**
      * Timestamp when the event was published.
      */
@@ -121,8 +121,8 @@ export function IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotifica
     };
 }
 
-export function IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotificationToJSON(json: any): IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification {
-    return IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotificationToJSONTyped(json, false);
+export function IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotificationToJSON(value?: IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification | null): any {
+    return IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotificationToJSONTyped(value, false);
 }
 
 export function IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotificationToJSONTyped(value?: IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification | null, ignoreDiscriminator: boolean = false): any {

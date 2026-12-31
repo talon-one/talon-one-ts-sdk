@@ -36,6 +36,7 @@ export function instanceOfAwardDiscountBundleItem(value: any): value is AwardDis
     }
 }
 
+
 export function AwardDiscountBundleItemFromJSON(json: any): AwardDiscountBundleItem {
     return AwardDiscountBundleItemFromJSONTyped(json, false);
 }
@@ -54,8 +55,8 @@ export function AwardDiscountBundleItemFromJSONTyped(json: any, ignoreDiscrimina
     }
 }
 
-export function AwardDiscountBundleItemToJSON(json: any): any {
-    return AwardDiscountBundleItemToJSONTyped(json, false);
+export function AwardDiscountBundleItemToJSON(value?: AwardDiscountBundleItem | null): any {
+    return AwardDiscountBundleItemToJSONTyped(value, false);
 }
 
 export function AwardDiscountBundleItemToJSONTyped(value?: AwardDiscountBundleItem | null, ignoreDiscriminator: boolean = false): any {

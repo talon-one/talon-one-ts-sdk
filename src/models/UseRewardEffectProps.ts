@@ -60,8 +60,8 @@ export function UseRewardEffectPropsFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function UseRewardEffectPropsToJSON(json: any): UseRewardEffectProps {
-    return UseRewardEffectPropsToJSONTyped(json, false);
+export function UseRewardEffectPropsToJSON(value?: UseRewardEffectProps | null): any {
+    return UseRewardEffectPropsToJSONTyped(value, false);
 }
 
 export function UseRewardEffectPropsToJSONTyped(value?: UseRewardEffectProps | null, ignoreDiscriminator: boolean = false): any {

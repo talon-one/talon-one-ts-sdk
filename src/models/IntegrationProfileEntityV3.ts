@@ -51,8 +51,8 @@ export function IntegrationProfileEntityV3FromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function IntegrationProfileEntityV3ToJSON(json: any): IntegrationProfileEntityV3 {
-    return IntegrationProfileEntityV3ToJSONTyped(json, false);
+export function IntegrationProfileEntityV3ToJSON(value?: IntegrationProfileEntityV3 | null): any {
+    return IntegrationProfileEntityV3ToJSONTyped(value, false);
 }
 
 export function IntegrationProfileEntityV3ToJSONTyped(value?: IntegrationProfileEntityV3 | null, ignoreDiscriminator: boolean = false): any {

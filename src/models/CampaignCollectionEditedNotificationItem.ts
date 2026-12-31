@@ -60,11 +60,11 @@ export interface CampaignCollectionEditedNotificationItem {
     /**
      * The current ruleset.
      */
-    ruleset?: Ruleset;
+    ruleset?: Ruleset | undefined;
     /**
      * The current details of the [placeholders](https://docs.talon.one/docs/product/campaigns/templates/create-templates#use-placeholders) in the campaign.
      */
-    placeholders?: Array<PlaceholderDetails>;
+    placeholders?: Array<PlaceholderDetails> | undefined;
     /**
      * The collection that was edited.
      */
@@ -100,8 +100,8 @@ export function CampaignCollectionEditedNotificationItemFromJSONTyped(json: any,
     };
 }
 
-export function CampaignCollectionEditedNotificationItemToJSON(json: any): CampaignCollectionEditedNotificationItem {
-    return CampaignCollectionEditedNotificationItemToJSONTyped(json, false);
+export function CampaignCollectionEditedNotificationItemToJSON(value?: CampaignCollectionEditedNotificationItem | null): any {
+    return CampaignCollectionEditedNotificationItemToJSONTyped(value, false);
 }
 
 export function CampaignCollectionEditedNotificationItemToJSONTyped(value?: CampaignCollectionEditedNotificationItem | null, ignoreDiscriminator: boolean = false): any {

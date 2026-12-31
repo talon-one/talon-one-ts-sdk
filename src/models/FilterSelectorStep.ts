@@ -74,8 +74,8 @@ export function FilterSelectorStepFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function FilterSelectorStepToJSON(json: any): FilterSelectorStep {
-    return FilterSelectorStepToJSONTyped(json, false);
+export function FilterSelectorStepToJSON(value?: FilterSelectorStep | null): any {
+    return FilterSelectorStepToJSONTyped(value, false);
 }
 
 export function FilterSelectorStepToJSONTyped(value?: FilterSelectorStep | null, ignoreDiscriminator: boolean = false): any {

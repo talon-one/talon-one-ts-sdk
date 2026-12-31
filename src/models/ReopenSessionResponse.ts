@@ -57,8 +57,8 @@ export function ReopenSessionResponseFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ReopenSessionResponseToJSON(json: any): ReopenSessionResponse {
-    return ReopenSessionResponseToJSONTyped(json, false);
+export function ReopenSessionResponseToJSON(value?: ReopenSessionResponse | null): any {
+    return ReopenSessionResponseToJSONTyped(value, false);
 }
 
 export function ReopenSessionResponseToJSONTyped(value?: ReopenSessionResponse | null, ignoreDiscriminator: boolean = false): any {

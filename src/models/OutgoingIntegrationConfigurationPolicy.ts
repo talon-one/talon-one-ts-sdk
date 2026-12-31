@@ -56,6 +56,7 @@ export function instanceOfOutgoingIntegrationConfigurationPolicy(value: any): va
     return typeof value === 'object' && value !== null && (instanceOfOutgoingIntegrationBrazePolicy(value) || instanceOfOutgoingIntegrationCleverTapPolicy(value) || instanceOfOutgoingIntegrationIterablePolicy(value) || instanceOfOutgoingIntegrationMoEngagePolicy(value));
 }
 
+
 export function OutgoingIntegrationConfigurationPolicyFromJSON(json: any): OutgoingIntegrationConfigurationPolicy {
     return OutgoingIntegrationConfigurationPolicyFromJSONTyped(json, false);
 }
@@ -64,40 +65,38 @@ export function OutgoingIntegrationConfigurationPolicyFromJSONTyped(json: any, i
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    const matchedVariant = selectOneOfBestMatch(json, [
-        [instanceOfOutgoingIntegrationBrazePolicy, OutgoingIntegrationBrazePolicyFromJSONTyped],
-        [instanceOfOutgoingIntegrationCleverTapPolicy, OutgoingIntegrationCleverTapPolicyFromJSONTyped],
-        [instanceOfOutgoingIntegrationIterablePolicy, OutgoingIntegrationIterablePolicyFromJSONTyped],
-        [instanceOfOutgoingIntegrationMoEngagePolicy, OutgoingIntegrationMoEngagePolicyFromJSONTyped],
-    ], true);
-    if (matchedVariant !== undefined) {
-        return matchedVariant;
+    if (typeof json === 'object') {
+        const matchedVariant = selectOneOfBestMatch(json, [
+            [instanceOfOutgoingIntegrationBrazePolicy, OutgoingIntegrationBrazePolicyFromJSONTyped],
+            [instanceOfOutgoingIntegrationCleverTapPolicy, OutgoingIntegrationCleverTapPolicyFromJSONTyped],
+            [instanceOfOutgoingIntegrationIterablePolicy, OutgoingIntegrationIterablePolicyFromJSONTyped],
+            [instanceOfOutgoingIntegrationMoEngagePolicy, OutgoingIntegrationMoEngagePolicyFromJSONTyped],
+        ], true);
+        if (matchedVariant !== undefined) {
+            return matchedVariant;
+        }
     }
     return {} as any;
 }
 
-export function OutgoingIntegrationConfigurationPolicyToJSON(json: any): any {
-    return OutgoingIntegrationConfigurationPolicyToJSONTyped(json, false);
+export function OutgoingIntegrationConfigurationPolicyToJSON(value?: OutgoingIntegrationConfigurationPolicy | null): any {
+    return OutgoingIntegrationConfigurationPolicyToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationConfigurationPolicyToJSONTyped(value?: OutgoingIntegrationConfigurationPolicy | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    const matchedVariant = selectOneOfBestMatch(value, [
-        [instanceOfOutgoingIntegrationBrazePolicy, OutgoingIntegrationBrazePolicyToJSON],
-        [instanceOfOutgoingIntegrationCleverTapPolicy, OutgoingIntegrationCleverTapPolicyToJSON],
-        [instanceOfOutgoingIntegrationIterablePolicy, OutgoingIntegrationIterablePolicyToJSON],
-        [instanceOfOutgoingIntegrationMoEngagePolicy, OutgoingIntegrationMoEngagePolicyToJSON],
-    ]);
-    if (matchedVariant !== undefined) {
-        return matchedVariant;
+    if (typeof value === 'object') {
+        const matchedVariant = selectOneOfBestMatch(value, [
+            [instanceOfOutgoingIntegrationBrazePolicy, OutgoingIntegrationBrazePolicyToJSON],
+            [instanceOfOutgoingIntegrationCleverTapPolicy, OutgoingIntegrationCleverTapPolicyToJSON],
+            [instanceOfOutgoingIntegrationIterablePolicy, OutgoingIntegrationIterablePolicyToJSON],
+            [instanceOfOutgoingIntegrationMoEngagePolicy, OutgoingIntegrationMoEngagePolicyToJSON],
+        ]);
+        if (matchedVariant !== undefined) {
+            return matchedVariant;
+        }
     }
     return {};
 }

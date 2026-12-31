@@ -71,8 +71,8 @@ export function OutboundLogStreamErrorEntryFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function OutboundLogStreamErrorEntryToJSON(json: any): OutboundLogStreamErrorEntry {
-    return OutboundLogStreamErrorEntryToJSONTyped(json, false);
+export function OutboundLogStreamErrorEntryToJSON(value?: OutboundLogStreamErrorEntry | null): any {
+    return OutboundLogStreamErrorEntryToJSONTyped(value, false);
 }
 
 export function OutboundLogStreamErrorEntryToJSONTyped(value?: OutboundLogStreamErrorEntry | null, ignoreDiscriminator: boolean = false): any {

@@ -25,18 +25,18 @@ export interface IntegrationEventV2Request {
      * **Note:** If the customer does not yet have a known `profileId`, we recommend you use a guest `profileId`.
      * 
      */
-    profileId?: string;
+    profileId?: string | undefined;
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
     /**
      * When using the `dry` query parameter, use this property to list the campaign to be evaluated by the Rule Engine.
      * 
      * These campaigns will be evaluated, even if they are disabled, allowing you to test specific campaigns before activating them.
      * 
      */
-    evaluableCampaignIds?: Array<number>;
+    evaluableCampaignIds?: Array<number> | undefined;
     /**
      * The name of the event. Must be a [custom event](https://docs.talon.one/docs/dev/concepts/entities/events#custom-events), not a built-in event.
      */
@@ -44,21 +44,21 @@ export interface IntegrationEventV2Request {
     /**
      * Arbitrary additional JSON properties associated with the event. They must be created in the Campaign Manager before setting them with this property. See [creating custom attributes](https://docs.talon.one/docs/product/account/dev-tools/managing-attributes#creating-a-custom-attribute).
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * Extends the response with the chosen data entities. Use this property to get as much data back as needed from one request instead of sending extra requests to other endpoints.
      * 
      */
-    responseContent?: Array<IntegrationEventV2RequestResponseContentEnum>;
+    responseContent?: Array<IntegrationEventV2RequestResponseContentEnum> | undefined;
     /**
      * Identifiers of the loyalty cards used during this event.
      */
-    loyaltyCards?: Array<string>;
+    loyaltyCards?: Array<string> | undefined;
     /**
      * The integration IDs of the unlocked rewards that can be used in this event.
      * 
      */
-    rewardIntegrationIds?: Array<string>;
+    rewardIntegrationIds?: Array<string> | undefined;
 }
 
 
@@ -109,8 +109,8 @@ export function IntegrationEventV2RequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function IntegrationEventV2RequestToJSON(json: any): IntegrationEventV2Request {
-    return IntegrationEventV2RequestToJSONTyped(json, false);
+export function IntegrationEventV2RequestToJSON(value?: IntegrationEventV2Request | null): any {
+    return IntegrationEventV2RequestToJSONTyped(value, false);
 }
 
 export function IntegrationEventV2RequestToJSONTyped(value?: IntegrationEventV2Request | null, ignoreDiscriminator: boolean = false): any {

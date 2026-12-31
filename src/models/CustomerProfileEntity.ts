@@ -54,8 +54,8 @@ export function CustomerProfileEntityFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function CustomerProfileEntityToJSON(json: any): CustomerProfileEntity {
-    return CustomerProfileEntityToJSONTyped(json, false);
+export function CustomerProfileEntityToJSON(value?: CustomerProfileEntity | null): any {
+    return CustomerProfileEntityToJSONTyped(value, false);
 }
 
 export function CustomerProfileEntityToJSONTyped(value?: CustomerProfileEntity | null, ignoreDiscriminator: boolean = false): any {

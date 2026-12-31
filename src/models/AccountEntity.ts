@@ -48,8 +48,8 @@ export function AccountEntityFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function AccountEntityToJSON(json: any): AccountEntity {
-    return AccountEntityToJSONTyped(json, false);
+export function AccountEntityToJSON(value?: AccountEntity | null): any {
+    return AccountEntityToJSONTyped(value, false);
 }
 
 export function AccountEntityToJSONTyped(value?: AccountEntity | null, ignoreDiscriminator: boolean = false): any {

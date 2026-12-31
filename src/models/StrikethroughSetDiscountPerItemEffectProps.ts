@@ -30,7 +30,7 @@ export interface StrikethroughSetDiscountPerItemEffectProps {
     /**
      * When set to `true`, the applied discount is excluded from the item's price history.
      */
-    excludedFromPriceHistory?: boolean;
+    excludedFromPriceHistory?: boolean | undefined;
 }
 
 /**
@@ -59,8 +59,8 @@ export function StrikethroughSetDiscountPerItemEffectPropsFromJSONTyped(json: an
     };
 }
 
-export function StrikethroughSetDiscountPerItemEffectPropsToJSON(json: any): StrikethroughSetDiscountPerItemEffectProps {
-    return StrikethroughSetDiscountPerItemEffectPropsToJSONTyped(json, false);
+export function StrikethroughSetDiscountPerItemEffectPropsToJSON(value?: StrikethroughSetDiscountPerItemEffectProps | null): any {
+    return StrikethroughSetDiscountPerItemEffectPropsToJSONTyped(value, false);
 }
 
 export function StrikethroughSetDiscountPerItemEffectPropsToJSONTyped(value?: StrikethroughSetDiscountPerItemEffectProps | null, ignoreDiscriminator: boolean = false): any {

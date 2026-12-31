@@ -23,19 +23,19 @@ export interface ErrorSource {
     /**
      * Pointer to the path in the payload that caused this error.
      */
-    pointer?: string;
+    pointer?: string | undefined;
     /**
      * Query parameter that caused this error.
      */
-    parameter?: string;
+    parameter?: string | undefined;
     /**
      * Line number in uploaded multipart file that caused this error. 'N/A' if unknown.
      */
-    line?: string;
+    line?: string | undefined;
     /**
      * Pointer to the resource that caused this error.
      */
-    resource?: string;
+    resource?: string | undefined;
 }
 
 /**
@@ -63,8 +63,8 @@ export function ErrorSourceFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function ErrorSourceToJSON(json: any): ErrorSource {
-    return ErrorSourceToJSONTyped(json, false);
+export function ErrorSourceToJSON(value?: ErrorSource | null): any {
+    return ErrorSourceToJSONTyped(value, false);
 }
 
 export function ErrorSourceToJSONTyped(value?: ErrorSource | null, ignoreDiscriminator: boolean = false): any {

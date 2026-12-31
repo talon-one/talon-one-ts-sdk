@@ -36,7 +36,7 @@ export interface LoyaltyTransactionReference {
      * returned only when the points have an expiry date.
      * 
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
 }
 
 /**
@@ -67,8 +67,8 @@ export function LoyaltyTransactionReferenceFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function LoyaltyTransactionReferenceToJSON(json: any): LoyaltyTransactionReference {
-    return LoyaltyTransactionReferenceToJSONTyped(json, false);
+export function LoyaltyTransactionReferenceToJSON(value?: LoyaltyTransactionReference | null): any {
+    return LoyaltyTransactionReferenceToJSONTyped(value, false);
 }
 
 export function LoyaltyTransactionReferenceToJSONTyped(value?: LoyaltyTransactionReference | null, ignoreDiscriminator: boolean = false): any {

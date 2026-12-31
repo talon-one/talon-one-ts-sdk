@@ -25,18 +25,18 @@ export interface EventV2 {
      * **Note:** If the customer does not yet have a known `profileId`, we recommend you use a guest `profileId`.
      * 
      */
-    profileId?: string;
+    profileId?: string | undefined;
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
     /**
      * When using the `dry` query parameter, use this property to list the campaign to be evaluated by the Rule Engine.
      * 
      * These campaigns will be evaluated, even if they are disabled, allowing you to test specific campaigns before activating them.
      * 
      */
-    evaluableCampaignIds?: Array<number>;
+    evaluableCampaignIds?: Array<number> | undefined;
     /**
      * The name of the event. Must be a [custom event](https://docs.talon.one/docs/dev/concepts/entities/events#custom-events), not a built-in event.
      */
@@ -44,7 +44,7 @@ export interface EventV2 {
     /**
      * Arbitrary additional JSON properties associated with the event. They must be created in the Campaign Manager before setting them with this property. See [creating custom attributes](https://docs.talon.one/docs/product/account/dev-tools/managing-attributes#creating-a-custom-attribute).
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 /**
@@ -74,8 +74,8 @@ export function EventV2FromJSONTyped(json: any, ignoreDiscriminator: boolean): E
     };
 }
 
-export function EventV2ToJSON(json: any): EventV2 {
-    return EventV2ToJSONTyped(json, false);
+export function EventV2ToJSON(value?: EventV2 | null): any {
+    return EventV2ToJSONTyped(value, false);
 }
 
 export function EventV2ToJSONTyped(value?: EventV2 | null, ignoreDiscriminator: boolean = false): any {

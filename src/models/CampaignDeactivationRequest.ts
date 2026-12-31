@@ -48,8 +48,8 @@ export function CampaignDeactivationRequestFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function CampaignDeactivationRequestToJSON(json: any): CampaignDeactivationRequest {
-    return CampaignDeactivationRequestToJSONTyped(json, false);
+export function CampaignDeactivationRequestToJSON(value?: CampaignDeactivationRequest | null): any {
+    return CampaignDeactivationRequestToJSONTyped(value, false);
 }
 
 export function CampaignDeactivationRequestToJSONTyped(value?: CampaignDeactivationRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -41,19 +41,19 @@ export interface NewExperimentBlueprint {
     /**
      * A longer, more detailed description of the experiment blueprint.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Category used to group experiment blueprints.
      */
-    category?: NewExperimentBlueprintCategoryEnum;
+    category?: NewExperimentBlueprintCategoryEnum | undefined;
     /**
      * Array of experiment variant templates to store in this experiment blueprint. At least one variant or cart item filter is required.
      */
-    variants?: Array<ExperimentBlueprintVariant>;
+    variants?: Array<ExperimentBlueprintVariant> | undefined;
     /**
      * Array of cart item filters to store in this experiment blueprint. If not provided, will be extracted from the variant rulesets. Cart item filters should only contain name (no description, as description is at the experiment blueprint level).
      */
-    cartItemFilters?: Array<CartItemFilterTemplate>;
+    cartItemFilters?: Array<CartItemFilterTemplate> | undefined;
 }
 
 
@@ -96,8 +96,8 @@ export function NewExperimentBlueprintFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function NewExperimentBlueprintToJSON(json: any): NewExperimentBlueprint {
-    return NewExperimentBlueprintToJSONTyped(json, false);
+export function NewExperimentBlueprintToJSON(value?: NewExperimentBlueprint | null): any {
+    return NewExperimentBlueprintToJSONTyped(value, false);
 }
 
 export function NewExperimentBlueprintToJSONTyped(value?: NewExperimentBlueprint | null, ignoreDiscriminator: boolean = false): any {

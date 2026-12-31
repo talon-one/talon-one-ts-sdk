@@ -56,8 +56,8 @@ export function ScimResourceTypesListResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function ScimResourceTypesListResponseToJSON(json: any): ScimResourceTypesListResponse {
-    return ScimResourceTypesListResponseToJSONTyped(json, false);
+export function ScimResourceTypesListResponseToJSON(value?: ScimResourceTypesListResponse | null): any {
+    return ScimResourceTypesListResponseToJSONTyped(value, false);
 }
 
 export function ScimResourceTypesListResponseToJSONTyped(value?: ScimResourceTypesListResponse | null, ignoreDiscriminator: boolean = false): any {

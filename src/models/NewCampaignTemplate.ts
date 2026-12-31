@@ -70,11 +70,11 @@ export interface NewCampaignTemplate {
     /**
      * The campaign attributes that campaigns created from this template will have by default.
      */
-    campaignAttributes?: object;
+    campaignAttributes?: object | undefined;
     /**
      * The campaign attributes that coupons created from this template will have by default.
      */
-    couponAttributes?: object;
+    couponAttributes?: object | undefined;
     /**
      * Only Campaign Templates in 'available' state may be used to create Campaigns.
      */
@@ -82,43 +82,43 @@ export interface NewCampaignTemplate {
     /**
      * A list of tags for the campaign template.
      */
-    tags?: Array<string>;
+    tags?: Array<string> | undefined;
     /**
      * Indicates whether campaigns created from this template should be reevaluated when a customer returns an item.
      */
-    reevaluateOnReturn?: boolean;
+    reevaluateOnReturn?: boolean | undefined;
     /**
      * A list of features for the campaign template.
      */
-    features?: Array<NewCampaignTemplateFeaturesEnum>;
+    features?: Array<NewCampaignTemplateFeaturesEnum> | undefined;
     /**
      * 
      */
-    couponSettings?: CodeGeneratorSettings;
+    couponSettings?: CodeGeneratorSettings | undefined;
     /**
      * 
      */
-    couponReservationSettings?: CampaignTemplateCouponReservationSettings;
+    couponReservationSettings?: CampaignTemplateCouponReservationSettings | undefined;
     /**
      * 
      */
-    referralSettings?: CodeGeneratorSettings;
+    referralSettings?: CodeGeneratorSettings | undefined;
     /**
      * The set of limits that will operate for this campaign template.
      */
-    limits?: Array<TemplateLimitConfig>;
+    limits?: Array<TemplateLimitConfig> | undefined;
     /**
      * Fields which can be used to replace values in a rule.
      */
-    templateParams?: Array<CampaignTemplateParams>;
+    templateParams?: Array<CampaignTemplateParams> | undefined;
     /**
      * The campaign collections from the blueprint campaign for the template.
      */
-    campaignCollections?: Array<CampaignTemplateCollection>;
+    campaignCollections?: Array<CampaignTemplateCollection> | undefined;
     /**
      * The default campaign group ID.
      */
-    defaultCampaignGroupId?: number;
+    defaultCampaignGroupId?: number | undefined;
     /**
      * The campaign type. Possible type values:
      *   - `cartItem`: Type of campaign that can apply effects only to cart items.
@@ -206,8 +206,8 @@ export function NewCampaignTemplateFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function NewCampaignTemplateToJSON(json: any): NewCampaignTemplate {
-    return NewCampaignTemplateToJSONTyped(json, false);
+export function NewCampaignTemplateToJSON(value?: NewCampaignTemplate | null): any {
+    return NewCampaignTemplateToJSONTyped(value, false);
 }
 
 export function NewCampaignTemplateToJSONTyped(value?: NewCampaignTemplate | null, ignoreDiscriminator: boolean = false): any {

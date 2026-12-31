@@ -50,11 +50,11 @@ export interface CustomerProfileReward {
     /**
      * The customer-facing description of the reward.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Customer-facing rule metadata for the reward. Only returned when the reward defines a rule.
      */
-    rule?: RuleMetadata;
+    rule?: RuleMetadata | undefined;
     /**
      * The status of the customer reward:
      * - `unlocked`: The reward is available for use.
@@ -74,7 +74,7 @@ export interface CustomerProfileReward {
      * linked to that loyalty card.
      * 
      */
-    unlockedByProfileIntegrationId?: string;
+    unlockedByProfileIntegrationId?: string | undefined;
     /**
      * The date and time when the customer reward expires, based on the 
      * `validityDuration` or `expiryDate` of the reward when the reward was 
@@ -85,11 +85,11 @@ export interface CustomerProfileReward {
      * Application connected to the reward.
      * 
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The date and time when the reward was used.
      */
-    usedAt?: Date;
+    usedAt?: Date | undefined;
     /**
      * The integration ID of the customer profile that used the reward. 
      * 
@@ -99,15 +99,15 @@ export interface CustomerProfileReward {
      * Only returned when the reward has been used.
      * 
      */
-    usedByProfileIntegrationId?: string;
+    usedByProfileIntegrationId?: string | undefined;
     /**
      * The ID of the loyalty program that the loyalty card belongs to. Only returned for rewards unlocked with a loyalty card.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * The identifier of the loyalty card that the reward was unlocked with. Only returned for rewards unlocked with a loyalty card.
      */
-    loyaltyCardId?: string;
+    loyaltyCardId?: string | undefined;
 }
 
 
@@ -165,8 +165,8 @@ export function CustomerProfileRewardFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function CustomerProfileRewardToJSON(json: any): CustomerProfileReward {
-    return CustomerProfileRewardToJSONTyped(json, false);
+export function CustomerProfileRewardToJSON(value?: CustomerProfileReward | null): any {
+    return CustomerProfileRewardToJSONTyped(value, false);
 }
 
 export function CustomerProfileRewardToJSONTyped(value?: CustomerProfileReward | null, ignoreDiscriminator: boolean = false): any {

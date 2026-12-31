@@ -56,8 +56,8 @@ export function GenerateCouponRejections200ResponseFromJSONTyped(json: any, igno
     };
 }
 
-export function GenerateCouponRejections200ResponseToJSON(json: any): GenerateCouponRejections200Response {
-    return GenerateCouponRejections200ResponseToJSONTyped(json, false);
+export function GenerateCouponRejections200ResponseToJSON(value?: GenerateCouponRejections200Response | null): any {
+    return GenerateCouponRejections200ResponseToJSONTyped(value, false);
 }
 
 export function GenerateCouponRejections200ResponseToJSONTyped(value?: GenerateCouponRejections200Response | null, ignoreDiscriminator: boolean = false): any {

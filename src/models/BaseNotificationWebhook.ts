@@ -42,7 +42,7 @@ export interface BaseNotificationWebhook {
     /**
      * Indicates whether the notification is activated.
      */
-    enabled?: boolean;
+    enabled?: boolean | undefined;
 }
 
 /**
@@ -77,8 +77,8 @@ export function BaseNotificationWebhookFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function BaseNotificationWebhookToJSON(json: any): BaseNotificationWebhook {
-    return BaseNotificationWebhookToJSONTyped(json, false);
+export function BaseNotificationWebhookToJSON(value?: BaseNotificationWebhook | null): any {
+    return BaseNotificationWebhookToJSONTyped(value, false);
 }
 
 export function BaseNotificationWebhookToJSONTyped(value?: BaseNotificationWebhook | null, ignoreDiscriminator: boolean = false): any {

@@ -40,6 +40,7 @@ export function instanceOfGeoJSONGeometry(value: any): value is GeoJSONGeometry 
     }
 }
 
+
 export function GeoJSONGeometryFromJSON(json: any): GeoJSONGeometry {
     return GeoJSONGeometryFromJSONTyped(json, false);
 }
@@ -62,8 +63,8 @@ export function GeoJSONGeometryFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
 }
 
-export function GeoJSONGeometryToJSON(json: any): any {
-    return GeoJSONGeometryToJSONTyped(json, false);
+export function GeoJSONGeometryToJSON(value?: GeoJSONGeometry | null): any {
+    return GeoJSONGeometryToJSONTyped(value, false);
 }
 
 export function GeoJSONGeometryToJSONTyped(value?: GeoJSONGeometry | null, ignoreDiscriminator: boolean = false): any {

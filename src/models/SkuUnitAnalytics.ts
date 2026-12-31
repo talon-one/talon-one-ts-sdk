@@ -69,8 +69,8 @@ export function SkuUnitAnalyticsFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function SkuUnitAnalyticsToJSON(json: any): SkuUnitAnalytics {
-    return SkuUnitAnalyticsToJSONTyped(json, false);
+export function SkuUnitAnalyticsToJSON(value?: SkuUnitAnalytics | null): any {
+    return SkuUnitAnalyticsToJSONTyped(value, false);
 }
 
 export function SkuUnitAnalyticsToJSONTyped(value?: SkuUnitAnalytics | null, ignoreDiscriminator: boolean = false): any {

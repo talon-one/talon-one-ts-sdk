@@ -30,15 +30,15 @@ export interface ErrorResponseWithStatus {
     /**
      * 
      */
-    message?: string;
+    message?: string | undefined;
     /**
      * An array of individual problems encountered during the request.
      */
-    errors?: Array<APIError>;
+    errors?: Array<APIError> | undefined;
     /**
      * The error code.
      */
-    statusCode?: number;
+    statusCode?: number | undefined;
 }
 
 /**
@@ -65,8 +65,8 @@ export function ErrorResponseWithStatusFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ErrorResponseWithStatusToJSON(json: any): ErrorResponseWithStatus {
-    return ErrorResponseWithStatusToJSONTyped(json, false);
+export function ErrorResponseWithStatusToJSON(value?: ErrorResponseWithStatus | null): any {
+    return ErrorResponseWithStatusToJSONTyped(value, false);
 }
 
 export function ErrorResponseWithStatusToJSONTyped(value?: ErrorResponseWithStatus | null, ignoreDiscriminator: boolean = false): any {

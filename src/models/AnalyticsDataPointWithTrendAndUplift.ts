@@ -60,8 +60,8 @@ export function AnalyticsDataPointWithTrendAndUpliftFromJSONTyped(json: any, ign
     };
 }
 
-export function AnalyticsDataPointWithTrendAndUpliftToJSON(json: any): AnalyticsDataPointWithTrendAndUplift {
-    return AnalyticsDataPointWithTrendAndUpliftToJSONTyped(json, false);
+export function AnalyticsDataPointWithTrendAndUpliftToJSON(value?: AnalyticsDataPointWithTrendAndUplift | null): any {
+    return AnalyticsDataPointWithTrendAndUpliftToJSONTyped(value, false);
 }
 
 export function AnalyticsDataPointWithTrendAndUpliftToJSONTyped(value?: AnalyticsDataPointWithTrendAndUplift | null, ignoreDiscriminator: boolean = false): any {

@@ -26,11 +26,11 @@ export interface CustomEffectBlockReference {
     /**
      * The name of the custom effect, as used in API requests.
      */
-    readonly name?: string;
+    readonly name?: string | undefined;
     /**
      * The display name of the custom effect.
      */
-    readonly title?: string;
+    readonly title?: string | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function CustomEffectBlockReferenceFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function CustomEffectBlockReferenceToJSON(json: any): CustomEffectBlockReference {
-    return CustomEffectBlockReferenceToJSONTyped(json, false);
+export function CustomEffectBlockReferenceToJSON(value?: Omit<CustomEffectBlockReference, 'name'|'title'> | null): any {
+    return CustomEffectBlockReferenceToJSONTyped(value, false);
 }
 
 export function CustomEffectBlockReferenceToJSONTyped(value?: Omit<CustomEffectBlockReference, 'name'|'title'> | null, ignoreDiscriminator: boolean = false): any {

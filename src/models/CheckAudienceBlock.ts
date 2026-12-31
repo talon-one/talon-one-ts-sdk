@@ -37,7 +37,7 @@ export interface CheckAudienceBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -45,7 +45,7 @@ export interface CheckAudienceBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * An indicator of how the block compares its elements.
      */
@@ -53,7 +53,7 @@ export interface CheckAudienceBlock {
     /**
      * The customer profile to check against the audience. `Current` targets the customer in the current session; `Advocate` targets the person who invited their friend via referral program. Only applies to the `member` and `not(member)` operators; ignored for `justJoined` and `justLeft`.
      */
-    profile?: CheckAudienceBlockProfileEnum;
+    profile?: CheckAudienceBlockProfileEnum | undefined;
     /**
      * The audience to check the profile against.
      */
@@ -61,7 +61,7 @@ export interface CheckAudienceBlock {
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -117,8 +117,8 @@ export function CheckAudienceBlockFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function CheckAudienceBlockToJSON(json: any): CheckAudienceBlock {
-    return CheckAudienceBlockToJSONTyped(json, false);
+export function CheckAudienceBlockToJSON(value?: Omit<CheckAudienceBlock, 'id'|'tags'> | null): any {
+    return CheckAudienceBlockToJSONTyped(value, false);
 }
 
 export function CheckAudienceBlockToJSONTyped(value?: Omit<CheckAudienceBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

@@ -30,7 +30,7 @@ export interface ListAchievements200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
@@ -61,8 +61,8 @@ export function ListAchievements200ResponseFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function ListAchievements200ResponseToJSON(json: any): ListAchievements200Response {
-    return ListAchievements200ResponseToJSONTyped(json, false);
+export function ListAchievements200ResponseToJSON(value?: ListAchievements200Response | null): any {
+    return ListAchievements200ResponseToJSONTyped(value, false);
 }
 
 export function ListAchievements200ResponseToJSONTyped(value?: ListAchievements200Response | null, ignoreDiscriminator: boolean = false): any {

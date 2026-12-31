@@ -44,15 +44,15 @@ export interface RoleV2Permissions {
     /**
      * List of grouped logical operations referenced by roles.
      */
-    permissionSets?: Array<RoleV2PermissionSet>;
+    permissionSets?: Array<RoleV2PermissionSet> | undefined;
     /**
      * 
      */
-    roles?: RoleV2RolesGroup;
+    roles?: RoleV2RolesGroup | undefined;
     /**
      * Support user limits for actions that require admin approval within the given application.
      */
-    thresholds?: Array<RolesV2Thresholds>;
+    thresholds?: Array<RolesV2Thresholds> | undefined;
 }
 
 /**
@@ -79,8 +79,8 @@ export function RoleV2PermissionsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function RoleV2PermissionsToJSON(json: any): RoleV2Permissions {
-    return RoleV2PermissionsToJSONTyped(json, false);
+export function RoleV2PermissionsToJSON(value?: RoleV2Permissions | null): any {
+    return RoleV2PermissionsToJSONTyped(value, false);
 }
 
 export function RoleV2PermissionsToJSONTyped(value?: RoleV2Permissions | null, ignoreDiscriminator: boolean = false): any {

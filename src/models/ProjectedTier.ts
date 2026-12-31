@@ -29,11 +29,11 @@ export interface ProjectedTier {
      * **Note**: This is included in the response when the customer is projected to be downgraded.
      * 
      */
-    stayInTierPoints?: number;
+    stayInTierPoints?: number | undefined;
     /**
      * The name of the tier the user will enter once their current tier expires.
      */
-    projectedTierName?: string;
+    projectedTierName?: string | undefined;
 }
 
 /**
@@ -61,8 +61,8 @@ export function ProjectedTierFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function ProjectedTierToJSON(json: any): ProjectedTier {
-    return ProjectedTierToJSONTyped(json, false);
+export function ProjectedTierToJSON(value?: ProjectedTier | null): any {
+    return ProjectedTierToJSONTyped(value, false);
 }
 
 export function ProjectedTierToJSONTyped(value?: ProjectedTier | null, ignoreDiscriminator: boolean = false): any {

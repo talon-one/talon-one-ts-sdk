@@ -62,8 +62,8 @@ export function WithinCheckAttributeBlock1StartFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function WithinCheckAttributeBlock1StartToJSON(json: any): WithinCheckAttributeBlock1Start {
-    return WithinCheckAttributeBlock1StartToJSONTyped(json, false);
+export function WithinCheckAttributeBlock1StartToJSON(value?: WithinCheckAttributeBlock1Start | null): any {
+    return WithinCheckAttributeBlock1StartToJSONTyped(value, false);
 }
 
 export function WithinCheckAttributeBlock1StartToJSONTyped(value?: WithinCheckAttributeBlock1Start | null, ignoreDiscriminator: boolean = false): any {

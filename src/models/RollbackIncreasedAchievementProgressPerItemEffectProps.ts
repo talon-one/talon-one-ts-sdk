@@ -58,15 +58,15 @@ export interface RollbackIncreasedAchievementProgressPerItemEffectProps {
     /**
      * For cart items with `quantity` > 1, indicates which specific unit of the item the effect applies to.
      */
-    cartItemSubPosition?: number;
+    cartItemSubPosition?: number | undefined;
     /**
      * _(With bundles only)_ The position of the specific bundle in the list of bundles created from the same bundle definition. For example, if a customer creates two identical bundles, the first has index `0` and the second has index `1`.
      */
-    bundleIndex?: number;
+    bundleIndex?: number | undefined;
     /**
      * _(With bundles only)_ The name of the bundle definition.
      */
-    bundleName?: string;
+    bundleName?: string | undefined;
 }
 
 /**
@@ -107,8 +107,8 @@ export function RollbackIncreasedAchievementProgressPerItemEffectPropsFromJSONTy
     };
 }
 
-export function RollbackIncreasedAchievementProgressPerItemEffectPropsToJSON(json: any): RollbackIncreasedAchievementProgressPerItemEffectProps {
-    return RollbackIncreasedAchievementProgressPerItemEffectPropsToJSONTyped(json, false);
+export function RollbackIncreasedAchievementProgressPerItemEffectPropsToJSON(value?: RollbackIncreasedAchievementProgressPerItemEffectProps | null): any {
+    return RollbackIncreasedAchievementProgressPerItemEffectPropsToJSONTyped(value, false);
 }
 
 export function RollbackIncreasedAchievementProgressPerItemEffectPropsToJSONTyped(value?: RollbackIncreasedAchievementProgressPerItemEffectProps | null, ignoreDiscriminator: boolean = false): any {

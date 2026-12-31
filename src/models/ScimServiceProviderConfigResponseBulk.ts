@@ -22,15 +22,15 @@ export interface ScimServiceProviderConfigResponseBulk {
     /**
      * The maximum number of individual operations that can be included in a single bulk request.
      */
-    maxOperations?: number;
+    maxOperations?: number | undefined;
     /**
      * The maximum size, in bytes, of the entire payload for a bulk operation request.
      */
-    maxPayloadSize?: number;
+    maxPayloadSize?: number | undefined;
     /**
      * Indicates whether the SCIM service provider supports bulk operations.
      */
-    supported?: boolean;
+    supported?: boolean | undefined;
 }
 
 /**
@@ -57,8 +57,8 @@ export function ScimServiceProviderConfigResponseBulkFromJSONTyped(json: any, ig
     };
 }
 
-export function ScimServiceProviderConfigResponseBulkToJSON(json: any): ScimServiceProviderConfigResponseBulk {
-    return ScimServiceProviderConfigResponseBulkToJSONTyped(json, false);
+export function ScimServiceProviderConfigResponseBulkToJSON(value?: ScimServiceProviderConfigResponseBulk | null): any {
+    return ScimServiceProviderConfigResponseBulkToJSONTyped(value, false);
 }
 
 export function ScimServiceProviderConfigResponseBulkToJSONTyped(value?: ScimServiceProviderConfigResponseBulk | null, ignoreDiscriminator: boolean = false): any {

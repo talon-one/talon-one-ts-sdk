@@ -34,11 +34,11 @@ export interface AttributeBlockReference {
     /**
      * The human-readable name of the attribute.
      */
-    readonly title?: string;
+    readonly title?: string | undefined;
     /**
      * The data type of the attribute.
      */
-    readonly type?: string;
+    readonly type?: string | undefined;
 }
 
 /**
@@ -70,8 +70,8 @@ export function AttributeBlockReferenceFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function AttributeBlockReferenceToJSON(json: any): AttributeBlockReference {
-    return AttributeBlockReferenceToJSONTyped(json, false);
+export function AttributeBlockReferenceToJSON(value?: Omit<AttributeBlockReference, 'title'|'type'> | null): any {
+    return AttributeBlockReferenceToJSONTyped(value, false);
 }
 
 export function AttributeBlockReferenceToJSONTyped(value?: Omit<AttributeBlockReference, 'title'|'type'> | null, ignoreDiscriminator: boolean = false): any {

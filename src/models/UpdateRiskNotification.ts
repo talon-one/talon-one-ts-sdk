@@ -98,8 +98,8 @@ export function UpdateRiskNotificationFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function UpdateRiskNotificationToJSON(json: any): UpdateRiskNotification {
-    return UpdateRiskNotificationToJSONTyped(json, false);
+export function UpdateRiskNotificationToJSON(value?: UpdateRiskNotification | null): any {
+    return UpdateRiskNotificationToJSONTyped(value, false);
 }
 
 export function UpdateRiskNotificationToJSONTyped(value?: UpdateRiskNotification | null, ignoreDiscriminator: boolean = false): any {

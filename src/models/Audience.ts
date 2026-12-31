@@ -38,15 +38,15 @@ export interface Audience {
     /**
      * Indicates if this is a live or sandbox Application.
      */
-    sandbox?: boolean;
+    sandbox?: boolean | undefined;
     /**
      * A description of the audience.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of the IDs of the Applications that are connected to this audience.
      */
-    subscribedApplicationsIds?: Set<number>;
+    subscribedApplicationsIds?: Set<number> | undefined;
     /**
      * The Talon.One-supported [3rd-party platform](https://docs.talon.one/docs/dev/technology-partners/overview) that this audience was created in.
      * 
@@ -55,22 +55,22 @@ export interface Audience {
      * **Note:** If you do not integrate with any of these platforms, do not use this property.
      * 
      */
-    integration?: string;
+    integration?: string | undefined;
     /**
      * The ID of this audience in the third-party integration.
      * 
      * **Note:** To create an audience that doesn't come from a 3rd party platform, do not use this property.
      * 
      */
-    integrationId?: string;
+    integrationId?: string | undefined;
     /**
      * Determines if this audience is a 3rd party audience or not.
      */
-    createdIn3rdParty?: boolean;
+    createdIn3rdParty?: boolean | undefined;
     /**
      * The last time that the audience memberships changed.
      */
-    lastUpdate?: Date;
+    lastUpdate?: Date | undefined;
 }
 
 /**
@@ -109,8 +109,8 @@ export function AudienceFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function AudienceToJSON(json: any): Audience {
-    return AudienceToJSONTyped(json, false);
+export function AudienceToJSON(value?: Audience | null): any {
+    return AudienceToJSONTyped(value, false);
 }
 
 export function AudienceToJSONTyped(value?: Audience | null, ignoreDiscriminator: boolean = false): any {

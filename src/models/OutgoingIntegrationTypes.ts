@@ -30,7 +30,7 @@ export interface OutgoingIntegrationTypes {
     /**
      * List of outgoing integrations.
      */
-    data?: Array<OutgoingIntegrationType>;
+    data?: Array<OutgoingIntegrationType> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function OutgoingIntegrationTypesFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function OutgoingIntegrationTypesToJSON(json: any): OutgoingIntegrationTypes {
-    return OutgoingIntegrationTypesToJSONTyped(json, false);
+export function OutgoingIntegrationTypesToJSON(value?: OutgoingIntegrationTypes | null): any {
+    return OutgoingIntegrationTypesToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationTypesToJSONTyped(value?: OutgoingIntegrationTypes | null, ignoreDiscriminator: boolean = false): any {

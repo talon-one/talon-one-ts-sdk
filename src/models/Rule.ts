@@ -30,11 +30,11 @@ export interface Rule {
     /**
      * A unique identifier for the rule.
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * The ID of the rule that was copied to create this rule.
      */
-    parentId?: string;
+    parentId?: string | undefined;
     /**
      * A short description of the rule.
      */
@@ -42,11 +42,11 @@ export interface Rule {
     /**
      * A longer, more detailed description of the rule.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * An array that provides objects with variable names (name) and talang expressions to whose result they are bound (expression) during rule evaluation. The order of the evaluation is decided by the position in the array.
      */
-    bindings?: Array<Binding>;
+    bindings?: Array<Binding> | undefined;
     /**
      * A Talang expression that will be evaluated in the context of the given event.
      */
@@ -88,8 +88,8 @@ export function RuleFromJSONTyped(json: any, ignoreDiscriminator: boolean): Rule
     };
 }
 
-export function RuleToJSON(json: any): Rule {
-    return RuleToJSONTyped(json, false);
+export function RuleToJSON(value?: Rule | null): any {
+    return RuleToJSONTyped(value, false);
 }
 
 export function RuleToJSONTyped(value?: Rule | null, ignoreDiscriminator: boolean = false): any {

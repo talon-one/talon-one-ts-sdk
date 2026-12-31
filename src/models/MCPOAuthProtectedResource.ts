@@ -54,8 +54,8 @@ export function MCPOAuthProtectedResourceFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function MCPOAuthProtectedResourceToJSON(json: any): MCPOAuthProtectedResource {
-    return MCPOAuthProtectedResourceToJSONTyped(json, false);
+export function MCPOAuthProtectedResourceToJSON(value?: MCPOAuthProtectedResource | null): any {
+    return MCPOAuthProtectedResourceToJSONTyped(value, false);
 }
 
 export function MCPOAuthProtectedResourceToJSONTyped(value?: MCPOAuthProtectedResource | null, ignoreDiscriminator: boolean = false): any {

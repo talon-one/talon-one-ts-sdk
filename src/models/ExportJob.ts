@@ -60,15 +60,15 @@ export interface ExportJob {
     /**
      * A string containing an IANA timezone descriptor.
      */
-    timezone?: string;
+    timezone?: string | undefined;
     /**
      * Whether the export job is enabled.
      */
-    enabled?: boolean;
+    enabled?: boolean | undefined;
     /**
      * Whether to allow concurrent runs of the job.
      */
-    allowConcurrentRuns?: boolean;
+    allowConcurrentRuns?: boolean | undefined;
     /**
      * The internal ID of this entity.
      */
@@ -88,7 +88,7 @@ export interface ExportJob {
     /**
      * The time this entity was modified.
      */
-    modified?: Date;
+    modified?: Date | undefined;
 }
 
 
@@ -134,8 +134,8 @@ export function ExportJobFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function ExportJobToJSON(json: any): ExportJob {
-    return ExportJobToJSONTyped(json, false);
+export function ExportJobToJSON(value?: ExportJob | null): any {
+    return ExportJobToJSONTyped(value, false);
 }
 
 export function ExportJobToJSONTyped(value?: ExportJob | null, ignoreDiscriminator: boolean = false): any {

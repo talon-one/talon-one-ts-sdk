@@ -22,7 +22,7 @@ export interface NewExternalInvitation {
     /**
      * Name of the user.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * List of user groups in the external identity provider.
      * 
@@ -30,7 +30,7 @@ export interface NewExternalInvitation {
      * those roles will be automatically assigned to the user upon invitation.
      * 
      */
-    userGroups?: Array<string>;
+    userGroups?: Array<string> | undefined;
     /**
      * Email address of the user.
      */
@@ -62,8 +62,8 @@ export function NewExternalInvitationFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function NewExternalInvitationToJSON(json: any): NewExternalInvitation {
-    return NewExternalInvitationToJSONTyped(json, false);
+export function NewExternalInvitationToJSON(value?: NewExternalInvitation | null): any {
+    return NewExternalInvitationToJSONTyped(value, false);
 }
 
 export function NewExternalInvitationToJSONTyped(value?: NewExternalInvitation | null, ignoreDiscriminator: boolean = false): any {

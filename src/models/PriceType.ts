@@ -30,7 +30,7 @@ export interface PriceType {
     /**
      * The ID of the account that owns this price type.
      */
-    accountId?: number;
+    accountId?: number | undefined;
     /**
      * The API name of the price type. This is an immutable value.
      */
@@ -42,7 +42,7 @@ export interface PriceType {
     /**
      * A description of the price type.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The date and time when the price type was last modified.
      */
@@ -94,8 +94,8 @@ export function PriceTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function PriceTypeToJSON(json: any): PriceType {
-    return PriceTypeToJSONTyped(json, false);
+export function PriceTypeToJSON(value?: PriceType | null): any {
+    return PriceTypeToJSONTyped(value, false);
 }
 
 export function PriceTypeToJSONTyped(value?: PriceType | null, ignoreDiscriminator: boolean = false): any {

@@ -34,11 +34,11 @@ export interface ScimSchemasListResponse {
     /**
      * SCIM schema for the given resource.
      */
-    schemas?: Array<string>;
+    schemas?: Array<string> | undefined;
     /**
      * Number of total results in the response.
      */
-    totalResults?: number;
+    totalResults?: number | undefined;
 }
 
 /**
@@ -66,8 +66,8 @@ export function ScimSchemasListResponseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ScimSchemasListResponseToJSON(json: any): ScimSchemasListResponse {
-    return ScimSchemasListResponseToJSONTyped(json, false);
+export function ScimSchemasListResponseToJSON(value?: ScimSchemasListResponse | null): any {
+    return ScimSchemasListResponseToJSONTyped(value, false);
 }
 
 export function ScimSchemasListResponseToJSONTyped(value?: ScimSchemasListResponse | null, ignoreDiscriminator: boolean = false): any {

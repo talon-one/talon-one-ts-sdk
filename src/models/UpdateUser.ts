@@ -22,7 +22,7 @@ export interface UpdateUser {
     /**
      * Name of the user.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * The state of the user.
      *   - `deactivated`: The user has been deactivated.
@@ -31,26 +31,26 @@ export interface UpdateUser {
      * **Note**: Only `admin` users can update the state of another user.
      * 
      */
-    state?: UpdateUserStateEnum;
+    state?: UpdateUserStateEnum | undefined;
     /**
      * Indicates whether the user is an `admin`.
      */
-    isAdmin?: boolean;
+    isAdmin?: boolean | undefined;
     /**
      * Indicates the access level of the user.
      */
-    policy?: string;
+    policy?: string | undefined;
     /**
      * A list of the IDs of the roles assigned to the user.
      * 
      * **Note**: To find the ID of a role, use the [List roles](/management-api#tag/Roles/operation/listAllRolesV2) endpoint.
      * 
      */
-    roles?: Array<number>;
+    roles?: Array<number> | undefined;
     /**
      * Application notifications that the user is subscribed to.
      */
-    applicationNotificationSubscriptions?: object;
+    applicationNotificationSubscriptions?: object | undefined;
 }
 
 
@@ -91,8 +91,8 @@ export function UpdateUserFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function UpdateUserToJSON(json: any): UpdateUser {
-    return UpdateUserToJSONTyped(json, false);
+export function UpdateUserToJSON(value?: UpdateUser | null): any {
+    return UpdateUserToJSONTyped(value, false);
 }
 
 export function UpdateUserToJSONTyped(value?: UpdateUser | null, ignoreDiscriminator: boolean = false): any {

@@ -82,7 +82,7 @@ export interface LoyaltyCardPointsAddedDeductedNotification {
     /**
      * The expiration date for loyalty points.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The action (addition or subtraction) made with loyalty points.
      */
@@ -94,7 +94,7 @@ export interface LoyaltyCardPointsAddedDeductedNotification {
     /**
      * The start date for loyalty points.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * The identifier of the transaction in the loyalty ledger.
      */
@@ -102,25 +102,25 @@ export interface LoyaltyCardPointsAddedDeductedNotification {
     /**
      * The timestamp when the loyalty transaction occurred.
      */
-    created?: Date;
+    created?: Date | undefined;
     /**
      * Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
     /**
      * The duration for which the points remain active, relative to the activation date.
      * 
      * **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
     /**
      * The addition transactions from which points were subtracted in the points 
      * deduction, in the order that the transactions were used. This property is 
      * returned only for deductions.
      * 
      */
-    referenceTransactions?: Array<LoyaltyTransactionReference>;
+    referenceTransactions?: Array<LoyaltyTransactionReference> | undefined;
 }
 
 
@@ -208,8 +208,8 @@ export function LoyaltyCardPointsAddedDeductedNotificationFromJSONTyped(json: an
     };
 }
 
-export function LoyaltyCardPointsAddedDeductedNotificationToJSON(json: any): LoyaltyCardPointsAddedDeductedNotification {
-    return LoyaltyCardPointsAddedDeductedNotificationToJSONTyped(json, false);
+export function LoyaltyCardPointsAddedDeductedNotificationToJSON(value?: LoyaltyCardPointsAddedDeductedNotification | null): any {
+    return LoyaltyCardPointsAddedDeductedNotificationToJSONTyped(value, false);
 }
 
 export function LoyaltyCardPointsAddedDeductedNotificationToJSONTyped(value?: LoyaltyCardPointsAddedDeductedNotification | null, ignoreDiscriminator: boolean = false): any {

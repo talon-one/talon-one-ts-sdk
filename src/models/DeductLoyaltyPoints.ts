@@ -26,15 +26,15 @@ export interface DeductLoyaltyPoints {
     /**
      * Name / reason for the point deduction.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * ID of the subledger the points are deducted from.
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * ID of the Application that is connected to the loyalty program.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
 }
 
 /**
@@ -63,8 +63,8 @@ export function DeductLoyaltyPointsFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function DeductLoyaltyPointsToJSON(json: any): DeductLoyaltyPoints {
-    return DeductLoyaltyPointsToJSONTyped(json, false);
+export function DeductLoyaltyPointsToJSON(value?: DeductLoyaltyPoints | null): any {
+    return DeductLoyaltyPointsToJSONTyped(value, false);
 }
 
 export function DeductLoyaltyPointsToJSONTyped(value?: DeductLoyaltyPoints | null, ignoreDiscriminator: boolean = false): any {

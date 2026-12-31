@@ -51,15 +51,15 @@ export interface RollbackAddedLoyaltyPointsEffectProps {
     /**
      * (_Add points per cart item_ only.) The index of the item in the `cartItem` object for which these points were rolled back.
      */
-    cartItemPosition?: number;
+    cartItemPosition?: number | undefined;
     /**
      * (_Add points per cart item_ ) The index of the item unit in its line item.
      */
-    cartItemSubPosition?: number;
+    cartItemSubPosition?: number | undefined;
     /**
      * The identifier of the card on which these points were originally added.
      */
-    cardIdentifier?: string;
+    cardIdentifier?: string | undefined;
 }
 
 /**
@@ -96,8 +96,8 @@ export function RollbackAddedLoyaltyPointsEffectPropsFromJSONTyped(json: any, ig
     };
 }
 
-export function RollbackAddedLoyaltyPointsEffectPropsToJSON(json: any): RollbackAddedLoyaltyPointsEffectProps {
-    return RollbackAddedLoyaltyPointsEffectPropsToJSONTyped(json, false);
+export function RollbackAddedLoyaltyPointsEffectPropsToJSON(value?: RollbackAddedLoyaltyPointsEffectProps | null): any {
+    return RollbackAddedLoyaltyPointsEffectPropsToJSONTyped(value, false);
 }
 
 export function RollbackAddedLoyaltyPointsEffectPropsToJSONTyped(value?: RollbackAddedLoyaltyPointsEffectProps | null, ignoreDiscriminator: boolean = false): any {

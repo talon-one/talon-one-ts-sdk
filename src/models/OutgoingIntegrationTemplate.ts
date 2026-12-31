@@ -104,8 +104,8 @@ export function OutgoingIntegrationTemplateFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function OutgoingIntegrationTemplateToJSON(json: any): OutgoingIntegrationTemplate {
-    return OutgoingIntegrationTemplateToJSONTyped(json, false);
+export function OutgoingIntegrationTemplateToJSON(value?: OutgoingIntegrationTemplate | null): any {
+    return OutgoingIntegrationTemplateToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationTemplateToJSONTyped(value?: OutgoingIntegrationTemplate | null, ignoreDiscriminator: boolean = false): any {

@@ -22,7 +22,7 @@ export interface MultipleCustomerProfileIntegrationRequestItem {
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: { [key: string]: any; };
+    attributes?: { [key: string]: any; } | undefined;
     /**
      * The identifier of this profile, set by your integration layer. It must be unique within the account.
      * 
@@ -57,8 +57,8 @@ export function MultipleCustomerProfileIntegrationRequestItemFromJSONTyped(json:
     };
 }
 
-export function MultipleCustomerProfileIntegrationRequestItemToJSON(json: any): MultipleCustomerProfileIntegrationRequestItem {
-    return MultipleCustomerProfileIntegrationRequestItemToJSONTyped(json, false);
+export function MultipleCustomerProfileIntegrationRequestItemToJSON(value?: MultipleCustomerProfileIntegrationRequestItem | null): any {
+    return MultipleCustomerProfileIntegrationRequestItemToJSONTyped(value, false);
 }
 
 export function MultipleCustomerProfileIntegrationRequestItemToJSONTyped(value?: MultipleCustomerProfileIntegrationRequestItem | null, ignoreDiscriminator: boolean = false): any {

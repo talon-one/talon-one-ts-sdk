@@ -57,7 +57,7 @@ export interface User {
     /**
      * Indicates whether the user is an `admin`.
      */
-    isAdmin?: boolean;
+    isAdmin?: boolean | undefined;
     /**
      * Access level of the user.
      */
@@ -65,31 +65,31 @@ export interface User {
     /**
      * A list of the IDs of the roles assigned to the user.
      */
-    roles?: Array<number>;
+    roles?: Array<number> | undefined;
     /**
      * Authentication method for this user.
      */
-    authMethod?: string;
+    authMethod?: string | undefined;
     /**
      * Application notifications that the user is subscribed to.
      */
-    applicationNotificationSubscriptions?: object;
+    applicationNotificationSubscriptions?: object | undefined;
     /**
      * Timestamp when the user last signed in to Talon.One.
      */
-    lastSignedIn?: Date;
+    lastSignedIn?: Date | undefined;
     /**
      * Timestamp of the user's last activity after signing in to Talon.One.
      */
-    lastAccessed?: Date;
+    lastAccessed?: Date | undefined;
     /**
      * Timestamp when the user was notified for feed.
      */
-    latestFeedTimestamp?: Date;
+    latestFeedTimestamp?: Date | undefined;
     /**
      * Additional user attributes, created and used by external identity providers.
      */
-    additionalAttributes?: object;
+    additionalAttributes?: object | undefined;
 }
 
 
@@ -151,8 +151,8 @@ export function UserFromJSONTyped(json: any, ignoreDiscriminator: boolean): User
     };
 }
 
-export function UserToJSON(json: any): User {
-    return UserToJSONTyped(json, false);
+export function UserToJSON(value?: User | null): any {
+    return UserToJSONTyped(value, false);
 }
 
 export function UserToJSONTyped(value?: User | null, ignoreDiscriminator: boolean = false): any {

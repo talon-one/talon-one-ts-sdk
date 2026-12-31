@@ -44,7 +44,7 @@ export interface AwardLoyaltyPointsBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -52,7 +52,7 @@ export interface AwardLoyaltyPointsBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The human-readable label attached to the awarded points.
      */
@@ -80,27 +80,27 @@ export interface AwardLoyaltyPointsBlock {
     /**
      * When `true`, applies a partial points reward when the requested value exceeds the configured budget.
      */
-    partial?: boolean;
+    partial?: boolean | undefined;
     /**
      * When `true`, the awarded points require manual or delayed activation before becoming active. Mutually exclusive with `startDate`.
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
     /**
      * Timestamp at which the awarded points become active. Mutually exclusive with `awaitsActivation`.
      */
-    startDate?: any | null;
+    startDate?: any | null | undefined;
     /**
      * Relative duration (e.g. `30D`) after which the awarded points expire. Mutually exclusive with `expiryDate`.
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
     /**
      * Timestamp at which the awarded points expire. Mutually exclusive with `validityDuration`.
      */
-    expiryDate?: any | null;
+    expiryDate?: any | null | undefined;
     /**
      * Relative duration (e.g. `3D`) the awarded points remain pending before activation.
      */
-    pendingDuration?: string;
+    pendingDuration?: string | undefined;
 }
 
 
@@ -157,8 +157,8 @@ export function AwardLoyaltyPointsBlockFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function AwardLoyaltyPointsBlockToJSON(json: any): AwardLoyaltyPointsBlock {
-    return AwardLoyaltyPointsBlockToJSONTyped(json, false);
+export function AwardLoyaltyPointsBlockToJSON(value?: Omit<AwardLoyaltyPointsBlock, 'id'|'tags'> | null): any {
+    return AwardLoyaltyPointsBlockToJSONTyped(value, false);
 }
 
 export function AwardLoyaltyPointsBlockToJSONTyped(value?: Omit<AwardLoyaltyPointsBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

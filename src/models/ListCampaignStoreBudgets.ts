@@ -42,7 +42,7 @@ export interface ListCampaignStoreBudgets {
     /**
      * 
      */
-    period?: string;
+    period?: string | undefined;
 }
 
 /**
@@ -73,8 +73,8 @@ export function ListCampaignStoreBudgetsFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ListCampaignStoreBudgetsToJSON(json: any): ListCampaignStoreBudgets {
-    return ListCampaignStoreBudgetsToJSONTyped(json, false);
+export function ListCampaignStoreBudgetsToJSON(value?: ListCampaignStoreBudgets | null): any {
+    return ListCampaignStoreBudgetsToJSONTyped(value, false);
 }
 
 export function ListCampaignStoreBudgetsToJSONTyped(value?: ListCampaignStoreBudgets | null, ignoreDiscriminator: boolean = false): any {

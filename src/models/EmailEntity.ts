@@ -48,8 +48,8 @@ export function EmailEntityFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function EmailEntityToJSON(json: any): EmailEntity {
-    return EmailEntityToJSONTyped(json, false);
+export function EmailEntityToJSON(value?: EmailEntity | null): any {
+    return EmailEntityToJSONTyped(value, false);
 }
 
 export function EmailEntityToJSONTyped(value?: EmailEntity | null, ignoreDiscriminator: boolean = false): any {

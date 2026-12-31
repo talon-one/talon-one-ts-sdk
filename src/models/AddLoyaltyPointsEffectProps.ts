@@ -52,7 +52,7 @@ export interface AddLoyaltyPointsEffectProps {
     /**
      * (Partial rewards enabled only) The amount of loyalty points to be awarded without considering budget limitations.
      */
-    desiredValue?: number;
+    desiredValue?: number | undefined;
     /**
      * The user for whom these points were added.
      */
@@ -60,11 +60,11 @@ export interface AddLoyaltyPointsEffectProps {
     /**
      * The date after which the added points will be valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * The date after which the added points will expire.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The identifier of this loyalty point transaction.
      */
@@ -72,31 +72,31 @@ export interface AddLoyaltyPointsEffectProps {
     /**
      * (_Add points per cart item_ only.) The index of the item in the `cartItem` object for which these points were added.
      */
-    cartItemPosition?: number;
+    cartItemPosition?: number | undefined;
     /**
      * (_Add points per cart item_ ) The index of the item unit in its line item.
      */
-    cartItemSubPosition?: number;
+    cartItemSubPosition?: number | undefined;
     /**
      * The identifier of the card on which these points were added.
      */
-    cardIdentifier?: string;
+    cardIdentifier?: string | undefined;
     /**
      * _(With bundles only)_ The position of the specific bundle in the list of bundles created from the same bundle definition.
      */
-    bundleIndex?: number;
+    bundleIndex?: number | undefined;
     /**
      * _(With bundles only)_ The name of the bundle definition.
      */
-    bundleName?: string;
+    bundleName?: string | undefined;
     /**
      * Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
     /**
      * The duration for which the points remain active, calculated relative to their start date.
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
 }
 
 /**
@@ -142,8 +142,8 @@ export function AddLoyaltyPointsEffectPropsFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function AddLoyaltyPointsEffectPropsToJSON(json: any): AddLoyaltyPointsEffectProps {
-    return AddLoyaltyPointsEffectPropsToJSONTyped(json, false);
+export function AddLoyaltyPointsEffectPropsToJSON(value?: AddLoyaltyPointsEffectProps | null): any {
+    return AddLoyaltyPointsEffectPropsToJSONTyped(value, false);
 }
 
 export function AddLoyaltyPointsEffectPropsToJSONTyped(value?: AddLoyaltyPointsEffectProps | null, ignoreDiscriminator: boolean = false): any {

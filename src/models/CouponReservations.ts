@@ -48,8 +48,8 @@ export function CouponReservationsFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function CouponReservationsToJSON(json: any): CouponReservations {
-    return CouponReservationsToJSONTyped(json, false);
+export function CouponReservationsToJSON(value?: CouponReservations | null): any {
+    return CouponReservationsToJSONTyped(value, false);
 }
 
 export function CouponReservationsToJSONTyped(value?: CouponReservations | null, ignoreDiscriminator: boolean = false): any {

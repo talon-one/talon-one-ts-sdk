@@ -26,7 +26,7 @@ export interface NewOutgoingIntegrationWebhook {
     /**
      * A description of the webhook.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * IDs of the Applications to which a webhook must be linked.
      */
@@ -59,8 +59,8 @@ export function NewOutgoingIntegrationWebhookFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function NewOutgoingIntegrationWebhookToJSON(json: any): NewOutgoingIntegrationWebhook {
-    return NewOutgoingIntegrationWebhookToJSONTyped(json, false);
+export function NewOutgoingIntegrationWebhookToJSON(value?: NewOutgoingIntegrationWebhook | null): any {
+    return NewOutgoingIntegrationWebhookToJSONTyped(value, false);
 }
 
 export function NewOutgoingIntegrationWebhookToJSONTyped(value?: NewOutgoingIntegrationWebhook | null, ignoreDiscriminator: boolean = false): any {

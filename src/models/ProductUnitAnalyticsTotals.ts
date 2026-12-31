@@ -30,7 +30,7 @@ export interface ProductUnitAnalyticsTotals {
     /**
      * The number of times the product or SKU was purchased.
      */
-    unitsSold?: AnalyticsDataPointWithTrend;
+    unitsSold?: AnalyticsDataPointWithTrend | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function ProductUnitAnalyticsTotalsFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ProductUnitAnalyticsTotalsToJSON(json: any): ProductUnitAnalyticsTotals {
-    return ProductUnitAnalyticsTotalsToJSONTyped(json, false);
+export function ProductUnitAnalyticsTotalsToJSON(value?: ProductUnitAnalyticsTotals | null): any {
+    return ProductUnitAnalyticsTotalsToJSONTyped(value, false);
 }
 
 export function ProductUnitAnalyticsTotalsToJSONTyped(value?: ProductUnitAnalyticsTotals | null, ignoreDiscriminator: boolean = false): any {

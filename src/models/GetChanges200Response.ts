@@ -30,11 +30,11 @@ export interface GetChanges200Response {
     /**
      * 
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
@@ -66,8 +66,8 @@ export function GetChanges200ResponseFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function GetChanges200ResponseToJSON(json: any): GetChanges200Response {
-    return GetChanges200ResponseToJSONTyped(json, false);
+export function GetChanges200ResponseToJSON(value?: GetChanges200Response | null): any {
+    return GetChanges200ResponseToJSONTyped(value, false);
 }
 
 export function GetChanges200ResponseToJSONTyped(value?: GetChanges200Response | null, ignoreDiscriminator: boolean = false): any {

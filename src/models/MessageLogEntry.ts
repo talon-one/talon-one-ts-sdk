@@ -45,31 +45,31 @@ export interface MessageLogEntry {
     /**
      * Type of change that triggered the notification.
      */
-    changeType?: string;
+    changeType?: string | undefined;
     /**
      * ID of the notification.
      */
-    notificationId?: number;
+    notificationId?: number | undefined;
     /**
      * The name of the notification.
      */
-    notificationName?: string;
+    notificationName?: string | undefined;
     /**
      * ID of the webhook.
      */
-    webhookId?: number;
+    webhookId?: number | undefined;
     /**
      * The name of the webhook.
      */
-    webhookName?: string;
+    webhookName?: string | undefined;
     /**
      * 
      */
-    request?: MessageLogRequest;
+    request?: MessageLogRequest | undefined;
     /**
      * 
      */
-    response?: MessageLogResponse;
+    response?: MessageLogResponse | undefined;
     /**
      * Timestamp when the log entry was created.
      */
@@ -82,19 +82,19 @@ export interface MessageLogEntry {
     /**
      * The target URL of the request.
      */
-    url?: string;
+    url?: string | undefined;
     /**
      * Identifier of the Application.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * Identifier of the loyalty program.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * Identifier of the campaign.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
 }
 
 
@@ -149,8 +149,8 @@ export function MessageLogEntryFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function MessageLogEntryToJSON(json: any): MessageLogEntry {
-    return MessageLogEntryToJSONTyped(json, false);
+export function MessageLogEntryToJSON(value?: MessageLogEntry | null): any {
+    return MessageLogEntryToJSONTyped(value, false);
 }
 
 export function MessageLogEntryToJSONTyped(value?: MessageLogEntry | null, ignoreDiscriminator: boolean = false): any {

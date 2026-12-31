@@ -65,8 +65,8 @@ export function IntegrationHubEventStatusUpdateFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function IntegrationHubEventStatusUpdateToJSON(json: any): IntegrationHubEventStatusUpdate {
-    return IntegrationHubEventStatusUpdateToJSONTyped(json, false);
+export function IntegrationHubEventStatusUpdateToJSON(value?: IntegrationHubEventStatusUpdate | null): any {
+    return IntegrationHubEventStatusUpdateToJSONTyped(value, false);
 }
 
 export function IntegrationHubEventStatusUpdateToJSONTyped(value?: IntegrationHubEventStatusUpdate | null, ignoreDiscriminator: boolean = false): any {

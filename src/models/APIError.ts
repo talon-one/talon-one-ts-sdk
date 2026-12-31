@@ -34,7 +34,7 @@ export interface APIError {
     /**
      * Longer description of this specific instance of the problem.
      */
-    details?: string;
+    details?: string | undefined;
     /**
      * 
      */
@@ -67,8 +67,8 @@ export function APIErrorFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function APIErrorToJSON(json: any): APIError {
-    return APIErrorToJSONTyped(json, false);
+export function APIErrorToJSON(value?: APIError | null): any {
+    return APIErrorToJSONTyped(value, false);
 }
 
 export function APIErrorToJSONTyped(value?: APIError | null, ignoreDiscriminator: boolean = false): any {

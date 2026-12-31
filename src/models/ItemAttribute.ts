@@ -60,8 +60,8 @@ export function ItemAttributeFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function ItemAttributeToJSON(json: any): ItemAttribute {
-    return ItemAttributeToJSONTyped(json, false);
+export function ItemAttributeToJSON(value?: ItemAttribute | null): any {
+    return ItemAttributeToJSONTyped(value, false);
 }
 
 export function ItemAttributeToJSONTyped(value?: ItemAttribute | null, ignoreDiscriminator: boolean = false): any {

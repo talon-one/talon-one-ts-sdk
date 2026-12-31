@@ -102,8 +102,8 @@ export function GiveawayPoolNotificationDataFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GiveawayPoolNotificationDataToJSON(json: any): GiveawayPoolNotificationData {
-    return GiveawayPoolNotificationDataToJSONTyped(json, false);
+export function GiveawayPoolNotificationDataToJSON(value?: GiveawayPoolNotificationData | null): any {
+    return GiveawayPoolNotificationDataToJSONTyped(value, false);
 }
 
 export function GiveawayPoolNotificationDataToJSONTyped(value?: GiveawayPoolNotificationData | null, ignoreDiscriminator: boolean = false): any {

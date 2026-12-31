@@ -62,8 +62,8 @@ export function GetCollectionItems200ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetCollectionItems200ResponseToJSON(json: any): GetCollectionItems200Response {
-    return GetCollectionItems200ResponseToJSONTyped(json, false);
+export function GetCollectionItems200ResponseToJSON(value?: GetCollectionItems200Response | null): any {
+    return GetCollectionItems200ResponseToJSONTyped(value, false);
 }
 
 export function GetCollectionItems200ResponseToJSONTyped(value?: GetCollectionItems200Response | null, ignoreDiscriminator: boolean = false): any {

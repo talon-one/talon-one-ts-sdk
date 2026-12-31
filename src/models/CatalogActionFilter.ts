@@ -75,8 +75,8 @@ export function CatalogActionFilterFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CatalogActionFilterToJSON(json: any): CatalogActionFilter {
-    return CatalogActionFilterToJSONTyped(json, false);
+export function CatalogActionFilterToJSON(value?: CatalogActionFilter | null): any {
+    return CatalogActionFilterToJSONTyped(value, false);
 }
 
 export function CatalogActionFilterToJSONTyped(value?: CatalogActionFilter | null, ignoreDiscriminator: boolean = false): any {

@@ -34,11 +34,11 @@ export interface RuleEligibility {
     /**
      * The coupon code used to check a customer's eligibility for the rule in the current session, if applicable.
      */
-    couponCode?: string;
+    couponCode?: string | undefined;
     /**
      * The details about why the customer was not eligible for the rule in the current session. Only returned when `passed` is `false`.
      */
-    details?: RuleEligibilityFailureDetails;
+    details?: RuleEligibilityFailureDetails | undefined;
 }
 
 /**
@@ -66,8 +66,8 @@ export function RuleEligibilityFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function RuleEligibilityToJSON(json: any): RuleEligibility {
-    return RuleEligibilityToJSONTyped(json, false);
+export function RuleEligibilityToJSON(value?: RuleEligibility | null): any {
+    return RuleEligibilityToJSONTyped(value, false);
 }
 
 export function RuleEligibilityToJSONTyped(value?: RuleEligibility | null, ignoreDiscriminator: boolean = false): any {

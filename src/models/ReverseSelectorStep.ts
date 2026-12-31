@@ -60,8 +60,8 @@ export function ReverseSelectorStepFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ReverseSelectorStepToJSON(json: any): ReverseSelectorStep {
-    return ReverseSelectorStepToJSONTyped(json, false);
+export function ReverseSelectorStepToJSON(value?: ReverseSelectorStep | null): any {
+    return ReverseSelectorStepToJSONTyped(value, false);
 }
 
 export function ReverseSelectorStepToJSONTyped(value?: ReverseSelectorStep | null, ignoreDiscriminator: boolean = false): any {

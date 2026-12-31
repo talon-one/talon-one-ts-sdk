@@ -62,8 +62,8 @@ export function ListAllRolesV2200ResponseFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function ListAllRolesV2200ResponseToJSON(json: any): ListAllRolesV2200Response {
-    return ListAllRolesV2200ResponseToJSONTyped(json, false);
+export function ListAllRolesV2200ResponseToJSON(value?: ListAllRolesV2200Response | null): any {
+    return ListAllRolesV2200ResponseToJSONTyped(value, false);
 }
 
 export function ListAllRolesV2200ResponseToJSONTyped(value?: ListAllRolesV2200Response | null, ignoreDiscriminator: boolean = false): any {

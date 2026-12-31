@@ -71,11 +71,11 @@ export interface IntegrationState {
     /**
      * 
      */
-    loyalty?: Loyalty;
+    loyalty?: Loyalty | undefined;
     /**
      * 
      */
-    coupon?: Coupon;
+    coupon?: Coupon | undefined;
 }
 
 /**
@@ -107,8 +107,8 @@ export function IntegrationStateFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function IntegrationStateToJSON(json: any): IntegrationState {
-    return IntegrationStateToJSONTyped(json, false);
+export function IntegrationStateToJSON(value?: IntegrationState | null): any {
+    return IntegrationStateToJSONTyped(value, false);
 }
 
 export function IntegrationStateToJSONTyped(value?: IntegrationState | null, ignoreDiscriminator: boolean = false): any {

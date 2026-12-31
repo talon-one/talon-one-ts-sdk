@@ -36,7 +36,7 @@ export interface ReturnIntegrationRequest {
      * as you need in one _Update customer session_ request instead of sending extra requests to other endpoints.
      * 
      */
-    responseContent?: Array<ReturnIntegrationRequestResponseContentEnum>;
+    responseContent?: Array<ReturnIntegrationRequestResponseContentEnum> | undefined;
 }
 
 
@@ -80,8 +80,8 @@ export function ReturnIntegrationRequestFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ReturnIntegrationRequestToJSON(json: any): ReturnIntegrationRequest {
-    return ReturnIntegrationRequestToJSONTyped(json, false);
+export function ReturnIntegrationRequestToJSON(value?: ReturnIntegrationRequest | null): any {
+    return ReturnIntegrationRequestToJSONTyped(value, false);
 }
 
 export function ReturnIntegrationRequestToJSONTyped(value?: ReturnIntegrationRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -62,8 +62,8 @@ export function IntegrationGetAllCampaigns200ResponseFromJSONTyped(json: any, ig
     };
 }
 
-export function IntegrationGetAllCampaigns200ResponseToJSON(json: any): IntegrationGetAllCampaigns200Response {
-    return IntegrationGetAllCampaigns200ResponseToJSONTyped(json, false);
+export function IntegrationGetAllCampaigns200ResponseToJSON(value?: IntegrationGetAllCampaigns200Response | null): any {
+    return IntegrationGetAllCampaigns200ResponseToJSONTyped(value, false);
 }
 
 export function IntegrationGetAllCampaigns200ResponseToJSONTyped(value?: IntegrationGetAllCampaigns200Response | null, ignoreDiscriminator: boolean = false): any {

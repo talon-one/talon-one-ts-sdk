@@ -22,24 +22,24 @@ export interface UpdateReferral {
     /**
      * An optional Integration ID of the Friend's Profile.
      */
-    friendProfileIntegrationId?: string;
+    friendProfileIntegrationId?: string | undefined;
     /**
      * Timestamp at which point the referral code becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the referral code. Referral never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The number of times a referral code can be used. This can be set to 0 for no limit, but any campaign usage limits will still apply.
      * 
      */
-    usageLimit?: number;
+    usageLimit?: number | undefined;
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 /**
@@ -68,8 +68,8 @@ export function UpdateReferralFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function UpdateReferralToJSON(json: any): UpdateReferral {
-    return UpdateReferralToJSONTyped(json, false);
+export function UpdateReferralToJSON(value?: UpdateReferral | null): any {
+    return UpdateReferralToJSONTyped(value, false);
 }
 
 export function UpdateReferralToJSONTyped(value?: UpdateReferral | null, ignoreDiscriminator: boolean = false): any {

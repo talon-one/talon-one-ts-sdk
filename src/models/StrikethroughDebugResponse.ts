@@ -30,11 +30,11 @@ export interface StrikethroughDebugResponse {
     /**
      * The campaign IDs that got fetched for the evaluation process.
      */
-    campaignsIDs?: Array<number>;
+    campaignsIDs?: Array<number> | undefined;
     /**
      * The strikethrough effects that are returned from the evaluation process.
      */
-    effects?: Array<StrikethroughEffect>;
+    effects?: Array<StrikethroughEffect> | undefined;
 }
 
 /**
@@ -60,8 +60,8 @@ export function StrikethroughDebugResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function StrikethroughDebugResponseToJSON(json: any): StrikethroughDebugResponse {
-    return StrikethroughDebugResponseToJSONTyped(json, false);
+export function StrikethroughDebugResponseToJSON(value?: StrikethroughDebugResponse | null): any {
+    return StrikethroughDebugResponseToJSONTyped(value, false);
 }
 
 export function StrikethroughDebugResponseToJSONTyped(value?: StrikethroughDebugResponse | null, ignoreDiscriminator: boolean = false): any {

@@ -33,11 +33,11 @@ export interface IntegrationUnlockRewardRequest {
      * The identifier of the loyalty card unlocking the reward. When provided, the required points are deducted from the card's balance and the unlocked reward belongs to the card, which makes it available to all customer profiles linked to that card.
      * The customer profile given in `profileIntegrationId` must be linked to the card, and the card must be active.
      */
-    loyaltyCardId?: string;
+    loyaltyCardId?: string | undefined;
     /**
      * The ID of the loyalty program from which points will be deducted. Required when the reward has `pointsRequired` configured.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * The ID of the subledger from which points will be deducted.
      * Required when the reward has `pointsRequired` configured.
@@ -45,11 +45,11 @@ export interface IntegrationUnlockRewardRequest {
      * To specify the main ledger, provide an empty string ("").
      * 
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * Determines which data is included in the response. Add any of the following optional values to the array to get that data in the response: `customerProfile`, `ruleFailureReasons`, `loyalty`. `effects` is always returned regardless of whether it is included here.
      */
-    responseContent?: Array<IntegrationUnlockRewardRequestResponseContentEnum>;
+    responseContent?: Array<IntegrationUnlockRewardRequestResponseContentEnum> | undefined;
 }
 
 
@@ -94,8 +94,8 @@ export function IntegrationUnlockRewardRequestFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function IntegrationUnlockRewardRequestToJSON(json: any): IntegrationUnlockRewardRequest {
-    return IntegrationUnlockRewardRequestToJSONTyped(json, false);
+export function IntegrationUnlockRewardRequestToJSON(value?: IntegrationUnlockRewardRequest | null): any {
+    return IntegrationUnlockRewardRequestToJSONTyped(value, false);
 }
 
 export function IntegrationUnlockRewardRequestToJSONTyped(value?: IntegrationUnlockRewardRequest | null, ignoreDiscriminator: boolean = false): any {

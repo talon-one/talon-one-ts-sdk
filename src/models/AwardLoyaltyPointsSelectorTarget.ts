@@ -66,8 +66,8 @@ export function AwardLoyaltyPointsSelectorTargetFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function AwardLoyaltyPointsSelectorTargetToJSON(json: any): AwardLoyaltyPointsSelectorTarget {
-    return AwardLoyaltyPointsSelectorTargetToJSONTyped(json, false);
+export function AwardLoyaltyPointsSelectorTargetToJSON(value?: AwardLoyaltyPointsSelectorTarget | null): any {
+    return AwardLoyaltyPointsSelectorTargetToJSONTyped(value, false);
 }
 
 export function AwardLoyaltyPointsSelectorTargetToJSONTyped(value?: AwardLoyaltyPointsSelectorTarget | null, ignoreDiscriminator: boolean = false): any {

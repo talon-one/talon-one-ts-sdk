@@ -54,8 +54,8 @@ export function GenerateUserSessionSummaryFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function GenerateUserSessionSummaryToJSON(json: any): GenerateUserSessionSummary {
-    return GenerateUserSessionSummaryToJSONTyped(json, false);
+export function GenerateUserSessionSummaryToJSON(value?: GenerateUserSessionSummary | null): any {
+    return GenerateUserSessionSummaryToJSONTyped(value, false);
 }
 
 export function GenerateUserSessionSummaryToJSONTyped(value?: GenerateUserSessionSummary | null, ignoreDiscriminator: boolean = false): any {

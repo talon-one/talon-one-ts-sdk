@@ -26,7 +26,7 @@ export interface EventAttributesEntity {
     /**
      * Arbitrary additional JSON properties associated with the event. They must be created in the Campaign Manager before setting them with this property. See [creating custom attributes](https://docs.talon.one/docs/product/account/dev-tools/managing-attributes#creating-a-custom-attribute).
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 /**
@@ -53,8 +53,8 @@ export function EventAttributesEntityFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function EventAttributesEntityToJSON(json: any): EventAttributesEntity {
-    return EventAttributesEntityToJSONTyped(json, false);
+export function EventAttributesEntityToJSON(value?: EventAttributesEntity | null): any {
+    return EventAttributesEntityToJSONTyped(value, false);
 }
 
 export function EventAttributesEntityToJSONTyped(value?: EventAttributesEntity | null, ignoreDiscriminator: boolean = false): any {

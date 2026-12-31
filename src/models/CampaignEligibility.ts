@@ -56,19 +56,19 @@ export interface CampaignEligibility {
     /**
      * A detailed description of the campaign.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Timestamp when the campaign will become active.
      */
-    startTime?: Date;
+    startTime?: Date | undefined;
     /**
      * Timestamp when the campaign will become inactive.
      */
-    endTime?: Date;
+    endTime?: Date | undefined;
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The state of the campaign.
      * 
@@ -93,7 +93,7 @@ export interface CampaignEligibility {
     /**
      * 
      */
-    experiment?: CampaignEligibilityExperiment;
+    experiment?: CampaignEligibilityExperiment | undefined;
 }
 
 
@@ -164,8 +164,8 @@ export function CampaignEligibilityFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CampaignEligibilityToJSON(json: any): CampaignEligibility {
-    return CampaignEligibilityToJSONTyped(json, false);
+export function CampaignEligibilityToJSON(value?: CampaignEligibility | null): any {
+    return CampaignEligibilityToJSONTyped(value, false);
 }
 
 export function CampaignEligibilityToJSONTyped(value?: CampaignEligibility | null, ignoreDiscriminator: boolean = false): any {

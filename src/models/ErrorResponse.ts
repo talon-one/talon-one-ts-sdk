@@ -34,7 +34,7 @@ export interface ErrorResponse {
     /**
      * An array of individual problems encountered during the request.
      */
-    errors?: Array<APIError>;
+    errors?: Array<APIError> | undefined;
 }
 
 /**
@@ -61,8 +61,8 @@ export function ErrorResponseFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function ErrorResponseToJSON(json: any): ErrorResponse {
-    return ErrorResponseToJSONTyped(json, false);
+export function ErrorResponseToJSON(value?: ErrorResponse | null): any {
+    return ErrorResponseToJSONTyped(value, false);
 }
 
 export function ErrorResponseToJSONTyped(value?: ErrorResponse | null, ignoreDiscriminator: boolean = false): any {

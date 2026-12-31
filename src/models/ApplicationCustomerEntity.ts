@@ -22,7 +22,7 @@ export interface ApplicationCustomerEntity {
     /**
      * The globally unique Talon.One ID of the customer that created this entity.
      */
-    profileId?: number;
+    profileId?: number | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function ApplicationCustomerEntityFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function ApplicationCustomerEntityToJSON(json: any): ApplicationCustomerEntity {
-    return ApplicationCustomerEntityToJSONTyped(json, false);
+export function ApplicationCustomerEntityToJSON(value?: ApplicationCustomerEntity | null): any {
+    return ApplicationCustomerEntityToJSONTyped(value, false);
 }
 
 export function ApplicationCustomerEntityToJSONTyped(value?: ApplicationCustomerEntity | null, ignoreDiscriminator: boolean = false): any {

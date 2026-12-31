@@ -53,8 +53,8 @@ export function RollbackCouponEffectPropsFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RollbackCouponEffectPropsToJSON(json: any): RollbackCouponEffectProps {
-    return RollbackCouponEffectPropsToJSONTyped(json, false);
+export function RollbackCouponEffectPropsToJSON(value?: RollbackCouponEffectProps | null): any {
+    return RollbackCouponEffectPropsToJSONTyped(value, false);
 }
 
 export function RollbackCouponEffectPropsToJSONTyped(value?: RollbackCouponEffectProps | null, ignoreDiscriminator: boolean = false): any {

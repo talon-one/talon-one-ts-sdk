@@ -30,15 +30,15 @@ export interface ApplicationCIFExpression {
     /**
      * The ID of the Application cart item filter.
      */
-    cartItemFilterId?: number;
+    cartItemFilterId?: number | undefined;
     /**
      * The ID of the user who created the Application cart item filter.
      */
-    createdBy?: number;
+    createdBy?: number | undefined;
     /**
      * Arbitrary additional JSON data associated with the Application cart item filter.
      */
-    expression?: Array<any>;
+    expression?: Array<any> | undefined;
     /**
      * The ID of the Application that owns this entity.
      */
@@ -75,8 +75,8 @@ export function ApplicationCIFExpressionFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ApplicationCIFExpressionToJSON(json: any): ApplicationCIFExpression {
-    return ApplicationCIFExpressionToJSONTyped(json, false);
+export function ApplicationCIFExpressionToJSON(value?: ApplicationCIFExpression | null): any {
+    return ApplicationCIFExpressionToJSONTyped(value, false);
 }
 
 export function ApplicationCIFExpressionToJSONTyped(value?: ApplicationCIFExpression | null, ignoreDiscriminator: boolean = false): any {

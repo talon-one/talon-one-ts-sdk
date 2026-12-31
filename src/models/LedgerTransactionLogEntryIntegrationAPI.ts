@@ -42,11 +42,11 @@ export interface LedgerTransactionLogEntryIntegrationAPI {
     /**
      * ID of the customer session where the transaction occurred.
      */
-    customerSessionId?: string;
+    customerSessionId?: string | undefined;
     /**
      * The integration ID of the store where the transaction occurred. Only set for transactions created by a customer session or event that referenced a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
     /**
      * Type of transaction. Possible values:
      *   - `addition`: Signifies added points.
@@ -88,22 +88,22 @@ export interface LedgerTransactionLogEntryIntegrationAPI {
     /**
      * The ID of the ruleset containing the rule that triggered this effect.
      */
-    rulesetId?: number;
+    rulesetId?: number | undefined;
     /**
      * The name of the rule that triggered this effect.
      */
-    ruleName?: string;
+    ruleName?: string | undefined;
     /**
      * The flags of the transaction, when applicable. The `createsNegativeBalance`  flag indicates whether the transaction results in a negative balance.
      */
-    flags?: LoyaltyLedgerEntryFlags;
+    flags?: LoyaltyLedgerEntryFlags | undefined;
     /**
      * The duration for which the points remain active, relative to the activation date.
      * 
      * **Note**: This only applies to points for which `awaitsActivation` is `true` and `expiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
 }
 
 
@@ -164,8 +164,8 @@ export function LedgerTransactionLogEntryIntegrationAPIFromJSONTyped(json: any, 
     };
 }
 
-export function LedgerTransactionLogEntryIntegrationAPIToJSON(json: any): LedgerTransactionLogEntryIntegrationAPI {
-    return LedgerTransactionLogEntryIntegrationAPIToJSONTyped(json, false);
+export function LedgerTransactionLogEntryIntegrationAPIToJSON(value?: LedgerTransactionLogEntryIntegrationAPI | null): any {
+    return LedgerTransactionLogEntryIntegrationAPIToJSONTyped(value, false);
 }
 
 export function LedgerTransactionLogEntryIntegrationAPIToJSONTyped(value?: LedgerTransactionLogEntryIntegrationAPI | null, ignoreDiscriminator: boolean = false): any {

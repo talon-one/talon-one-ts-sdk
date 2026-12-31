@@ -81,8 +81,8 @@ export function AwardDiscountBundleItemByAttributeFromJSONTyped(json: any, ignor
     };
 }
 
-export function AwardDiscountBundleItemByAttributeToJSON(json: any): AwardDiscountBundleItemByAttribute {
-    return AwardDiscountBundleItemByAttributeToJSONTyped(json, false);
+export function AwardDiscountBundleItemByAttributeToJSON(value?: AwardDiscountBundleItemByAttribute | null): any {
+    return AwardDiscountBundleItemByAttributeToJSONTyped(value, false);
 }
 
 export function AwardDiscountBundleItemByAttributeToJSONTyped(value?: AwardDiscountBundleItemByAttribute | null, ignoreDiscriminator: boolean = false): any {

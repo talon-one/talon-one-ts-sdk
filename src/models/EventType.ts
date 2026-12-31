@@ -39,7 +39,7 @@ export interface EventType {
      * A description of what the event represents.
      * 
      */
-    description?: string;
+    description?: string | undefined;
 }
 
 /**
@@ -72,8 +72,8 @@ export function EventTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function EventTypeToJSON(json: any): EventType {
-    return EventTypeToJSONTyped(json, false);
+export function EventTypeToJSON(value?: EventType | null): any {
+    return EventTypeToJSONTyped(value, false);
 }
 
 export function EventTypeToJSONTyped(value?: EventType | null, ignoreDiscriminator: boolean = false): any {

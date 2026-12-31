@@ -75,8 +75,8 @@ export function CampaignBudgetFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function CampaignBudgetToJSON(json: any): CampaignBudget {
-    return CampaignBudgetToJSONTyped(json, false);
+export function CampaignBudgetToJSON(value?: CampaignBudget | null): any {
+    return CampaignBudgetToJSONTyped(value, false);
 }
 
 export function CampaignBudgetToJSONTyped(value?: CampaignBudget | null, ignoreDiscriminator: boolean = false): any {

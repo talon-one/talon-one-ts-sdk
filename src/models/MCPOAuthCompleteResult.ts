@@ -48,8 +48,8 @@ export function MCPOAuthCompleteResultFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function MCPOAuthCompleteResultToJSON(json: any): MCPOAuthCompleteResult {
-    return MCPOAuthCompleteResultToJSONTyped(json, false);
+export function MCPOAuthCompleteResultToJSON(value?: MCPOAuthCompleteResult | null): any {
+    return MCPOAuthCompleteResultToJSONTyped(value, false);
 }
 
 export function MCPOAuthCompleteResultToJSONTyped(value?: MCPOAuthCompleteResult | null, ignoreDiscriminator: boolean = false): any {

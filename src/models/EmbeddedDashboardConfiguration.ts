@@ -54,8 +54,8 @@ export function EmbeddedDashboardConfigurationFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function EmbeddedDashboardConfigurationToJSON(json: any): EmbeddedDashboardConfiguration {
-    return EmbeddedDashboardConfigurationToJSONTyped(json, false);
+export function EmbeddedDashboardConfigurationToJSON(value?: EmbeddedDashboardConfiguration | null): any {
+    return EmbeddedDashboardConfigurationToJSONTyped(value, false);
 }
 
 export function EmbeddedDashboardConfigurationToJSONTyped(value?: EmbeddedDashboardConfiguration | null, ignoreDiscriminator: boolean = false): any {

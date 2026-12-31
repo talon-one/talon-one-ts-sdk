@@ -28,12 +28,12 @@ export interface IntegrationHubExpiringPointsJobParams {
      * The ID of the subledger the job runs for. When not set, the job runs for all subledgers. An empty string selects the main ledger.
      * 
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * Only ledger entries with more than this number of points are included. Defaults to 0.
      * 
      */
-    minimumPoints?: number;
+    minimumPoints?: number | undefined;
     /**
      * The exclusive lower bound of the event window.
      */
@@ -74,8 +74,8 @@ export function IntegrationHubExpiringPointsJobParamsFromJSONTyped(json: any, ig
     };
 }
 
-export function IntegrationHubExpiringPointsJobParamsToJSON(json: any): IntegrationHubExpiringPointsJobParams {
-    return IntegrationHubExpiringPointsJobParamsToJSONTyped(json, false);
+export function IntegrationHubExpiringPointsJobParamsToJSON(value?: IntegrationHubExpiringPointsJobParams | null): any {
+    return IntegrationHubExpiringPointsJobParamsToJSONTyped(value, false);
 }
 
 export function IntegrationHubExpiringPointsJobParamsToJSONTyped(value?: IntegrationHubExpiringPointsJobParams | null, ignoreDiscriminator: boolean = false): any {

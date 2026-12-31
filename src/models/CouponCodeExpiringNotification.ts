@@ -80,8 +80,8 @@ export function CouponCodeExpiringNotificationFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function CouponCodeExpiringNotificationToJSON(json: any): CouponCodeExpiringNotification {
-    return CouponCodeExpiringNotificationToJSONTyped(json, false);
+export function CouponCodeExpiringNotificationToJSON(value?: CouponCodeExpiringNotification | null): any {
+    return CouponCodeExpiringNotificationToJSONTyped(value, false);
 }
 
 export function CouponCodeExpiringNotificationToJSONTyped(value?: CouponCodeExpiringNotification | null, ignoreDiscriminator: boolean = false): any {

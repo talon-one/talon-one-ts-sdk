@@ -26,7 +26,7 @@ export interface TemplateArgDef {
     /**
      * A campaigner-friendly description of the argument, this will also be shown in the rule editor.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A campaigner friendly name for the argument, this will be shown in the rule editor.
      */
@@ -38,15 +38,15 @@ export interface TemplateArgDef {
     /**
      * The identifier for the associated value within the JSON object.
      */
-    key?: string;
+    key?: string | undefined;
     /**
      * ID of the picklist linked to a template.
      */
-    picklistID?: number;
+    picklistID?: number | undefined;
     /**
      * Whether or not this attribute's value is restricted by picklist (`picklist` property)
      */
-    restrictedByPicklist?: boolean;
+    restrictedByPicklist?: boolean | undefined;
 }
 
 
@@ -95,8 +95,8 @@ export function TemplateArgDefFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function TemplateArgDefToJSON(json: any): TemplateArgDef {
-    return TemplateArgDefToJSONTyped(json, false);
+export function TemplateArgDefToJSON(value?: TemplateArgDef | null): any {
+    return TemplateArgDefToJSONTyped(value, false);
 }
 
 export function TemplateArgDefToJSONTyped(value?: TemplateArgDef | null, ignoreDiscriminator: boolean = false): any {

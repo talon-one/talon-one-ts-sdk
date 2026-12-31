@@ -62,8 +62,8 @@ export function GetCampaignGroups200ResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GetCampaignGroups200ResponseToJSON(json: any): GetCampaignGroups200Response {
-    return GetCampaignGroups200ResponseToJSONTyped(json, false);
+export function GetCampaignGroups200ResponseToJSON(value?: GetCampaignGroups200Response | null): any {
+    return GetCampaignGroups200ResponseToJSONTyped(value, false);
 }
 
 export function GetCampaignGroups200ResponseToJSONTyped(value?: GetCampaignGroups200Response | null, ignoreDiscriminator: boolean = false): any {

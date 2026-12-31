@@ -48,8 +48,8 @@ export function UpdateExperimentVariantNameFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function UpdateExperimentVariantNameToJSON(json: any): UpdateExperimentVariantName {
-    return UpdateExperimentVariantNameToJSONTyped(json, false);
+export function UpdateExperimentVariantNameToJSON(value?: UpdateExperimentVariantName | null): any {
+    return UpdateExperimentVariantNameToJSONTyped(value, false);
 }
 
 export function UpdateExperimentVariantNameToJSONTyped(value?: UpdateExperimentVariantName | null, ignoreDiscriminator: boolean = false): any {

@@ -20,7 +20,16 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
  */
 export interface CustomerAchievementHistoryEntry {
     /**
-     * The status of the achievement.
+     * The status of the customer's progress in the achievement:
+     * 
+     * - `inprogress`: The customer has started the achievement and has not yet
+     *   reached the target.
+     * - `completed`: The customer has reached the target.
+     * - `expired`: The period ended before the customer reached the target.
+     * - `not_started`: The customer has not started the achievement yet, or the
+     * previous period of a recurring achievement has ended and they have not
+     * made progress in the new period yet.
+     * 
      */
     status: CustomerAchievementHistoryEntryStatusEnum;
     /**
@@ -30,15 +39,15 @@ export interface CustomerAchievementHistoryEntry {
     /**
      * Timestamp at which the customer started the achievement.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Timestamp at which point the customer completed the achievement.
      */
-    completionDate?: Date;
+    completionDate?: Date | undefined;
     /**
      * Timestamp at which point the achievement ends and resets for the customer.
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * The ID of the customer's progress tracker for this achievement.
      */
@@ -88,8 +97,8 @@ export function CustomerAchievementHistoryEntryFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function CustomerAchievementHistoryEntryToJSON(json: any): CustomerAchievementHistoryEntry {
-    return CustomerAchievementHistoryEntryToJSONTyped(json, false);
+export function CustomerAchievementHistoryEntryToJSON(value?: CustomerAchievementHistoryEntry | null): any {
+    return CustomerAchievementHistoryEntryToJSONTyped(value, false);
 }
 
 export function CustomerAchievementHistoryEntryToJSONTyped(value?: CustomerAchievementHistoryEntry | null, ignoreDiscriminator: boolean = false): any {

@@ -39,7 +39,7 @@ export interface IncreaseAchievementProgressPerItemEffectProps {
      * The internal ID of the customer progress tracker.
      * For [on-completion achievements](https://docs.talon.one/docs/product/achievements/overview#recurring-on-completion-achievements), this effect generates a unique ID for each iteration.
      */
-    progressTrackerId?: number;
+    progressTrackerId?: number | undefined;
     /**
      * The value by which the customer's current progress in the achievement has increased.
      */
@@ -63,15 +63,15 @@ export interface IncreaseAchievementProgressPerItemEffectProps {
     /**
      * For cart items with `quantity` > 1, indicates which specific unit of the item the effect applies to.
      */
-    cartItemSubPosition?: number;
+    cartItemSubPosition?: number | undefined;
     /**
      * _(With bundles only)_ The position of the specific bundle in the list of bundles created from the same bundle definition. For example, if a customer creates two identical bundles, the first has index `0` and the second has index `1`.
      */
-    bundleIndex?: number;
+    bundleIndex?: number | undefined;
     /**
      * _(With bundles only)_ The name of the bundle definition.
      */
-    bundleName?: string;
+    bundleName?: string | undefined;
 }
 
 /**
@@ -113,8 +113,8 @@ export function IncreaseAchievementProgressPerItemEffectPropsFromJSONTyped(json:
     };
 }
 
-export function IncreaseAchievementProgressPerItemEffectPropsToJSON(json: any): IncreaseAchievementProgressPerItemEffectProps {
-    return IncreaseAchievementProgressPerItemEffectPropsToJSONTyped(json, false);
+export function IncreaseAchievementProgressPerItemEffectPropsToJSON(value?: IncreaseAchievementProgressPerItemEffectProps | null): any {
+    return IncreaseAchievementProgressPerItemEffectPropsToJSONTyped(value, false);
 }
 
 export function IncreaseAchievementProgressPerItemEffectPropsToJSONTyped(value?: IncreaseAchievementProgressPerItemEffectProps | null, ignoreDiscriminator: boolean = false): any {

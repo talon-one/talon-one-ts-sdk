@@ -45,10 +45,10 @@ export function ExportJobTypeFromJSONTyped(json: any, ignoreDiscriminator: boole
 }
 
 export function ExportJobTypeToJSON(value?: ExportJobType | null): any {
-    return value as any;
+    return ExportJobTypeToJSONTyped(value, false);
 }
 
-export function ExportJobTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): ExportJobType {
-    return value as ExportJobType;
+export function ExportJobTypeToJSONTyped(value?: ExportJobType | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

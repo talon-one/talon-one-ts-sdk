@@ -48,8 +48,8 @@ export function GenerateAuditLogSummaryFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function GenerateAuditLogSummaryToJSON(json: any): GenerateAuditLogSummary {
-    return GenerateAuditLogSummaryToJSONTyped(json, false);
+export function GenerateAuditLogSummaryToJSON(value?: GenerateAuditLogSummary | null): any {
+    return GenerateAuditLogSummaryToJSONTyped(value, false);
 }
 
 export function GenerateAuditLogSummaryToJSONTyped(value?: GenerateAuditLogSummary | null, ignoreDiscriminator: boolean = false): any {

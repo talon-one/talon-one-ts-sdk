@@ -38,11 +38,11 @@ export interface FunctionDef {
     /**
      * A short description of the function.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Extended help text for the function.
      */
-    help?: string;
+    help?: string | undefined;
     /**
      * An array of argument definitions.
      */
@@ -78,8 +78,8 @@ export function FunctionDefFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function FunctionDefToJSON(json: any): FunctionDef {
-    return FunctionDefToJSONTyped(json, false);
+export function FunctionDefToJSON(value?: FunctionDef | null): any {
+    return FunctionDefToJSONTyped(value, false);
 }
 
 export function FunctionDefToJSONTyped(value?: FunctionDef | null, ignoreDiscriminator: boolean = false): any {

@@ -135,39 +135,39 @@ export interface Environment {
     /**
      * The giveaway pools that the Application is subscribed to.
      */
-    giveawaysPools?: Array<GiveawaysPool>;
+    giveawaysPools?: Array<GiveawaysPool> | undefined;
     /**
      * The loyalty programs that the application is subscribed to.
      */
-    loyaltyPrograms?: Array<LoyaltyProgram>;
+    loyaltyPrograms?: Array<LoyaltyProgram> | undefined;
     /**
      * The achievements, linked to the campaigns, belonging to the application.
      */
-    achievements?: Array<Achievement>;
+    achievements?: Array<Achievement> | undefined;
     /**
      * The attributes that the application is subscribed to.
      */
-    attributes?: Array<Attribute>;
+    attributes?: Array<Attribute> | undefined;
     /**
      * The additional costs that the application is subscribed to.
      */
-    additionalCosts?: Array<AccountAdditionalCost>;
+    additionalCosts?: Array<AccountAdditionalCost> | undefined;
     /**
      * The audiences contained in the account which the application belongs to.
      */
-    audiences?: Array<Audience>;
+    audiences?: Array<Audience> | undefined;
     /**
      * The account-level collections that the application is subscribed to.
      */
-    collections?: Array<Collection>;
+    collections?: Array<Collection> | undefined;
     /**
      * The cart item filters belonging to the Application.
      */
-    applicationCartItemFilters?: Array<ApplicationCIF>;
+    applicationCartItemFilters?: Array<ApplicationCIF> | undefined;
     /**
      * The price types that this Application can use.
      */
-    priceTypes?: Array<PriceType>;
+    priceTypes?: Array<PriceType> | undefined;
 }
 
 /**
@@ -214,8 +214,8 @@ export function EnvironmentFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function EnvironmentToJSON(json: any): Environment {
-    return EnvironmentToJSONTyped(json, false);
+export function EnvironmentToJSON(value?: Environment | null): any {
+    return EnvironmentToJSONTyped(value, false);
 }
 
 export function EnvironmentToJSONTyped(value?: Environment | null, ignoreDiscriminator: boolean = false): any {

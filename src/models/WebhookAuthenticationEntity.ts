@@ -86,8 +86,8 @@ export function WebhookAuthenticationEntityFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function WebhookAuthenticationEntityToJSON(json: any): WebhookAuthenticationEntity {
-    return WebhookAuthenticationEntityToJSONTyped(json, false);
+export function WebhookAuthenticationEntityToJSON(value?: WebhookAuthenticationEntity | null): any {
+    return WebhookAuthenticationEntityToJSONTyped(value, false);
 }
 
 export function WebhookAuthenticationEntityToJSONTyped(value?: WebhookAuthenticationEntity | null, ignoreDiscriminator: boolean = false): any {

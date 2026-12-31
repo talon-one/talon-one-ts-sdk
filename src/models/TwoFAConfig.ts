@@ -29,7 +29,7 @@ export interface TwoFAConfig {
      * - `false`: Two-factor authentication is only required when a user signs in to their Talon.One account on a new device, and every 30 days after that.
      * 
      */
-    requireEverySignIn?: boolean;
+    requireEverySignIn?: boolean | undefined;
 }
 
 /**
@@ -56,8 +56,8 @@ export function TwoFAConfigFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function TwoFAConfigToJSON(json: any): TwoFAConfig {
-    return TwoFAConfigToJSONTyped(json, false);
+export function TwoFAConfigToJSON(value?: TwoFAConfig | null): any {
+    return TwoFAConfigToJSONTyped(value, false);
 }
 
 export function TwoFAConfigToJSONTyped(value?: TwoFAConfig | null, ignoreDiscriminator: boolean = false): any {

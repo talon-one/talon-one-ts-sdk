@@ -34,38 +34,38 @@ export interface RuleEligibilityFailureDetails {
      * The ID of the coupon that was being evaluated when the rule failed.
      * 
      */
-    couponID?: number;
+    couponID?: number | undefined;
     /**
      * The coupon code that was being evaluated when the rule failed.
      * 
      */
-    couponValue?: string;
+    couponValue?: string | undefined;
     /**
      * The ID of the referral that was being evaluated when the rule failed.
      * 
      */
-    referralID?: number;
+    referralID?: number | undefined;
     /**
      * The referral code that was being evaluated when the rule failed.
      * 
      */
-    referralValue?: string;
+    referralValue?: string | undefined;
     /**
      * The index of the condition that caused the rule to fail.
      */
-    conditionIndex?: number;
+    conditionIndex?: number | undefined;
     /**
      * The index of the effect that caused the rule to fail.
      */
-    effectIndex?: number;
+    effectIndex?: number | undefined;
     /**
      * The index of the rule that failed within the ruleset.
      */
-    ruleIndex?: number;
+    ruleIndex?: number | undefined;
     /**
      * The ID of the ruleset containing the rule that failed.
      */
-    rulesetId?: number;
+    rulesetId?: number | undefined;
     /**
      * Additional details about the failure.
      */
@@ -116,8 +116,8 @@ export function RuleEligibilityFailureDetailsFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function RuleEligibilityFailureDetailsToJSON(json: any): RuleEligibilityFailureDetails {
-    return RuleEligibilityFailureDetailsToJSONTyped(json, false);
+export function RuleEligibilityFailureDetailsToJSON(value?: RuleEligibilityFailureDetails | null): any {
+    return RuleEligibilityFailureDetailsToJSONTyped(value, false);
 }
 
 export function RuleEligibilityFailureDetailsToJSONTyped(value?: RuleEligibilityFailureDetails | null, ignoreDiscriminator: boolean = false): any {

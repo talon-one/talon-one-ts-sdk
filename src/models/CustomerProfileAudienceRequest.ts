@@ -30,7 +30,7 @@ export interface CustomerProfileAudienceRequest {
     /**
      * 
      */
-    data?: Array<CustomerProfileAudienceRequestItem>;
+    data?: Array<CustomerProfileAudienceRequestItem> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function CustomerProfileAudienceRequestFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function CustomerProfileAudienceRequestToJSON(json: any): CustomerProfileAudienceRequest {
-    return CustomerProfileAudienceRequestToJSONTyped(json, false);
+export function CustomerProfileAudienceRequestToJSON(value?: CustomerProfileAudienceRequest | null): any {
+    return CustomerProfileAudienceRequestToJSONTyped(value, false);
 }
 
 export function CustomerProfileAudienceRequestToJSONTyped(value?: CustomerProfileAudienceRequest | null, ignoreDiscriminator: boolean = false): any {

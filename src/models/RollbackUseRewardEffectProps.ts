@@ -60,8 +60,8 @@ export function RollbackUseRewardEffectPropsFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RollbackUseRewardEffectPropsToJSON(json: any): RollbackUseRewardEffectProps {
-    return RollbackUseRewardEffectPropsToJSONTyped(json, false);
+export function RollbackUseRewardEffectPropsToJSON(value?: RollbackUseRewardEffectProps | null): any {
+    return RollbackUseRewardEffectPropsToJSONTyped(value, false);
 }
 
 export function RollbackUseRewardEffectPropsToJSONTyped(value?: RollbackUseRewardEffectProps | null, ignoreDiscriminator: boolean = false): any {

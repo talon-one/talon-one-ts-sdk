@@ -38,31 +38,31 @@ export interface Giveaway {
     /**
      * Timestamp at which point the giveaway becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Timestamp at which point the giveaway becomes invalid.
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * Arbitrary properties associated with this giveaway.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * Indicates whether this giveaway code was given before.
      */
-    used?: boolean;
+    used?: boolean | undefined;
     /**
      * The ID of the Import which created this giveaway.
      */
-    importId?: number;
+    importId?: number | undefined;
     /**
      * The third-party integration ID of the customer profile that was awarded the giveaway, if the giveaway was awarded.
      */
-    profileIntegrationId?: string;
+    profileIntegrationId?: string | undefined;
     /**
      * The internal ID of the customer profile that was awarded the giveaway, if the giveaway was awarded and an internal ID exists.
      */
-    profileId?: number;
+    profileId?: number | undefined;
 }
 
 /**
@@ -101,8 +101,8 @@ export function GiveawayFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function GiveawayToJSON(json: any): Giveaway {
-    return GiveawayToJSONTyped(json, false);
+export function GiveawayToJSON(value?: Giveaway | null): any {
+    return GiveawayToJSONTyped(value, false);
 }
 
 export function GiveawayToJSONTyped(value?: Giveaway | null, ignoreDiscriminator: boolean = false): any {

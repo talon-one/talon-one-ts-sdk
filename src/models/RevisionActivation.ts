@@ -22,7 +22,7 @@ export interface RevisionActivation {
     /**
      * Timestamp when the revision will be activated.
      */
-    activateAt?: Date;
+    activateAt?: Date | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function RevisionActivationFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function RevisionActivationToJSON(json: any): RevisionActivation {
-    return RevisionActivationToJSONTyped(json, false);
+export function RevisionActivationToJSON(value?: RevisionActivation | null): any {
+    return RevisionActivationToJSONTyped(value, false);
 }
 
 export function RevisionActivationToJSONTyped(value?: RevisionActivation | null, ignoreDiscriminator: boolean = false): any {

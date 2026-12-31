@@ -58,19 +58,19 @@ export interface AccountDashboardStatistic {
     /**
      * Aggregated statistic for account revenue.
      */
-    revenue?: Array<AccountDashboardStatisticRevenue>;
+    revenue?: Array<AccountDashboardStatisticRevenue> | undefined;
     /**
      * Aggregated statistic for account discount.
      */
-    discounts?: Array<AccountDashboardStatisticDiscount>;
+    discounts?: Array<AccountDashboardStatisticDiscount> | undefined;
     /**
      * Aggregated statistic for account loyalty points.
      */
-    loyaltyPoints?: Array<AccountDashboardStatisticLoyaltyPoints>;
+    loyaltyPoints?: Array<AccountDashboardStatisticLoyaltyPoints> | undefined;
     /**
      * Aggregated statistic for account referrals.
      */
-    referrals?: Array<AccountDashboardStatisticReferrals>;
+    referrals?: Array<AccountDashboardStatisticReferrals> | undefined;
     /**
      * 
      */
@@ -104,8 +104,8 @@ export function AccountDashboardStatisticFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function AccountDashboardStatisticToJSON(json: any): AccountDashboardStatistic {
-    return AccountDashboardStatisticToJSONTyped(json, false);
+export function AccountDashboardStatisticToJSON(value?: AccountDashboardStatistic | null): any {
+    return AccountDashboardStatisticToJSONTyped(value, false);
 }
 
 export function AccountDashboardStatisticToJSONTyped(value?: AccountDashboardStatistic | null, ignoreDiscriminator: boolean = false): any {

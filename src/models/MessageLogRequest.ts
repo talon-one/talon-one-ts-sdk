@@ -54,8 +54,8 @@ export function MessageLogRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function MessageLogRequestToJSON(json: any): MessageLogRequest {
-    return MessageLogRequestToJSONTyped(json, false);
+export function MessageLogRequestToJSON(value?: MessageLogRequest | null): any {
+    return MessageLogRequestToJSONTyped(value, false);
 }
 
 export function MessageLogRequestToJSONTyped(value?: MessageLogRequest | null, ignoreDiscriminator: boolean = false): any {

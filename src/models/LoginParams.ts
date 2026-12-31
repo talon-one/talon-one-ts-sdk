@@ -54,8 +54,8 @@ export function LoginParamsFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function LoginParamsToJSON(json: any): LoginParams {
-    return LoginParamsToJSONTyped(json, false);
+export function LoginParamsToJSON(value?: LoginParams | null): any {
+    return LoginParamsToJSONTyped(value, false);
 }
 
 export function LoginParamsToJSONTyped(value?: LoginParams | null, ignoreDiscriminator: boolean = false): any {

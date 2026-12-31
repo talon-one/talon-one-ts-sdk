@@ -60,8 +60,8 @@ export function ExperimentVariantResultConfidenceFromJSONTyped(json: any, ignore
     };
 }
 
-export function ExperimentVariantResultConfidenceToJSON(json: any): ExperimentVariantResultConfidence {
-    return ExperimentVariantResultConfidenceToJSONTyped(json, false);
+export function ExperimentVariantResultConfidenceToJSON(value?: ExperimentVariantResultConfidence | null): any {
+    return ExperimentVariantResultConfidenceToJSONTyped(value, false);
 }
 
 export function ExperimentVariantResultConfidenceToJSONTyped(value?: ExperimentVariantResultConfidence | null, ignoreDiscriminator: boolean = false): any {

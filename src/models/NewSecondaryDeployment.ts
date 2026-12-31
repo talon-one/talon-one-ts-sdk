@@ -48,8 +48,8 @@ export function NewSecondaryDeploymentFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function NewSecondaryDeploymentToJSON(json: any): NewSecondaryDeployment {
-    return NewSecondaryDeploymentToJSONTyped(json, false);
+export function NewSecondaryDeploymentToJSON(value?: NewSecondaryDeployment | null): any {
+    return NewSecondaryDeploymentToJSONTyped(value, false);
 }
 
 export function NewSecondaryDeploymentToJSONTyped(value?: NewSecondaryDeployment | null, ignoreDiscriminator: boolean = false): any {

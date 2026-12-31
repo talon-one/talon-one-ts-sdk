@@ -48,8 +48,8 @@ export function UpdateRewardBudgetFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function UpdateRewardBudgetToJSON(json: any): UpdateRewardBudget {
-    return UpdateRewardBudgetToJSONTyped(json, false);
+export function UpdateRewardBudgetToJSON(value?: UpdateRewardBudget | null): any {
+    return UpdateRewardBudgetToJSONTyped(value, false);
 }
 
 export function UpdateRewardBudgetToJSONTyped(value?: UpdateRewardBudget | null, ignoreDiscriminator: boolean = false): any {

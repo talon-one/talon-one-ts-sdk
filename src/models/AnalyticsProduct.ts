@@ -43,7 +43,7 @@ export interface AnalyticsProduct {
     /**
      * The number of times the product or SKU was purchased.
      */
-    unitsSold?: AnalyticsDataPointWithTrend;
+    unitsSold?: AnalyticsDataPointWithTrend | undefined;
 }
 
 /**
@@ -74,8 +74,8 @@ export function AnalyticsProductFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function AnalyticsProductToJSON(json: any): AnalyticsProduct {
-    return AnalyticsProductToJSONTyped(json, false);
+export function AnalyticsProductToJSON(value?: AnalyticsProduct | null): any {
+    return AnalyticsProductToJSONTyped(value, false);
 }
 
 export function AnalyticsProductToJSONTyped(value?: AnalyticsProduct | null, ignoreDiscriminator: boolean = false): any {

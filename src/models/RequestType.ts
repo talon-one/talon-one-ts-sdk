@@ -46,10 +46,10 @@ export function RequestTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean
 }
 
 export function RequestTypeToJSON(value?: RequestType | null): any {
-    return value as any;
+    return RequestTypeToJSONTyped(value, false);
 }
 
-export function RequestTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): RequestType {
-    return value as RequestType;
+export function RequestTypeToJSONTyped(value?: RequestType | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

@@ -30,7 +30,7 @@ export interface CouponReservation {
     /**
      * Timestamp when the coupon reservation was created.
      */
-    createdAt?: Date;
+    createdAt?: Date | undefined;
 }
 
 /**
@@ -59,8 +59,8 @@ export function CouponReservationFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CouponReservationToJSON(json: any): CouponReservation {
-    return CouponReservationToJSONTyped(json, false);
+export function CouponReservationToJSON(value?: CouponReservation | null): any {
+    return CouponReservationToJSONTyped(value, false);
 }
 
 export function CouponReservationToJSONTyped(value?: CouponReservation | null, ignoreDiscriminator: boolean = false): any {

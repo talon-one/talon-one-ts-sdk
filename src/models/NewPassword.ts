@@ -54,8 +54,8 @@ export function NewPasswordFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function NewPasswordToJSON(json: any): NewPassword {
-    return NewPasswordToJSONTyped(json, false);
+export function NewPasswordToJSON(value?: NewPassword | null): any {
+    return NewPasswordToJSONTyped(value, false);
 }
 
 export function NewPasswordToJSONTyped(value?: NewPassword | null, ignoreDiscriminator: boolean = false): any {

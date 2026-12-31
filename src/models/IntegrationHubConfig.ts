@@ -54,8 +54,8 @@ export function IntegrationHubConfigFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function IntegrationHubConfigToJSON(json: any): IntegrationHubConfig {
-    return IntegrationHubConfigToJSONTyped(json, false);
+export function IntegrationHubConfigToJSON(value?: IntegrationHubConfig | null): any {
+    return IntegrationHubConfigToJSONTyped(value, false);
 }
 
 export function IntegrationHubConfigToJSONTyped(value?: IntegrationHubConfig | null, ignoreDiscriminator: boolean = false): any {

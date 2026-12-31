@@ -30,7 +30,7 @@ export interface OutboundLogs {
     /**
      * Cursor for the next page of results. Omitted when there are no more results.
      */
-    nextCursor?: string;
+    nextCursor?: string | undefined;
     /**
      * List of outbound log entries. The `type` field determines the kind of entry. When an error ends the response, an `OutboundLogStreamErrorEntry` is the last item and the response is incomplete.
      */
@@ -61,8 +61,8 @@ export function OutboundLogsFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function OutboundLogsToJSON(json: any): OutboundLogs {
-    return OutboundLogsToJSONTyped(json, false);
+export function OutboundLogsToJSON(value?: OutboundLogs | null): any {
+    return OutboundLogsToJSONTyped(value, false);
 }
 
 export function OutboundLogsToJSONTyped(value?: OutboundLogs | null, ignoreDiscriminator: boolean = false): any {

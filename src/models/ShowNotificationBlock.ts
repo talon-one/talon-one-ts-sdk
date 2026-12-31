@@ -30,7 +30,7 @@ export interface ShowNotificationBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -38,7 +38,7 @@ export interface ShowNotificationBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The type of notification to display.
      */
@@ -54,7 +54,7 @@ export interface ShowNotificationBlock {
     /**
      * Named error handlers evaluated when a specific error occurs.
      */
-    onError?: { [key: string]: Array<Block>; };
+    onError?: { [key: string]: Array<Block>; } | undefined;
 }
 
 /**
@@ -89,8 +89,8 @@ export function ShowNotificationBlockFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ShowNotificationBlockToJSON(json: any): ShowNotificationBlock {
-    return ShowNotificationBlockToJSONTyped(json, false);
+export function ShowNotificationBlockToJSON(value?: Omit<ShowNotificationBlock, 'id'|'tags'> | null): any {
+    return ShowNotificationBlockToJSONTyped(value, false);
 }
 
 export function ShowNotificationBlockToJSONTyped(value?: Omit<ShowNotificationBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

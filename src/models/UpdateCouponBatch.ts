@@ -23,25 +23,25 @@ export interface UpdateCouponBatch {
      * The number of times the coupon code can be redeemed. `0` means unlimited redemptions but any campaign usage limits will still apply.
      * 
      */
-    usageLimit?: number;
+    usageLimit?: number | undefined;
     /**
      * The total discount value that the code can give. Typically used to represent a gift card value.
      * 
      */
-    discountLimit?: number;
+    discountLimit?: number | undefined;
     /**
      * The number of reservations that can be made with this coupon code.
      * 
      */
-    reservationLimit?: number;
+    reservationLimit?: number | undefined;
     /**
      * Timestamp at which point the coupon becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the coupon. Coupon never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * Optional property to set the value of custom coupon attributes. They are defined in the Campaign Manager,
      * see [Managing attributes](https://docs.talon.one/docs/product/account/dev-tools/managing-attributes).
@@ -50,11 +50,11 @@ export interface UpdateCouponBatch {
      * If your Application uses mandatory attributes, you must use this property to set their value.
      * 
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The ID of the batch the coupon(s) belong to.
      */
-    batchID?: string;
+    batchID?: string | undefined;
 }
 
 /**
@@ -85,8 +85,8 @@ export function UpdateCouponBatchFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function UpdateCouponBatchToJSON(json: any): UpdateCouponBatch {
-    return UpdateCouponBatchToJSONTyped(json, false);
+export function UpdateCouponBatchToJSON(value?: UpdateCouponBatch | null): any {
+    return UpdateCouponBatchToJSONTyped(value, false);
 }
 
 export function UpdateCouponBatchToJSONTyped(value?: UpdateCouponBatch | null, ignoreDiscriminator: boolean = false): any {

@@ -22,7 +22,7 @@ export interface NewRewardBudget {
     /**
      * The customer action that counts towards the budget.
      */
-    metric?: NewRewardBudgetMetricEnum;
+    metric?: NewRewardBudgetMetricEnum | undefined;
     /**
      * The type of count that the budget keeps of how many times the reward has 
      * been unlocked.
@@ -109,8 +109,8 @@ export function NewRewardBudgetFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function NewRewardBudgetToJSON(json: any): NewRewardBudget {
-    return NewRewardBudgetToJSONTyped(json, false);
+export function NewRewardBudgetToJSON(value?: NewRewardBudget | null): any {
+    return NewRewardBudgetToJSONTyped(value, false);
 }
 
 export function NewRewardBudgetToJSONTyped(value?: NewRewardBudget | null, ignoreDiscriminator: boolean = false): any {

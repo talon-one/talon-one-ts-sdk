@@ -37,7 +37,7 @@ export interface Loyalty {
     /**
      * Displays information about the balances of the loyalty cards.
      */
-    cards?: Array<LoyaltyCard>;
+    cards?: Array<LoyaltyCard> | undefined;
     /**
      * Displays information about point balances in profile-based programs.
      */
@@ -68,8 +68,8 @@ export function LoyaltyFromJSONTyped(json: any, ignoreDiscriminator: boolean): L
     };
 }
 
-export function LoyaltyToJSON(json: any): Loyalty {
-    return LoyaltyToJSONTyped(json, false);
+export function LoyaltyToJSON(value?: Loyalty | null): any {
+    return LoyaltyToJSONTyped(value, false);
 }
 
 export function LoyaltyToJSONTyped(value?: Loyalty | null, ignoreDiscriminator: boolean = false): any {

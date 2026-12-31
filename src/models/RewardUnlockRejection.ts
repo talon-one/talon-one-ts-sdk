@@ -63,8 +63,8 @@ export function RewardUnlockRejectionFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function RewardUnlockRejectionToJSON(json: any): RewardUnlockRejection {
-    return RewardUnlockRejectionToJSONTyped(json, false);
+export function RewardUnlockRejectionToJSON(value?: RewardUnlockRejection | null): any {
+    return RewardUnlockRejectionToJSONTyped(value, false);
 }
 
 export function RewardUnlockRejectionToJSONTyped(value?: RewardUnlockRejection | null, ignoreDiscriminator: boolean = false): any {

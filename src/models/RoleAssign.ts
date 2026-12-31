@@ -54,8 +54,8 @@ export function RoleAssignFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function RoleAssignToJSON(json: any): RoleAssign {
-    return RoleAssignToJSONTyped(json, false);
+export function RoleAssignToJSON(value?: RoleAssign | null): any {
+    return RoleAssignToJSONTyped(value, false);
 }
 
 export function RoleAssignToJSONTyped(value?: RoleAssign | null, ignoreDiscriminator: boolean = false): any {

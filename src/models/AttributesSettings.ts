@@ -30,7 +30,7 @@ export interface AttributesSettings {
     /**
      * 
      */
-    mandatory?: AttributesMandatory;
+    mandatory?: AttributesMandatory | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function AttributesSettingsFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function AttributesSettingsToJSON(json: any): AttributesSettings {
-    return AttributesSettingsToJSONTyped(json, false);
+export function AttributesSettingsToJSON(value?: AttributesSettings | null): any {
+    return AttributesSettingsToJSONTyped(value, false);
 }
 
 export function AttributesSettingsToJSONTyped(value?: AttributesSettings | null, ignoreDiscriminator: boolean = false): any {

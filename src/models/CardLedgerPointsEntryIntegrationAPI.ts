@@ -38,11 +38,11 @@ export interface CardLedgerPointsEntryIntegrationAPI {
     /**
      * Integration ID of the customer profile linked to the card.
      */
-    customerProfileID?: string;
+    customerProfileID?: string | undefined;
     /**
      * ID of the customer session where points were added.
      */
-    customerSessionId?: string;
+    customerSessionId?: string | undefined;
     /**
      * Name or reason of the transaction that adds loyalty points.
      */
@@ -75,7 +75,7 @@ export interface CardLedgerPointsEntryIntegrationAPI {
      * **Note**: This only applies to points for which `awaitsActivation` is `true` and `expiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
 }
 
 /**
@@ -120,8 +120,8 @@ export function CardLedgerPointsEntryIntegrationAPIFromJSONTyped(json: any, igno
     };
 }
 
-export function CardLedgerPointsEntryIntegrationAPIToJSON(json: any): CardLedgerPointsEntryIntegrationAPI {
-    return CardLedgerPointsEntryIntegrationAPIToJSONTyped(json, false);
+export function CardLedgerPointsEntryIntegrationAPIToJSON(value?: CardLedgerPointsEntryIntegrationAPI | null): any {
+    return CardLedgerPointsEntryIntegrationAPIToJSONTyped(value, false);
 }
 
 export function CardLedgerPointsEntryIntegrationAPIToJSONTyped(value?: CardLedgerPointsEntryIntegrationAPI | null, ignoreDiscriminator: boolean = false): any {

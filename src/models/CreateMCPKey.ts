@@ -54,8 +54,8 @@ export function CreateMCPKeyFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function CreateMCPKeyToJSON(json: any): CreateMCPKey {
-    return CreateMCPKeyToJSONTyped(json, false);
+export function CreateMCPKeyToJSON(value?: CreateMCPKey | null): any {
+    return CreateMCPKeyToJSONTyped(value, false);
 }
 
 export function CreateMCPKeyToJSONTyped(value?: CreateMCPKey | null, ignoreDiscriminator: boolean = false): any {

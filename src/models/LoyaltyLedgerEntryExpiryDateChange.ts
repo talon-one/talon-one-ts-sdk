@@ -26,7 +26,7 @@ export interface LoyaltyLedgerEntryExpiryDateChange {
     /**
      * Expiry date of the transactions before applying the extension or update.
      */
-    previousExpiryDate?: Date;
+    previousExpiryDate?: Date | undefined;
     /**
      * Expiry date of the transaction after applying the extension or update.
      */
@@ -59,8 +59,8 @@ export function LoyaltyLedgerEntryExpiryDateChangeFromJSONTyped(json: any, ignor
     };
 }
 
-export function LoyaltyLedgerEntryExpiryDateChangeToJSON(json: any): LoyaltyLedgerEntryExpiryDateChange {
-    return LoyaltyLedgerEntryExpiryDateChangeToJSONTyped(json, false);
+export function LoyaltyLedgerEntryExpiryDateChangeToJSON(value?: LoyaltyLedgerEntryExpiryDateChange | null): any {
+    return LoyaltyLedgerEntryExpiryDateChangeToJSONTyped(value, false);
 }
 
 export function LoyaltyLedgerEntryExpiryDateChangeToJSONTyped(value?: LoyaltyLedgerEntryExpiryDateChange | null, ignoreDiscriminator: boolean = false): any {

@@ -42,6 +42,7 @@ export function instanceOfIntegrationHubPaginatedEventPayloadDataInner(value: an
     }
 }
 
+
 export function IntegrationHubPaginatedEventPayloadDataInnerFromJSON(json: any): IntegrationHubPaginatedEventPayloadDataInner {
     return IntegrationHubPaginatedEventPayloadDataInnerFromJSONTyped(json, false);
 }
@@ -68,8 +69,8 @@ export function IntegrationHubPaginatedEventPayloadDataInnerFromJSONTyped(json: 
     }
 }
 
-export function IntegrationHubPaginatedEventPayloadDataInnerToJSON(json: any): any {
-    return IntegrationHubPaginatedEventPayloadDataInnerToJSONTyped(json, false);
+export function IntegrationHubPaginatedEventPayloadDataInnerToJSON(value?: IntegrationHubPaginatedEventPayloadDataInner | null): any {
+    return IntegrationHubPaginatedEventPayloadDataInnerToJSONTyped(value, false);
 }
 
 export function IntegrationHubPaginatedEventPayloadDataInnerToJSONTyped(value?: IntegrationHubPaginatedEventPayloadDataInner | null, ignoreDiscriminator: boolean = false): any {

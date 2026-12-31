@@ -34,7 +34,7 @@ export interface BoostLoyaltyTierEffectProps {
     /**
      * A reason for the tier boost.
      */
-    reason?: string;
+    reason?: string | undefined;
     /**
      * The date when the tier boost expires.
      */
@@ -77,8 +77,8 @@ export function BoostLoyaltyTierEffectPropsFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function BoostLoyaltyTierEffectPropsToJSON(json: any): BoostLoyaltyTierEffectProps {
-    return BoostLoyaltyTierEffectPropsToJSONTyped(json, false);
+export function BoostLoyaltyTierEffectPropsToJSON(value?: BoostLoyaltyTierEffectProps | null): any {
+    return BoostLoyaltyTierEffectPropsToJSONTyped(value, false);
 }
 
 export function BoostLoyaltyTierEffectPropsToJSONTyped(value?: BoostLoyaltyTierEffectProps | null, ignoreDiscriminator: boolean = false): any {

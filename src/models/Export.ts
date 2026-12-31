@@ -94,8 +94,8 @@ export function ExportFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ex
     };
 }
 
-export function ExportToJSON(json: any): Export {
-    return ExportToJSONTyped(json, false);
+export function ExportToJSON(value?: Export | null): any {
+    return ExportToJSONTyped(value, false);
 }
 
 export function ExportToJSONTyped(value?: Export | null, ignoreDiscriminator: boolean = false): any {

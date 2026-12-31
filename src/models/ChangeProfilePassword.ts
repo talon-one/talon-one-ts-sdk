@@ -54,8 +54,8 @@ export function ChangeProfilePasswordFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ChangeProfilePasswordToJSON(json: any): ChangeProfilePassword {
-    return ChangeProfilePasswordToJSONTyped(json, false);
+export function ChangeProfilePasswordToJSON(value?: ChangeProfilePassword | null): any {
+    return ChangeProfilePasswordToJSONTyped(value, false);
 }
 
 export function ChangeProfilePasswordToJSONTyped(value?: ChangeProfilePassword | null, ignoreDiscriminator: boolean = false): any {

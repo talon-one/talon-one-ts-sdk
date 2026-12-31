@@ -25,14 +25,14 @@ export interface ActivateLoyaltyPoints {
      * If provided, do not include the `sessionId` parameter.
      * 
      */
-    transactionUUIDs?: Set<string>;
+    transactionUUIDs?: Set<string> | undefined;
     /**
      * The ID of the session containing the pending point transactions to activate.
      * 
      * If provided, do not include the `transactionUUIDs` parameter.
      * 
      */
-    sessionId?: string;
+    sessionId?: string | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function ActivateLoyaltyPointsFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ActivateLoyaltyPointsToJSON(json: any): ActivateLoyaltyPoints {
-    return ActivateLoyaltyPointsToJSONTyped(json, false);
+export function ActivateLoyaltyPointsToJSON(value?: ActivateLoyaltyPoints | null): any {
+    return ActivateLoyaltyPointsToJSONTyped(value, false);
 }
 
 export function ActivateLoyaltyPointsToJSONTyped(value?: ActivateLoyaltyPoints | null, ignoreDiscriminator: boolean = false): any {

@@ -60,8 +60,8 @@ export function AccountDashboardStatisticRevenueFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function AccountDashboardStatisticRevenueToJSON(json: any): AccountDashboardStatisticRevenue {
-    return AccountDashboardStatisticRevenueToJSONTyped(json, false);
+export function AccountDashboardStatisticRevenueToJSON(value?: AccountDashboardStatisticRevenue | null): any {
+    return AccountDashboardStatisticRevenueToJSONTyped(value, false);
 }
 
 export function AccountDashboardStatisticRevenueToJSONTyped(value?: AccountDashboardStatisticRevenue | null, ignoreDiscriminator: boolean = false): any {

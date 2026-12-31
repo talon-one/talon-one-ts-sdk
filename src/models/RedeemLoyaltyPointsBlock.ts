@@ -37,7 +37,7 @@ export interface RedeemLoyaltyPointsBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -45,7 +45,7 @@ export interface RedeemLoyaltyPointsBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The loyalty program whose balance points are deducted from.
      */
@@ -61,7 +61,7 @@ export interface RedeemLoyaltyPointsBlock {
     /**
      * A custom description recorded as the reason for the point deduction.
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 /**
@@ -96,8 +96,8 @@ export function RedeemLoyaltyPointsBlockFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function RedeemLoyaltyPointsBlockToJSON(json: any): RedeemLoyaltyPointsBlock {
-    return RedeemLoyaltyPointsBlockToJSONTyped(json, false);
+export function RedeemLoyaltyPointsBlockToJSON(value?: Omit<RedeemLoyaltyPointsBlock, 'id'|'tags'> | null): any {
+    return RedeemLoyaltyPointsBlockToJSONTyped(value, false);
 }
 
 export function RedeemLoyaltyPointsBlockToJSONTyped(value?: Omit<RedeemLoyaltyPointsBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

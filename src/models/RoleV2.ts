@@ -46,23 +46,23 @@ export interface RoleV2 {
     /**
      * Name of the role.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Description of the role.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The permissions that this role gives.
      */
-    permissions?: RoleV2Permissions;
+    permissions?: RoleV2Permissions | undefined;
     /**
      * A list of user IDs the role is assigned to.
      */
-    members?: Array<number>;
+    members?: Array<number> | undefined;
     /**
      * Identifies if the role is read-only. For read-only roles, you can only assign or unassign users. You cannot edit any other properties, such as the name, description, or permissions. This property cannot be set for new or existing roles. It is reserved for predefined roles, such as the Talon.One support role.
      */
-    isReadonly?: boolean;
+    isReadonly?: boolean | undefined;
 }
 
 /**
@@ -99,8 +99,8 @@ export function RoleV2FromJSONTyped(json: any, ignoreDiscriminator: boolean): Ro
     };
 }
 
-export function RoleV2ToJSON(json: any): RoleV2 {
-    return RoleV2ToJSONTyped(json, false);
+export function RoleV2ToJSON(value?: RoleV2 | null): any {
+    return RoleV2ToJSONTyped(value, false);
 }
 
 export function RoleV2ToJSONTyped(value?: RoleV2 | null, ignoreDiscriminator: boolean = false): any {

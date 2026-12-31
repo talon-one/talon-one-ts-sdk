@@ -74,8 +74,8 @@ export function OutgoingIntegrationConfigurationFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function OutgoingIntegrationConfigurationToJSON(json: any): OutgoingIntegrationConfiguration {
-    return OutgoingIntegrationConfigurationToJSONTyped(json, false);
+export function OutgoingIntegrationConfigurationToJSON(value?: OutgoingIntegrationConfiguration | null): any {
+    return OutgoingIntegrationConfigurationToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationConfigurationToJSONTyped(value?: OutgoingIntegrationConfiguration | null, ignoreDiscriminator: boolean = false): any {

@@ -50,22 +50,22 @@ export interface Experiment {
      * Controls how customers are assigned to experiment variants. - `random`: Talon.One assigns customers randomly based on variant weights. - `external`: Variant assignment is handled externally. - `audience`: Each variant targets a specific audience; customers are assigned based on audience membership.
      * 
      */
-    assignmentType?: ExperimentAssignmentTypeEnum;
+    assignmentType?: ExperimentAssignmentTypeEnum | undefined;
     /**
      * Deprecated. Use `assignmentType` instead. - false - The variant assignment is handled internally by Talon.One. - true - The variant assignment is handled externally.
      * 
      * @deprecated
      */
-    isVariantAssignmentExternal?: boolean;
+    isVariantAssignmentExternal?: boolean | undefined;
     /**
      * 
      */
-    campaign?: Campaign;
+    campaign?: Campaign | undefined;
     /**
      * The date and time the experiment was activated.
      * 
      */
-    activated?: Date;
+    activated?: Date | undefined;
     /**
      * A disabled experiment is not evaluated for rules or coupons.
      * 
@@ -74,7 +74,7 @@ export interface Experiment {
     /**
      * 
      */
-    variants?: Array<ExperimentVariant>;
+    variants?: Array<ExperimentVariant> | undefined;
     /**
      * The goal of the experiment. Determines which single metric is used to decide the winning variant. When set to `other`, multiple metrics are used.
      * 
@@ -84,12 +84,12 @@ export interface Experiment {
      * A description of the experiment goal. Provides context for the AI summary and helps it interpret the outcome of the experiment against the stated goal.
      * 
      */
-    goalDescription?: string;
+    goalDescription?: string | undefined;
     /**
      * The date and time the experiment was deleted.
      * 
      */
-    deletedat?: Date;
+    deletedat?: Date | undefined;
 }
 
 
@@ -163,8 +163,8 @@ export function ExperimentFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function ExperimentToJSON(json: any): Experiment {
-    return ExperimentToJSONTyped(json, false);
+export function ExperimentToJSON(value?: Experiment | null): any {
+    return ExperimentToJSONTyped(value, false);
 }
 
 export function ExperimentToJSONTyped(value?: Experiment | null, ignoreDiscriminator: boolean = false): any {

@@ -38,11 +38,11 @@ export interface CollectionWithoutPayload {
     /**
      * A short description of the purpose of this collection.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of the IDs of the Applications where this collection is enabled.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
     /**
      * The name of this collection.
      */
@@ -50,7 +50,7 @@ export interface CollectionWithoutPayload {
     /**
      * ID of the user who last updated this effect if available.
      */
-    modifiedBy?: number;
+    modifiedBy?: number | undefined;
     /**
      * ID of the user who created this effect.
      */
@@ -58,11 +58,11 @@ export interface CollectionWithoutPayload {
     /**
      * The ID of the Application that owns this entity.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * The ID of the campaign that owns this entity.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
 }
 
 /**
@@ -103,8 +103,8 @@ export function CollectionWithoutPayloadFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function CollectionWithoutPayloadToJSON(json: any): CollectionWithoutPayload {
-    return CollectionWithoutPayloadToJSONTyped(json, false);
+export function CollectionWithoutPayloadToJSON(value?: CollectionWithoutPayload | null): any {
+    return CollectionWithoutPayloadToJSONTyped(value, false);
 }
 
 export function CollectionWithoutPayloadToJSONTyped(value?: CollectionWithoutPayload | null, ignoreDiscriminator: boolean = false): any {

@@ -58,31 +58,31 @@ export interface ScimServiceProviderConfigResponse {
     /**
      * 
      */
-    bulk?: ScimServiceProviderConfigResponseBulk;
+    bulk?: ScimServiceProviderConfigResponseBulk | undefined;
     /**
      * 
      */
-    changePassword?: ScimServiceProviderConfigResponseChangePassword;
+    changePassword?: ScimServiceProviderConfigResponseChangePassword | undefined;
     /**
      * The URI that points to the SCIM service provider's documentation, providing further details about the service's capabilities and usage.
      */
-    documentationUri?: string;
+    documentationUri?: string | undefined;
     /**
      * 
      */
-    filter?: ScimServiceProviderConfigResponseFilter;
+    filter?: ScimServiceProviderConfigResponseFilter | undefined;
     /**
      * 
      */
-    patch?: ScimServiceProviderConfigResponsePatch;
+    patch?: ScimServiceProviderConfigResponsePatch | undefined;
     /**
      * A list of SCIM schemas that define the structure and data types supported by the service provider.
      */
-    schemas?: Array<string>;
+    schemas?: Array<string> | undefined;
     /**
      * 
      */
-    sort?: ScimServiceProviderConfigResponseSort;
+    sort?: ScimServiceProviderConfigResponseSort | undefined;
 }
 
 /**
@@ -113,8 +113,8 @@ export function ScimServiceProviderConfigResponseFromJSONTyped(json: any, ignore
     };
 }
 
-export function ScimServiceProviderConfigResponseToJSON(json: any): ScimServiceProviderConfigResponse {
-    return ScimServiceProviderConfigResponseToJSONTyped(json, false);
+export function ScimServiceProviderConfigResponseToJSON(value?: ScimServiceProviderConfigResponse | null): any {
+    return ScimServiceProviderConfigResponseToJSONTyped(value, false);
 }
 
 export function ScimServiceProviderConfigResponseToJSONTyped(value?: ScimServiceProviderConfigResponse | null, ignoreDiscriminator: boolean = false): any {

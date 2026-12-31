@@ -30,11 +30,11 @@ export interface LoyaltyLedgerTransactions {
     /**
      * If `true`, it means that there is more data to request in the source collection.
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * List of transaction entries from a loyalty ledger.
      */
-    data?: Array<LoyaltyLedgerEntry>;
+    data?: Array<LoyaltyLedgerEntry> | undefined;
 }
 
 /**
@@ -60,8 +60,8 @@ export function LoyaltyLedgerTransactionsFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function LoyaltyLedgerTransactionsToJSON(json: any): LoyaltyLedgerTransactions {
-    return LoyaltyLedgerTransactionsToJSONTyped(json, false);
+export function LoyaltyLedgerTransactionsToJSON(value?: LoyaltyLedgerTransactions | null): any {
+    return LoyaltyLedgerTransactionsToJSONTyped(value, false);
 }
 
 export function LoyaltyLedgerTransactionsToJSONTyped(value?: LoyaltyLedgerTransactions | null, ignoreDiscriminator: boolean = false): any {

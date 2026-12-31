@@ -30,7 +30,7 @@ export interface ActivateLoyaltyPointsResponse {
     /**
      * Updated ledger entries after activation.
      */
-    ledgerEntries?: Array<LoyaltyLedgerEntry>;
+    ledgerEntries?: Array<LoyaltyLedgerEntry> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function ActivateLoyaltyPointsResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function ActivateLoyaltyPointsResponseToJSON(json: any): ActivateLoyaltyPointsResponse {
-    return ActivateLoyaltyPointsResponseToJSONTyped(json, false);
+export function ActivateLoyaltyPointsResponseToJSON(value?: ActivateLoyaltyPointsResponse | null): any {
+    return ActivateLoyaltyPointsResponseToJSONTyped(value, false);
 }
 
 export function ActivateLoyaltyPointsResponseToJSONTyped(value?: ActivateLoyaltyPointsResponse | null, ignoreDiscriminator: boolean = false): any {

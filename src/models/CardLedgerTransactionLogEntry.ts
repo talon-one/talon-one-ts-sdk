@@ -39,16 +39,16 @@ export interface CardLedgerTransactionLogEntry {
     /**
      * The ID of the Application that owns this entity.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * The **internal** ID of the session.
      * 
      */
-    sessionId?: number;
+    sessionId?: number | undefined;
     /**
      * ID of the customer session where the transaction occurred.
      */
-    customerSessionId?: string;
+    customerSessionId?: string | undefined;
     /**
      * Type of transaction. Possible values:
      *   - `addition`: Signifies added points.
@@ -145,8 +145,8 @@ export function CardLedgerTransactionLogEntryFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function CardLedgerTransactionLogEntryToJSON(json: any): CardLedgerTransactionLogEntry {
-    return CardLedgerTransactionLogEntryToJSONTyped(json, false);
+export function CardLedgerTransactionLogEntryToJSON(value?: CardLedgerTransactionLogEntry | null): any {
+    return CardLedgerTransactionLogEntryToJSONTyped(value, false);
 }
 
 export function CardLedgerTransactionLogEntryToJSONTyped(value?: CardLedgerTransactionLogEntry | null, ignoreDiscriminator: boolean = false): any {

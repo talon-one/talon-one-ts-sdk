@@ -38,23 +38,23 @@ export interface SelectSelectorStep {
     /**
      * 
      */
-    from?: SelectSelectorStepFrom;
+    from?: SelectSelectorStepFrom | undefined;
     /**
      * The end index for the `between` operator. The item at this index is not included.
      */
-    to?: number;
+    to?: number | undefined;
     /**
      * The maximum number of items to select for the `many` operator.
      */
-    count?: number;
+    count?: number | undefined;
     /**
      * The exact position of the item to select for the `one` operator.
      */
-    index?: number;
+    index?: number | undefined;
     /**
      * Indicates if the step returns fewer items than requested when the source list is shorter than the range needs. Always `true` for the `many` and `between` operators; not present for `one`, which fails instead of returning a partial result.
      */
-    partial?: boolean;
+    partial?: boolean | undefined;
 }
 
 
@@ -109,8 +109,8 @@ export function SelectSelectorStepFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function SelectSelectorStepToJSON(json: any): SelectSelectorStep {
-    return SelectSelectorStepToJSONTyped(json, false);
+export function SelectSelectorStepToJSON(value?: SelectSelectorStep | null): any {
+    return SelectSelectorStepToJSONTyped(value, false);
 }
 
 export function SelectSelectorStepToJSONTyped(value?: SelectSelectorStep | null, ignoreDiscriminator: boolean = false): any {

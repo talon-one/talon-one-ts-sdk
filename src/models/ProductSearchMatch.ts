@@ -22,7 +22,7 @@ export interface ProductSearchMatch {
     /**
      * The ID of the product.
      */
-    productId?: number;
+    productId?: number | undefined;
     /**
      * The string matching the given value. Either a product name or SKU.
      */
@@ -30,7 +30,7 @@ export interface ProductSearchMatch {
     /**
      * The ID of the SKU linked to a product. If empty, this is an product.
      */
-    productSkuId?: number;
+    productSkuId?: number | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function ProductSearchMatchFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ProductSearchMatchToJSON(json: any): ProductSearchMatch {
-    return ProductSearchMatchToJSONTyped(json, false);
+export function ProductSearchMatchToJSON(value?: ProductSearchMatch | null): any {
+    return ProductSearchMatchToJSONTyped(value, false);
 }
 
 export function ProductSearchMatchToJSONTyped(value?: ProductSearchMatch | null, ignoreDiscriminator: boolean = false): any {

@@ -60,8 +60,8 @@ export function AnalyticsDataPointWithTrendAndInfluencedRateFromJSONTyped(json: 
     };
 }
 
-export function AnalyticsDataPointWithTrendAndInfluencedRateToJSON(json: any): AnalyticsDataPointWithTrendAndInfluencedRate {
-    return AnalyticsDataPointWithTrendAndInfluencedRateToJSONTyped(json, false);
+export function AnalyticsDataPointWithTrendAndInfluencedRateToJSON(value?: AnalyticsDataPointWithTrendAndInfluencedRate | null): any {
+    return AnalyticsDataPointWithTrendAndInfluencedRateToJSONTyped(value, false);
 }
 
 export function AnalyticsDataPointWithTrendAndInfluencedRateToJSONTyped(value?: AnalyticsDataPointWithTrendAndInfluencedRate | null, ignoreDiscriminator: boolean = false): any {

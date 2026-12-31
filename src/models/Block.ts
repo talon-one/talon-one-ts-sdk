@@ -90,6 +90,7 @@ export function instanceOfBlock(value: any): value is Block {
     }
 }
 
+
 export function BlockFromJSON(json: any): Block {
     return BlockFromJSONTyped(json, false);
 }
@@ -162,8 +163,8 @@ export function BlockFromJSONTyped(json: any, ignoreDiscriminator: boolean): Blo
     }
 }
 
-export function BlockToJSON(json: any): any {
-    return BlockToJSONTyped(json, false);
+export function BlockToJSON(value?: Block | null): any {
+    return BlockToJSONTyped(value, false);
 }
 
 export function BlockToJSONTyped(value?: Block | null, ignoreDiscriminator: boolean = false): any {

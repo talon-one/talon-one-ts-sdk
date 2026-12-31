@@ -74,8 +74,8 @@ export function FilterAndMapValuesSelectorStepFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function FilterAndMapValuesSelectorStepToJSON(json: any): FilterAndMapValuesSelectorStep {
-    return FilterAndMapValuesSelectorStepToJSONTyped(json, false);
+export function FilterAndMapValuesSelectorStepToJSON(value?: FilterAndMapValuesSelectorStep | null): any {
+    return FilterAndMapValuesSelectorStepToJSONTyped(value, false);
 }
 
 export function FilterAndMapValuesSelectorStepToJSONTyped(value?: FilterAndMapValuesSelectorStep | null, ignoreDiscriminator: boolean = false): any {

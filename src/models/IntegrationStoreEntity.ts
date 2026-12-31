@@ -22,7 +22,7 @@ export interface IntegrationStoreEntity {
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function IntegrationStoreEntityFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function IntegrationStoreEntityToJSON(json: any): IntegrationStoreEntity {
-    return IntegrationStoreEntityToJSONTyped(json, false);
+export function IntegrationStoreEntityToJSON(value?: IntegrationStoreEntity | null): any {
+    return IntegrationStoreEntityToJSONTyped(value, false);
 }
 
 export function IntegrationStoreEntityToJSONTyped(value?: IntegrationStoreEntity | null, ignoreDiscriminator: boolean = false): any {

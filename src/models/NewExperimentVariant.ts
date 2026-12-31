@@ -46,17 +46,17 @@ export interface NewExperimentVariant {
      * 
      * @deprecated
      */
-    isPrimary?: boolean;
+    isPrimary?: boolean | undefined;
     /**
      * The position of this variant in the experiment. The variant with `order: 0` is the primary variant. When omitted, the backend assigns order based on the array position.
      * 
      */
-    order?: number;
+    order?: number | undefined;
     /**
      * The ID of the audience this variant targets. Only used when the experiment `assignmentType` is `audience`.
      * 
      */
-    audienceId?: number;
+    audienceId?: number | undefined;
 }
 
 /**
@@ -89,8 +89,8 @@ export function NewExperimentVariantFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function NewExperimentVariantToJSON(json: any): NewExperimentVariant {
-    return NewExperimentVariantToJSONTyped(json, false);
+export function NewExperimentVariantToJSON(value?: NewExperimentVariant | null): any {
+    return NewExperimentVariantToJSONTyped(value, false);
 }
 
 export function NewExperimentVariantToJSONTyped(value?: NewExperimentVariant | null, ignoreDiscriminator: boolean = false): any {

@@ -54,8 +54,8 @@ export function OutboundLogResponseFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function OutboundLogResponseToJSON(json: any): OutboundLogResponse {
-    return OutboundLogResponseToJSONTyped(json, false);
+export function OutboundLogResponseToJSON(value?: OutboundLogResponse | null): any {
+    return OutboundLogResponseToJSONTyped(value, false);
 }
 
 export function OutboundLogResponseToJSONTyped(value?: OutboundLogResponse | null, ignoreDiscriminator: boolean = false): any {

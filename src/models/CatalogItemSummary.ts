@@ -34,25 +34,25 @@ export interface CatalogItemSummary {
     /**
      * The price of the item.
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * The name of the product the item belongs to.
      */
-    productName?: string;
+    productName?: string | undefined;
     /**
      * The ID of the product the item is linked to.
      * 
      * **Note:** Only returned when the product catalog integration is enabled.
      * 
      */
-    productId?: number;
+    productId?: number | undefined;
     /**
      * The ID of the SKU the item is linked to.
      * 
      * **Note:** Only returned when the product catalog integration is enabled.
      * 
      */
-    skuId?: number;
+    skuId?: number | undefined;
 }
 
 /**
@@ -86,8 +86,8 @@ export function CatalogItemSummaryFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function CatalogItemSummaryToJSON(json: any): CatalogItemSummary {
-    return CatalogItemSummaryToJSONTyped(json, false);
+export function CatalogItemSummaryToJSON(value?: CatalogItemSummary | null): any {
+    return CatalogItemSummaryToJSONTyped(value, false);
 }
 
 export function CatalogItemSummaryToJSONTyped(value?: CatalogItemSummary | null, ignoreDiscriminator: boolean = false): any {

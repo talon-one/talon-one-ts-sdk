@@ -84,8 +84,8 @@ export function DigitalPassFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function DigitalPassToJSON(json: any): DigitalPass {
-    return DigitalPassToJSONTyped(json, false);
+export function DigitalPassToJSON(value?: DigitalPass | null): any {
+    return DigitalPassToJSONTyped(value, false);
 }
 
 export function DigitalPassToJSONTyped(value?: DigitalPass | null, ignoreDiscriminator: boolean = false): any {

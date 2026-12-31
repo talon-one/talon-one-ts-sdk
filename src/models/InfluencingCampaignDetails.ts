@@ -54,8 +54,8 @@ export function InfluencingCampaignDetailsFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function InfluencingCampaignDetailsToJSON(json: any): InfluencingCampaignDetails {
-    return InfluencingCampaignDetailsToJSONTyped(json, false);
+export function InfluencingCampaignDetailsToJSON(value?: InfluencingCampaignDetails | null): any {
+    return InfluencingCampaignDetailsToJSONTyped(value, false);
 }
 
 export function InfluencingCampaignDetailsToJSONTyped(value?: InfluencingCampaignDetails | null, ignoreDiscriminator: boolean = false): any {

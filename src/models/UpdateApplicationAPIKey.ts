@@ -49,8 +49,8 @@ export function UpdateApplicationAPIKeyFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function UpdateApplicationAPIKeyToJSON(json: any): UpdateApplicationAPIKey {
-    return UpdateApplicationAPIKeyToJSONTyped(json, false);
+export function UpdateApplicationAPIKeyToJSON(value?: UpdateApplicationAPIKey | null): any {
+    return UpdateApplicationAPIKeyToJSONTyped(value, false);
 }
 
 export function UpdateApplicationAPIKeyToJSONTyped(value?: UpdateApplicationAPIKey | null, ignoreDiscriminator: boolean = false): any {

@@ -34,11 +34,11 @@ export interface SlotDef {
     /**
      * A short description of the slot.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Extended help text for the slot.
      */
-    help?: string;
+    help?: string | undefined;
     /**
      * Whether or not this slot can be updated by rule effects.
      */
@@ -76,8 +76,8 @@ export function SlotDefFromJSONTyped(json: any, ignoreDiscriminator: boolean): S
     };
 }
 
-export function SlotDefToJSON(json: any): SlotDef {
-    return SlotDefToJSONTyped(json, false);
+export function SlotDefToJSON(value?: SlotDef | null): any {
+    return SlotDefToJSONTyped(value, false);
 }
 
 export function SlotDefToJSONTyped(value?: SlotDef | null, ignoreDiscriminator: boolean = false): any {

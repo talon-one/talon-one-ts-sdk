@@ -42,11 +42,11 @@ export interface CouponUpdatedDeletedNotification {
     /**
      * A list of extended coupon data.
      */
-    data?: Array<ExtendedCoupon>;
+    data?: Array<ExtendedCoupon> | undefined;
     /**
      * 
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * The type of the notification
      */
@@ -95,8 +95,8 @@ export function CouponUpdatedDeletedNotificationFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function CouponUpdatedDeletedNotificationToJSON(json: any): CouponUpdatedDeletedNotification {
-    return CouponUpdatedDeletedNotificationToJSONTyped(json, false);
+export function CouponUpdatedDeletedNotificationToJSON(value?: CouponUpdatedDeletedNotification | null): any {
+    return CouponUpdatedDeletedNotificationToJSONTyped(value, false);
 }
 
 export function CouponUpdatedDeletedNotificationToJSONTyped(value?: CouponUpdatedDeletedNotification | null, ignoreDiscriminator: boolean = false): any {

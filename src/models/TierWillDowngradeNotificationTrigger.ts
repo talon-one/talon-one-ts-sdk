@@ -65,8 +65,8 @@ export function TierWillDowngradeNotificationTriggerFromJSONTyped(json: any, ign
     };
 }
 
-export function TierWillDowngradeNotificationTriggerToJSON(json: any): TierWillDowngradeNotificationTrigger {
-    return TierWillDowngradeNotificationTriggerToJSONTyped(json, false);
+export function TierWillDowngradeNotificationTriggerToJSON(value?: TierWillDowngradeNotificationTrigger | null): any {
+    return TierWillDowngradeNotificationTriggerToJSONTyped(value, false);
 }
 
 export function TierWillDowngradeNotificationTriggerToJSONTyped(value?: TierWillDowngradeNotificationTrigger | null, ignoreDiscriminator: boolean = false): any {

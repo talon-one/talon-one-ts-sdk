@@ -34,11 +34,11 @@ export interface IntegrationHubFlowResponse {
     /**
      * Name of the integration.
      */
-    integrationName?: string;
+    integrationName?: string | undefined;
     /**
      * Name of the integration instance.
      */
-    instanceName?: string;
+    instanceName?: string | undefined;
     /**
      * Timestamp when the flow was created.
      */
@@ -46,15 +46,15 @@ export interface IntegrationHubFlowResponse {
     /**
      * Timestamp until which the flow is disabled. Null when the flow is active.
      */
-    disabledUntil?: Date | null;
+    disabledUntil?: Date | null | undefined;
     /**
      * ID of the application the flow is registered for.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * ID of the loyalty program the flow is registered for.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * The event type we want to register a flow for.
      */
@@ -99,8 +99,8 @@ export function IntegrationHubFlowResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function IntegrationHubFlowResponseToJSON(json: any): IntegrationHubFlowResponse {
-    return IntegrationHubFlowResponseToJSONTyped(json, false);
+export function IntegrationHubFlowResponseToJSON(value?: IntegrationHubFlowResponse | null): any {
+    return IntegrationHubFlowResponseToJSONTyped(value, false);
 }
 
 export function IntegrationHubFlowResponseToJSONTyped(value?: IntegrationHubFlowResponse | null, ignoreDiscriminator: boolean = false): any {

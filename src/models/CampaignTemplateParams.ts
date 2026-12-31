@@ -34,7 +34,7 @@ export interface CampaignTemplateParams {
     /**
      * ID of the corresponding attribute.
      */
-    attributeId?: number;
+    attributeId?: number | undefined;
 }
 
 
@@ -81,8 +81,8 @@ export function CampaignTemplateParamsFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function CampaignTemplateParamsToJSON(json: any): CampaignTemplateParams {
-    return CampaignTemplateParamsToJSONTyped(json, false);
+export function CampaignTemplateParamsToJSON(value?: CampaignTemplateParams | null): any {
+    return CampaignTemplateParamsToJSONTyped(value, false);
 }
 
 export function CampaignTemplateParamsToJSONTyped(value?: CampaignTemplateParams | null, ignoreDiscriminator: boolean = false): any {

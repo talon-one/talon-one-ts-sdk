@@ -54,8 +54,8 @@ export function RewardBudgetLimitCounterFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function RewardBudgetLimitCounterToJSON(json: any): RewardBudgetLimitCounter {
-    return RewardBudgetLimitCounterToJSONTyped(json, false);
+export function RewardBudgetLimitCounterToJSON(value?: RewardBudgetLimitCounter | null): any {
+    return RewardBudgetLimitCounterToJSONTyped(value, false);
 }
 
 export function RewardBudgetLimitCounterToJSONTyped(value?: RewardBudgetLimitCounter | null, ignoreDiscriminator: boolean = false): any {

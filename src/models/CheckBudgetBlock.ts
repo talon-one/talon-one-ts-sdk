@@ -30,7 +30,7 @@ export interface CheckBudgetBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -38,7 +38,7 @@ export interface CheckBudgetBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The comparison operator applied to the limit. `available` checks if there is budget available for a given limitable action; `enoughFor` checks if the available budget meets or exceeds a specific value limit.
      */
@@ -50,11 +50,11 @@ export interface CheckBudgetBlock {
     /**
      * The value to check against when using the `enoughFor` operator.
      */
-    value?: number;
+    value?: number | undefined;
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -120,8 +120,8 @@ export function CheckBudgetBlockFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function CheckBudgetBlockToJSON(json: any): CheckBudgetBlock {
-    return CheckBudgetBlockToJSONTyped(json, false);
+export function CheckBudgetBlockToJSON(value?: Omit<CheckBudgetBlock, 'id'|'tags'> | null): any {
+    return CheckBudgetBlockToJSONTyped(value, false);
 }
 
 export function CheckBudgetBlockToJSONTyped(value?: Omit<CheckBudgetBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

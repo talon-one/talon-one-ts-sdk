@@ -30,11 +30,11 @@ export interface CouponFailureSummary {
     /**
      * ID of the customer session set by your integration layer.
      */
-    sessionID?: string;
+    sessionID?: string | undefined;
     /**
      * ID of the customer profile set by your integration layer.
      */
-    profileID?: string;
+    profileID?: string | undefined;
     /**
      * Status defines if the coupon code was applied or rejected.
      */
@@ -100,8 +100,8 @@ export function CouponFailureSummaryFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function CouponFailureSummaryToJSON(json: any): CouponFailureSummary {
-    return CouponFailureSummaryToJSONTyped(json, false);
+export function CouponFailureSummaryToJSON(value?: CouponFailureSummary | null): any {
+    return CouponFailureSummaryToJSONTyped(value, false);
 }
 
 export function CouponFailureSummaryToJSONTyped(value?: CouponFailureSummary | null, ignoreDiscriminator: boolean = false): any {

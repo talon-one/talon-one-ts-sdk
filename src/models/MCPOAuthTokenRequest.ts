@@ -26,27 +26,27 @@ export interface MCPOAuthTokenRequest {
     /**
      * Authorization code. Required for `authorization_code` grant.
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * Client ID. Required for `authorization_code` grant.
      */
-    clientId?: string;
+    clientId?: string | undefined;
     /**
      * Client secret for confidential (static) clients. May also be supplied via HTTP Basic authentication. Public clients registered via dynamic client registration omit it.
      */
-    clientSecret?: string;
+    clientSecret?: string | undefined;
     /**
      * Redirect URI. Required for `authorization_code` grant.
      */
-    redirectUri?: string;
+    redirectUri?: string | undefined;
     /**
      * PKCE code verifier. Required for `authorization_code` grant.
      */
-    codeVerifier?: string;
+    codeVerifier?: string | undefined;
     /**
      * Refresh token. Required for `refresh_token` grant.
      */
-    refreshToken?: string;
+    refreshToken?: string | undefined;
 }
 
 
@@ -89,8 +89,8 @@ export function MCPOAuthTokenRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function MCPOAuthTokenRequestToJSON(json: any): MCPOAuthTokenRequest {
-    return MCPOAuthTokenRequestToJSONTyped(json, false);
+export function MCPOAuthTokenRequestToJSON(value?: MCPOAuthTokenRequest | null): any {
+    return MCPOAuthTokenRequestToJSONTyped(value, false);
 }
 
 export function MCPOAuthTokenRequestToJSONTyped(value?: MCPOAuthTokenRequest | null, ignoreDiscriminator: boolean = false): any {

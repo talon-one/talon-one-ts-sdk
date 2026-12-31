@@ -25,7 +25,7 @@ export interface IntegrationProfileEntity {
      * **Note:** If the customer does not yet have a known `profileId`, we recommend you use a guest `profileId`.
      * 
      */
-    profileId?: string;
+    profileId?: string | undefined;
 }
 
 /**
@@ -50,8 +50,8 @@ export function IntegrationProfileEntityFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function IntegrationProfileEntityToJSON(json: any): IntegrationProfileEntity {
-    return IntegrationProfileEntityToJSONTyped(json, false);
+export function IntegrationProfileEntityToJSON(value?: IntegrationProfileEntity | null): any {
+    return IntegrationProfileEntityToJSONTyped(value, false);
 }
 
 export function IntegrationProfileEntityToJSONTyped(value?: IntegrationProfileEntity | null, ignoreDiscriminator: boolean = false): any {

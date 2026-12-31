@@ -48,8 +48,8 @@ export function GenerateCampaignTagsFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function GenerateCampaignTagsToJSON(json: any): GenerateCampaignTags {
-    return GenerateCampaignTagsToJSONTyped(json, false);
+export function GenerateCampaignTagsToJSON(value?: GenerateCampaignTags | null): any {
+    return GenerateCampaignTagsToJSONTyped(value, false);
 }
 
 export function GenerateCampaignTagsToJSONTyped(value?: GenerateCampaignTags | null, ignoreDiscriminator: boolean = false): any {

@@ -42,32 +42,32 @@ export interface ExperimentVariant {
     /**
      * 
      */
-    experimentId?: number;
+    experimentId?: number | undefined;
     /**
      * 
      */
-    ruleset?: Ruleset;
+    ruleset?: Ruleset | undefined;
     /**
      * 
      */
-    weight?: number;
+    weight?: number | undefined;
     /**
      * **Deprecated.** Use `order` instead.
      * Indicates whether this is the primary variant. This is computed as `order == 0`.
      * 
      * @deprecated
      */
-    isPrimary?: boolean;
+    isPrimary?: boolean | undefined;
     /**
      * The position of this variant in the experiment. The variant with `order: 0` is the primary variant.
      * 
      */
-    order?: number;
+    order?: number | undefined;
     /**
      * The ID of the audience this variant targets. Only used when the experiment `assignmentType` is `audience`.
      * 
      */
-    audienceId?: number;
+    audienceId?: number | undefined;
 }
 
 /**
@@ -103,8 +103,8 @@ export function ExperimentVariantFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function ExperimentVariantToJSON(json: any): ExperimentVariant {
-    return ExperimentVariantToJSONTyped(json, false);
+export function ExperimentVariantToJSON(value?: ExperimentVariant | null): any {
+    return ExperimentVariantToJSONTyped(value, false);
 }
 
 export function ExperimentVariantToJSONTyped(value?: ExperimentVariant | null, ignoreDiscriminator: boolean = false): any {

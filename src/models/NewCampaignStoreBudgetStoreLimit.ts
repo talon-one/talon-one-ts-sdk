@@ -56,8 +56,8 @@ export function NewCampaignStoreBudgetStoreLimitFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function NewCampaignStoreBudgetStoreLimitToJSON(json: any): NewCampaignStoreBudgetStoreLimit {
-    return NewCampaignStoreBudgetStoreLimitToJSONTyped(json, false);
+export function NewCampaignStoreBudgetStoreLimitToJSON(value?: NewCampaignStoreBudgetStoreLimit | null): any {
+    return NewCampaignStoreBudgetStoreLimitToJSONTyped(value, false);
 }
 
 export function NewCampaignStoreBudgetStoreLimitToJSONTyped(value?: NewCampaignStoreBudgetStoreLimit | null, ignoreDiscriminator: boolean = false): any {

@@ -48,8 +48,8 @@ export function IntegrationHubJobCreatedFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function IntegrationHubJobCreatedToJSON(json: any): IntegrationHubJobCreated {
-    return IntegrationHubJobCreatedToJSONTyped(json, false);
+export function IntegrationHubJobCreatedToJSON(value?: IntegrationHubJobCreated | null): any {
+    return IntegrationHubJobCreatedToJSONTyped(value, false);
 }
 
 export function IntegrationHubJobCreatedToJSONTyped(value?: IntegrationHubJobCreated | null, ignoreDiscriminator: boolean = false): any {

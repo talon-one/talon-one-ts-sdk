@@ -54,8 +54,8 @@ export function IntegrationEntityFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function IntegrationEntityToJSON(json: any): IntegrationEntity {
-    return IntegrationEntityToJSONTyped(json, false);
+export function IntegrationEntityToJSON(value?: IntegrationEntity | null): any {
+    return IntegrationEntityToJSONTyped(value, false);
 }
 
 export function IntegrationEntityToJSONTyped(value?: IntegrationEntity | null, ignoreDiscriminator: boolean = false): any {

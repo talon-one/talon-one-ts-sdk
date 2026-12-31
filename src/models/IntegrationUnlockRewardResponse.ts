@@ -45,11 +45,11 @@ export interface IntegrationUnlockRewardResponse {
     /**
      * The customer profile that unlocked the reward.
      */
-    customerProfile?: CustomerProfile;
+    customerProfile?: CustomerProfile | undefined;
     /**
      * The loyalty information of the customer profile or loyalty card that unlocked the reward.
      */
-    loyalty?: Loyalty;
+    loyalty?: Loyalty | undefined;
     /**
      * The effects generated when evaluating this reward unlock, after the reward's eligibility conditions are met. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects).
      */
@@ -81,8 +81,8 @@ export function IntegrationUnlockRewardResponseFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function IntegrationUnlockRewardResponseToJSON(json: any): IntegrationUnlockRewardResponse {
-    return IntegrationUnlockRewardResponseToJSONTyped(json, false);
+export function IntegrationUnlockRewardResponseToJSON(value?: IntegrationUnlockRewardResponse | null): any {
+    return IntegrationUnlockRewardResponseToJSONTyped(value, false);
 }
 
 export function IntegrationUnlockRewardResponseToJSONTyped(value?: IntegrationUnlockRewardResponse | null, ignoreDiscriminator: boolean = false): any {

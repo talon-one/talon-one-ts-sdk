@@ -22,15 +22,15 @@ export interface MessageLogResponse {
     /**
      * Timestamp when the response was received.
      */
-    createdAt?: Date;
+    createdAt?: Date | undefined;
     /**
      * Raw response data.
      */
-    response?: string;
+    response?: string | undefined;
     /**
      * HTTP status code of the response.
      */
-    status?: number;
+    status?: number | undefined;
 }
 
 /**
@@ -57,8 +57,8 @@ export function MessageLogResponseFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function MessageLogResponseToJSON(json: any): MessageLogResponse {
-    return MessageLogResponseToJSONTyped(json, false);
+export function MessageLogResponseToJSON(value?: MessageLogResponse | null): any {
+    return MessageLogResponseToJSONTyped(value, false);
 }
 
 export function MessageLogResponseToJSONTyped(value?: MessageLogResponse | null, ignoreDiscriminator: boolean = false): any {

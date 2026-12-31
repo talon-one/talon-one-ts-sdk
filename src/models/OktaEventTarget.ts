@@ -60,8 +60,8 @@ export function OktaEventTargetFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function OktaEventTargetToJSON(json: any): OktaEventTarget {
-    return OktaEventTargetToJSONTyped(json, false);
+export function OktaEventTargetToJSON(value?: OktaEventTarget | null): any {
+    return OktaEventTargetToJSONTyped(value, false);
 }
 
 export function OktaEventTargetToJSONTyped(value?: OktaEventTarget | null, ignoreDiscriminator: boolean = false): any {

@@ -60,8 +60,8 @@ export function PriceHistoryRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function PriceHistoryRequestToJSON(json: any): PriceHistoryRequest {
-    return PriceHistoryRequestToJSONTyped(json, false);
+export function PriceHistoryRequestToJSON(value?: PriceHistoryRequest | null): any {
+    return PriceHistoryRequestToJSONTyped(value, false);
 }
 
 export function PriceHistoryRequestToJSONTyped(value?: PriceHistoryRequest | null, ignoreDiscriminator: boolean = false): any {

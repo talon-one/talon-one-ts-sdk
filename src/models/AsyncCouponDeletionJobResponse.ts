@@ -48,8 +48,8 @@ export function AsyncCouponDeletionJobResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function AsyncCouponDeletionJobResponseToJSON(json: any): AsyncCouponDeletionJobResponse {
-    return AsyncCouponDeletionJobResponseToJSONTyped(json, false);
+export function AsyncCouponDeletionJobResponseToJSON(value?: AsyncCouponDeletionJobResponse | null): any {
+    return AsyncCouponDeletionJobResponseToJSONTyped(value, false);
 }
 
 export function AsyncCouponDeletionJobResponseToJSONTyped(value?: AsyncCouponDeletionJobResponse | null, ignoreDiscriminator: boolean = false): any {

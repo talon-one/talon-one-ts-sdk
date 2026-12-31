@@ -54,8 +54,8 @@ export function ConfirmRisksRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ConfirmRisksRequestToJSON(json: any): ConfirmRisksRequest {
-    return ConfirmRisksRequestToJSONTyped(json, false);
+export function ConfirmRisksRequestToJSON(value?: ConfirmRisksRequest | null): any {
+    return ConfirmRisksRequestToJSONTyped(value, false);
 }
 
 export function ConfirmRisksRequestToJSONTyped(value?: ConfirmRisksRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -34,7 +34,7 @@ export interface Revision {
     /**
      * Timestamp when the revision will be activated.
      */
-    activateAt?: Date;
+    activateAt?: Date | undefined;
     /**
      * The ID of the account that owns this entity.
      */
@@ -58,15 +58,15 @@ export interface Revision {
     /**
      * Timestamp when this revision was activated.
      */
-    activatedAt?: Date;
+    activatedAt?: Date | undefined;
     /**
      * The ID of the user who activated this revision.
      */
-    activatedBy?: number;
+    activatedBy?: number | undefined;
     /**
      * The current version of this revision.
      */
-    currentVersion?: RevisionVersion;
+    currentVersion?: RevisionVersion | undefined;
 }
 
 /**
@@ -106,8 +106,8 @@ export function RevisionFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function RevisionToJSON(json: any): Revision {
-    return RevisionToJSONTyped(json, false);
+export function RevisionToJSON(value?: Revision | null): any {
+    return RevisionToJSONTyped(value, false);
 }
 
 export function RevisionToJSONTyped(value?: Revision | null, ignoreDiscriminator: boolean = false): any {

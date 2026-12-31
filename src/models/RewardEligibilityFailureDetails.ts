@@ -26,7 +26,7 @@ export interface RewardEligibilityFailureDetails {
     /**
      * The index of the eligibility condition that the customer did not meet. Only applicable when `failureCode` is `CONDITION_NOT_MET`.
      */
-    conditionIndex?: number;
+    conditionIndex?: number | undefined;
 }
 
 
@@ -66,8 +66,8 @@ export function RewardEligibilityFailureDetailsFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function RewardEligibilityFailureDetailsToJSON(json: any): RewardEligibilityFailureDetails {
-    return RewardEligibilityFailureDetailsToJSONTyped(json, false);
+export function RewardEligibilityFailureDetailsToJSON(value?: RewardEligibilityFailureDetails | null): any {
+    return RewardEligibilityFailureDetailsToJSONTyped(value, false);
 }
 
 export function RewardEligibilityFailureDetailsToJSONTyped(value?: RewardEligibilityFailureDetails | null, ignoreDiscriminator: boolean = false): any {

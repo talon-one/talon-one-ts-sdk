@@ -30,7 +30,7 @@ export interface IntegrationCustomerProfileAudienceRequest {
     /**
      * 
      */
-    data?: Array<IntegrationCustomerProfileAudienceRequestItem>;
+    data?: Array<IntegrationCustomerProfileAudienceRequestItem> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function IntegrationCustomerProfileAudienceRequestFromJSONTyped(json: any
     };
 }
 
-export function IntegrationCustomerProfileAudienceRequestToJSON(json: any): IntegrationCustomerProfileAudienceRequest {
-    return IntegrationCustomerProfileAudienceRequestToJSONTyped(json, false);
+export function IntegrationCustomerProfileAudienceRequestToJSON(value?: IntegrationCustomerProfileAudienceRequest | null): any {
+    return IntegrationCustomerProfileAudienceRequestToJSONTyped(value, false);
 }
 
 export function IntegrationCustomerProfileAudienceRequestToJSONTyped(value?: IntegrationCustomerProfileAudienceRequest | null, ignoreDiscriminator: boolean = false): any {

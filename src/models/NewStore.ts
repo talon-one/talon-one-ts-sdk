@@ -30,7 +30,7 @@ export interface NewStore {
     /**
      * The attributes of the store.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      * 
@@ -68,8 +68,8 @@ export function NewStoreFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function NewStoreToJSON(json: any): NewStore {
-    return NewStoreToJSONTyped(json, false);
+export function NewStoreToJSON(value?: NewStore | null): any {
+    return NewStoreToJSONTyped(value, false);
 }
 
 export function NewStoreToJSONTyped(value?: NewStore | null, ignoreDiscriminator: boolean = false): any {

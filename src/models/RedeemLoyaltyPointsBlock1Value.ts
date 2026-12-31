@@ -26,6 +26,7 @@ export function instanceOfRedeemLoyaltyPointsBlock1Value(value: any): value is R
     return true;
 }
 
+
 export function RedeemLoyaltyPointsBlock1ValueFromJSON(json: any): RedeemLoyaltyPointsBlock1Value {
     return RedeemLoyaltyPointsBlock1ValueFromJSONTyped(json, false);
 }
@@ -43,8 +44,8 @@ export function RedeemLoyaltyPointsBlock1ValueFromJSONTyped(json: any, ignoreDis
     return {} as any;
 }
 
-export function RedeemLoyaltyPointsBlock1ValueToJSON(json: any): any {
-    return RedeemLoyaltyPointsBlock1ValueToJSONTyped(json, false);
+export function RedeemLoyaltyPointsBlock1ValueToJSON(value?: RedeemLoyaltyPointsBlock1Value | null): any {
+    return RedeemLoyaltyPointsBlock1ValueToJSONTyped(value, false);
 }
 
 export function RedeemLoyaltyPointsBlock1ValueToJSONTyped(value?: RedeemLoyaltyPointsBlock1Value | null, ignoreDiscriminator: boolean = false): any {

@@ -78,8 +78,8 @@ export function ApplicationCampaignStatsFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ApplicationCampaignStatsToJSON(json: any): ApplicationCampaignStats {
-    return ApplicationCampaignStatsToJSONTyped(json, false);
+export function ApplicationCampaignStatsToJSON(value?: ApplicationCampaignStats | null): any {
+    return ApplicationCampaignStatsToJSONTyped(value, false);
 }
 
 export function ApplicationCampaignStatsToJSONTyped(value?: ApplicationCampaignStats | null, ignoreDiscriminator: boolean = false): any {

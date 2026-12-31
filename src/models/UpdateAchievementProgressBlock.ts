@@ -37,7 +37,7 @@ export interface UpdateAchievementProgressBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -45,7 +45,7 @@ export interface UpdateAchievementProgressBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * 
      */
@@ -103,8 +103,8 @@ export function UpdateAchievementProgressBlockFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function UpdateAchievementProgressBlockToJSON(json: any): UpdateAchievementProgressBlock {
-    return UpdateAchievementProgressBlockToJSONTyped(json, false);
+export function UpdateAchievementProgressBlockToJSON(value?: Omit<UpdateAchievementProgressBlock, 'id'|'tags'> | null): any {
+    return UpdateAchievementProgressBlockToJSONTyped(value, false);
 }
 
 export function UpdateAchievementProgressBlockToJSONTyped(value?: Omit<UpdateAchievementProgressBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

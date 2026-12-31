@@ -34,7 +34,7 @@ export interface CatalogSyncRequest {
     /**
      * The version number of the catalog to apply the actions on.
      */
-    version?: number;
+    version?: number | undefined;
 }
 
 /**
@@ -61,8 +61,8 @@ export function CatalogSyncRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function CatalogSyncRequestToJSON(json: any): CatalogSyncRequest {
-    return CatalogSyncRequestToJSONTyped(json, false);
+export function CatalogSyncRequestToJSON(value?: CatalogSyncRequest | null): any {
+    return CatalogSyncRequestToJSONTyped(value, false);
 }
 
 export function CatalogSyncRequestToJSONTyped(value?: CatalogSyncRequest | null, ignoreDiscriminator: boolean = false): any {

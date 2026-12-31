@@ -22,11 +22,11 @@ export interface NewReferralsForMultipleAdvocates {
     /**
      * Timestamp at which point the referral code becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the referral code. Referral never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The number of times a referral code can be used. `0` means no limit but any campaign usage limits will still apply.
      * 
@@ -43,18 +43,18 @@ export interface NewReferralsForMultipleAdvocates {
     /**
      * Arbitrary properties associated with this referral code.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * List of characters used to generate the random parts of a code. By default, the list of characters
      * is equivalent to the `[A-Z, 0-9]` regular expression.
      * 
      */
-    validCharacters?: Array<string>;
+    validCharacters?: Array<string> | undefined;
     /**
      * The pattern used to generate referrals. The character `#` is a placeholder and is replaced by a random character from the `validCharacters` set.
      * 
      */
-    referralPattern?: string;
+    referralPattern?: string | undefined;
 }
 
 /**
@@ -89,8 +89,8 @@ export function NewReferralsForMultipleAdvocatesFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function NewReferralsForMultipleAdvocatesToJSON(json: any): NewReferralsForMultipleAdvocates {
-    return NewReferralsForMultipleAdvocatesToJSONTyped(json, false);
+export function NewReferralsForMultipleAdvocatesToJSON(value?: NewReferralsForMultipleAdvocates | null): any {
+    return NewReferralsForMultipleAdvocatesToJSONTyped(value, false);
 }
 
 export function NewReferralsForMultipleAdvocatesToJSONTyped(value?: NewReferralsForMultipleAdvocates | null, ignoreDiscriminator: boolean = false): any {

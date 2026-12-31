@@ -48,12 +48,12 @@ export interface UpdateExperimentVariant {
      * The position of this variant in the experiment. The variant with `order: 0` is the primary variant.
      * 
      */
-    order?: number;
+    order?: number | undefined;
     /**
      * The ID of the audience this variant targets. Only used when the experiment `assignmentType` is `audience`.
      * 
      */
-    audienceId?: number;
+    audienceId?: number | undefined;
 }
 
 /**
@@ -87,8 +87,8 @@ export function UpdateExperimentVariantFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function UpdateExperimentVariantToJSON(json: any): UpdateExperimentVariant {
-    return UpdateExperimentVariantToJSONTyped(json, false);
+export function UpdateExperimentVariantToJSON(value?: UpdateExperimentVariant | null): any {
+    return UpdateExperimentVariantToJSONTyped(value, false);
 }
 
 export function UpdateExperimentVariantToJSONTyped(value?: UpdateExperimentVariant | null, ignoreDiscriminator: boolean = false): any {

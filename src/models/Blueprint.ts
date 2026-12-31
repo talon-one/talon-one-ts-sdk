@@ -53,7 +53,7 @@ export interface Blueprint {
     /**
      * A longer, more detailed description of the blueprint.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Category used to group blueprints.
      */
@@ -81,11 +81,11 @@ export interface Blueprint {
     /**
      * Timestamp when the blueprint was last updated.
      */
-    modified?: Date;
+    modified?: Date | undefined;
     /**
      * ID of the user who last updated the blueprint.
      */
-    modifiedBy?: number;
+    modifiedBy?: number | undefined;
 }
 
 
@@ -154,8 +154,8 @@ export function BlueprintFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function BlueprintToJSON(json: any): Blueprint {
-    return BlueprintToJSONTyped(json, false);
+export function BlueprintToJSON(value?: Blueprint | null): any {
+    return BlueprintToJSONTyped(value, false);
 }
 
 export function BlueprintToJSONTyped(value?: Blueprint | null, ignoreDiscriminator: boolean = false): any {

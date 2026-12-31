@@ -48,8 +48,8 @@ export function ActivateUserRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ActivateUserRequestToJSON(json: any): ActivateUserRequest {
-    return ActivateUserRequestToJSONTyped(json, false);
+export function ActivateUserRequestToJSON(value?: ActivateUserRequest | null): any {
+    return ActivateUserRequestToJSONTyped(value, false);
 }
 
 export function ActivateUserRequestToJSONTyped(value?: ActivateUserRequest | null, ignoreDiscriminator: boolean = false): any {

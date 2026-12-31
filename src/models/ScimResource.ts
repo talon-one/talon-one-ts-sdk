@@ -22,15 +22,15 @@ export interface ScimResource {
     /**
      * ID of the resource.
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * Name of the resource.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Human-readable description of the resource.
      */
-    description?: string;
+    description?: string | undefined;
 }
 
 /**
@@ -57,8 +57,8 @@ export function ScimResourceFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function ScimResourceToJSON(json: any): ScimResource {
-    return ScimResourceToJSONTyped(json, false);
+export function ScimResourceToJSON(value?: ScimResource | null): any {
+    return ScimResourceToJSONTyped(value, false);
 }
 
 export function ScimResourceToJSONTyped(value?: ScimResource | null, ignoreDiscriminator: boolean = false): any {

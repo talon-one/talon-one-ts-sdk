@@ -30,11 +30,11 @@ export interface ListAccountCollections200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * 
      */
@@ -66,8 +66,8 @@ export function ListAccountCollections200ResponseFromJSONTyped(json: any, ignore
     };
 }
 
-export function ListAccountCollections200ResponseToJSON(json: any): ListAccountCollections200Response {
-    return ListAccountCollections200ResponseToJSONTyped(json, false);
+export function ListAccountCollections200ResponseToJSON(value?: ListAccountCollections200Response | null): any {
+    return ListAccountCollections200ResponseToJSONTyped(value, false);
 }
 
 export function ListAccountCollections200ResponseToJSONTyped(value?: ListAccountCollections200Response | null, ignoreDiscriminator: boolean = false): any {

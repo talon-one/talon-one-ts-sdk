@@ -48,8 +48,8 @@ export function NewAccountFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function NewAccountToJSON(json: any): NewAccount {
-    return NewAccountToJSONTyped(json, false);
+export function NewAccountToJSON(value?: NewAccount | null): any {
+    return NewAccountToJSONTyped(value, false);
 }
 
 export function NewAccountToJSONTyped(value?: NewAccount | null, ignoreDiscriminator: boolean = false): any {

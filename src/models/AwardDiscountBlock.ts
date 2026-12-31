@@ -37,7 +37,7 @@ export interface AwardDiscountBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -45,7 +45,7 @@ export interface AwardDiscountBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The human-readable label attached to the discount.
      */
@@ -76,7 +76,7 @@ export interface AwardDiscountBlock {
      * If omitted, the Application's default discount scope is used. Not supported for prorated targets or for
      * the `additionalCost` target.
      */
-    scope?: AwardDiscountBlockScopeEnum;
+    scope?: AwardDiscountBlockScopeEnum | undefined;
     /**
      * 
      */
@@ -84,7 +84,7 @@ export interface AwardDiscountBlock {
     /**
      * When set to `true`, the applied discount is excluded from the item's [price history](https://docs.talon.one/docs/dev/integration-guides/best-prior-price#price-history).
      */
-    excludedFromPriceHistory?: boolean;
+    excludedFromPriceHistory?: boolean | undefined;
 }
 
 
@@ -134,8 +134,8 @@ export function AwardDiscountBlockFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function AwardDiscountBlockToJSON(json: any): AwardDiscountBlock {
-    return AwardDiscountBlockToJSONTyped(json, false);
+export function AwardDiscountBlockToJSON(value?: Omit<AwardDiscountBlock, 'id'|'tags'> | null): any {
+    return AwardDiscountBlockToJSONTyped(value, false);
 }
 
 export function AwardDiscountBlockToJSONTyped(value?: Omit<AwardDiscountBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

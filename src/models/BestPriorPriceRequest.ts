@@ -52,7 +52,7 @@ export interface BestPriorPriceRequest {
     /**
      * 
      */
-    target?: BestPriorTarget;
+    target?: BestPriorTarget | undefined;
 }
 
 
@@ -97,8 +97,8 @@ export function BestPriorPriceRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function BestPriorPriceRequestToJSON(json: any): BestPriorPriceRequest {
-    return BestPriorPriceRequestToJSONTyped(json, false);
+export function BestPriorPriceRequestToJSON(value?: BestPriorPriceRequest | null): any {
+    return BestPriorPriceRequestToJSONTyped(value, false);
 }
 
 export function BestPriorPriceRequestToJSONTyped(value?: BestPriorPriceRequest | null, ignoreDiscriminator: boolean = false): any {

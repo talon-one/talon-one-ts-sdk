@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { IntegrationHubJobParams } from './IntegrationHubJobParams';
+import type { IntegrationHubExpiringPointsJobParams } from './IntegrationHubExpiringPointsJobParams';
 import {
-    IntegrationHubJobParamsFromJSON,
-    IntegrationHubJobParamsFromJSONTyped,
-    IntegrationHubJobParamsToJSON,
-    IntegrationHubJobParamsToJSONTyped,
-} from './IntegrationHubJobParams';
+    IntegrationHubExpiringPointsJobParamsFromJSON,
+    IntegrationHubExpiringPointsJobParamsFromJSONTyped,
+    IntegrationHubExpiringPointsJobParamsToJSON,
+    IntegrationHubExpiringPointsJobParamsToJSONTyped,
+} from './IntegrationHubExpiringPointsJobParams';
 
 /**
  * The parameters of an asynchronous integration hub delivery job. The `type` field picks the job type and the shape of `params`.
@@ -35,11 +35,11 @@ export interface NewIntegrationHubJob {
     /**
      * The number of events processed per batch.
      */
-    batchSize?: number;
+    batchSize?: number | undefined;
     /**
      * 
      */
-    params: IntegrationHubJobParams;
+    params: IntegrationHubExpiringPointsJobParams;
 }
 
 
@@ -76,12 +76,12 @@ export function NewIntegrationHubJobFromJSONTyped(json: any, ignoreDiscriminator
         
         'type': json['type'],
         'batchSize': json['batchSize'] == null ? undefined : json['batchSize'],
-        'params': IntegrationHubJobParamsFromJSON(json['params']),
+        'params': IntegrationHubExpiringPointsJobParamsFromJSON(json['params']),
     };
 }
 
-export function NewIntegrationHubJobToJSON(json: any): NewIntegrationHubJob {
-    return NewIntegrationHubJobToJSONTyped(json, false);
+export function NewIntegrationHubJobToJSON(value?: NewIntegrationHubJob | null): any {
+    return NewIntegrationHubJobToJSONTyped(value, false);
 }
 
 export function NewIntegrationHubJobToJSONTyped(value?: NewIntegrationHubJob | null, ignoreDiscriminator: boolean = false): any {
@@ -93,7 +93,7 @@ export function NewIntegrationHubJobToJSONTyped(value?: NewIntegrationHubJob | n
         
         'type': value['type'],
         'batchSize': value['batchSize'],
-        'params': IntegrationHubJobParamsToJSON(value['params']),
+        'params': IntegrationHubExpiringPointsJobParamsToJSON(value['params']),
     };
 }
 

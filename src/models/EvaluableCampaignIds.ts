@@ -25,7 +25,7 @@ export interface EvaluableCampaignIds {
      * These campaigns will be evaluated, even if they are disabled, allowing you to test specific campaigns before activating them.
      * 
      */
-    evaluableCampaignIds?: Array<number>;
+    evaluableCampaignIds?: Array<number> | undefined;
 }
 
 /**
@@ -50,8 +50,8 @@ export function EvaluableCampaignIdsFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function EvaluableCampaignIdsToJSON(json: any): EvaluableCampaignIds {
-    return EvaluableCampaignIdsToJSONTyped(json, false);
+export function EvaluableCampaignIdsToJSON(value?: EvaluableCampaignIds | null): any {
+    return EvaluableCampaignIdsToJSONTyped(value, false);
 }
 
 export function EvaluableCampaignIdsToJSONTyped(value?: EvaluableCampaignIds | null, ignoreDiscriminator: boolean = false): any {

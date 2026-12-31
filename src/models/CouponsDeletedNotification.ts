@@ -102,8 +102,8 @@ export function CouponsDeletedNotificationFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function CouponsDeletedNotificationToJSON(json: any): CouponsDeletedNotification {
-    return CouponsDeletedNotificationToJSONTyped(json, false);
+export function CouponsDeletedNotificationToJSON(value?: CouponsDeletedNotification | null): any {
+    return CouponsDeletedNotificationToJSONTyped(value, false);
 }
 
 export function CouponsDeletedNotificationToJSONTyped(value?: CouponsDeletedNotification | null, ignoreDiscriminator: boolean = false): any {

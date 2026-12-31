@@ -26,15 +26,15 @@ export interface SupportRequestInput {
     /**
      * Identifier of the campaign where the coupon or gift card is created.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * Identifier of the loyalty program. You can get the ID with the [List loyalty programs](https://docs.talon.one/management-api#tag/Loyalty/operation/getLoyaltyPrograms) endpoint.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * ID of the subledger the points are added to or deducted from. Must be combined with `loyaltyProgramId`. The subledger must already exist in the given loyalty program.
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * Integration ID of the customer profile linked to the support request.
      */
@@ -46,7 +46,7 @@ export interface SupportRequestInput {
     /**
      * Requested monetary balance of the gift card or the number of loyalty points to be added or deducted.
      */
-    requestValue?: number;
+    requestValue?: number | undefined;
     /**
      * Notes attached to the support request.
      */
@@ -99,8 +99,8 @@ export function SupportRequestInputFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function SupportRequestInputToJSON(json: any): SupportRequestInput {
-    return SupportRequestInputToJSONTyped(json, false);
+export function SupportRequestInputToJSON(value?: SupportRequestInput | null): any {
+    return SupportRequestInputToJSONTyped(value, false);
 }
 
 export function SupportRequestInputToJSONTyped(value?: SupportRequestInput | null, ignoreDiscriminator: boolean = false): any {

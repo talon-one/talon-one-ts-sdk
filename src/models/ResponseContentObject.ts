@@ -23,7 +23,7 @@ export interface ResponseContentObject {
      * Extends the response with the chosen data entities. Use this property to get as much data back as needed from one request instead of sending extra requests to other endpoints.
      * 
      */
-    responseContent?: Array<ResponseContentObjectResponseContentEnum>;
+    responseContent?: Array<ResponseContentObjectResponseContentEnum> | undefined;
 }
 
 
@@ -66,8 +66,8 @@ export function ResponseContentObjectFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ResponseContentObjectToJSON(json: any): ResponseContentObject {
-    return ResponseContentObjectToJSONTyped(json, false);
+export function ResponseContentObjectToJSON(value?: ResponseContentObject | null): any {
+    return ResponseContentObjectToJSONTyped(value, false);
 }
 
 export function ResponseContentObjectToJSONTyped(value?: ResponseContentObject | null, ignoreDiscriminator: boolean = false): any {

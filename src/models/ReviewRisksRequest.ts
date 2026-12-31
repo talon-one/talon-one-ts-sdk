@@ -48,8 +48,8 @@ export function ReviewRisksRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ReviewRisksRequestToJSON(json: any): ReviewRisksRequest {
-    return ReviewRisksRequestToJSONTyped(json, false);
+export function ReviewRisksRequestToJSON(value?: ReviewRisksRequest | null): any {
+    return ReviewRisksRequestToJSONTyped(value, false);
 }
 
 export function ReviewRisksRequestToJSONTyped(value?: ReviewRisksRequest | null, ignoreDiscriminator: boolean = false): any {

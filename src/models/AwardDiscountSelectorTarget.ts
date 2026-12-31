@@ -30,7 +30,7 @@ export interface AwardDiscountSelectorTarget {
     /**
      * Whether to distribute the discount proportionally across the selected items.
      */
-    prorated?: boolean;
+    prorated?: boolean | undefined;
 }
 
 
@@ -71,8 +71,8 @@ export function AwardDiscountSelectorTargetFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function AwardDiscountSelectorTargetToJSON(json: any): AwardDiscountSelectorTarget {
-    return AwardDiscountSelectorTargetToJSONTyped(json, false);
+export function AwardDiscountSelectorTargetToJSON(value?: AwardDiscountSelectorTarget | null): any {
+    return AwardDiscountSelectorTargetToJSONTyped(value, false);
 }
 
 export function AwardDiscountSelectorTargetToJSONTyped(value?: AwardDiscountSelectorTarget | null, ignoreDiscriminator: boolean = false): any {

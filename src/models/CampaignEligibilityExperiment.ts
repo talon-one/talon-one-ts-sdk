@@ -56,8 +56,8 @@ export function CampaignEligibilityExperimentFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function CampaignEligibilityExperimentToJSON(json: any): CampaignEligibilityExperiment {
-    return CampaignEligibilityExperimentToJSONTyped(json, false);
+export function CampaignEligibilityExperimentToJSON(value?: CampaignEligibilityExperiment | null): any {
+    return CampaignEligibilityExperimentToJSONTyped(value, false);
 }
 
 export function CampaignEligibilityExperimentToJSONTyped(value?: CampaignEligibilityExperiment | null, ignoreDiscriminator: boolean = false): any {

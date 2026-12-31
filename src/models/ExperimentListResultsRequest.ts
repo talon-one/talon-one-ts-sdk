@@ -48,8 +48,8 @@ export function ExperimentListResultsRequestFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function ExperimentListResultsRequestToJSON(json: any): ExperimentListResultsRequest {
-    return ExperimentListResultsRequestToJSONTyped(json, false);
+export function ExperimentListResultsRequestToJSON(value?: ExperimentListResultsRequest | null): any {
+    return ExperimentListResultsRequestToJSONTyped(value, false);
 }
 
 export function ExperimentListResultsRequestToJSONTyped(value?: ExperimentListResultsRequest | null, ignoreDiscriminator: boolean = false): any {

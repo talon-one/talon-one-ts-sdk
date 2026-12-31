@@ -42,17 +42,17 @@ export interface NewSamlConnection {
     /**
      * Single Sign-Out URL.
      */
-    signOutURL?: string;
+    signOutURL?: string | undefined;
     /**
      * Metadata URL.
      */
-    metadataURL?: string;
+    metadataURL?: string | undefined;
     /**
      * The application-defined unique identifier that is the intended audience of the SAML assertion.
      * This is most often the SP Entity ID of your application. When not specified, the ACS URL will be used.
      * 
      */
-    audienceURI?: string;
+    audienceURI?: string | undefined;
     /**
      * X.509 Certificate.
      */
@@ -95,8 +95,8 @@ export function NewSamlConnectionFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function NewSamlConnectionToJSON(json: any): NewSamlConnection {
-    return NewSamlConnectionToJSONTyped(json, false);
+export function NewSamlConnectionToJSON(value?: NewSamlConnection | null): any {
+    return NewSamlConnectionToJSONTyped(value, false);
 }
 
 export function NewSamlConnectionToJSONTyped(value?: NewSamlConnection | null, ignoreDiscriminator: boolean = false): any {

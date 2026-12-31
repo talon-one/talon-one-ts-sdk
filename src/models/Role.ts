@@ -40,7 +40,7 @@ export interface Role {
      * this role was created for.
      * 
      */
-    campaignGroupID?: number;
+    campaignGroupID?: number | undefined;
     /**
      * Name of the role.
      */
@@ -48,11 +48,11 @@ export interface Role {
     /**
      * Description of the role.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of user identifiers assigned to this role.
      */
-    members?: Array<number>;
+    members?: Array<number> | undefined;
     /**
      * The `Access Control List` json defining the role of the user. This represents the access control on the user level.
      */
@@ -95,8 +95,8 @@ export function RoleFromJSONTyped(json: any, ignoreDiscriminator: boolean): Role
     };
 }
 
-export function RoleToJSON(json: any): Role {
-    return RoleToJSONTyped(json, false);
+export function RoleToJSON(value?: Role | null): any {
+    return RoleToJSONTyped(value, false);
 }
 
 export function RoleToJSONTyped(value?: Role | null, ignoreDiscriminator: boolean = false): any {

@@ -22,7 +22,7 @@ export interface AudienceReference {
     /**
      * The ID of this audience in the third-party integration.
      */
-    integrationId?: string;
+    integrationId?: string | undefined;
     /**
      * The ID of the audience.
      */
@@ -30,7 +30,7 @@ export interface AudienceReference {
     /**
      * The third-party integration of the audience.
      */
-    integration?: string;
+    integration?: string | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function AudienceReferenceFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function AudienceReferenceToJSON(json: any): AudienceReference {
-    return AudienceReferenceToJSONTyped(json, false);
+export function AudienceReferenceToJSON(value?: AudienceReference | null): any {
+    return AudienceReferenceToJSONTyped(value, false);
 }
 
 export function AudienceReferenceToJSONTyped(value?: AudienceReference | null, ignoreDiscriminator: boolean = false): any {

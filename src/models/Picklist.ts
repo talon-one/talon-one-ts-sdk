@@ -38,7 +38,7 @@ export interface Picklist {
     /**
      * ID of the user who last updated this effect if available.
      */
-    modifiedBy?: number;
+    modifiedBy?: number | undefined;
     /**
      * ID of the user who created this effect.
      */
@@ -46,11 +46,11 @@ export interface Picklist {
     /**
      * The ID of the account that owns this entity.
      */
-    accountId?: number;
+    accountId?: number | undefined;
     /**
      * Imported flag shows that a picklist is imported by a CSV file or not
      */
-    imported?: boolean;
+    imported?: boolean | undefined;
 }
 
 
@@ -100,8 +100,8 @@ export function PicklistFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function PicklistToJSON(json: any): Picklist {
-    return PicklistToJSONTyped(json, false);
+export function PicklistToJSON(value?: Picklist | null): any {
+    return PicklistToJSONTyped(value, false);
 }
 
 export function PicklistToJSONTyped(value?: Picklist | null, ignoreDiscriminator: boolean = false): any {

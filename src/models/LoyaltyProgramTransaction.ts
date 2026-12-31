@@ -42,7 +42,7 @@ export interface LoyaltyProgramTransaction {
     /**
      * ID of the campaign.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * Date and time the loyalty transaction occurred.
      */
@@ -80,12 +80,12 @@ export interface LoyaltyProgramTransaction {
     /**
      * Customer profile integration ID used in the loyalty program.
      */
-    customerProfileId?: string;
+    customerProfileId?: string | undefined;
     /**
      * The identifier of the loyalty card, which must match the regular expression `^[A-Za-z0-9._%+@-]+$`.
      * 
      */
-    cardIdentifier?: string;
+    cardIdentifier?: string | undefined;
     /**
      * ID of the subledger.
      */
@@ -93,38 +93,38 @@ export interface LoyaltyProgramTransaction {
     /**
      * ID of the customer session where the transaction occurred.
      */
-    customerSessionId?: string;
+    customerSessionId?: string | undefined;
     /**
      * ID of the import where the transaction occurred.
      */
-    importId?: number;
+    importId?: number | undefined;
     /**
      * ID of the user who manually added or deducted points. Applies only to manual transactions.
      */
-    userId?: number;
+    userId?: number | undefined;
     /**
      * The email of the Campaign Manager account that manually added or deducted points. Applies only to manual transactions.
      */
-    userEmail?: string;
+    userEmail?: string | undefined;
     /**
      * ID of the ruleset containing the rule that triggered the effect. Applies only for transactions that resulted from a customer session.
      */
-    rulesetId?: number;
+    rulesetId?: number | undefined;
     /**
      * Name of the rule that triggered the effect. Applies only for transactions that resulted from a customer session.
      */
-    ruleName?: string;
+    ruleName?: string | undefined;
     /**
      * The flags of the transaction, when applicable. The `createsNegativeBalance`  flag indicates whether the transaction results in a negative balance.
      */
-    flags?: LoyaltyLedgerEntryFlags;
+    flags?: LoyaltyLedgerEntryFlags | undefined;
     /**
      * The duration for which the points remain active, relative to the activation date.
      * 
      * **Note**: This only applies to points for which `awaitsActivation` is `true` and `expiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
 }
 
 
@@ -190,8 +190,8 @@ export function LoyaltyProgramTransactionFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function LoyaltyProgramTransactionToJSON(json: any): LoyaltyProgramTransaction {
-    return LoyaltyProgramTransactionToJSONTyped(json, false);
+export function LoyaltyProgramTransactionToJSON(value?: LoyaltyProgramTransaction | null): any {
+    return LoyaltyProgramTransactionToJSONTyped(value, false);
 }
 
 export function LoyaltyProgramTransactionToJSONTyped(value?: LoyaltyProgramTransaction | null, ignoreDiscriminator: boolean = false): any {

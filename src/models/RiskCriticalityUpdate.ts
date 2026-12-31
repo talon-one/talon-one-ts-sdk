@@ -68,8 +68,8 @@ export function RiskCriticalityUpdateFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function RiskCriticalityUpdateToJSON(json: any): RiskCriticalityUpdate {
-    return RiskCriticalityUpdateToJSONTyped(json, false);
+export function RiskCriticalityUpdateToJSON(value?: RiskCriticalityUpdate | null): any {
+    return RiskCriticalityUpdateToJSONTyped(value, false);
 }
 
 export function RiskCriticalityUpdateToJSONTyped(value?: RiskCriticalityUpdate | null, ignoreDiscriminator: boolean = false): any {

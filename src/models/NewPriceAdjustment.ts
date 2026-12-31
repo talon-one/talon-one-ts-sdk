@@ -26,7 +26,7 @@ export interface NewPriceAdjustment {
     /**
      * The value of the price type applied to the SKU. When set to `null`, the defined price type no longer applies to the SKU.
      */
-    price?: number | null;
+    price?: number | null | undefined;
     /**
      * A unique reference identifier, e.g. a UUID.
      */
@@ -34,25 +34,25 @@ export interface NewPriceAdjustment {
     /**
      * The time at which this price was calculated. If provided, this is used to determine the most recent price adjustment to choose if price adjustments overlap. Defaults to internal creation time if not provided.
      */
-    calculatedAt?: Date;
+    calculatedAt?: Date | undefined;
     /**
      * The date and time from which the price adjustment is effective.
      * 
      * **Note**: If no timeframe is defined, the price adjustment is applied immediately and is effective until another, more recent, price adjustment is synced with the catalog.
      * 
      */
-    effectiveFrom?: Date;
+    effectiveFrom?: Date | undefined;
     /**
      * The date and time until which the price adjustment is effective.
      * 
      * **Note**: If no timeframe is defined, the price adjustment is applied immediately and is effective until another, more recent, price adjustment is synced with the catalog.
      * 
      */
-    effectiveUntil?: Date;
+    effectiveUntil?: Date | undefined;
     /**
      * Identifier of the context of this price adjustment (the sales event, e.g. "Summer Sale").
      */
-    contextId?: string;
+    contextId?: string | undefined;
 }
 
 /**
@@ -85,8 +85,8 @@ export function NewPriceAdjustmentFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function NewPriceAdjustmentToJSON(json: any): NewPriceAdjustment {
-    return NewPriceAdjustmentToJSONTyped(json, false);
+export function NewPriceAdjustmentToJSON(value?: NewPriceAdjustment | null): any {
+    return NewPriceAdjustmentToJSONTyped(value, false);
 }
 
 export function NewPriceAdjustmentToJSONTyped(value?: NewPriceAdjustment | null, ignoreDiscriminator: boolean = false): any {

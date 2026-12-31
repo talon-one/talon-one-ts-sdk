@@ -26,7 +26,7 @@ export interface UpdateAttributeValueBlock1Target {
     /**
      * Identifies the name of the target when its type is set to `selector` or `globalFilter`.
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 
@@ -72,8 +72,8 @@ export function UpdateAttributeValueBlock1TargetFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function UpdateAttributeValueBlock1TargetToJSON(json: any): UpdateAttributeValueBlock1Target {
-    return UpdateAttributeValueBlock1TargetToJSONTyped(json, false);
+export function UpdateAttributeValueBlock1TargetToJSON(value?: UpdateAttributeValueBlock1Target | null): any {
+    return UpdateAttributeValueBlock1TargetToJSONTyped(value, false);
 }
 
 export function UpdateAttributeValueBlock1TargetToJSONTyped(value?: UpdateAttributeValueBlock1Target | null, ignoreDiscriminator: boolean = false): any {

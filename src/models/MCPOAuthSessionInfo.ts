@@ -34,7 +34,7 @@ export interface MCPOAuthSessionInfo {
     /**
      * The date and time at which the session expires. Date and time. Follows RFC3339 format.
      */
-    expiresAt?: Date;
+    expiresAt?: Date | undefined;
     /**
      * The MCP OAuth client requesting authorization.
      */
@@ -67,8 +67,8 @@ export function MCPOAuthSessionInfoFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function MCPOAuthSessionInfoToJSON(json: any): MCPOAuthSessionInfo {
-    return MCPOAuthSessionInfoToJSONTyped(json, false);
+export function MCPOAuthSessionInfoToJSON(value?: MCPOAuthSessionInfo | null): any {
+    return MCPOAuthSessionInfoToJSONTyped(value, false);
 }
 
 export function MCPOAuthSessionInfoToJSONTyped(value?: MCPOAuthSessionInfo | null, ignoreDiscriminator: boolean = false): any {

@@ -22,19 +22,19 @@ export interface AddToAudienceEffectProps {
     /**
      * The internal ID of the audience.
      */
-    audienceId?: number;
+    audienceId?: number | undefined;
     /**
      * The name of the audience.
      */
-    audienceName?: string;
+    audienceName?: string | undefined;
     /**
      * The ID of the customer profile in the third-party integration platform.
      */
-    profileIntegrationId?: string;
+    profileIntegrationId?: string | undefined;
     /**
      * The internal ID of the customer profile.
      */
-    profileId?: number;
+    profileId?: number | undefined;
 }
 
 /**
@@ -62,8 +62,8 @@ export function AddToAudienceEffectPropsFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function AddToAudienceEffectPropsToJSON(json: any): AddToAudienceEffectProps {
-    return AddToAudienceEffectPropsToJSONTyped(json, false);
+export function AddToAudienceEffectPropsToJSON(value?: AddToAudienceEffectProps | null): any {
+    return AddToAudienceEffectPropsToJSONTyped(value, false);
 }
 
 export function AddToAudienceEffectPropsToJSONTyped(value?: AddToAudienceEffectProps | null, ignoreDiscriminator: boolean = false): any {

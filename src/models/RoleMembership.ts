@@ -54,8 +54,8 @@ export function RoleMembershipFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function RoleMembershipToJSON(json: any): RoleMembership {
-    return RoleMembershipToJSONTyped(json, false);
+export function RoleMembershipToJSON(value?: RoleMembership | null): any {
+    return RoleMembershipToJSONTyped(value, false);
 }
 
 export function RoleMembershipToJSONTyped(value?: RoleMembership | null, ignoreDiscriminator: boolean = false): any {

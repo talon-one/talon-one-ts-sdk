@@ -44,6 +44,7 @@ export function instanceOfAwardDiscountTarget(value: any): value is AwardDiscoun
     }
 }
 
+
 export function AwardDiscountTargetFromJSON(json: any): AwardDiscountTarget {
     return AwardDiscountTargetFromJSONTyped(json, false);
 }
@@ -70,8 +71,8 @@ export function AwardDiscountTargetFromJSONTyped(json: any, ignoreDiscriminator:
     }
 }
 
-export function AwardDiscountTargetToJSON(json: any): any {
-    return AwardDiscountTargetToJSONTyped(json, false);
+export function AwardDiscountTargetToJSON(value?: AwardDiscountTarget | null): any {
+    return AwardDiscountTargetToJSONTyped(value, false);
 }
 
 export function AwardDiscountTargetToJSONTyped(value?: AwardDiscountTarget | null, ignoreDiscriminator: boolean = false): any {

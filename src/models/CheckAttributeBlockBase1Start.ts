@@ -62,8 +62,8 @@ export function CheckAttributeBlockBase1StartFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function CheckAttributeBlockBase1StartToJSON(json: any): CheckAttributeBlockBase1Start {
-    return CheckAttributeBlockBase1StartToJSONTyped(json, false);
+export function CheckAttributeBlockBase1StartToJSON(value?: CheckAttributeBlockBase1Start | null): any {
+    return CheckAttributeBlockBase1StartToJSONTyped(value, false);
 }
 
 export function CheckAttributeBlockBase1StartToJSONTyped(value?: CheckAttributeBlockBase1Start | null, ignoreDiscriminator: boolean = false): any {

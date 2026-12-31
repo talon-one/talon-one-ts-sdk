@@ -78,8 +78,8 @@ export function ExperimentSegmentInsightsFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function ExperimentSegmentInsightsToJSON(json: any): ExperimentSegmentInsights {
-    return ExperimentSegmentInsightsToJSONTyped(json, false);
+export function ExperimentSegmentInsightsToJSON(value?: ExperimentSegmentInsights | null): any {
+    return ExperimentSegmentInsightsToJSONTyped(value, false);
 }
 
 export function ExperimentSegmentInsightsToJSONTyped(value?: ExperimentSegmentInsights | null, ignoreDiscriminator: boolean = false): any {

@@ -44,7 +44,7 @@ export interface NewManagementKey {
      * An empty or missing list means the management key can be used for all Applications in the account.
      * 
      */
-    allowedApplicationIds?: Array<number>;
+    allowedApplicationIds?: Array<number> | undefined;
     /**
      * ID of the management key.
      */
@@ -64,11 +64,11 @@ export interface NewManagementKey {
     /**
      * The management key is disabled (this property is set to `true`) when the user who created the key is disabled or deleted.
      */
-    disabled?: boolean;
+    disabled?: boolean | undefined;
     /**
      * The last time the management key was used.
      */
-    lastUsed?: Date;
+    lastUsed?: Date | undefined;
     /**
      * The management key.
      */
@@ -115,8 +115,8 @@ export function NewManagementKeyFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function NewManagementKeyToJSON(json: any): NewManagementKey {
-    return NewManagementKeyToJSONTyped(json, false);
+export function NewManagementKeyToJSON(value?: NewManagementKey | null): any {
+    return NewManagementKeyToJSONTyped(value, false);
 }
 
 export function NewManagementKeyToJSONTyped(value?: NewManagementKey | null, ignoreDiscriminator: boolean = false): any {

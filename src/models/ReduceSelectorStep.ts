@@ -82,8 +82,8 @@ export function ReduceSelectorStepFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ReduceSelectorStepToJSON(json: any): ReduceSelectorStep {
-    return ReduceSelectorStepToJSONTyped(json, false);
+export function ReduceSelectorStepToJSON(value?: ReduceSelectorStep | null): any {
+    return ReduceSelectorStepToJSONTyped(value, false);
 }
 
 export function ReduceSelectorStepToJSONTyped(value?: ReduceSelectorStep | null, ignoreDiscriminator: boolean = false): any {

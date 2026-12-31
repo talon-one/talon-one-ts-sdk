@@ -60,8 +60,8 @@ export function LabelTargetNoneFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function LabelTargetNoneToJSON(json: any): LabelTargetNone {
-    return LabelTargetNoneToJSONTyped(json, false);
+export function LabelTargetNoneToJSON(value?: LabelTargetNone | null): any {
+    return LabelTargetNoneToJSONTyped(value, false);
 }
 
 export function LabelTargetNoneToJSONTyped(value?: LabelTargetNone | null, ignoreDiscriminator: boolean = false): any {

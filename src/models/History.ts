@@ -62,11 +62,11 @@ export interface History {
     /**
      * The date and time when the price record was excluded.
      */
-    excludedAt?: Date;
+    excludedAt?: Date | undefined;
     /**
      * The reason for excluding this price record.
      */
-    exclusionReason?: string;
+    exclusionReason?: string | undefined;
 }
 
 /**
@@ -104,8 +104,8 @@ export function HistoryFromJSONTyped(json: any, ignoreDiscriminator: boolean): H
     };
 }
 
-export function HistoryToJSON(json: any): History {
-    return HistoryToJSONTyped(json, false);
+export function HistoryToJSON(value?: History | null): any {
+    return HistoryToJSONTyped(value, false);
 }
 
 export function HistoryToJSONTyped(value?: History | null, ignoreDiscriminator: boolean = false): any {

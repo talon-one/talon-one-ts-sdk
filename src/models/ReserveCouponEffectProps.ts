@@ -62,8 +62,8 @@ export function ReserveCouponEffectPropsFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ReserveCouponEffectPropsToJSON(json: any): ReserveCouponEffectProps {
-    return ReserveCouponEffectPropsToJSONTyped(json, false);
+export function ReserveCouponEffectPropsToJSON(value?: ReserveCouponEffectProps | null): any {
+    return ReserveCouponEffectPropsToJSONTyped(value, false);
 }
 
 export function ReserveCouponEffectPropsToJSONTyped(value?: ReserveCouponEffectProps | null, ignoreDiscriminator: boolean = false): any {

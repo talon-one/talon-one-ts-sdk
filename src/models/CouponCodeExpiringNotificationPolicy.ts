@@ -38,11 +38,11 @@ export interface CouponCodeExpiringNotificationPolicy {
     /**
      * Indicates whether batching is activated.
      */
-    batchingEnabled?: boolean;
+    batchingEnabled?: boolean | undefined;
     /**
      * The required size of each batch of data. This value applies only when `batchingEnabled` is `true`.
      */
-    batchSize?: number;
+    batchSize?: number | undefined;
 }
 
 /**
@@ -72,8 +72,8 @@ export function CouponCodeExpiringNotificationPolicyFromJSONTyped(json: any, ign
     };
 }
 
-export function CouponCodeExpiringNotificationPolicyToJSON(json: any): CouponCodeExpiringNotificationPolicy {
-    return CouponCodeExpiringNotificationPolicyToJSONTyped(json, false);
+export function CouponCodeExpiringNotificationPolicyToJSON(value?: CouponCodeExpiringNotificationPolicy | null): any {
+    return CouponCodeExpiringNotificationPolicyToJSONTyped(value, false);
 }
 
 export function CouponCodeExpiringNotificationPolicyToJSONTyped(value?: CouponCodeExpiringNotificationPolicy | null, ignoreDiscriminator: boolean = false): any {

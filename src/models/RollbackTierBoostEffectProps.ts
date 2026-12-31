@@ -75,8 +75,8 @@ export function RollbackTierBoostEffectPropsFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RollbackTierBoostEffectPropsToJSON(json: any): RollbackTierBoostEffectProps {
-    return RollbackTierBoostEffectPropsToJSONTyped(json, false);
+export function RollbackTierBoostEffectPropsToJSON(value?: RollbackTierBoostEffectProps | null): any {
+    return RollbackTierBoostEffectPropsToJSONTyped(value, false);
 }
 
 export function RollbackTierBoostEffectPropsToJSONTyped(value?: RollbackTierBoostEffectProps | null, ignoreDiscriminator: boolean = false): any {

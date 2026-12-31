@@ -26,7 +26,7 @@ export interface OutboundLogStreamError {
     /**
      * ID of the error. Include it when reporting the error.
      */
-    id?: string;
+    id?: string | undefined;
 }
 
 /**
@@ -53,8 +53,8 @@ export function OutboundLogStreamErrorFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function OutboundLogStreamErrorToJSON(json: any): OutboundLogStreamError {
-    return OutboundLogStreamErrorToJSONTyped(json, false);
+export function OutboundLogStreamErrorToJSON(value?: OutboundLogStreamError | null): any {
+    return OutboundLogStreamErrorToJSONTyped(value, false);
 }
 
 export function OutboundLogStreamErrorToJSONTyped(value?: OutboundLogStreamError | null, ignoreDiscriminator: boolean = false): any {

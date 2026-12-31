@@ -45,7 +45,7 @@ export interface TemplateLimitConfig {
     /**
      * The period on which the budget limit recurs.
      */
-    period?: TemplateLimitConfigPeriodEnum;
+    period?: TemplateLimitConfigPeriodEnum | undefined;
     /**
      * The entity that this limit applies to.
      */
@@ -106,8 +106,8 @@ export function TemplateLimitConfigFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function TemplateLimitConfigToJSON(json: any): TemplateLimitConfig {
-    return TemplateLimitConfigToJSONTyped(json, false);
+export function TemplateLimitConfigToJSON(value?: TemplateLimitConfig | null): any {
+    return TemplateLimitConfigToJSONTyped(value, false);
 }
 
 export function TemplateLimitConfigToJSONTyped(value?: TemplateLimitConfig | null, ignoreDiscriminator: boolean = false): any {

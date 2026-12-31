@@ -34,11 +34,11 @@ export interface CampaignEligibilityDetails {
     /**
      * The coupon code used to check a customer's eligibility for the campaign in the current session, if applicable.
      */
-    couponCode?: string;
+    couponCode?: string | undefined;
     /**
      * The details about why the customer was not eligible for the campaign in the current session. Only returned when `passed` is `false`.
      */
-    details?: CampaignEligibilityFailureDetails;
+    details?: CampaignEligibilityFailureDetails | undefined;
 }
 
 /**
@@ -66,8 +66,8 @@ export function CampaignEligibilityDetailsFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function CampaignEligibilityDetailsToJSON(json: any): CampaignEligibilityDetails {
-    return CampaignEligibilityDetailsToJSONTyped(json, false);
+export function CampaignEligibilityDetailsToJSON(value?: CampaignEligibilityDetails | null): any {
+    return CampaignEligibilityDetailsToJSONTyped(value, false);
 }
 
 export function CampaignEligibilityDetailsToJSONTyped(value?: CampaignEligibilityDetails | null, ignoreDiscriminator: boolean = false): any {

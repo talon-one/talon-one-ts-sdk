@@ -81,8 +81,8 @@ export function ReferralRejectionReasonFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ReferralRejectionReasonToJSON(json: any): ReferralRejectionReason {
-    return ReferralRejectionReasonToJSONTyped(json, false);
+export function ReferralRejectionReasonToJSON(value?: ReferralRejectionReason | null): any {
+    return ReferralRejectionReasonToJSONTyped(value, false);
 }
 
 export function ReferralRejectionReasonToJSONTyped(value?: ReferralRejectionReason | null, ignoreDiscriminator: boolean = false): any {

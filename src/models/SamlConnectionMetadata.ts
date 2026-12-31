@@ -66,8 +66,8 @@ export function SamlConnectionMetadataFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function SamlConnectionMetadataToJSON(json: any): SamlConnectionMetadata {
-    return SamlConnectionMetadataToJSONTyped(json, false);
+export function SamlConnectionMetadataToJSON(value?: SamlConnectionMetadata | null): any {
+    return SamlConnectionMetadataToJSONTyped(value, false);
 }
 
 export function SamlConnectionMetadataToJSONTyped(value?: SamlConnectionMetadata | null, ignoreDiscriminator: boolean = false): any {

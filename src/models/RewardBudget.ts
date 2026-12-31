@@ -130,8 +130,8 @@ export function RewardBudgetFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function RewardBudgetToJSON(json: any): RewardBudget {
-    return RewardBudgetToJSONTyped(json, false);
+export function RewardBudgetToJSON(value?: RewardBudget | null): any {
+    return RewardBudgetToJSONTyped(value, false);
 }
 
 export function RewardBudgetToJSONTyped(value?: RewardBudget | null, ignoreDiscriminator: boolean = false): any {

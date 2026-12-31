@@ -9,7 +9,7 @@ Name | Type
 ------------ | -------------
 `type` | string
 `batchSize` | number
-`params` | [IntegrationHubJobParams](IntegrationHubJobParams.md)
+`params` | [IntegrationHubExpiringPointsJobParams](IntegrationHubExpiringPointsJobParams.md)
 
 ## Example
 

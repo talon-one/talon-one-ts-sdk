@@ -38,7 +38,7 @@ export interface LedgerPointsEntryIntegrationAPI {
     /**
      * ID of the customer session where points were added.
      */
-    customerSessionId?: string;
+    customerSessionId?: string | undefined;
     /**
      * Name or reason of the transaction that adds loyalty points.
      */
@@ -71,7 +71,7 @@ export interface LedgerPointsEntryIntegrationAPI {
      * **Note**: This only applies to points for which `awaitsActivation` is `true` and `expiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
 }
 
 /**
@@ -115,8 +115,8 @@ export function LedgerPointsEntryIntegrationAPIFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function LedgerPointsEntryIntegrationAPIToJSON(json: any): LedgerPointsEntryIntegrationAPI {
-    return LedgerPointsEntryIntegrationAPIToJSONTyped(json, false);
+export function LedgerPointsEntryIntegrationAPIToJSON(value?: LedgerPointsEntryIntegrationAPI | null): any {
+    return LedgerPointsEntryIntegrationAPIToJSONTyped(value, false);
 }
 
 export function LedgerPointsEntryIntegrationAPIToJSONTyped(value?: LedgerPointsEntryIntegrationAPI | null, ignoreDiscriminator: boolean = false): any {

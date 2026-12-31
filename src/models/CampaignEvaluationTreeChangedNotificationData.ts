@@ -34,7 +34,7 @@ export interface CampaignEvaluationTreeChangedNotificationData {
     /**
      * The previous campaign evaluation tree.
      */
-    oldEvaluationTree?: CampaignSet;
+    oldEvaluationTree?: CampaignSet | undefined;
     /**
      * The new campaign evaluation tree.
      */
@@ -67,8 +67,8 @@ export function CampaignEvaluationTreeChangedNotificationDataFromJSONTyped(json:
     };
 }
 
-export function CampaignEvaluationTreeChangedNotificationDataToJSON(json: any): CampaignEvaluationTreeChangedNotificationData {
-    return CampaignEvaluationTreeChangedNotificationDataToJSONTyped(json, false);
+export function CampaignEvaluationTreeChangedNotificationDataToJSON(value?: CampaignEvaluationTreeChangedNotificationData | null): any {
+    return CampaignEvaluationTreeChangedNotificationDataToJSONTyped(value, false);
 }
 
 export function CampaignEvaluationTreeChangedNotificationDataToJSONTyped(value?: CampaignEvaluationTreeChangedNotificationData | null, ignoreDiscriminator: boolean = false): any {

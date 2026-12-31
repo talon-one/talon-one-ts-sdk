@@ -46,19 +46,19 @@ export interface TierWillDowngradeData {
     /**
      * The name of the customer's next tier.
      */
-    nextTier?: string;
+    nextTier?: string | undefined;
     /**
      * The date and time the tier expires.
      */
-    tierExpirationDate?: Date;
+    tierExpirationDate?: Date | undefined;
     /**
      * The source of the tier change, whether from a points change or boost.
      */
-    source?: TierWillDowngradeDataSourceEnum;
+    source?: TierWillDowngradeDataSourceEnum | undefined;
     /**
      * The reason for the tier change.
      */
-    reason?: string;
+    reason?: string | undefined;
 }
 
 
@@ -109,8 +109,8 @@ export function TierWillDowngradeDataFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function TierWillDowngradeDataToJSON(json: any): TierWillDowngradeData {
-    return TierWillDowngradeDataToJSONTyped(json, false);
+export function TierWillDowngradeDataToJSON(value?: TierWillDowngradeData | null): any {
+    return TierWillDowngradeDataToJSONTyped(value, false);
 }
 
 export function TierWillDowngradeDataToJSONTyped(value?: TierWillDowngradeData | null, ignoreDiscriminator: boolean = false): any {

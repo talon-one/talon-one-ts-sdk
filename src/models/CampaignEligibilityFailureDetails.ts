@@ -76,8 +76,8 @@ export function CampaignEligibilityFailureDetailsFromJSONTyped(json: any, ignore
     };
 }
 
-export function CampaignEligibilityFailureDetailsToJSON(json: any): CampaignEligibilityFailureDetails {
-    return CampaignEligibilityFailureDetailsToJSONTyped(json, false);
+export function CampaignEligibilityFailureDetailsToJSON(value?: CampaignEligibilityFailureDetails | null): any {
+    return CampaignEligibilityFailureDetailsToJSONTyped(value, false);
 }
 
 export function CampaignEligibilityFailureDetailsToJSONTyped(value?: CampaignEligibilityFailureDetails | null, ignoreDiscriminator: boolean = false): any {

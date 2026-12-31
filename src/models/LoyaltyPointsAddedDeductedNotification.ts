@@ -74,7 +74,7 @@ export interface LoyaltyPointsAddedDeductedNotification {
     /**
      * The expiration date for loyalty points.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The action (addition or subtraction) made with loyalty points.
      */
@@ -86,7 +86,7 @@ export interface LoyaltyPointsAddedDeductedNotification {
     /**
      * The start date for loyalty points.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * The identifier of the transaction in the loyalty ledger.
      */
@@ -94,32 +94,32 @@ export interface LoyaltyPointsAddedDeductedNotification {
     /**
      * The timestamp when the loyalty transaction occurred.
      */
-    created?: Date;
+    created?: Date | undefined;
     /**
      * Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
     /**
      * The duration for which the points remain active, relative to the activation date.
      * 
      * **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
     /**
      * The addition transactions from which points were subtracted in the points 
      * deduction, in the order that the transactions were used. This property is 
      * returned only for deductions.
      * 
      */
-    referenceTransactions?: Array<LoyaltyTransactionReference>;
+    referenceTransactions?: Array<LoyaltyTransactionReference> | undefined;
     /**
      * The number of deducted points that exceeded the active points balance 
      * and were recorded as negative points. This property is returned only when 
      * negative points are enabled and the deduction created negative points.
      * 
      */
-    negativeAmount?: number;
+    negativeAmount?: number | undefined;
 }
 
 
@@ -204,8 +204,8 @@ export function LoyaltyPointsAddedDeductedNotificationFromJSONTyped(json: any, i
     };
 }
 
-export function LoyaltyPointsAddedDeductedNotificationToJSON(json: any): LoyaltyPointsAddedDeductedNotification {
-    return LoyaltyPointsAddedDeductedNotificationToJSONTyped(json, false);
+export function LoyaltyPointsAddedDeductedNotificationToJSON(value?: LoyaltyPointsAddedDeductedNotification | null): any {
+    return LoyaltyPointsAddedDeductedNotificationToJSONTyped(value, false);
 }
 
 export function LoyaltyPointsAddedDeductedNotificationToJSONTyped(value?: LoyaltyPointsAddedDeductedNotification | null, ignoreDiscriminator: boolean = false): any {

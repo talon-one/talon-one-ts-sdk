@@ -48,8 +48,8 @@ export function ManagerConfigFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function ManagerConfigToJSON(json: any): ManagerConfig {
-    return ManagerConfigToJSONTyped(json, false);
+export function ManagerConfigToJSON(value?: ManagerConfig | null): any {
+    return ManagerConfigToJSONTyped(value, false);
 }
 
 export function ManagerConfigToJSONTyped(value?: ManagerConfig | null, ignoreDiscriminator: boolean = false): any {

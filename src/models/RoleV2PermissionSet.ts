@@ -55,8 +55,8 @@ export function RoleV2PermissionSetFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function RoleV2PermissionSetToJSON(json: any): RoleV2PermissionSet {
-    return RoleV2PermissionSetToJSONTyped(json, false);
+export function RoleV2PermissionSetToJSON(value?: RoleV2PermissionSet | null): any {
+    return RoleV2PermissionSetToJSONTyped(value, false);
 }
 
 export function RoleV2PermissionSetToJSONTyped(value?: RoleV2PermissionSet | null, ignoreDiscriminator: boolean = false): any {

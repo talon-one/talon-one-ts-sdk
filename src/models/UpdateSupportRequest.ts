@@ -26,7 +26,7 @@ export interface UpdateSupportRequest {
     /**
      * Notes attached by the admin when rejecting or approving a request.
      */
-    processingNote?: string;
+    processingNote?: string | undefined;
 }
 
 
@@ -65,8 +65,8 @@ export function UpdateSupportRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function UpdateSupportRequestToJSON(json: any): UpdateSupportRequest {
-    return UpdateSupportRequestToJSONTyped(json, false);
+export function UpdateSupportRequestToJSON(value?: UpdateSupportRequest | null): any {
+    return UpdateSupportRequestToJSONTyped(value, false);
 }
 
 export function UpdateSupportRequestToJSONTyped(value?: UpdateSupportRequest | null, ignoreDiscriminator: boolean = false): any {

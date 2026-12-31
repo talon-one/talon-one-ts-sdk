@@ -68,8 +68,8 @@ export function NotificationListItemFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function NotificationListItemToJSON(json: any): NotificationListItem {
-    return NotificationListItemToJSONTyped(json, false);
+export function NotificationListItemToJSON(value?: NotificationListItem | null): any {
+    return NotificationListItemToJSONTyped(value, false);
 }
 
 export function NotificationListItemToJSONTyped(value?: NotificationListItem | null, ignoreDiscriminator: boolean = false): any {

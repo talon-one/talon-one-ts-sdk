@@ -46,11 +46,11 @@ export interface MCPKey {
     /**
      * The MCP key is disabled (this property is set to `true`) when the user who created the key is disabled or deleted.
      */
-    disabled?: boolean;
+    disabled?: boolean | undefined;
     /**
      * The last time the MCP key was used.
      */
-    lastUsed?: Date;
+    lastUsed?: Date | undefined;
 }
 
 /**
@@ -88,8 +88,8 @@ export function MCPKeyFromJSONTyped(json: any, ignoreDiscriminator: boolean): MC
     };
 }
 
-export function MCPKeyToJSON(json: any): MCPKey {
-    return MCPKeyToJSONTyped(json, false);
+export function MCPKeyToJSON(value?: MCPKey | null): any {
+    return MCPKeyToJSONTyped(value, false);
 }
 
 export function MCPKeyToJSONTyped(value?: MCPKey | null, ignoreDiscriminator: boolean = false): any {

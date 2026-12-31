@@ -22,16 +22,16 @@ export interface ReturnedCartItem {
     /**
      * The index of the cart item in the provided customer session's `cartItems` property.
      */
-    position?: number;
+    position?: number | undefined;
     /**
      * Number of cart items to return.
      * 
      */
-    quantity?: number;
+    quantity?: number | undefined;
     /**
      * The SKU of the cart item in the provided customer session's `cartItems` property.
      */
-    sku?: string;
+    sku?: string | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function ReturnedCartItemFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ReturnedCartItemToJSON(json: any): ReturnedCartItem {
-    return ReturnedCartItemToJSONTyped(json, false);
+export function ReturnedCartItemToJSON(value?: ReturnedCartItem | null): any {
+    return ReturnedCartItemToJSONTyped(value, false);
 }
 
 export function ReturnedCartItemToJSONTyped(value?: ReturnedCartItem | null, ignoreDiscriminator: boolean = false): any {

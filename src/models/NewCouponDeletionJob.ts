@@ -56,8 +56,8 @@ export function NewCouponDeletionJobFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function NewCouponDeletionJobToJSON(json: any): NewCouponDeletionJob {
-    return NewCouponDeletionJobToJSONTyped(json, false);
+export function NewCouponDeletionJobToJSON(value?: NewCouponDeletionJob | null): any {
+    return NewCouponDeletionJobToJSONTyped(value, false);
 }
 
 export function NewCouponDeletionJobToJSONTyped(value?: NewCouponDeletionJob | null, ignoreDiscriminator: boolean = false): any {

@@ -31,7 +31,7 @@ export interface Binding {
      * - `templateParameter`
      * 
      */
-    type?: string;
+    type?: string | undefined;
     /**
      * A Talang expression that is evaluated, and its result is bound to the name of
      * the binding. The first element must be one of the functions or operators supported
@@ -49,23 +49,23 @@ export interface Binding {
      * - `boolean`
      * 
      */
-    valueType?: string;
+    valueType?: string | undefined;
     /**
      * The minimum value allowed for this placeholder.
      */
-    minValue?: number;
+    minValue?: number | undefined;
     /**
      * The maximum value allowed for this placeholder.
      */
-    maxValue?: number;
+    maxValue?: number | undefined;
     /**
      * Identifier of the attribute attached to the placeholder.
      */
-    attributeId?: number;
+    attributeId?: number | undefined;
     /**
      * Description of the placeholder field and its value in the template. This text can be shown when creating campaigns from this template.
      */
-    description?: string;
+    description?: string | undefined;
 }
 
 /**
@@ -99,8 +99,8 @@ export function BindingFromJSONTyped(json: any, ignoreDiscriminator: boolean): B
     };
 }
 
-export function BindingToJSON(json: any): Binding {
-    return BindingToJSONTyped(json, false);
+export function BindingToJSON(value?: Binding | null): any {
+    return BindingToJSONTyped(value, false);
 }
 
 export function BindingToJSONTyped(value?: Binding | null, ignoreDiscriminator: boolean = false): any {

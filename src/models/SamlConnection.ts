@@ -42,11 +42,11 @@ export interface SamlConnection {
     /**
      * Single Sign-Out URL.
      */
-    signOutURL?: string;
+    signOutURL?: string | undefined;
     /**
      * Metadata URL.
      */
-    metadataURL?: string;
+    metadataURL?: string | undefined;
     /**
      * The application-defined unique identifier that is the intended audience of the SAML assertion.
      * This is most often the SP Entity ID of your application. When not specified, the ACS URL will be used.
@@ -68,7 +68,7 @@ export interface SamlConnection {
     /**
      * The expiry date of the X.509 certificate.
      */
-    certificateExpiry?: Date;
+    certificateExpiry?: Date | undefined;
 }
 
 /**
@@ -113,8 +113,8 @@ export function SamlConnectionFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function SamlConnectionToJSON(json: any): SamlConnection {
-    return SamlConnectionToJSONTyped(json, false);
+export function SamlConnectionToJSON(value?: SamlConnection | null): any {
+    return SamlConnectionToJSONTyped(value, false);
 }
 
 export function SamlConnectionToJSONTyped(value?: SamlConnection | null, ignoreDiscriminator: boolean = false): any {

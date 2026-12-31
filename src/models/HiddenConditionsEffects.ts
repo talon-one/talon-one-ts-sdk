@@ -22,19 +22,19 @@ export interface HiddenConditionsEffects {
     /**
      * List of hidden built-in effects.
      */
-    builtInEffects?: Array<string>;
+    builtInEffects?: Array<string> | undefined;
     /**
      * List of hidden conditions.
      */
-    conditions?: Array<string>;
+    conditions?: Array<string> | undefined;
     /**
      * List of the IDs of hidden custom effects.
      */
-    customEffects?: Array<number>;
+    customEffects?: Array<number> | undefined;
     /**
      * List of the IDs of hidden webhooks.
      */
-    webhooks?: Array<number>;
+    webhooks?: Array<number> | undefined;
 }
 
 /**
@@ -62,8 +62,8 @@ export function HiddenConditionsEffectsFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function HiddenConditionsEffectsToJSON(json: any): HiddenConditionsEffects {
-    return HiddenConditionsEffectsToJSONTyped(json, false);
+export function HiddenConditionsEffectsToJSON(value?: HiddenConditionsEffects | null): any {
+    return HiddenConditionsEffectsToJSONTyped(value, false);
 }
 
 export function HiddenConditionsEffectsToJSONTyped(value?: HiddenConditionsEffects | null, ignoreDiscriminator: boolean = false): any {

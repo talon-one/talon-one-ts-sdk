@@ -44,7 +44,7 @@ export interface IntegrationRewardsCatalog200Response {
      * `profileIntegrationId` or `loyaltyCardId`.
      * 
      */
-    loyalty?: { [key: string]: LoyaltyBalances; };
+    loyalty?: { [key: string]: LoyaltyBalances; } | undefined;
 }
 
 /**
@@ -71,8 +71,8 @@ export function IntegrationRewardsCatalog200ResponseFromJSONTyped(json: any, ign
     };
 }
 
-export function IntegrationRewardsCatalog200ResponseToJSON(json: any): IntegrationRewardsCatalog200Response {
-    return IntegrationRewardsCatalog200ResponseToJSONTyped(json, false);
+export function IntegrationRewardsCatalog200ResponseToJSON(value?: IntegrationRewardsCatalog200Response | null): any {
+    return IntegrationRewardsCatalog200ResponseToJSONTyped(value, false);
 }
 
 export function IntegrationRewardsCatalog200ResponseToJSONTyped(value?: IntegrationRewardsCatalog200Response | null, ignoreDiscriminator: boolean = false): any {

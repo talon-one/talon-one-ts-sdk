@@ -54,8 +54,8 @@ export function EmbeddedAnalyticsTokenFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function EmbeddedAnalyticsTokenToJSON(json: any): EmbeddedAnalyticsToken {
-    return EmbeddedAnalyticsTokenToJSONTyped(json, false);
+export function EmbeddedAnalyticsTokenToJSON(value?: EmbeddedAnalyticsToken | null): any {
+    return EmbeddedAnalyticsTokenToJSONTyped(value, false);
 }
 
 export function EmbeddedAnalyticsTokenToJSONTyped(value?: EmbeddedAnalyticsToken | null, ignoreDiscriminator: boolean = false): any {

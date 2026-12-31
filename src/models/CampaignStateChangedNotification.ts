@@ -38,7 +38,7 @@ export interface CampaignStateChangedNotification {
     /**
      * A list of campaign notification data.
      */
-    data?: Array<CampaignStateChangedNotificationItem>;
+    data?: Array<CampaignStateChangedNotificationItem> | undefined;
 }
 
 
@@ -79,8 +79,8 @@ export function CampaignStateChangedNotificationFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function CampaignStateChangedNotificationToJSON(json: any): CampaignStateChangedNotification {
-    return CampaignStateChangedNotificationToJSONTyped(json, false);
+export function CampaignStateChangedNotificationToJSON(value?: CampaignStateChangedNotification | null): any {
+    return CampaignStateChangedNotificationToJSONTyped(value, false);
 }
 
 export function CampaignStateChangedNotificationToJSONTyped(value?: CampaignStateChangedNotification | null, ignoreDiscriminator: boolean = false): any {

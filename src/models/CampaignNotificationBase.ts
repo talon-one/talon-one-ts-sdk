@@ -66,8 +66,8 @@ export function CampaignNotificationBaseFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function CampaignNotificationBaseToJSON(json: any): CampaignNotificationBase {
-    return CampaignNotificationBaseToJSONTyped(json, false);
+export function CampaignNotificationBaseToJSON(value?: CampaignNotificationBase | null): any {
+    return CampaignNotificationBaseToJSONTyped(value, false);
 }
 
 export function CampaignNotificationBaseToJSONTyped(value?: CampaignNotificationBase | null, ignoreDiscriminator: boolean = false): any {

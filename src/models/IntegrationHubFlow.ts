@@ -30,11 +30,11 @@ export interface IntegrationHubFlow {
     /**
      * ID of the application the flow is registered for.
      */
-    applicationID?: number;
+    applicationID?: number | undefined;
     /**
      * ID of the loyalty program the flow is registered for.
      */
-    loyaltyProgramID?: number;
+    loyaltyProgramID?: number | undefined;
     /**
      * 
      */
@@ -74,8 +74,8 @@ export function IntegrationHubFlowFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function IntegrationHubFlowToJSON(json: any): IntegrationHubFlow {
-    return IntegrationHubFlowToJSONTyped(json, false);
+export function IntegrationHubFlowToJSON(value?: IntegrationHubFlow | null): any {
+    return IntegrationHubFlowToJSONTyped(value, false);
 }
 
 export function IntegrationHubFlowToJSONTyped(value?: IntegrationHubFlow | null, ignoreDiscriminator: boolean = false): any {

@@ -48,8 +48,8 @@ export function CampaignEntityFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function CampaignEntityToJSON(json: any): CampaignEntity {
-    return CampaignEntityToJSONTyped(json, false);
+export function CampaignEntityToJSON(value?: CampaignEntity | null): any {
+    return CampaignEntityToJSONTyped(value, false);
 }
 
 export function CampaignEntityToJSONTyped(value?: CampaignEntity | null, ignoreDiscriminator: boolean = false): any {

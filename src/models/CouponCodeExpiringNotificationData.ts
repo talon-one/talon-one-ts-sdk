@@ -26,15 +26,15 @@ export interface CouponCodeExpiringNotificationData {
     /**
      * Timestamp at which point the coupon was created.
      */
-    createdDate?: Date;
+    createdDate?: Date | undefined;
     /**
      * Timestamp at which point the coupon becomes valid.
      */
-    validFrom?: Date;
+    validFrom?: Date | undefined;
     /**
      * Timestamp at which point the coupon expires. Coupon never expires if this is omitted, zero, or negative.
      */
-    validUntil?: Date;
+    validUntil?: Date | undefined;
     /**
      * The ID of the campaign to which the coupon belongs.
      */
@@ -42,7 +42,7 @@ export interface CouponCodeExpiringNotificationData {
     /**
      * The Integration ID of the customer that is allowed to redeem this coupon.
      */
-    customerProfileId?: string;
+    customerProfileId?: string | undefined;
     /**
      * The number of times the coupon code can be redeemed. `0` means unlimited redemptions but any campaign usage limits will still apply.
      * 
@@ -55,7 +55,7 @@ export interface CouponCodeExpiringNotificationData {
     /**
      * The ID of the batch the coupon belongs to.
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * Custom attributes associated with this coupon.
      */
@@ -98,8 +98,8 @@ export function CouponCodeExpiringNotificationDataFromJSONTyped(json: any, ignor
     };
 }
 
-export function CouponCodeExpiringNotificationDataToJSON(json: any): CouponCodeExpiringNotificationData {
-    return CouponCodeExpiringNotificationDataToJSONTyped(json, false);
+export function CouponCodeExpiringNotificationDataToJSON(value?: CouponCodeExpiringNotificationData | null): any {
+    return CouponCodeExpiringNotificationDataToJSONTyped(value, false);
 }
 
 export function CouponCodeExpiringNotificationDataToJSONTyped(value?: CouponCodeExpiringNotificationData | null, ignoreDiscriminator: boolean = false): any {

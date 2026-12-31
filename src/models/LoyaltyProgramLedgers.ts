@@ -45,7 +45,7 @@ export interface LoyaltyProgramLedgers {
      * **Note**: This is in the loyalty program's time zone.
      * 
      */
-    joinDate?: Date;
+    joinDate?: Date | undefined;
     /**
      * Information about the main ledger in the loyalty program.
      */
@@ -53,7 +53,7 @@ export interface LoyaltyProgramLedgers {
     /**
      * A map containing information about each loyalty subledger. Subledgers for which all balances are zero are excluded from the response.
      */
-    subLedgers?: { [key: string]: LedgerInfo; };
+    subLedgers?: { [key: string]: LedgerInfo; } | undefined;
 }
 
 /**
@@ -87,8 +87,8 @@ export function LoyaltyProgramLedgersFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function LoyaltyProgramLedgersToJSON(json: any): LoyaltyProgramLedgers {
-    return LoyaltyProgramLedgersToJSONTyped(json, false);
+export function LoyaltyProgramLedgersToJSON(value?: LoyaltyProgramLedgers | null): any {
+    return LoyaltyProgramLedgersToJSONTyped(value, false);
 }
 
 export function LoyaltyProgramLedgersToJSONTyped(value?: LoyaltyProgramLedgers | null, ignoreDiscriminator: boolean = false): any {

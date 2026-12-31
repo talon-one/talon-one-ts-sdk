@@ -22,23 +22,23 @@ export interface PriceDetail {
     /**
      * The value of this price type.
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * The context identifier of the selected price adjustment.
      */
-    adjustmentContextId?: string;
+    adjustmentContextId?: string | undefined;
     /**
      * The reference identifier of the selected price adjustment for this SKU.
      */
-    adjustmentReferenceId?: string;
+    adjustmentReferenceId?: string | undefined;
     /**
      * The date and time from which the price adjustment is effective.
      */
-    adjustmentEffectiveFrom?: Date;
+    adjustmentEffectiveFrom?: Date | undefined;
     /**
      * The date and time until which the price adjustment is effective.
      */
-    adjustmentEffectiveUntil?: Date;
+    adjustmentEffectiveUntil?: Date | undefined;
 }
 
 /**
@@ -67,8 +67,8 @@ export function PriceDetailFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function PriceDetailToJSON(json: any): PriceDetail {
-    return PriceDetailToJSONTyped(json, false);
+export function PriceDetailToJSON(value?: PriceDetail | null): any {
+    return PriceDetailToJSONTyped(value, false);
 }
 
 export function PriceDetailToJSONTyped(value?: PriceDetail | null, ignoreDiscriminator: boolean = false): any {

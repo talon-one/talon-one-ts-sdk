@@ -87,8 +87,8 @@ export function AsyncCouponsCreatedNotificationFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function AsyncCouponsCreatedNotificationToJSON(json: any): AsyncCouponsCreatedNotification {
-    return AsyncCouponsCreatedNotificationToJSONTyped(json, false);
+export function AsyncCouponsCreatedNotificationToJSON(value?: AsyncCouponsCreatedNotification | null): any {
+    return AsyncCouponsCreatedNotificationToJSONTyped(value, false);
 }
 
 export function AsyncCouponsCreatedNotificationToJSONTyped(value?: AsyncCouponsCreatedNotification | null, ignoreDiscriminator: boolean = false): any {

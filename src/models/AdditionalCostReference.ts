@@ -30,7 +30,7 @@ export interface AdditionalCostReference {
     /**
      * The human-readable title of the additional cost.
      */
-    title?: string;
+    title?: string | undefined;
 }
 
 /**
@@ -59,8 +59,8 @@ export function AdditionalCostReferenceFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function AdditionalCostReferenceToJSON(json: any): AdditionalCostReference {
-    return AdditionalCostReferenceToJSONTyped(json, false);
+export function AdditionalCostReferenceToJSON(value?: AdditionalCostReference | null): any {
+    return AdditionalCostReferenceToJSONTyped(value, false);
 }
 
 export function AdditionalCostReferenceToJSONTyped(value?: AdditionalCostReference | null, ignoreDiscriminator: boolean = false): any {

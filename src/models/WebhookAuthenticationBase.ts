@@ -36,6 +36,7 @@ export function instanceOfWebhookAuthenticationBase(value: any): value is Webhoo
     }
 }
 
+
 export function WebhookAuthenticationBaseFromJSON(json: any): WebhookAuthenticationBase {
     return WebhookAuthenticationBaseFromJSONTyped(json, false);
 }
@@ -54,8 +55,8 @@ export function WebhookAuthenticationBaseFromJSONTyped(json: any, ignoreDiscrimi
     }
 }
 
-export function WebhookAuthenticationBaseToJSON(json: any): any {
-    return WebhookAuthenticationBaseToJSONTyped(json, false);
+export function WebhookAuthenticationBaseToJSON(value?: WebhookAuthenticationBase | null): any {
+    return WebhookAuthenticationBaseToJSONTyped(value, false);
 }
 
 export function WebhookAuthenticationBaseToJSONTyped(value?: WebhookAuthenticationBase | null, ignoreDiscriminator: boolean = false): any {

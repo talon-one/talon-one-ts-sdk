@@ -100,8 +100,8 @@ export function BestPriorPriceFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function BestPriorPriceToJSON(json: any): BestPriorPrice {
-    return BestPriorPriceToJSONTyped(json, false);
+export function BestPriorPriceToJSON(value?: BestPriorPrice | null): any {
+    return BestPriorPriceToJSONTyped(value, false);
 }
 
 export function BestPriorPriceToJSONTyped(value?: BestPriorPrice | null, ignoreDiscriminator: boolean = false): any {

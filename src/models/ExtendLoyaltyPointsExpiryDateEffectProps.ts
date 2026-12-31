@@ -64,7 +64,7 @@ export interface ExtendLoyaltyPointsExpiryDateEffectProps {
     /**
      * List of transactions affected by the expiry date update.
      */
-    affectedTransactions?: Array<LoyaltyLedgerEntryExpiryDateChange>;
+    affectedTransactions?: Array<LoyaltyLedgerEntryExpiryDateChange> | undefined;
 }
 
 /**
@@ -95,8 +95,8 @@ export function ExtendLoyaltyPointsExpiryDateEffectPropsFromJSONTyped(json: any,
     };
 }
 
-export function ExtendLoyaltyPointsExpiryDateEffectPropsToJSON(json: any): ExtendLoyaltyPointsExpiryDateEffectProps {
-    return ExtendLoyaltyPointsExpiryDateEffectPropsToJSONTyped(json, false);
+export function ExtendLoyaltyPointsExpiryDateEffectPropsToJSON(value?: ExtendLoyaltyPointsExpiryDateEffectProps | null): any {
+    return ExtendLoyaltyPointsExpiryDateEffectPropsToJSONTyped(value, false);
 }
 
 export function ExtendLoyaltyPointsExpiryDateEffectPropsToJSONTyped(value?: ExtendLoyaltyPointsExpiryDateEffectProps | null, ignoreDiscriminator: boolean = false): any {

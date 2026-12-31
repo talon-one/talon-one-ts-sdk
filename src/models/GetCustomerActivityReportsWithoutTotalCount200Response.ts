@@ -62,8 +62,8 @@ export function GetCustomerActivityReportsWithoutTotalCount200ResponseFromJSONTy
     };
 }
 
-export function GetCustomerActivityReportsWithoutTotalCount200ResponseToJSON(json: any): GetCustomerActivityReportsWithoutTotalCount200Response {
-    return GetCustomerActivityReportsWithoutTotalCount200ResponseToJSONTyped(json, false);
+export function GetCustomerActivityReportsWithoutTotalCount200ResponseToJSON(value?: GetCustomerActivityReportsWithoutTotalCount200Response | null): any {
+    return GetCustomerActivityReportsWithoutTotalCount200ResponseToJSONTyped(value, false);
 }
 
 export function GetCustomerActivityReportsWithoutTotalCount200ResponseToJSONTyped(value?: GetCustomerActivityReportsWithoutTotalCount200Response | null, ignoreDiscriminator: boolean = false): any {

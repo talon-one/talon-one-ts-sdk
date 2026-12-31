@@ -26,6 +26,7 @@ export function instanceOfCreateReferralBlock1CampaignId(value: any): value is C
     return true;
 }
 
+
 export function CreateReferralBlock1CampaignIdFromJSON(json: any): CreateReferralBlock1CampaignId {
     return CreateReferralBlock1CampaignIdFromJSONTyped(json, false);
 }
@@ -43,8 +44,8 @@ export function CreateReferralBlock1CampaignIdFromJSONTyped(json: any, ignoreDis
     return {} as any;
 }
 
-export function CreateReferralBlock1CampaignIdToJSON(json: any): any {
-    return CreateReferralBlock1CampaignIdToJSONTyped(json, false);
+export function CreateReferralBlock1CampaignIdToJSON(value?: CreateReferralBlock1CampaignId | null): any {
+    return CreateReferralBlock1CampaignIdToJSONTyped(value, false);
 }
 
 export function CreateReferralBlock1CampaignIdToJSONTyped(value?: CreateReferralBlock1CampaignId | null, ignoreDiscriminator: boolean = false): any {

@@ -52,20 +52,20 @@ export interface CouponWithApplication {
      * The total discount value that the code can give. Typically used to represent a gift card value.
      * 
      */
-    discountLimit?: number;
+    discountLimit?: number | undefined;
     /**
      * The number of reservations that can be made with this coupon code.
      * 
      */
-    reservationLimit?: number;
+    reservationLimit?: number | undefined;
     /**
      * Timestamp at which point the coupon becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the coupon. Coupon never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * Limits configuration for a coupon. These limits will override the limits
      * set from the campaign.
@@ -74,7 +74,7 @@ export interface CouponWithApplication {
      * Only per-profile limits are allowed to be configured.
      * 
      */
-    limits?: Array<LimitConfig>;
+    limits?: Array<LimitConfig> | undefined;
     /**
      * The number of times the coupon has been successfully redeemed.
      */
@@ -82,50 +82,50 @@ export interface CouponWithApplication {
     /**
      * The amount of discounts given on rules redeeming this coupon. Only usable if a coupon discount budget was set for this coupon.
      */
-    discountCounter?: number;
+    discountCounter?: number | undefined;
     /**
      * The remaining discount this coupon can give.
      */
-    discountRemainder?: number;
+    discountRemainder?: number | undefined;
     /**
      * The number of times this coupon has been reserved.
      */
-    reservationCounter?: number;
+    reservationCounter?: number | undefined;
     /**
      * Custom attributes associated with this coupon.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The integration ID of the referring customer (if any) for whom this coupon was created as an effect.
      */
-    referralId?: number;
+    referralId?: number | undefined;
     /**
      * The Integration ID of the customer that is allowed to redeem this coupon.
      */
-    recipientIntegrationId?: string;
+    recipientIntegrationId?: string | undefined;
     /**
      * The ID of the Import which created this coupon.
      */
-    importId?: number;
+    importId?: number | undefined;
     /**
      * Defines the reservation type:
      * - `true`: The coupon can be reserved for multiple customers.
      * - `false`: The coupon can be reserved only for one customer. It is a personal code.
      * 
      */
-    reservation?: boolean;
+    reservation?: boolean | undefined;
     /**
      * The id of the batch the coupon belongs to.
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * An indication of whether the code can be redeemed only if it has been reserved first.
      */
-    isReservationMandatory?: boolean;
+    isReservationMandatory?: boolean | undefined;
     /**
      * An indication of whether the coupon is implicitly reserved for all customers.
      */
-    implicitlyReserved?: boolean;
+    implicitlyReserved?: boolean | undefined;
     /**
      * The ID of the application.
      */
@@ -189,8 +189,8 @@ export function CouponWithApplicationFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function CouponWithApplicationToJSON(json: any): CouponWithApplication {
-    return CouponWithApplicationToJSONTyped(json, false);
+export function CouponWithApplicationToJSON(value?: CouponWithApplication | null): any {
+    return CouponWithApplicationToJSONTyped(value, false);
 }
 
 export function CouponWithApplicationToJSONTyped(value?: CouponWithApplication | null, ignoreDiscriminator: boolean = false): any {

@@ -26,6 +26,7 @@ export function instanceOfAwardDiscountBlock1Value(value: any): value is AwardDi
     return true;
 }
 
+
 export function AwardDiscountBlock1ValueFromJSON(json: any): AwardDiscountBlock1Value {
     return AwardDiscountBlock1ValueFromJSONTyped(json, false);
 }
@@ -43,8 +44,8 @@ export function AwardDiscountBlock1ValueFromJSONTyped(json: any, ignoreDiscrimin
     return {} as any;
 }
 
-export function AwardDiscountBlock1ValueToJSON(json: any): any {
-    return AwardDiscountBlock1ValueToJSONTyped(json, false);
+export function AwardDiscountBlock1ValueToJSON(value?: AwardDiscountBlock1Value | null): any {
+    return AwardDiscountBlock1ValueToJSONTyped(value, false);
 }
 
 export function AwardDiscountBlock1ValueToJSONTyped(value?: AwardDiscountBlock1Value | null, ignoreDiscriminator: boolean = false): any {

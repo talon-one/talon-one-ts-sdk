@@ -37,23 +37,23 @@ export interface Meta {
     /**
      * Maps each evaluated campaign ID to a key-value list of that campaigns attributes. Campaigns without attributes will be omitted.
      */
-    campaigns?: object;
+    campaigns?: object | undefined;
     /**
      * Maps the coupon value to a key-value list of that coupons attributes.
      */
-    coupons?: object;
+    coupons?: object | undefined;
     /**
      * 
      */
-    couponRejectionReason?: CouponRejectionReason;
+    couponRejectionReason?: CouponRejectionReason | undefined;
     /**
      * 
      */
-    referralRejectionReason?: ReferralRejectionReason;
+    referralRejectionReason?: ReferralRejectionReason | undefined;
     /**
      * Contains warnings about possible misuse.
      */
-    warnings?: object;
+    warnings?: object | undefined;
 }
 
 /**
@@ -82,8 +82,8 @@ export function MetaFromJSONTyped(json: any, ignoreDiscriminator: boolean): Meta
     };
 }
 
-export function MetaToJSON(json: any): Meta {
-    return MetaToJSONTyped(json, false);
+export function MetaToJSON(value?: Meta | null): any {
+    return MetaToJSONTyped(value, false);
 }
 
 export function MetaToJSONTyped(value?: Meta | null, ignoreDiscriminator: boolean = false): any {

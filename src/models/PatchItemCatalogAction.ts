@@ -39,19 +39,19 @@ export interface PatchItemCatalogAction {
     /**
      * Price of the item.
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * The attributes of the item to patch.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * 
      */
-    product?: Product;
+    product?: Product | undefined;
     /**
      * Indicates whether to create an item if the SKU does not exist.
      */
-    createIfNotExists?: boolean;
+    createIfNotExists?: boolean | undefined;
 }
 
 /**
@@ -81,8 +81,8 @@ export function PatchItemCatalogActionFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function PatchItemCatalogActionToJSON(json: any): PatchItemCatalogAction {
-    return PatchItemCatalogActionToJSONTyped(json, false);
+export function PatchItemCatalogActionToJSON(value?: PatchItemCatalogAction | null): any {
+    return PatchItemCatalogActionToJSONTyped(value, false);
 }
 
 export function PatchItemCatalogActionToJSONTyped(value?: PatchItemCatalogAction | null, ignoreDiscriminator: boolean = false): any {

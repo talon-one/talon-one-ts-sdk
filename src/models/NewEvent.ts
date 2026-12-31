@@ -25,11 +25,11 @@ export interface NewEvent {
      * **Note:** If the customer does not yet have a known `profileId`, we recommend you use a guest `profileId`.
      * 
      */
-    profileId?: string;
+    profileId?: string | undefined;
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
     /**
      * The name of the event. Must be a [custom event](https://docs.talon.one/docs/dev/concepts/entities/events#custom-events), not a built-in event.
      */
@@ -73,8 +73,8 @@ export function NewEventFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function NewEventToJSON(json: any): NewEvent {
-    return NewEventToJSONTyped(json, false);
+export function NewEventToJSON(value?: NewEvent | null): any {
+    return NewEventToJSONTyped(value, false);
 }
 
 export function NewEventToJSONTyped(value?: NewEvent | null, ignoreDiscriminator: boolean = false): any {

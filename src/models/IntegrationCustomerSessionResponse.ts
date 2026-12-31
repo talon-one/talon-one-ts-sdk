@@ -37,14 +37,14 @@ export interface IntegrationCustomerSessionResponse {
     /**
      * 
      */
-    customerSession?: CustomerSessionV2;
+    customerSession?: CustomerSessionV2 | undefined;
     /**
      * The returned effects.
      * 
      * **Note:** This endpoint returns only the effects that are valid after any rollback effects and their corresponding non-rollback effects are removed.
      * 
      */
-    effects?: Array<Effect>;
+    effects?: Array<Effect> | undefined;
 }
 
 /**
@@ -70,8 +70,8 @@ export function IntegrationCustomerSessionResponseFromJSONTyped(json: any, ignor
     };
 }
 
-export function IntegrationCustomerSessionResponseToJSON(json: any): IntegrationCustomerSessionResponse {
-    return IntegrationCustomerSessionResponseToJSONTyped(json, false);
+export function IntegrationCustomerSessionResponseToJSON(value?: IntegrationCustomerSessionResponse | null): any {
+    return IntegrationCustomerSessionResponseToJSONTyped(value, false);
 }
 
 export function IntegrationCustomerSessionResponseToJSONTyped(value?: IntegrationCustomerSessionResponse | null, ignoreDiscriminator: boolean = false): any {

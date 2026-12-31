@@ -80,8 +80,8 @@ export function CampaignEvaluationTreeChangedNotificationFromJSONTyped(json: any
     };
 }
 
-export function CampaignEvaluationTreeChangedNotificationToJSON(json: any): CampaignEvaluationTreeChangedNotification {
-    return CampaignEvaluationTreeChangedNotificationToJSONTyped(json, false);
+export function CampaignEvaluationTreeChangedNotificationToJSON(value?: CampaignEvaluationTreeChangedNotification | null): any {
+    return CampaignEvaluationTreeChangedNotificationToJSONTyped(value, false);
 }
 
 export function CampaignEvaluationTreeChangedNotificationToJSONTyped(value?: CampaignEvaluationTreeChangedNotification | null, ignoreDiscriminator: boolean = false): any {

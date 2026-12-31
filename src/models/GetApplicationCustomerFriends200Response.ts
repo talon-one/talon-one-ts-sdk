@@ -30,11 +30,11 @@ export interface GetApplicationCustomerFriends200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * 
      */
@@ -66,8 +66,8 @@ export function GetApplicationCustomerFriends200ResponseFromJSONTyped(json: any,
     };
 }
 
-export function GetApplicationCustomerFriends200ResponseToJSON(json: any): GetApplicationCustomerFriends200Response {
-    return GetApplicationCustomerFriends200ResponseToJSONTyped(json, false);
+export function GetApplicationCustomerFriends200ResponseToJSON(value?: GetApplicationCustomerFriends200Response | null): any {
+    return GetApplicationCustomerFriends200ResponseToJSONTyped(value, false);
 }
 
 export function GetApplicationCustomerFriends200ResponseToJSONTyped(value?: GetApplicationCustomerFriends200Response | null, ignoreDiscriminator: boolean = false): any {

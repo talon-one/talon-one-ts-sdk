@@ -54,8 +54,8 @@ export function TriggerWebhookEffectPropsFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function TriggerWebhookEffectPropsToJSON(json: any): TriggerWebhookEffectProps {
-    return TriggerWebhookEffectPropsToJSONTyped(json, false);
+export function TriggerWebhookEffectPropsToJSON(value?: TriggerWebhookEffectProps | null): any {
+    return TriggerWebhookEffectPropsToJSONTyped(value, false);
 }
 
 export function TriggerWebhookEffectPropsToJSONTyped(value?: TriggerWebhookEffectProps | null, ignoreDiscriminator: boolean = false): any {

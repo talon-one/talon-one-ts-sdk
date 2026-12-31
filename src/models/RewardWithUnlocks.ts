@@ -49,7 +49,7 @@ export interface RewardWithUnlocks {
     /**
      * Customer-facing description of the reward.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Customer-facing rule metadata for the reward.
      */
@@ -57,7 +57,7 @@ export interface RewardWithUnlocks {
     /**
      * The instances of this reward that the customer has unlocked but not used. Expired customer rewards are not returned.
      */
-    unlocked?: Array<CustomerReward>;
+    unlocked?: Array<CustomerReward> | undefined;
 }
 
 /**
@@ -91,8 +91,8 @@ export function RewardWithUnlocksFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function RewardWithUnlocksToJSON(json: any): RewardWithUnlocks {
-    return RewardWithUnlocksToJSONTyped(json, false);
+export function RewardWithUnlocksToJSON(value?: RewardWithUnlocks | null): any {
+    return RewardWithUnlocksToJSONTyped(value, false);
 }
 
 export function RewardWithUnlocksToJSONTyped(value?: RewardWithUnlocks | null, ignoreDiscriminator: boolean = false): any {

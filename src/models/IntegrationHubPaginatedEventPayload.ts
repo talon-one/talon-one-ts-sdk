@@ -41,7 +41,7 @@ export interface IntegrationHubPaginatedEventPayload {
     /**
      * Timestamp when the batch was created.
      */
-    batchedAt?: Date;
+    batchedAt?: Date | undefined;
     /**
      * 
      */
@@ -82,8 +82,8 @@ export function IntegrationHubPaginatedEventPayloadFromJSONTyped(json: any, igno
     };
 }
 
-export function IntegrationHubPaginatedEventPayloadToJSON(json: any): IntegrationHubPaginatedEventPayload {
-    return IntegrationHubPaginatedEventPayloadToJSONTyped(json, false);
+export function IntegrationHubPaginatedEventPayloadToJSON(value?: IntegrationHubPaginatedEventPayload | null): any {
+    return IntegrationHubPaginatedEventPayloadToJSONTyped(value, false);
 }
 
 export function IntegrationHubPaginatedEventPayloadToJSONTyped(value?: IntegrationHubPaginatedEventPayload | null, ignoreDiscriminator: boolean = false): any {

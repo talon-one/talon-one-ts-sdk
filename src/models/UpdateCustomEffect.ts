@@ -34,7 +34,7 @@ export interface UpdateCustomEffect {
     /**
      * Indicates if this effect is per item or not.
      */
-    isPerItem?: boolean;
+    isPerItem?: boolean | undefined;
     /**
      * The name of this effect.
      */
@@ -50,7 +50,7 @@ export interface UpdateCustomEffect {
     /**
      * The description of this effect.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Determines if this effect is active.
      */
@@ -58,7 +58,7 @@ export interface UpdateCustomEffect {
     /**
      * Array of template argument definitions.
      */
-    params?: Array<TemplateArgDef>;
+    params?: Array<TemplateArgDef> | undefined;
 }
 
 /**
@@ -95,8 +95,8 @@ export function UpdateCustomEffectFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function UpdateCustomEffectToJSON(json: any): UpdateCustomEffect {
-    return UpdateCustomEffectToJSONTyped(json, false);
+export function UpdateCustomEffectToJSON(value?: UpdateCustomEffect | null): any {
+    return UpdateCustomEffectToJSONTyped(value, false);
 }
 
 export function UpdateCustomEffectToJSONTyped(value?: UpdateCustomEffect | null, ignoreDiscriminator: boolean = false): any {

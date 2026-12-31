@@ -54,8 +54,8 @@ export function WebhookAuthenticationDataBasicFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function WebhookAuthenticationDataBasicToJSON(json: any): WebhookAuthenticationDataBasic {
-    return WebhookAuthenticationDataBasicToJSONTyped(json, false);
+export function WebhookAuthenticationDataBasicToJSON(value?: WebhookAuthenticationDataBasic | null): any {
+    return WebhookAuthenticationDataBasicToJSONTyped(value, false);
 }
 
 export function WebhookAuthenticationDataBasicToJSONTyped(value?: WebhookAuthenticationDataBasic | null, ignoreDiscriminator: boolean = false): any {

@@ -48,8 +48,8 @@ export function EndpointFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function EndpointToJSON(json: any): Endpoint {
-    return EndpointToJSONTyped(json, false);
+export function EndpointToJSON(value?: Endpoint | null): any {
+    return EndpointToJSONTyped(value, false);
 }
 
 export function EndpointToJSONTyped(value?: Endpoint | null, ignoreDiscriminator: boolean = false): any {

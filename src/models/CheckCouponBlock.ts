@@ -30,7 +30,7 @@ export interface CheckCouponBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * A block discriminator of type `checkCoupon`.
      */
@@ -38,7 +38,7 @@ export interface CheckCouponBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * When `true`, the coupon code is redeemed.
      */
@@ -46,7 +46,7 @@ export interface CheckCouponBlock {
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -89,8 +89,8 @@ export function CheckCouponBlockFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function CheckCouponBlockToJSON(json: any): CheckCouponBlock {
-    return CheckCouponBlockToJSONTyped(json, false);
+export function CheckCouponBlockToJSON(value?: Omit<CheckCouponBlock, 'id'|'tags'> | null): any {
+    return CheckCouponBlockToJSONTyped(value, false);
 }
 
 export function CheckCouponBlockToJSONTyped(value?: Omit<CheckCouponBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

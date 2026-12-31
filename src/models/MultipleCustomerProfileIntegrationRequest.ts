@@ -30,7 +30,7 @@ export interface MultipleCustomerProfileIntegrationRequest {
     /**
      * 
      */
-    customerProfiles?: Array<MultipleCustomerProfileIntegrationRequestItem>;
+    customerProfiles?: Array<MultipleCustomerProfileIntegrationRequestItem> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function MultipleCustomerProfileIntegrationRequestFromJSONTyped(json: any
     };
 }
 
-export function MultipleCustomerProfileIntegrationRequestToJSON(json: any): MultipleCustomerProfileIntegrationRequest {
-    return MultipleCustomerProfileIntegrationRequestToJSONTyped(json, false);
+export function MultipleCustomerProfileIntegrationRequestToJSON(value?: MultipleCustomerProfileIntegrationRequest | null): any {
+    return MultipleCustomerProfileIntegrationRequestToJSONTyped(value, false);
 }
 
 export function MultipleCustomerProfileIntegrationRequestToJSONTyped(value?: MultipleCustomerProfileIntegrationRequest | null, ignoreDiscriminator: boolean = false): any {

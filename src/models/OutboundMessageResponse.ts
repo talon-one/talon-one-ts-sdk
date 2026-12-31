@@ -66,8 +66,8 @@ export function OutboundMessageResponseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function OutboundMessageResponseToJSON(json: any): OutboundMessageResponse {
-    return OutboundMessageResponseToJSONTyped(json, false);
+export function OutboundMessageResponseToJSON(value?: OutboundMessageResponse | null): any {
+    return OutboundMessageResponseToJSONTyped(value, false);
 }
 
 export function OutboundMessageResponseToJSONTyped(value?: OutboundMessageResponse | null, ignoreDiscriminator: boolean = false): any {

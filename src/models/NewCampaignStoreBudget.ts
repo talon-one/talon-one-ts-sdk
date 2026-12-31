@@ -38,7 +38,7 @@ export interface NewCampaignStoreBudget {
     /**
      * 
      */
-    period?: NewCampaignStoreBudgetPeriodEnum;
+    period?: NewCampaignStoreBudgetPeriodEnum | undefined;
 }
 
 
@@ -90,8 +90,8 @@ export function NewCampaignStoreBudgetFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function NewCampaignStoreBudgetToJSON(json: any): NewCampaignStoreBudget {
-    return NewCampaignStoreBudgetToJSONTyped(json, false);
+export function NewCampaignStoreBudgetToJSON(value?: NewCampaignStoreBudget | null): any {
+    return NewCampaignStoreBudgetToJSONTyped(value, false);
 }
 
 export function NewCampaignStoreBudgetToJSONTyped(value?: NewCampaignStoreBudget | null, ignoreDiscriminator: boolean = false): any {

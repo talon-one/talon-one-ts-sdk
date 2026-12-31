@@ -96,8 +96,8 @@ export function CouponsUpdatedNotificationFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function CouponsUpdatedNotificationToJSON(json: any): CouponsUpdatedNotification {
-    return CouponsUpdatedNotificationToJSONTyped(json, false);
+export function CouponsUpdatedNotificationToJSON(value?: CouponsUpdatedNotification | null): any {
+    return CouponsUpdatedNotificationToJSONTyped(value, false);
 }
 
 export function CouponsUpdatedNotificationToJSONTyped(value?: CouponsUpdatedNotification | null, ignoreDiscriminator: boolean = false): any {

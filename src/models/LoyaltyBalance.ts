@@ -22,23 +22,23 @@ export interface LoyaltyBalance {
     /**
      * Total amount of points awarded to this customer and available to spend.
      */
-    activePoints?: number;
+    activePoints?: number | undefined;
     /**
      * Total amount of points awarded to this customer but not available until their start date.
      */
-    pendingPoints?: number;
+    pendingPoints?: number | undefined;
     /**
      * Total amount of points already spent by this customer.
      */
-    spentPoints?: number;
+    spentPoints?: number | undefined;
     /**
      * Total amount of points awarded but never redeemed. They cannot be used anymore.
      */
-    expiredPoints?: number;
+    expiredPoints?: number | undefined;
     /**
      * Total amount of negative points. This implies that `activePoints` is `0`.
      */
-    negativePoints?: number;
+    negativePoints?: number | undefined;
 }
 
 /**
@@ -67,8 +67,8 @@ export function LoyaltyBalanceFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function LoyaltyBalanceToJSON(json: any): LoyaltyBalance {
-    return LoyaltyBalanceToJSONTyped(json, false);
+export function LoyaltyBalanceToJSON(value?: LoyaltyBalance | null): any {
+    return LoyaltyBalanceToJSONTyped(value, false);
 }
 
 export function LoyaltyBalanceToJSONTyped(value?: LoyaltyBalance | null, ignoreDiscriminator: boolean = false): any {

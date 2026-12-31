@@ -60,8 +60,8 @@ export function PlaceholderDetailsFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function PlaceholderDetailsToJSON(json: any): PlaceholderDetails {
-    return PlaceholderDetailsToJSONTyped(json, false);
+export function PlaceholderDetailsToJSON(value?: PlaceholderDetails | null): any {
+    return PlaceholderDetailsToJSONTyped(value, false);
 }
 
 export function PlaceholderDetailsToJSONTyped(value?: PlaceholderDetails | null, ignoreDiscriminator: boolean = false): any {

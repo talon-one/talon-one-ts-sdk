@@ -30,7 +30,7 @@ export interface GetApplicationSessions200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
@@ -61,8 +61,8 @@ export function GetApplicationSessions200ResponseFromJSONTyped(json: any, ignore
     };
 }
 
-export function GetApplicationSessions200ResponseToJSON(json: any): GetApplicationSessions200Response {
-    return GetApplicationSessions200ResponseToJSONTyped(json, false);
+export function GetApplicationSessions200ResponseToJSON(value?: GetApplicationSessions200Response | null): any {
+    return GetApplicationSessions200ResponseToJSONTyped(value, false);
 }
 
 export function GetApplicationSessions200ResponseToJSONTyped(value?: GetApplicationSessions200Response | null, ignoreDiscriminator: boolean = false): any {

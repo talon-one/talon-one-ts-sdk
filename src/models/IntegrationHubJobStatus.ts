@@ -27,7 +27,7 @@ export interface IntegrationHubJobStatus {
      * The number of events the job emitted. Only set when `status` is `done`, and `0` when the job found no events.
      * 
      */
-    eventCount?: number;
+    eventCount?: number | undefined;
 }
 
 
@@ -67,8 +67,8 @@ export function IntegrationHubJobStatusFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function IntegrationHubJobStatusToJSON(json: any): IntegrationHubJobStatus {
-    return IntegrationHubJobStatusToJSONTyped(json, false);
+export function IntegrationHubJobStatusToJSON(value?: IntegrationHubJobStatus | null): any {
+    return IntegrationHubJobStatusToJSONTyped(value, false);
 }
 
 export function IntegrationHubJobStatusToJSONTyped(value?: IntegrationHubJobStatus | null, ignoreDiscriminator: boolean = false): any {

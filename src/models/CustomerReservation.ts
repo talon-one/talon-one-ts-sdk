@@ -72,11 +72,11 @@ export interface CustomerReservation {
      * 
      * @deprecated
      */
-    loyaltyMemberships?: Array<LoyaltyMembership>;
+    loyaltyMemberships?: Array<LoyaltyMembership> | undefined;
     /**
      * The audiences the customer belongs to.
      */
-    audienceMemberships?: Array<AudienceMembership>;
+    audienceMemberships?: Array<AudienceMembership> | undefined;
     /**
      * Timestamp of the most recent event received from this customer.
      * This field is updated on calls that trigger the Rule Engine and that are
@@ -91,11 +91,11 @@ export interface CustomerReservation {
      * An indicator of whether the customer is part of a sandbox or live Application. See the [docs](https://docs.talon.one/docs/product/applications/overview#application-environments).
      * 
      */
-    sandbox?: boolean;
+    sandbox?: boolean | undefined;
     /**
      * Timestamp when the coupon reservation was created.
      */
-    reservedAt?: Date;
+    reservedAt?: Date | undefined;
 }
 
 /**
@@ -139,8 +139,8 @@ export function CustomerReservationFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CustomerReservationToJSON(json: any): CustomerReservation {
-    return CustomerReservationToJSONTyped(json, false);
+export function CustomerReservationToJSON(value?: CustomerReservation | null): any {
+    return CustomerReservationToJSONTyped(value, false);
 }
 
 export function CustomerReservationToJSONTyped(value?: CustomerReservation | null, ignoreDiscriminator: boolean = false): any {

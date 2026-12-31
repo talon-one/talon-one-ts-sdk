@@ -54,19 +54,19 @@ export interface IntegrationHubEventPayloadCouponBasedNotifications {
     /**
      * 
      */
-    discountLimit?: number;
+    discountLimit?: number | undefined;
     /**
      * 
      */
-    reservationLimit?: number;
+    reservationLimit?: number | undefined;
     /**
      * 
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * 
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * 
      */
@@ -74,35 +74,35 @@ export interface IntegrationHubEventPayloadCouponBasedNotifications {
     /**
      * 
      */
-    discountCounter?: number;
+    discountCounter?: number | undefined;
     /**
      * 
      */
-    discountRemainder?: number;
+    discountRemainder?: number | undefined;
     /**
      * 
      */
-    referralId?: number;
+    referralId?: number | undefined;
     /**
      * 
      */
-    recipientIntegrationId?: string;
+    recipientIntegrationId?: string | undefined;
     /**
      * 
      */
-    importId?: number;
+    importId?: number | undefined;
     /**
      * 
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * 
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * 
      */
-    limits?: Array<IntegrationHubEventPayloadCouponBasedNotificationsLimits>;
+    limits?: Array<IntegrationHubEventPayloadCouponBasedNotificationsLimits> | undefined;
     /**
      * Timestamp when the event was published.
      */
@@ -170,8 +170,8 @@ export function IntegrationHubEventPayloadCouponBasedNotificationsFromJSONTyped(
     };
 }
 
-export function IntegrationHubEventPayloadCouponBasedNotificationsToJSON(json: any): IntegrationHubEventPayloadCouponBasedNotifications {
-    return IntegrationHubEventPayloadCouponBasedNotificationsToJSONTyped(json, false);
+export function IntegrationHubEventPayloadCouponBasedNotificationsToJSON(value?: IntegrationHubEventPayloadCouponBasedNotifications | null): any {
+    return IntegrationHubEventPayloadCouponBasedNotificationsToJSONTyped(value, false);
 }
 
 export function IntegrationHubEventPayloadCouponBasedNotificationsToJSONTyped(value?: IntegrationHubEventPayloadCouponBasedNotifications | null, ignoreDiscriminator: boolean = false): any {

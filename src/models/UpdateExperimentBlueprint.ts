@@ -37,23 +37,23 @@ export interface UpdateExperimentBlueprint {
     /**
      * The display name for the experiment blueprint.
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * A longer, more detailed description of the experiment blueprint.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Category used to group experiment blueprints.
      */
-    category?: UpdateExperimentBlueprintCategoryEnum;
+    category?: UpdateExperimentBlueprintCategoryEnum | undefined;
     /**
      * Replaces the stored experiment variant templates.
      */
-    variants?: Array<ExperimentBlueprintVariant>;
+    variants?: Array<ExperimentBlueprintVariant> | undefined;
     /**
      * Replaces the stored cart item filters. Cart item filters should only contain name (no description, as description is at the experiment blueprint level).
      */
-    cartItemFilters?: Array<CartItemFilterTemplate>;
+    cartItemFilters?: Array<CartItemFilterTemplate> | undefined;
 }
 
 
@@ -95,8 +95,8 @@ export function UpdateExperimentBlueprintFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function UpdateExperimentBlueprintToJSON(json: any): UpdateExperimentBlueprint {
-    return UpdateExperimentBlueprintToJSONTyped(json, false);
+export function UpdateExperimentBlueprintToJSON(value?: UpdateExperimentBlueprint | null): any {
+    return UpdateExperimentBlueprintToJSONTyped(value, false);
 }
 
 export function UpdateExperimentBlueprintToJSONTyped(value?: UpdateExperimentBlueprint | null, ignoreDiscriminator: boolean = false): any {

@@ -84,8 +84,8 @@ export function CampaignLogSummaryFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function CampaignLogSummaryToJSON(json: any): CampaignLogSummary {
-    return CampaignLogSummaryToJSONTyped(json, false);
+export function CampaignLogSummaryToJSON(value?: CampaignLogSummary | null): any {
+    return CampaignLogSummaryToJSONTyped(value, false);
 }
 
 export function CampaignLogSummaryToJSONTyped(value?: CampaignLogSummary | null, ignoreDiscriminator: boolean = false): any {

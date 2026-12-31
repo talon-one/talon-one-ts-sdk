@@ -72,24 +72,24 @@ export interface CustomerInventory {
     /**
      * 
      */
-    profile?: CustomerProfile;
+    profile?: CustomerProfile | undefined;
     /**
      * 
      */
-    loyalty?: Loyalty;
+    loyalty?: Loyalty | undefined;
     /**
      * 
      */
-    referrals?: Array<InventoryReferral>;
+    referrals?: Array<InventoryReferral> | undefined;
     /**
      * The coupons reserved by this profile. This array includes hard and soft reservations.
      * 
      */
-    coupons?: Array<InventoryCoupon>;
+    coupons?: Array<InventoryCoupon> | undefined;
     /**
      * 
      */
-    giveaways?: Array<Giveaway>;
+    giveaways?: Array<Giveaway> | undefined;
     /**
      * The customer's progress in each achievement they have participated in. 
      * Only achievements the customer has started are included, whether they 
@@ -97,11 +97,11 @@ export interface CustomerInventory {
      * more than once, once per iteration.
      * 
      */
-    achievements?: Array<AchievementProgressWithDefinition>;
+    achievements?: Array<AchievementProgressWithDefinition> | undefined;
     /**
      * The rewards that the customer has unlocked but not used. Expired customer rewards are not returned.
      */
-    rewards?: Array<RewardWithUnlocks>;
+    rewards?: Array<RewardWithUnlocks> | undefined;
 }
 
 /**
@@ -132,8 +132,8 @@ export function CustomerInventoryFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CustomerInventoryToJSON(json: any): CustomerInventory {
-    return CustomerInventoryToJSONTyped(json, false);
+export function CustomerInventoryToJSON(value?: CustomerInventory | null): any {
+    return CustomerInventoryToJSONTyped(value, false);
 }
 
 export function CustomerInventoryToJSONTyped(value?: CustomerInventory | null, ignoreDiscriminator: boolean = false): any {

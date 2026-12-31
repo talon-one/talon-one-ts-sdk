@@ -30,7 +30,7 @@ export interface WebhookAuthenticationWebhookRef {
     /**
      * A description of the webhook authentication.
      */
-    description?: string;
+    description?: string | undefined;
 }
 
 /**
@@ -59,8 +59,8 @@ export function WebhookAuthenticationWebhookRefFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function WebhookAuthenticationWebhookRefToJSON(json: any): WebhookAuthenticationWebhookRef {
-    return WebhookAuthenticationWebhookRefToJSONTyped(json, false);
+export function WebhookAuthenticationWebhookRefToJSON(value?: WebhookAuthenticationWebhookRef | null): any {
+    return WebhookAuthenticationWebhookRefToJSONTyped(value, false);
 }
 
 export function WebhookAuthenticationWebhookRefToJSONTyped(value?: WebhookAuthenticationWebhookRef | null, ignoreDiscriminator: boolean = false): any {

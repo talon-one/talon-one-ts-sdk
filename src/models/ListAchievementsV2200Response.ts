@@ -30,7 +30,7 @@ export interface ListAchievementsV2200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
@@ -61,8 +61,8 @@ export function ListAchievementsV2200ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function ListAchievementsV2200ResponseToJSON(json: any): ListAchievementsV2200Response {
-    return ListAchievementsV2200ResponseToJSONTyped(json, false);
+export function ListAchievementsV2200ResponseToJSON(value?: ListAchievementsV2200Response | null): any {
+    return ListAchievementsV2200ResponseToJSONTyped(value, false);
 }
 
 export function ListAchievementsV2200ResponseToJSONTyped(value?: ListAchievementsV2200Response | null, ignoreDiscriminator: boolean = false): any {

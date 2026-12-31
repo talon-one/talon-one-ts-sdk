@@ -66,8 +66,8 @@ export function MCPOAuthClientFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function MCPOAuthClientToJSON(json: any): MCPOAuthClient {
-    return MCPOAuthClientToJSONTyped(json, false);
+export function MCPOAuthClientToJSON(value?: MCPOAuthClient | null): any {
+    return MCPOAuthClientToJSONTyped(value, false);
 }
 
 export function MCPOAuthClientToJSONTyped(value?: MCPOAuthClient | null, ignoreDiscriminator: boolean = false): any {

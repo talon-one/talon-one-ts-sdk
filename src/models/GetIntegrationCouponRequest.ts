@@ -54,8 +54,8 @@ export function GetIntegrationCouponRequestFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function GetIntegrationCouponRequestToJSON(json: any): GetIntegrationCouponRequest {
-    return GetIntegrationCouponRequestToJSONTyped(json, false);
+export function GetIntegrationCouponRequestToJSON(value?: GetIntegrationCouponRequest | null): any {
+    return GetIntegrationCouponRequestToJSONTyped(value, false);
 }
 
 export function GetIntegrationCouponRequestToJSONTyped(value?: GetIntegrationCouponRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -26,7 +26,7 @@ export interface FuncArgDef {
     /**
      * A campaigner-friendly description of the argument, this will also be shown in the rule editor.
      */
-    description?: string;
+    description?: string | undefined;
 }
 
 
@@ -68,8 +68,8 @@ export function FuncArgDefFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function FuncArgDefToJSON(json: any): FuncArgDef {
-    return FuncArgDefToJSONTyped(json, false);
+export function FuncArgDefToJSON(value?: FuncArgDef | null): any {
+    return FuncArgDefToJSONTyped(value, false);
 }
 
 export function FuncArgDefToJSONTyped(value?: FuncArgDef | null, ignoreDiscriminator: boolean = false): any {

@@ -22,7 +22,7 @@ export interface BestPriorPriceSettings {
     /**
      * When set to `true`, the best prior price feature is enabled in this Application and its [price history](https://docs.talon.one/management-api#tag/Catalogs/operation/priceHistory) is recorded.
      */
-    enableBestPriorPrice?: boolean;
+    enableBestPriorPrice?: boolean | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function BestPriorPriceSettingsFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function BestPriorPriceSettingsToJSON(json: any): BestPriorPriceSettings {
-    return BestPriorPriceSettingsToJSONTyped(json, false);
+export function BestPriorPriceSettingsToJSON(value?: BestPriorPriceSettings | null): any {
+    return BestPriorPriceSettingsToJSONTyped(value, false);
 }
 
 export function BestPriorPriceSettingsToJSONTyped(value?: BestPriorPriceSettings | null, ignoreDiscriminator: boolean = false): any {

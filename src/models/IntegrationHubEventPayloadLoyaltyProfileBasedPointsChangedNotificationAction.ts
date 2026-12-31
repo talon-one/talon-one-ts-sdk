@@ -26,7 +26,7 @@ export interface IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotif
     /**
      * 
      */
-    reason?: string;
+    reason?: string | undefined;
     /**
      * 
      */
@@ -34,11 +34,11 @@ export interface IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotif
     /**
      * 
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * 
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The identifier of the transaction in the loyalty ledger.
      */
@@ -46,18 +46,18 @@ export interface IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotif
     /**
      * The timestamp when the loyalty transaction occurred.
      */
-    created?: Date;
+    created?: Date | undefined;
     /**
      * Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
     /**
      * The duration for which the points remain active, relative to the activation date.
      * 
      * **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
 }
 
 
@@ -104,8 +104,8 @@ export function IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotifi
     };
 }
 
-export function IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationActionToJSON(json: any): IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction {
-    return IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationActionToJSONTyped(json, false);
+export function IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationActionToJSON(value?: IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction | null): any {
+    return IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationActionToJSONTyped(value, false);
 }
 
 export function IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationActionToJSONTyped(value?: IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction | null, ignoreDiscriminator: boolean = false): any {

@@ -22,7 +22,7 @@ export interface PassthroughBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * The type discriminator for this block.
      */
@@ -71,8 +71,8 @@ export function PassthroughBlockFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function PassthroughBlockToJSON(json: any): PassthroughBlock {
-    return PassthroughBlockToJSONTyped(json, false);
+export function PassthroughBlockToJSON(value?: Omit<PassthroughBlock, 'id'> | null): any {
+    return PassthroughBlockToJSONTyped(value, false);
 }
 
 export function PassthroughBlockToJSONTyped(value?: Omit<PassthroughBlock, 'id'> | null, ignoreDiscriminator: boolean = false): any {

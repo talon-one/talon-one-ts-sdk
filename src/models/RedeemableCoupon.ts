@@ -72,8 +72,8 @@ export function RedeemableCouponFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function RedeemableCouponToJSON(json: any): RedeemableCoupon {
-    return RedeemableCouponToJSONTyped(json, false);
+export function RedeemableCouponToJSON(value?: RedeemableCoupon | null): any {
+    return RedeemableCouponToJSONTyped(value, false);
 }
 
 export function RedeemableCouponToJSONTyped(value?: RedeemableCoupon | null, ignoreDiscriminator: boolean = false): any {

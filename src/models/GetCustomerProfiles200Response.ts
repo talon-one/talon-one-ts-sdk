@@ -62,8 +62,8 @@ export function GetCustomerProfiles200ResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function GetCustomerProfiles200ResponseToJSON(json: any): GetCustomerProfiles200Response {
-    return GetCustomerProfiles200ResponseToJSONTyped(json, false);
+export function GetCustomerProfiles200ResponseToJSON(value?: GetCustomerProfiles200Response | null): any {
+    return GetCustomerProfiles200ResponseToJSONTyped(value, false);
 }
 
 export function GetCustomerProfiles200ResponseToJSONTyped(value?: GetCustomerProfiles200Response | null, ignoreDiscriminator: boolean = false): any {

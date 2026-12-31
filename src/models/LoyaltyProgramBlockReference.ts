@@ -26,11 +26,11 @@ export interface LoyaltyProgramBlockReference {
     /**
      * The internal name of the loyalty program.
      */
-    readonly name?: string;
+    readonly name?: string | undefined;
     /**
      * The display name of the loyalty program.
      */
-    readonly title?: string;
+    readonly title?: string | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function LoyaltyProgramBlockReferenceFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function LoyaltyProgramBlockReferenceToJSON(json: any): LoyaltyProgramBlockReference {
-    return LoyaltyProgramBlockReferenceToJSONTyped(json, false);
+export function LoyaltyProgramBlockReferenceToJSON(value?: Omit<LoyaltyProgramBlockReference, 'name'|'title'> | null): any {
+    return LoyaltyProgramBlockReferenceToJSONTyped(value, false);
 }
 
 export function LoyaltyProgramBlockReferenceToJSONTyped(value?: Omit<LoyaltyProgramBlockReference, 'name'|'title'> | null, ignoreDiscriminator: boolean = false): any {

@@ -78,7 +78,7 @@ export interface RewardBudgetWithLimitCounter {
      * Application, so the list always has exactly one item.
      * 
      */
-    limitCounter?: Array<RewardBudgetLimitCounter>;
+    limitCounter?: Array<RewardBudgetLimitCounter> | undefined;
 }
 
 
@@ -150,8 +150,8 @@ export function RewardBudgetWithLimitCounterFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RewardBudgetWithLimitCounterToJSON(json: any): RewardBudgetWithLimitCounter {
-    return RewardBudgetWithLimitCounterToJSONTyped(json, false);
+export function RewardBudgetWithLimitCounterToJSON(value?: RewardBudgetWithLimitCounter | null): any {
+    return RewardBudgetWithLimitCounterToJSONTyped(value, false);
 }
 
 export function RewardBudgetWithLimitCounterToJSONTyped(value?: RewardBudgetWithLimitCounter | null, ignoreDiscriminator: boolean = false): any {

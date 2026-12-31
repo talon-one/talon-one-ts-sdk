@@ -54,8 +54,8 @@ export function LoyaltyCardBatchResponseFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function LoyaltyCardBatchResponseToJSON(json: any): LoyaltyCardBatchResponse {
-    return LoyaltyCardBatchResponseToJSONTyped(json, false);
+export function LoyaltyCardBatchResponseToJSON(value?: LoyaltyCardBatchResponse | null): any {
+    return LoyaltyCardBatchResponseToJSONTyped(value, false);
 }
 
 export function LoyaltyCardBatchResponseToJSONTyped(value?: LoyaltyCardBatchResponse | null, ignoreDiscriminator: boolean = false): any {

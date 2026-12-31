@@ -26,7 +26,7 @@ export interface TriggerCustomEffectBlock1Target {
     /**
      * The name of the targeted selector or bundle. Only set when `type` is `selector`, `globalFilter`, or `bundle`.
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 
@@ -67,8 +67,8 @@ export function TriggerCustomEffectBlock1TargetFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function TriggerCustomEffectBlock1TargetToJSON(json: any): TriggerCustomEffectBlock1Target {
-    return TriggerCustomEffectBlock1TargetToJSONTyped(json, false);
+export function TriggerCustomEffectBlock1TargetToJSON(value?: TriggerCustomEffectBlock1Target | null): any {
+    return TriggerCustomEffectBlock1TargetToJSONTyped(value, false);
 }
 
 export function TriggerCustomEffectBlock1TargetToJSONTyped(value?: TriggerCustomEffectBlock1Target | null, ignoreDiscriminator: boolean = false): any {

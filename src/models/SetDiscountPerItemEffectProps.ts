@@ -42,11 +42,11 @@ export interface SetDiscountPerItemEffectProps {
     /**
      * The index of the item unit in its line item.
      */
-    subPosition?: number;
+    subPosition?: number | undefined;
     /**
      * _(Partial discounts enabled only)_ The monetary value of the discount to be applied to the item without considering budget limitations.
      */
-    desiredValue?: number;
+    desiredValue?: number | undefined;
     /**
      * What the discount applies to. Possible values:
      * 
@@ -54,35 +54,35 @@ export interface SetDiscountPerItemEffectProps {
      * - `additionalCosts`: discount on the [additional cost](https://docs.talon.one/docs/product/account/dev-tools/manage-additional-costs) of the item.
      * - `itemTotal`: discount on the sum of price + additional cost of the item.
      */
-    scope?: string;
+    scope?: string | undefined;
     /**
      * _(Pro rata discounts only)_ The monetary value of the total effective discount
      */
-    totalDiscount?: number;
+    totalDiscount?: number | undefined;
     /**
      * _(Pro rata discounts only)_ The monetary value of the total discount to be applied without considering budget limitations
      */
-    desiredTotalDiscount?: number;
+    desiredTotalDiscount?: number | undefined;
     /**
      * _(Discounts with bundles only)_ The position of the specific item bundle in the list of bundles created from the same bundle definition.
      */
-    bundleIndex?: number;
+    bundleIndex?: number | undefined;
     /**
      * _(Discounts with bundles only)_ The name of the bundle definition.
      */
-    bundleName?: string;
+    bundleName?: string | undefined;
     /**
      * _(Discounting individual item in bundles only)_ The index of the targeted bundle item on which the applied discount is based.
      */
-    targetedItemPosition?: number;
+    targetedItemPosition?: number | undefined;
     /**
      * _(Discounting individual item in bundles only)_ The sub-position of the targeted bundle item on which the applied discount is based.
      */
-    targetedItemSubPosition?: number;
+    targetedItemSubPosition?: number | undefined;
     /**
      * When set to `true`, the applied discount is excluded from the item's price history. When set to `false`, the applied discount is included in the item's price history. This property is only returned if the [best prior price](https://docs.talon.one/docs/dev/integration-guides/best-prior-price) setting is enabled for the Application.
      */
-    excludedFromPriceHistory?: boolean;
+    excludedFromPriceHistory?: boolean | undefined;
 }
 
 /**
@@ -122,8 +122,8 @@ export function SetDiscountPerItemEffectPropsFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function SetDiscountPerItemEffectPropsToJSON(json: any): SetDiscountPerItemEffectProps {
-    return SetDiscountPerItemEffectPropsToJSONTyped(json, false);
+export function SetDiscountPerItemEffectPropsToJSON(value?: SetDiscountPerItemEffectProps | null): any {
+    return SetDiscountPerItemEffectPropsToJSONTyped(value, false);
 }
 
 export function SetDiscountPerItemEffectPropsToJSONTyped(value?: SetDiscountPerItemEffectProps | null, ignoreDiscriminator: boolean = false): any {

@@ -62,8 +62,8 @@ export function GetLoyaltyProgramTransactions200ResponseFromJSONTyped(json: any,
     };
 }
 
-export function GetLoyaltyProgramTransactions200ResponseToJSON(json: any): GetLoyaltyProgramTransactions200Response {
-    return GetLoyaltyProgramTransactions200ResponseToJSONTyped(json, false);
+export function GetLoyaltyProgramTransactions200ResponseToJSON(value?: GetLoyaltyProgramTransactions200Response | null): any {
+    return GetLoyaltyProgramTransactions200ResponseToJSONTyped(value, false);
 }
 
 export function GetLoyaltyProgramTransactions200ResponseToJSONTyped(value?: GetLoyaltyProgramTransactions200Response | null, ignoreDiscriminator: boolean = false): any {

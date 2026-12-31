@@ -54,8 +54,8 @@ export function EntityFromJSONTyped(json: any, ignoreDiscriminator: boolean): En
     };
 }
 
-export function EntityToJSON(json: any): Entity {
-    return EntityToJSONTyped(json, false);
+export function EntityToJSON(value?: Entity | null): any {
+    return EntityToJSONTyped(value, false);
 }
 
 export function EntityToJSONTyped(value?: Entity | null, ignoreDiscriminator: boolean = false): any {

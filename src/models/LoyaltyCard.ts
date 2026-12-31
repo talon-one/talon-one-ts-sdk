@@ -49,11 +49,11 @@ export interface LoyaltyCard {
     /**
      * The integration name of the loyalty program that owns this entity.
      */
-    programName?: string;
+    programName?: string | undefined;
     /**
      * The Campaign Manager-displayed name of the loyalty program that owns this entity.
      */
-    programTitle?: string;
+    programTitle?: string | undefined;
     /**
      * Status of the loyalty card. Can be `active` or `inactive`.
      * 
@@ -63,13 +63,13 @@ export interface LoyaltyCard {
      * Reason for transferring and blocking the loyalty card.
      * 
      */
-    blockReason?: string;
+    blockReason?: string | undefined;
     /**
      * Set values for the [custom attributes](https://docs.talon.one/docs/dev/concepts/attributes#custom-attributes) of a loyalty card.
      * These attributes must be created in the Campaign Manager before their values can be updated through this endpoint.
      * 
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The identifier of the loyalty card, which must match the regular expression `^[A-Za-z0-9._%+@-]+$`.
      * 
@@ -83,31 +83,31 @@ export interface LoyaltyCard {
     /**
      * Integration IDs of the customers profiles linked to the card.
      */
-    profiles?: Array<LoyaltyCardProfileRegistration>;
+    profiles?: Array<LoyaltyCardProfileRegistration> | undefined;
     /**
      * Displays point balances of the card in the main ledger of the loyalty program.
      */
-    ledger?: LedgerInfo;
+    ledger?: LedgerInfo | undefined;
     /**
      * Displays point balances of the card in the subledgers of the loyalty program.
      */
-    subledgers?: { [key: string]: LedgerInfo; };
+    subledgers?: { [key: string]: LedgerInfo; } | undefined;
     /**
      * Timestamp of the most recent update of the loyalty card.
      */
-    modified?: Date;
+    modified?: Date | undefined;
     /**
      * The identifier of the card from which the points were transferred.
      */
-    oldCardIdentifier?: string;
+    oldCardIdentifier?: string | undefined;
     /**
      * The identifier of the card to which the points were transferred.
      */
-    newCardIdentifier?: string;
+    newCardIdentifier?: string | undefined;
     /**
      * The ID of the batch in which the loyalty card was created.
      */
-    batchId?: string;
+    batchId?: string | undefined;
 }
 
 /**
@@ -154,8 +154,8 @@ export function LoyaltyCardFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function LoyaltyCardToJSON(json: any): LoyaltyCard {
-    return LoyaltyCardToJSONTyped(json, false);
+export function LoyaltyCardToJSON(value?: LoyaltyCard | null): any {
+    return LoyaltyCardToJSONTyped(value, false);
 }
 
 export function LoyaltyCardToJSONTyped(value?: LoyaltyCard | null, ignoreDiscriminator: boolean = false): any {

@@ -62,8 +62,8 @@ export function GetLoyaltyCards200ResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function GetLoyaltyCards200ResponseToJSON(json: any): GetLoyaltyCards200Response {
-    return GetLoyaltyCards200ResponseToJSONTyped(json, false);
+export function GetLoyaltyCards200ResponseToJSON(value?: GetLoyaltyCards200Response | null): any {
+    return GetLoyaltyCards200ResponseToJSONTyped(value, false);
 }
 
 export function GetLoyaltyCards200ResponseToJSONTyped(value?: GetLoyaltyCards200Response | null, ignoreDiscriminator: boolean = false): any {

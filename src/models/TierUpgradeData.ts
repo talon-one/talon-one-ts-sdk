@@ -42,15 +42,15 @@ export interface TierUpgradeData {
     /**
      * The name of the customer's previous tier.
      */
-    oldTier?: string;
+    oldTier?: string | undefined;
     /**
      * The number of points needed for a customer to reach the next tier.
      */
-    pointsRequiredToTheNextTier?: number;
+    pointsRequiredToTheNextTier?: number | undefined;
     /**
      * The name of the customer's next tier.
      */
-    nextTier?: string;
+    nextTier?: string | undefined;
     /**
      * The exact date and time the tier expires.
      */
@@ -63,12 +63,12 @@ export interface TierUpgradeData {
      * The source of the tier change, whether from a points change or boost.
      * 
      */
-    source?: TierUpgradeDataSourceEnum;
+    source?: TierUpgradeDataSourceEnum | undefined;
     /**
      * The reason for the tier change.
      * 
      */
-    reason?: string;
+    reason?: string | undefined;
 }
 
 
@@ -122,8 +122,8 @@ export function TierUpgradeDataFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function TierUpgradeDataToJSON(json: any): TierUpgradeData {
-    return TierUpgradeDataToJSONTyped(json, false);
+export function TierUpgradeDataToJSON(value?: TierUpgradeData | null): any {
+    return TierUpgradeDataToJSONTyped(value, false);
 }
 
 export function TierUpgradeDataToJSONTyped(value?: TierUpgradeData | null, ignoreDiscriminator: boolean = false): any {

@@ -72,8 +72,8 @@ export function CampaignNotificationGenericFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function CampaignNotificationGenericToJSON(json: any): CampaignNotificationGeneric {
-    return CampaignNotificationGenericToJSONTyped(json, false);
+export function CampaignNotificationGenericToJSON(value?: CampaignNotificationGeneric | null): any {
+    return CampaignNotificationGenericToJSONTyped(value, false);
 }
 
 export function CampaignNotificationGenericToJSONTyped(value?: CampaignNotificationGeneric | null, ignoreDiscriminator: boolean = false): any {

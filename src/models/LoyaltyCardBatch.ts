@@ -34,21 +34,21 @@ export interface LoyaltyCardBatch {
     /**
      * ID of the loyalty card batch.
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * Status of the loyalty cards in the batch.
      */
-    status?: LoyaltyCardBatchStatusEnum;
+    status?: LoyaltyCardBatchStatusEnum | undefined;
     /**
      * Set values for the [custom attributes](https://docs.talon.one/docs/dev/concepts/attributes#custom-attributes) of a loyalty card.
      * These attributes must be created in the Campaign Manager before their values can be updated through this endpoint.
      * 
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * 
      */
-    cardCodeSettings?: CodeGeneratorSettings;
+    cardCodeSettings?: CodeGeneratorSettings | undefined;
 }
 
 
@@ -89,8 +89,8 @@ export function LoyaltyCardBatchFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function LoyaltyCardBatchToJSON(json: any): LoyaltyCardBatch {
-    return LoyaltyCardBatchToJSONTyped(json, false);
+export function LoyaltyCardBatchToJSON(value?: LoyaltyCardBatch | null): any {
+    return LoyaltyCardBatchToJSONTyped(value, false);
 }
 
 export function LoyaltyCardBatchToJSONTyped(value?: LoyaltyCardBatch | null, ignoreDiscriminator: boolean = false): any {

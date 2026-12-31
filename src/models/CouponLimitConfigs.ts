@@ -35,7 +35,7 @@ export interface CouponLimitConfigs {
      * Only per-profile limits are allowed to be configured.
      * 
      */
-    limits?: Array<LimitConfig>;
+    limits?: Array<LimitConfig> | undefined;
 }
 
 /**
@@ -60,8 +60,8 @@ export function CouponLimitConfigsFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function CouponLimitConfigsToJSON(json: any): CouponLimitConfigs {
-    return CouponLimitConfigsToJSONTyped(json, false);
+export function CouponLimitConfigsToJSON(value?: CouponLimitConfigs | null): any {
+    return CouponLimitConfigsToJSONTyped(value, false);
 }
 
 export function CouponLimitConfigsToJSONTyped(value?: CouponLimitConfigs | null, ignoreDiscriminator: boolean = false): any {

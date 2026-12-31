@@ -54,8 +54,8 @@ export function OutgoingIntegrationIterablePolicyFromJSONTyped(json: any, ignore
     };
 }
 
-export function OutgoingIntegrationIterablePolicyToJSON(json: any): OutgoingIntegrationIterablePolicy {
-    return OutgoingIntegrationIterablePolicyToJSONTyped(json, false);
+export function OutgoingIntegrationIterablePolicyToJSON(value?: OutgoingIntegrationIterablePolicy | null): any {
+    return OutgoingIntegrationIterablePolicyToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationIterablePolicyToJSONTyped(value?: OutgoingIntegrationIterablePolicy | null, ignoreDiscriminator: boolean = false): any {

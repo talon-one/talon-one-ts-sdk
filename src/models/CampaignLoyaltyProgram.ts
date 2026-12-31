@@ -66,8 +66,8 @@ export function CampaignLoyaltyProgramFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function CampaignLoyaltyProgramToJSON(json: any): CampaignLoyaltyProgram {
-    return CampaignLoyaltyProgramToJSONTyped(json, false);
+export function CampaignLoyaltyProgramToJSON(value?: CampaignLoyaltyProgram | null): any {
+    return CampaignLoyaltyProgramToJSONTyped(value, false);
 }
 
 export function CampaignLoyaltyProgramToJSONTyped(value?: CampaignLoyaltyProgram | null, ignoreDiscriminator: boolean = false): any {

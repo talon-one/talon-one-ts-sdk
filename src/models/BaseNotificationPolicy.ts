@@ -126,6 +126,7 @@ export function instanceOfBaseNotificationPolicy(value: any): value is BaseNotif
     return typeof value === 'object' && value !== null && (instanceOfCampaignNotificationPolicy(value) || instanceOfCouponCodeExpiringNotificationPolicy(value) || instanceOfCouponsNotificationPolicy(value) || instanceOfLoyaltyAddedDeductedPointsBalancesNotificationPolicy(value) || instanceOfLoyaltyCardAddedDeductedPointsBalancesNotificationPolicy(value) || instanceOfLoyaltyCardPointsAddedDeductedNotificationPolicy(value) || instanceOfLoyaltyCardPointsExpiringNotificationPolicy(value) || instanceOfLoyaltyPointsAddedDeductedNotificationPolicy(value) || instanceOfLoyaltyPointsExpiringNotificationPolicy(value) || instanceOfLoyaltyPointsPendingToActiveNotificationPolicy(value) || instanceOfStrikethroughPriceNotificationPolicy(value) || instanceOfTierDowngradeNotificationPolicy(value) || instanceOfTierUpgradeNotificationPolicy(value) || instanceOfTierWillDowngradeNotificationPolicy(value));
 }
 
+
 export function BaseNotificationPolicyFromJSON(json: any): BaseNotificationPolicy {
     return BaseNotificationPolicyFromJSONTyped(json, false);
 }
@@ -134,60 +135,58 @@ export function BaseNotificationPolicyFromJSONTyped(json: any, ignoreDiscriminat
     if (json == null) {
         return json;
     }
-    if (typeof json !== 'object') {
-        return json;
-    }
-    const matchedVariant = selectOneOfBestMatch(json, [
-        [instanceOfCampaignNotificationPolicy, CampaignNotificationPolicyFromJSONTyped],
-        [instanceOfCouponCodeExpiringNotificationPolicy, CouponCodeExpiringNotificationPolicyFromJSONTyped],
-        [instanceOfCouponsNotificationPolicy, CouponsNotificationPolicyFromJSONTyped],
-        [instanceOfLoyaltyAddedDeductedPointsBalancesNotificationPolicy, LoyaltyAddedDeductedPointsBalancesNotificationPolicyFromJSONTyped],
-        [instanceOfLoyaltyCardAddedDeductedPointsBalancesNotificationPolicy, LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyFromJSONTyped],
-        [instanceOfLoyaltyCardPointsAddedDeductedNotificationPolicy, LoyaltyCardPointsAddedDeductedNotificationPolicyFromJSONTyped],
-        [instanceOfLoyaltyCardPointsExpiringNotificationPolicy, LoyaltyCardPointsExpiringNotificationPolicyFromJSONTyped],
-        [instanceOfLoyaltyPointsAddedDeductedNotificationPolicy, LoyaltyPointsAddedDeductedNotificationPolicyFromJSONTyped],
-        [instanceOfLoyaltyPointsExpiringNotificationPolicy, LoyaltyPointsExpiringNotificationPolicyFromJSONTyped],
-        [instanceOfLoyaltyPointsPendingToActiveNotificationPolicy, LoyaltyPointsPendingToActiveNotificationPolicyFromJSONTyped],
-        [instanceOfStrikethroughPriceNotificationPolicy, StrikethroughPriceNotificationPolicyFromJSONTyped],
-        [instanceOfTierDowngradeNotificationPolicy, TierDowngradeNotificationPolicyFromJSONTyped],
-        [instanceOfTierUpgradeNotificationPolicy, TierUpgradeNotificationPolicyFromJSONTyped],
-        [instanceOfTierWillDowngradeNotificationPolicy, TierWillDowngradeNotificationPolicyFromJSONTyped],
-    ], true);
-    if (matchedVariant !== undefined) {
-        return matchedVariant;
+    if (typeof json === 'object') {
+        const matchedVariant = selectOneOfBestMatch(json, [
+            [instanceOfCampaignNotificationPolicy, CampaignNotificationPolicyFromJSONTyped],
+            [instanceOfCouponCodeExpiringNotificationPolicy, CouponCodeExpiringNotificationPolicyFromJSONTyped],
+            [instanceOfCouponsNotificationPolicy, CouponsNotificationPolicyFromJSONTyped],
+            [instanceOfLoyaltyAddedDeductedPointsBalancesNotificationPolicy, LoyaltyAddedDeductedPointsBalancesNotificationPolicyFromJSONTyped],
+            [instanceOfLoyaltyCardAddedDeductedPointsBalancesNotificationPolicy, LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyFromJSONTyped],
+            [instanceOfLoyaltyCardPointsAddedDeductedNotificationPolicy, LoyaltyCardPointsAddedDeductedNotificationPolicyFromJSONTyped],
+            [instanceOfLoyaltyCardPointsExpiringNotificationPolicy, LoyaltyCardPointsExpiringNotificationPolicyFromJSONTyped],
+            [instanceOfLoyaltyPointsAddedDeductedNotificationPolicy, LoyaltyPointsAddedDeductedNotificationPolicyFromJSONTyped],
+            [instanceOfLoyaltyPointsExpiringNotificationPolicy, LoyaltyPointsExpiringNotificationPolicyFromJSONTyped],
+            [instanceOfLoyaltyPointsPendingToActiveNotificationPolicy, LoyaltyPointsPendingToActiveNotificationPolicyFromJSONTyped],
+            [instanceOfStrikethroughPriceNotificationPolicy, StrikethroughPriceNotificationPolicyFromJSONTyped],
+            [instanceOfTierDowngradeNotificationPolicy, TierDowngradeNotificationPolicyFromJSONTyped],
+            [instanceOfTierUpgradeNotificationPolicy, TierUpgradeNotificationPolicyFromJSONTyped],
+            [instanceOfTierWillDowngradeNotificationPolicy, TierWillDowngradeNotificationPolicyFromJSONTyped],
+        ], true);
+        if (matchedVariant !== undefined) {
+            return matchedVariant;
+        }
     }
     return {} as any;
 }
 
-export function BaseNotificationPolicyToJSON(json: any): any {
-    return BaseNotificationPolicyToJSONTyped(json, false);
+export function BaseNotificationPolicyToJSON(value?: BaseNotificationPolicy | null): any {
+    return BaseNotificationPolicyToJSONTyped(value, false);
 }
 
 export function BaseNotificationPolicyToJSONTyped(value?: BaseNotificationPolicy | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
-    if (typeof value !== 'object') {
-        return value;
-    }
-    const matchedVariant = selectOneOfBestMatch(value, [
-        [instanceOfCampaignNotificationPolicy, CampaignNotificationPolicyToJSON],
-        [instanceOfCouponCodeExpiringNotificationPolicy, CouponCodeExpiringNotificationPolicyToJSON],
-        [instanceOfCouponsNotificationPolicy, CouponsNotificationPolicyToJSON],
-        [instanceOfLoyaltyAddedDeductedPointsBalancesNotificationPolicy, LoyaltyAddedDeductedPointsBalancesNotificationPolicyToJSON],
-        [instanceOfLoyaltyCardAddedDeductedPointsBalancesNotificationPolicy, LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyToJSON],
-        [instanceOfLoyaltyCardPointsAddedDeductedNotificationPolicy, LoyaltyCardPointsAddedDeductedNotificationPolicyToJSON],
-        [instanceOfLoyaltyCardPointsExpiringNotificationPolicy, LoyaltyCardPointsExpiringNotificationPolicyToJSON],
-        [instanceOfLoyaltyPointsAddedDeductedNotificationPolicy, LoyaltyPointsAddedDeductedNotificationPolicyToJSON],
-        [instanceOfLoyaltyPointsExpiringNotificationPolicy, LoyaltyPointsExpiringNotificationPolicyToJSON],
-        [instanceOfLoyaltyPointsPendingToActiveNotificationPolicy, LoyaltyPointsPendingToActiveNotificationPolicyToJSON],
-        [instanceOfStrikethroughPriceNotificationPolicy, StrikethroughPriceNotificationPolicyToJSON],
-        [instanceOfTierDowngradeNotificationPolicy, TierDowngradeNotificationPolicyToJSON],
-        [instanceOfTierUpgradeNotificationPolicy, TierUpgradeNotificationPolicyToJSON],
-        [instanceOfTierWillDowngradeNotificationPolicy, TierWillDowngradeNotificationPolicyToJSON],
-    ]);
-    if (matchedVariant !== undefined) {
-        return matchedVariant;
+    if (typeof value === 'object') {
+        const matchedVariant = selectOneOfBestMatch(value, [
+            [instanceOfCampaignNotificationPolicy, CampaignNotificationPolicyToJSON],
+            [instanceOfCouponCodeExpiringNotificationPolicy, CouponCodeExpiringNotificationPolicyToJSON],
+            [instanceOfCouponsNotificationPolicy, CouponsNotificationPolicyToJSON],
+            [instanceOfLoyaltyAddedDeductedPointsBalancesNotificationPolicy, LoyaltyAddedDeductedPointsBalancesNotificationPolicyToJSON],
+            [instanceOfLoyaltyCardAddedDeductedPointsBalancesNotificationPolicy, LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyToJSON],
+            [instanceOfLoyaltyCardPointsAddedDeductedNotificationPolicy, LoyaltyCardPointsAddedDeductedNotificationPolicyToJSON],
+            [instanceOfLoyaltyCardPointsExpiringNotificationPolicy, LoyaltyCardPointsExpiringNotificationPolicyToJSON],
+            [instanceOfLoyaltyPointsAddedDeductedNotificationPolicy, LoyaltyPointsAddedDeductedNotificationPolicyToJSON],
+            [instanceOfLoyaltyPointsExpiringNotificationPolicy, LoyaltyPointsExpiringNotificationPolicyToJSON],
+            [instanceOfLoyaltyPointsPendingToActiveNotificationPolicy, LoyaltyPointsPendingToActiveNotificationPolicyToJSON],
+            [instanceOfStrikethroughPriceNotificationPolicy, StrikethroughPriceNotificationPolicyToJSON],
+            [instanceOfTierDowngradeNotificationPolicy, TierDowngradeNotificationPolicyToJSON],
+            [instanceOfTierUpgradeNotificationPolicy, TierUpgradeNotificationPolicyToJSON],
+            [instanceOfTierWillDowngradeNotificationPolicy, TierWillDowngradeNotificationPolicyToJSON],
+        ]);
+        if (matchedVariant !== undefined) {
+            return matchedVariant;
+        }
     }
     return {};
 }

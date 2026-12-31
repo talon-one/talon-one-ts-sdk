@@ -60,8 +60,8 @@ export function OutgoingIntegrationCleverTapPolicyFromJSONTyped(json: any, ignor
     };
 }
 
-export function OutgoingIntegrationCleverTapPolicyToJSON(json: any): OutgoingIntegrationCleverTapPolicy {
-    return OutgoingIntegrationCleverTapPolicyToJSONTyped(json, false);
+export function OutgoingIntegrationCleverTapPolicyToJSON(value?: OutgoingIntegrationCleverTapPolicy | null): any {
+    return OutgoingIntegrationCleverTapPolicyToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationCleverTapPolicyToJSONTyped(value?: OutgoingIntegrationCleverTapPolicy | null, ignoreDiscriminator: boolean = false): any {

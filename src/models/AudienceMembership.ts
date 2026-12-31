@@ -54,8 +54,8 @@ export function AudienceMembershipFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function AudienceMembershipToJSON(json: any): AudienceMembership {
-    return AudienceMembershipToJSONTyped(json, false);
+export function AudienceMembershipToJSON(value?: AudienceMembership | null): any {
+    return AudienceMembershipToJSONTyped(value, false);
 }
 
 export function AudienceMembershipToJSONTyped(value?: AudienceMembership | null, ignoreDiscriminator: boolean = false): any {

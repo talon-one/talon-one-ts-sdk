@@ -30,15 +30,15 @@ export interface CouponsNotificationPolicy {
     /**
      * Indicates whether batching is activated.
      */
-    batchingEnabled?: boolean;
+    batchingEnabled?: boolean | undefined;
     /**
      * Indicates whether to include all generated coupons. If `false`, only the `batchId` of the generated coupons is included.
      */
-    includeData?: boolean;
+    includeData?: boolean | undefined;
     /**
      * The required size of each batch of data. This value applies only when `batchingEnabled` is `true`.
      */
-    batchSize?: number;
+    batchSize?: number | undefined;
 }
 
 
@@ -82,8 +82,8 @@ export function CouponsNotificationPolicyFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function CouponsNotificationPolicyToJSON(json: any): CouponsNotificationPolicy {
-    return CouponsNotificationPolicyToJSONTyped(json, false);
+export function CouponsNotificationPolicyToJSON(value?: CouponsNotificationPolicy | null): any {
+    return CouponsNotificationPolicyToJSONTyped(value, false);
 }
 
 export function CouponsNotificationPolicyToJSONTyped(value?: CouponsNotificationPolicy | null, ignoreDiscriminator: boolean = false): any {

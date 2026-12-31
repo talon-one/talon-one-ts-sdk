@@ -22,7 +22,7 @@ export interface CampaignCopy {
     /**
      * Name of the copied campaign (Defaults to "Copy of original campaign name").
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Application IDs of the applications to which a campaign should be copied to.
      */
@@ -30,23 +30,23 @@ export interface CampaignCopy {
     /**
      * A detailed description of the campaign.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Timestamp when the campaign will become active.
      */
-    startTime?: Date;
+    startTime?: Date | undefined;
     /**
      * Timestamp when the campaign will become inactive.
      */
-    endTime?: Date;
+    endTime?: Date | undefined;
     /**
      * A list of tags for the campaign.
      */
-    tags?: Array<string>;
+    tags?: Array<string> | undefined;
     /**
      * The ID of the campaign evaluation group the campaign belongs to.
      */
-    evaluationGroupId?: number;
+    evaluationGroupId?: number | undefined;
 }
 
 /**
@@ -78,8 +78,8 @@ export function CampaignCopyFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function CampaignCopyToJSON(json: any): CampaignCopy {
-    return CampaignCopyToJSONTyped(json, false);
+export function CampaignCopyToJSON(value?: CampaignCopy | null): any {
+    return CampaignCopyToJSONTyped(value, false);
 }
 
 export function CampaignCopyToJSONTyped(value?: CampaignCopy | null, ignoreDiscriminator: boolean = false): any {

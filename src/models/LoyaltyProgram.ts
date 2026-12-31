@@ -79,7 +79,7 @@ export interface LoyaltyProgram {
      * This property is only used when `cardBased` is `true`.
      * 
      */
-    usersPerCardLimit?: number;
+    usersPerCardLimit?: number | undefined;
     /**
      * Indicates if this program is a live or sandbox program. Programs of a given type can only be connected to Applications of the same type.
      */
@@ -93,7 +93,7 @@ export interface LoyaltyProgram {
      *   - `points_earned`: The customer joins the loyalty program when they earn loyalty points for the first time.
      * 
      */
-    programJoinPolicy?: LoyaltyProgramProgramJoinPolicyEnum;
+    programJoinPolicy?: LoyaltyProgramProgramJoinPolicyEnum | undefined;
     /**
      * The policy that defines how tier expiration, used to reevaluate the customer's current tier, is determined.
      *  - `tier_start_date`: The tier expiration is relative to when the customer joined the current tier.
@@ -102,14 +102,14 @@ export interface LoyaltyProgram {
      *  - `absolute_expiration`: The tier is reevaluated at the start of each tier cycle. For this policy, it is required to provide a `tierCycleStartDate`.
      * 
      */
-    tiersExpirationPolicy?: LoyaltyProgramTiersExpirationPolicyEnum;
+    tiersExpirationPolicy?: LoyaltyProgramTiersExpirationPolicyEnum | undefined;
     /**
      * Timestamp at which the tier cycle starts for all customers in the loyalty program.
      * 
      * **Note**: This is only required when the tier expiration policy is set to `absolute_expiration`.
      * 
      */
-    tierCycleStartDate?: Date;
+    tierCycleStartDate?: Date | undefined;
     /**
      * The amount of time after which the tier expires and is reevaluated.
      * 
@@ -131,18 +131,18 @@ export interface LoyaltyProgram {
      * - `_U` for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.
      * 
      */
-    tiersExpireIn?: string;
+    tiersExpireIn?: string | undefined;
     /**
      * The policy that defines how customer tiers are downgraded in the loyalty program after tier reevaluation.
      *  - `one_down`: If the customer doesn't have enough points to stay in the current tier, they are downgraded by one tier.
      *  - `balance_based`: The customer's tier is reevaluated based on the amount of active points they have at the moment.
      * 
      */
-    tiersDowngradePolicy?: LoyaltyProgramTiersDowngradePolicyEnum;
+    tiersDowngradePolicy?: LoyaltyProgramTiersDowngradePolicyEnum | undefined;
     /**
      * 
      */
-    cardCodeSettings?: CodeGeneratorSettings;
+    cardCodeSettings?: CodeGeneratorSettings | undefined;
     /**
      * The policy that defines the rollback of points in case of a partially returned, cancelled, or reopened [customer session](https://docs.talon.one/docs/dev/concepts/entities/customer-sessions).
      * - `only_pending`: Only pending points can be rolled back.
@@ -150,7 +150,7 @@ export interface LoyaltyProgram {
      * - `unlimited`: Allows negative balance without any limit.
      * 
      */
-    returnPolicy?: LoyaltyProgramReturnPolicyEnum;
+    returnPolicy?: LoyaltyProgramReturnPolicyEnum | undefined;
     /**
      * The ID of the Talon.One account that owns this program.
      */
@@ -162,7 +162,7 @@ export interface LoyaltyProgram {
     /**
      * The tiers in this loyalty program.
      */
-    tiers?: Array<LoyaltyTier>;
+    tiers?: Array<LoyaltyTier> | undefined;
     /**
      * A string containing an IANA timezone descriptor.
      */
@@ -178,22 +178,22 @@ export interface LoyaltyProgram {
      * `True` if the tier definitions can be updated.
      * 
      */
-    canUpdateTiers?: boolean;
+    canUpdateTiers?: boolean | undefined;
     /**
      * `True` if the tier expiration policy can be updated.
      * 
      */
-    canUpdateTierExpirationPolicy?: boolean;
+    canUpdateTierExpirationPolicy?: boolean | undefined;
     /**
      * `True` if the program can be upgraded to use the `tiersExpireIn` and `tiersDowngradePolicy` properties.
      * 
      */
-    canUpgradeToAdvancedTiers?: boolean;
+    canUpgradeToAdvancedTiers?: boolean | undefined;
     /**
      * `True` if the `allowSubledger` property can be updated in the loyalty program.
      * 
      */
-    canUpdateSubledgers?: boolean;
+    canUpdateSubledgers?: boolean | undefined;
 }
 
 
@@ -298,8 +298,8 @@ export function LoyaltyProgramFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function LoyaltyProgramToJSON(json: any): LoyaltyProgram {
-    return LoyaltyProgramToJSONTyped(json, false);
+export function LoyaltyProgramToJSON(value?: LoyaltyProgram | null): any {
+    return LoyaltyProgramToJSONTyped(value, false);
 }
 
 export function LoyaltyProgramToJSONTyped(value?: LoyaltyProgram | null, ignoreDiscriminator: boolean = false): any {

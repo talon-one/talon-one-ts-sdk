@@ -56,8 +56,8 @@ export function ExcludePriceObservationsRequestFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function ExcludePriceObservationsRequestToJSON(json: any): ExcludePriceObservationsRequest {
-    return ExcludePriceObservationsRequestToJSONTyped(json, false);
+export function ExcludePriceObservationsRequestToJSON(value?: ExcludePriceObservationsRequest | null): any {
+    return ExcludePriceObservationsRequestToJSONTyped(value, false);
 }
 
 export function ExcludePriceObservationsRequestToJSONTyped(value?: ExcludePriceObservationsRequest | null, ignoreDiscriminator: boolean = false): any {

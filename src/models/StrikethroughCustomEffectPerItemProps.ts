@@ -60,8 +60,8 @@ export function StrikethroughCustomEffectPerItemPropsFromJSONTyped(json: any, ig
     };
 }
 
-export function StrikethroughCustomEffectPerItemPropsToJSON(json: any): StrikethroughCustomEffectPerItemProps {
-    return StrikethroughCustomEffectPerItemPropsToJSONTyped(json, false);
+export function StrikethroughCustomEffectPerItemPropsToJSON(value?: StrikethroughCustomEffectPerItemProps | null): any {
+    return StrikethroughCustomEffectPerItemPropsToJSONTyped(value, false);
 }
 
 export function StrikethroughCustomEffectPerItemPropsToJSONTyped(value?: StrikethroughCustomEffectPerItemProps | null, ignoreDiscriminator: boolean = false): any {

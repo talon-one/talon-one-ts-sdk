@@ -37,16 +37,16 @@ export interface AchievementAdditionalPropertiesV2 {
      * **Note**: This is not available if the user has been deleted.
      * 
      */
-    createdBy?: string;
+    createdBy?: string | undefined;
     /**
      * 
      * @deprecated
      */
-    periodEndOverride?: TimePoint;
+    periodEndOverride?: TimePoint | undefined;
     /**
      * Indicates if a customer has made progress in the achievement.
      */
-    hasProgress?: boolean;
+    hasProgress?: boolean | undefined;
     /**
      * The status of the achievement.                                                                                              
      * - `active`: The achievement is available to customers.
@@ -54,7 +54,7 @@ export interface AchievementAdditionalPropertiesV2 {
      * - `expired`: The achievement's `endDate` is in the past.
      * 
      */
-    status?: AchievementAdditionalPropertiesV2StatusEnum;
+    status?: AchievementAdditionalPropertiesV2StatusEnum | undefined;
 }
 
 
@@ -96,8 +96,8 @@ export function AchievementAdditionalPropertiesV2FromJSONTyped(json: any, ignore
     };
 }
 
-export function AchievementAdditionalPropertiesV2ToJSON(json: any): AchievementAdditionalPropertiesV2 {
-    return AchievementAdditionalPropertiesV2ToJSONTyped(json, false);
+export function AchievementAdditionalPropertiesV2ToJSON(value?: AchievementAdditionalPropertiesV2 | null): any {
+    return AchievementAdditionalPropertiesV2ToJSONTyped(value, false);
 }
 
 export function AchievementAdditionalPropertiesV2ToJSONTyped(value?: AchievementAdditionalPropertiesV2 | null, ignoreDiscriminator: boolean = false): any {

@@ -30,11 +30,11 @@ export interface GetCustomersByAttributes200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * 
      */
@@ -66,8 +66,8 @@ export function GetCustomersByAttributes200ResponseFromJSONTyped(json: any, igno
     };
 }
 
-export function GetCustomersByAttributes200ResponseToJSON(json: any): GetCustomersByAttributes200Response {
-    return GetCustomersByAttributes200ResponseToJSONTyped(json, false);
+export function GetCustomersByAttributes200ResponseToJSON(value?: GetCustomersByAttributes200Response | null): any {
+    return GetCustomersByAttributes200ResponseToJSONTyped(value, false);
 }
 
 export function GetCustomersByAttributes200ResponseToJSONTyped(value?: GetCustomersByAttributes200Response | null, ignoreDiscriminator: boolean = false): any {

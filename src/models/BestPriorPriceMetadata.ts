@@ -41,7 +41,7 @@ export interface BestPriorPriceMetadata {
     /**
      * Details about the applied price adjustment.
      */
-    adjustmentDetails?: AdjustmentDetails;
+    adjustmentDetails?: AdjustmentDetails | undefined;
 }
 
 /**
@@ -68,8 +68,8 @@ export function BestPriorPriceMetadataFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function BestPriorPriceMetadataToJSON(json: any): BestPriorPriceMetadata {
-    return BestPriorPriceMetadataToJSONTyped(json, false);
+export function BestPriorPriceMetadataToJSON(value?: BestPriorPriceMetadata | null): any {
+    return BestPriorPriceMetadataToJSONTyped(value, false);
 }
 
 export function BestPriorPriceMetadataToJSONTyped(value?: BestPriorPriceMetadata | null, ignoreDiscriminator: boolean = false): any {

@@ -26,7 +26,7 @@ export interface AddLoyaltyPoints {
     /**
      * Name / reason for the point addition.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * The time format is either:
      * - `unlimited` or,
@@ -51,13 +51,13 @@ export interface AddLoyaltyPoints {
      * If passed, `validUntil` should be omitted.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
     /**
      * Date and time when points should expire. The value should be provided in RFC 3339 format.
      * If passed, `validityDuration` should be omitted.
      * 
      */
-    validUntil?: Date;
+    validUntil?: Date | undefined;
     /**
      * The amount of time before the points are considered valid.
      * 
@@ -83,21 +83,21 @@ export interface AddLoyaltyPoints {
      * - `_U` for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.
      * 
      */
-    pendingDuration?: string;
+    pendingDuration?: string | undefined;
     /**
      * Date and time after the points are considered valid. The value should be provided in RFC 3339 format.
      * If passed, `pendingDuration` should be omitted.
      * 
      */
-    pendingUntil?: Date;
+    pendingUntil?: Date | undefined;
     /**
      * ID of the subledger the points are added to. If there is no existing subledger with this ID, the subledger is created automatically.
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * ID of the Application that is connected to the loyalty program. It is displayed in your Talon.One deployment URL.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
 }
 
 /**
@@ -130,8 +130,8 @@ export function AddLoyaltyPointsFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function AddLoyaltyPointsToJSON(json: any): AddLoyaltyPoints {
-    return AddLoyaltyPointsToJSONTyped(json, false);
+export function AddLoyaltyPointsToJSON(value?: AddLoyaltyPoints | null): any {
+    return AddLoyaltyPointsToJSONTyped(value, false);
 }
 
 export function AddLoyaltyPointsToJSONTyped(value?: AddLoyaltyPoints | null, ignoreDiscriminator: boolean = false): any {

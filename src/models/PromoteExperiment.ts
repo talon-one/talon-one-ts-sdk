@@ -41,7 +41,7 @@ export interface PromoteExperiment {
      * Force disable the experiment.
      * 
      */
-    disableExperiment?: boolean;
+    disableExperiment?: boolean | undefined;
     /**
      * 
      */
@@ -76,8 +76,8 @@ export function PromoteExperimentFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function PromoteExperimentToJSON(json: any): PromoteExperiment {
-    return PromoteExperimentToJSONTyped(json, false);
+export function PromoteExperimentToJSON(value?: PromoteExperiment | null): any {
+    return PromoteExperimentToJSONTyped(value, false);
 }
 
 export function PromoteExperimentToJSONTyped(value?: PromoteExperiment | null, ignoreDiscriminator: boolean = false): any {

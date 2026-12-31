@@ -74,8 +74,8 @@ export function CatalogActionPatchFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function CatalogActionPatchToJSON(json: any): CatalogActionPatch {
-    return CatalogActionPatchToJSONTyped(json, false);
+export function CatalogActionPatchToJSON(value?: CatalogActionPatch | null): any {
+    return CatalogActionPatchToJSONTyped(value, false);
 }
 
 export function CatalogActionPatchToJSONTyped(value?: CatalogActionPatch | null, ignoreDiscriminator: boolean = false): any {

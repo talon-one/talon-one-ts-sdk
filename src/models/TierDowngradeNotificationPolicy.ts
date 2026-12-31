@@ -26,11 +26,11 @@ export interface TierDowngradeNotificationPolicy {
     /**
      * Indicates whether batching is activated.
      */
-    batchingEnabled?: boolean;
+    batchingEnabled?: boolean | undefined;
     /**
      * The required size of each batch of data. This value applies only when `batchingEnabled` is `true`.
      */
-    batchSize?: number;
+    batchSize?: number | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function TierDowngradeNotificationPolicyFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function TierDowngradeNotificationPolicyToJSON(json: any): TierDowngradeNotificationPolicy {
-    return TierDowngradeNotificationPolicyToJSONTyped(json, false);
+export function TierDowngradeNotificationPolicyToJSON(value?: TierDowngradeNotificationPolicy | null): any {
+    return TierDowngradeNotificationPolicyToJSONTyped(value, false);
 }
 
 export function TierDowngradeNotificationPolicyToJSONTyped(value?: TierDowngradeNotificationPolicy | null, ignoreDiscriminator: boolean = false): any {

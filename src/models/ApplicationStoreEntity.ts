@@ -22,7 +22,7 @@ export interface ApplicationStoreEntity {
     /**
      * The ID of the store.
      */
-    storeId?: number;
+    storeId?: number | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function ApplicationStoreEntityFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ApplicationStoreEntityToJSON(json: any): ApplicationStoreEntity {
-    return ApplicationStoreEntityToJSONTyped(json, false);
+export function ApplicationStoreEntityToJSON(value?: ApplicationStoreEntity | null): any {
+    return ApplicationStoreEntityToJSONTyped(value, false);
 }
 
 export function ApplicationStoreEntityToJSONTyped(value?: ApplicationStoreEntity | null, ignoreDiscriminator: boolean = false): any {

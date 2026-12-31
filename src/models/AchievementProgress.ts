@@ -20,7 +20,16 @@ import { mapValues, parseDate, parseDateTime, serializeDate, serializeDateTime }
  */
 export interface AchievementProgress {
     /**
-     * The status of the achievement.
+     * The status of the customer's progress in the achievement:
+     * 
+     * - `inprogress`: The customer has started the achievement and has not yet
+     *   reached the target.
+     * - `completed`: The customer has reached the target.
+     * - `expired`: The period ended before the customer reached the target.
+     * - `not_started`: The customer has not started the achievement yet, or the
+     * previous period of a recurring achievement has ended and they have not
+     * made progress in the new period yet.
+     * 
      */
     status: AchievementProgressStatusEnum;
     /**
@@ -30,15 +39,15 @@ export interface AchievementProgress {
     /**
      * Timestamp at which the customer started the achievement.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Timestamp at which point the customer completed the achievement.
      */
-    completionDate?: Date;
+    completionDate?: Date | undefined;
     /**
      * Timestamp at which point the achievement ends and resets for the customer.
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
 }
 
 
@@ -82,8 +91,8 @@ export function AchievementProgressFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function AchievementProgressToJSON(json: any): AchievementProgress {
-    return AchievementProgressToJSONTyped(json, false);
+export function AchievementProgressToJSON(value?: AchievementProgress | null): any {
+    return AchievementProgressToJSONTyped(value, false);
 }
 
 export function AchievementProgressToJSONTyped(value?: AchievementProgress | null, ignoreDiscriminator: boolean = false): any {

@@ -46,7 +46,7 @@ export interface IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotif
     /**
      * The name of the customer's current tier, or null if the customer was downgraded below all tiers.
      */
-    currentTier?: string;
+    currentTier?: string | undefined;
     /**
      * 
      */
@@ -54,15 +54,15 @@ export interface IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotif
     /**
      * 
      */
-    oldTier?: string;
+    oldTier?: string | undefined;
     /**
      * 
      */
-    tierExpirationDate?: Date;
+    tierExpirationDate?: Date | undefined;
     /**
      * 
      */
-    timestampOfTierChange?: Date;
+    timestampOfTierChange?: Date | undefined;
     /**
      * Timestamp when the event was published.
      */
@@ -110,8 +110,8 @@ export function IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotifi
     };
 }
 
-export function IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotificationToJSON(json: any): IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotification {
-    return IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotificationToJSONTyped(json, false);
+export function IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotificationToJSON(value?: IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotification | null): any {
+    return IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotificationToJSONTyped(value, false);
 }
 
 export function IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotificationToJSONTyped(value?: IntegrationHubEventPayloadLoyaltyProfileBasedTierDowngradeNotification | null, ignoreDiscriminator: boolean = false): any {

@@ -49,8 +49,8 @@ export function NewEventV3EntityFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function NewEventV3EntityToJSON(json: any): NewEventV3Entity {
-    return NewEventV3EntityToJSONTyped(json, false);
+export function NewEventV3EntityToJSON(value?: NewEventV3Entity | null): any {
+    return NewEventV3EntityToJSONTyped(value, false);
 }
 
 export function NewEventV3EntityToJSONTyped(value?: NewEventV3Entity | null, ignoreDiscriminator: boolean = false): any {

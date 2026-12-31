@@ -41,7 +41,7 @@ export interface BaseNotification {
     /**
      * Indicates whether the notification is activated.
      */
-    enabled?: boolean;
+    enabled?: boolean | undefined;
     /**
      * 
      */
@@ -109,8 +109,8 @@ export function BaseNotificationFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function BaseNotificationToJSON(json: any): BaseNotification {
-    return BaseNotificationToJSONTyped(json, false);
+export function BaseNotificationToJSON(value?: BaseNotification | null): any {
+    return BaseNotificationToJSONTyped(value, false);
 }
 
 export function BaseNotificationToJSONTyped(value?: BaseNotification | null, ignoreDiscriminator: boolean = false): any {

@@ -44,7 +44,7 @@ export interface CartItem {
     /**
      * Name of item.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Stock keeping unit of item.
      */
@@ -59,44 +59,44 @@ export interface CartItem {
     /**
      * Number of returned items, calculated internally based on returns of this item.
      */
-    readonly returnedQuantity?: number;
+    readonly returnedQuantity?: number | undefined;
     /**
      * Remaining quantity of the item, calculated internally based on returns of this item.
      */
-    readonly remainingQuantity?: number;
+    readonly remainingQuantity?: number | undefined;
     /**
      * Price of the item in the currency defined by your Application. This field is required if this item is not part of a [catalog](https://docs.talon.one/docs/product/account/dev-tools/managing-cart-item-catalogs). If it is part of a catalog, setting a price here overrides the price from the catalog.
      * 
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * Type, group or model of the item.
      */
-    category?: string;
+    category?: string | undefined;
     /**
      * 
      */
-    product?: Product;
+    product?: Product | undefined;
     /**
      * Weight of item in grams.
      */
-    weight?: number;
+    weight?: number | undefined;
     /**
      * Height of item in mm.
      */
-    height?: number;
+    height?: number | undefined;
     /**
      * Width of item in mm.
      */
-    width?: number;
+    width?: number | undefined;
     /**
      * Length of item in mm.
      */
-    length?: number;
+    length?: number | undefined;
     /**
      * Position of the Cart Item in the Cart (calculated internally).
      */
-    readonly position?: number;
+    readonly position?: number | undefined;
     /**
      * Use this property to set a value for the attributes of your choice. [Attributes](https://docs.talon.one/docs/dev/concepts/attributes) represent any information to attach to this cart item.
      * 
@@ -105,39 +105,39 @@ export interface CartItem {
      * **Note:** Any previously defined attributes that you do not include in the array will be removed.
      * 
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * Use this property to set a value for the additional costs of this item, such as a shipping cost. They must be created in the Campaign Manager
      * before you set them with this property. See [Managing additional costs](https://docs.talon.one/docs/product/account/dev-tools/managing-additional-costs).
      * 
      */
-    additionalCosts?: { [key: string]: AdditionalCost; };
+    additionalCosts?: { [key: string]: AdditionalCost; } | undefined;
     /**
      * The catalog item ID.
      */
-    readonly catalogItemID?: number;
+    readonly catalogItemID?: number | undefined;
     /**
      * The selected price type for this cart item (e.g. the price for members only).
      */
-    readonly selectedPriceType?: string;
+    readonly selectedPriceType?: string | undefined;
     /**
      * The reference ID of the selected price adjustment for this cart item. Only returned if the selected price resulted from a price adjustment.
      */
-    readonly adjustmentReferenceId?: string;
+    readonly adjustmentReferenceId?: string | undefined;
     /**
      * The date and time from which the price adjustment is effective. Only returned if the selected price resulted from a price adjustment that contains this field.
      */
-    readonly adjustmentEffectiveFrom?: Date;
+    readonly adjustmentEffectiveFrom?: Date | undefined;
     /**
      * The date and time until which the price adjustment is effective. Only returned if the selected price resulted from a price adjustment that contains this field.
      */
-    readonly adjustmentEffectiveUntil?: Date;
+    readonly adjustmentEffectiveUntil?: Date | undefined;
     /**
      * A map of keys and values representing the price types and related price adjustment details for this cart item.
      * The keys correspond to the `priceType` names.
      * 
      */
-    readonly prices?: { [key: string]: PriceDetail; };
+    readonly prices?: { [key: string]: PriceDetail; } | undefined;
 }
 
 /**
@@ -184,8 +184,8 @@ export function CartItemFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function CartItemToJSON(json: any): CartItem {
-    return CartItemToJSONTyped(json, false);
+export function CartItemToJSON(value?: Omit<CartItem, 'returnedQuantity'|'remainingQuantity'|'position'|'catalogItemID'|'selectedPriceType'|'adjustmentReferenceId'|'adjustmentEffectiveFrom'|'adjustmentEffectiveUntil'|'prices'> | null): any {
+    return CartItemToJSONTyped(value, false);
 }
 
 export function CartItemToJSONTyped(value?: Omit<CartItem, 'returnedQuantity'|'remainingQuantity'|'position'|'catalogItemID'|'selectedPriceType'|'adjustmentReferenceId'|'adjustmentEffectiveFrom'|'adjustmentEffectiveUntil'|'prices'> | null, ignoreDiscriminator: boolean = false): any {

@@ -62,8 +62,8 @@ export function GetAdditionalCosts200ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetAdditionalCosts200ResponseToJSON(json: any): GetAdditionalCosts200Response {
-    return GetAdditionalCosts200ResponseToJSONTyped(json, false);
+export function GetAdditionalCosts200ResponseToJSON(value?: GetAdditionalCosts200Response | null): any {
+    return GetAdditionalCosts200ResponseToJSONTyped(value, false);
 }
 
 export function GetAdditionalCosts200ResponseToJSONTyped(value?: GetAdditionalCosts200Response | null, ignoreDiscriminator: boolean = false): any {

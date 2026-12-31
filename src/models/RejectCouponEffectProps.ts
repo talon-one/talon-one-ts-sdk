@@ -46,15 +46,15 @@ export interface RejectCouponEffectProps {
     /**
      * The index of the condition that caused the rejection of the coupon.
      */
-    conditionIndex?: number;
+    conditionIndex?: number | undefined;
     /**
      * The index of the effect that caused the rejection of the coupon.
      */
-    effectIndex?: number;
+    effectIndex?: number | undefined;
     /**
      * More details about the failure.
      */
-    details?: string;
+    details?: string | undefined;
     /**
      * The reason why the campaign the coupon belongs to was excluded during [campaign evaluation](https://docs.talon.one/docs/product/applications/manage-campaign-evaluation), when `rejectionReason` was `CouponPartOfNotTriggeredCampaign`.
      * Its possible values are:
@@ -63,7 +63,7 @@ export interface RejectCouponEffectProps {
      * - `CampaignIsNotFirst`: The campaign was not evaluated because another campaign in a [First campaign](https://docs.talon.one/docs/product/applications/manage-campaign-evaluation#set-campaign-evaluation-mode) group was picked and evaluated first.
      * - `CampaignNotInEvaluationSet`: The campaign did not meet other evaluation requirements, for example, because the coupon is part of an archived campaign.
      */
-    campaignExclusionReason?: string;
+    campaignExclusionReason?: string | undefined;
 }
 
 /**
@@ -95,8 +95,8 @@ export function RejectCouponEffectPropsFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function RejectCouponEffectPropsToJSON(json: any): RejectCouponEffectProps {
-    return RejectCouponEffectPropsToJSONTyped(json, false);
+export function RejectCouponEffectPropsToJSON(value?: RejectCouponEffectProps | null): any {
+    return RejectCouponEffectPropsToJSONTyped(value, false);
 }
 
 export function RejectCouponEffectPropsToJSONTyped(value?: RejectCouponEffectProps | null, ignoreDiscriminator: boolean = false): any {

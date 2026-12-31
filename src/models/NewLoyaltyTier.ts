@@ -54,8 +54,8 @@ export function NewLoyaltyTierFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function NewLoyaltyTierToJSON(json: any): NewLoyaltyTier {
-    return NewLoyaltyTierToJSONTyped(json, false);
+export function NewLoyaltyTierToJSON(value?: NewLoyaltyTier | null): any {
+    return NewLoyaltyTierToJSONTyped(value, false);
 }
 
 export function NewLoyaltyTierToJSONTyped(value?: NewLoyaltyTier | null, ignoreDiscriminator: boolean = false): any {

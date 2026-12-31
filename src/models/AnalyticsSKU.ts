@@ -38,19 +38,19 @@ export interface AnalyticsSKU {
     /**
      * Values in UTC for the date the SKU linked to the product was last updated.
      */
-    lastUpdated?: Date;
+    lastUpdated?: Date | undefined;
     /**
      * The ID of the catalog that contains the SKU.
      */
-    catalogId?: number;
+    catalogId?: number | undefined;
     /**
      * The ID of the product that the SKU belongs to.
      */
-    productId?: number;
+    productId?: number | undefined;
     /**
      * The number of times the product or SKU was purchased.
      */
-    unitsSold?: AnalyticsDataPointWithTrend;
+    unitsSold?: AnalyticsDataPointWithTrend | undefined;
 }
 
 /**
@@ -82,8 +82,8 @@ export function AnalyticsSKUFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function AnalyticsSKUToJSON(json: any): AnalyticsSKU {
-    return AnalyticsSKUToJSONTyped(json, false);
+export function AnalyticsSKUToJSON(value?: AnalyticsSKU | null): any {
+    return AnalyticsSKUToJSONTyped(value, false);
 }
 
 export function AnalyticsSKUToJSONTyped(value?: AnalyticsSKU | null, ignoreDiscriminator: boolean = false): any {

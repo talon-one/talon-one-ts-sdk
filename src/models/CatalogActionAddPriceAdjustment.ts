@@ -74,8 +74,8 @@ export function CatalogActionAddPriceAdjustmentFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function CatalogActionAddPriceAdjustmentToJSON(json: any): CatalogActionAddPriceAdjustment {
-    return CatalogActionAddPriceAdjustmentToJSONTyped(json, false);
+export function CatalogActionAddPriceAdjustmentToJSON(value?: CatalogActionAddPriceAdjustment | null): any {
+    return CatalogActionAddPriceAdjustmentToJSONTyped(value, false);
 }
 
 export function CatalogActionAddPriceAdjustmentToJSONTyped(value?: CatalogActionAddPriceAdjustment | null, ignoreDiscriminator: boolean = false): any {

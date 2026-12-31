@@ -62,8 +62,8 @@ export function GetApplicationEventsWithoutTotalCount200ResponseFromJSONTyped(js
     };
 }
 
-export function GetApplicationEventsWithoutTotalCount200ResponseToJSON(json: any): GetApplicationEventsWithoutTotalCount200Response {
-    return GetApplicationEventsWithoutTotalCount200ResponseToJSONTyped(json, false);
+export function GetApplicationEventsWithoutTotalCount200ResponseToJSON(value?: GetApplicationEventsWithoutTotalCount200Response | null): any {
+    return GetApplicationEventsWithoutTotalCount200ResponseToJSONTyped(value, false);
 }
 
 export function GetApplicationEventsWithoutTotalCount200ResponseToJSONTyped(value?: GetApplicationEventsWithoutTotalCount200Response | null, ignoreDiscriminator: boolean = false): any {

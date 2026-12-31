@@ -54,8 +54,8 @@ export function StrikethroughSetDiscountPerItemMemberEffectPropsFromJSONTyped(js
     };
 }
 
-export function StrikethroughSetDiscountPerItemMemberEffectPropsToJSON(json: any): StrikethroughSetDiscountPerItemMemberEffectProps {
-    return StrikethroughSetDiscountPerItemMemberEffectPropsToJSONTyped(json, false);
+export function StrikethroughSetDiscountPerItemMemberEffectPropsToJSON(value?: StrikethroughSetDiscountPerItemMemberEffectProps | null): any {
+    return StrikethroughSetDiscountPerItemMemberEffectPropsToJSONTyped(value, false);
 }
 
 export function StrikethroughSetDiscountPerItemMemberEffectPropsToJSONTyped(value?: StrikethroughSetDiscountPerItemMemberEffectProps | null, ignoreDiscriminator: boolean = false): any {

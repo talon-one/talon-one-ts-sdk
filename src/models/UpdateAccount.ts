@@ -22,7 +22,7 @@ export interface UpdateAccount {
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * Name of your company.
      */
@@ -34,11 +34,11 @@ export interface UpdateAccount {
     /**
      * State of the account (active, deactivated).
      */
-    state?: UpdateAccountStateEnum;
+    state?: UpdateAccountStateEnum | undefined;
     /**
      * The point in time at which your current plan expires.
      */
-    planExpires?: Date;
+    planExpires?: Date | undefined;
 }
 
 
@@ -80,8 +80,8 @@ export function UpdateAccountFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function UpdateAccountToJSON(json: any): UpdateAccount {
-    return UpdateAccountToJSONTyped(json, false);
+export function UpdateAccountToJSON(value?: UpdateAccount | null): any {
+    return UpdateAccountToJSONTyped(value, false);
 }
 
 export function UpdateAccountToJSONTyped(value?: UpdateAccount | null, ignoreDiscriminator: boolean = false): any {

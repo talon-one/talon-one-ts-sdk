@@ -48,7 +48,7 @@ export interface NewApplication {
     /**
      * A longer description of the application.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A string containing an IANA timezone descriptor.
      */
@@ -60,66 +60,66 @@ export interface NewApplication {
     /**
      * The case sensitivity behavior to check coupon codes in the campaigns of this Application.
      */
-    caseSensitivity?: NewApplicationCaseSensitivityEnum;
+    caseSensitivity?: NewApplicationCaseSensitivityEnum | undefined;
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * Default limits for campaigns created in this application.
      */
-    limits?: Array<LimitConfig>;
+    limits?: Array<LimitConfig> | undefined;
     /**
      * The default scope to apply `setDiscount` effects on if no scope was provided with the effect.
      * 
      */
-    defaultDiscountScope?: NewApplicationDefaultDiscountScopeEnum;
+    defaultDiscountScope?: NewApplicationDefaultDiscountScopeEnum | undefined;
     /**
      * Indicates if discounts should cascade for this Application.
      */
-    enableCascadingDiscounts?: boolean;
+    enableCascadingDiscounts?: boolean | undefined;
     /**
      * Indicates if cart items of quantity larger than one should be separated into different items of quantity one.
      * 
      */
-    enableFlattenedCartItems?: boolean;
+    enableFlattenedCartItems?: boolean | undefined;
     /**
      * 
      */
-    attributesSettings?: AttributesSettings;
+    attributesSettings?: AttributesSettings | undefined;
     /**
      * Indicates if this is a live or sandbox Application.
      */
-    sandbox?: boolean;
+    sandbox?: boolean | undefined;
     /**
      * Indicates if this Application supports partial discounts.
      */
-    enablePartialDiscounts?: boolean;
+    enablePartialDiscounts?: boolean | undefined;
     /**
      * Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both `enablePartialDiscounts` and `enableCascadingDiscounts` are set to `true`.
      * 
      */
-    enablePartialDiscountsForCascadingDiscounts?: boolean;
+    enablePartialDiscountsForCascadingDiscounts?: boolean | undefined;
     /**
      * The default scope to apply `setDiscountPerItem` effects on if no scope was provided with the effect.
      * 
      */
-    defaultDiscountAdditionalCostPerItemScope?: NewApplicationDefaultDiscountAdditionalCostPerItemScopeEnum;
+    defaultDiscountAdditionalCostPerItemScope?: NewApplicationDefaultDiscountAdditionalCostPerItemScopeEnum | undefined;
     /**
      * Hex key for HMAC-signing API calls as coming from this application (16 hex digits).
      */
-    key?: string;
+    key?: string | undefined;
     /**
      * Indicates whether the campaign staging and revisions feature is enabled for the Application.
      * 
      * **Important:** After this feature is enabled, it cannot be disabled.
      * 
      */
-    enableCampaignStateManagement?: boolean;
+    enableCampaignStateManagement?: boolean | undefined;
     /**
      * 
      */
-    bestPriorPriceSettings?: BestPriorPriceSettings;
+    bestPriorPriceSettings?: BestPriorPriceSettings | undefined;
 }
 
 
@@ -196,8 +196,8 @@ export function NewApplicationFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function NewApplicationToJSON(json: any): NewApplication {
-    return NewApplicationToJSONTyped(json, false);
+export function NewApplicationToJSON(value?: NewApplication | null): any {
+    return NewApplicationToJSONTyped(value, false);
 }
 
 export function NewApplicationToJSONTyped(value?: NewApplication | null, ignoreDiscriminator: boolean = false): any {

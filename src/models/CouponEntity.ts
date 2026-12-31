@@ -54,8 +54,8 @@ export function CouponEntityFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function CouponEntityToJSON(json: any): CouponEntity {
-    return CouponEntityToJSONTyped(json, false);
+export function CouponEntityToJSON(value?: CouponEntity | null): any {
+    return CouponEntityToJSONTyped(value, false);
 }
 
 export function CouponEntityToJSONTyped(value?: CouponEntity | null, ignoreDiscriminator: boolean = false): any {

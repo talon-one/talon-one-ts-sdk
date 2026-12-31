@@ -81,8 +81,8 @@ export function CouponRejectionReasonFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function CouponRejectionReasonToJSON(json: any): CouponRejectionReason {
-    return CouponRejectionReasonToJSONTyped(json, false);
+export function CouponRejectionReasonToJSON(value?: CouponRejectionReason | null): any {
+    return CouponRejectionReasonToJSONTyped(value, false);
 }
 
 export function CouponRejectionReasonToJSONTyped(value?: CouponRejectionReason | null, ignoreDiscriminator: boolean = false): any {

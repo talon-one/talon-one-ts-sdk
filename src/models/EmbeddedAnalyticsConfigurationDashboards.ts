@@ -30,7 +30,7 @@ export interface EmbeddedAnalyticsConfigurationDashboards {
     /**
      * The configuration of the embedded Insights dashboard for campaigns.
      */
-    campaignInsights?: EmbeddedDashboardConfiguration;
+    campaignInsights?: EmbeddedDashboardConfiguration | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function EmbeddedAnalyticsConfigurationDashboardsFromJSONTyped(json: any,
     };
 }
 
-export function EmbeddedAnalyticsConfigurationDashboardsToJSON(json: any): EmbeddedAnalyticsConfigurationDashboards {
-    return EmbeddedAnalyticsConfigurationDashboardsToJSONTyped(json, false);
+export function EmbeddedAnalyticsConfigurationDashboardsToJSON(value?: EmbeddedAnalyticsConfigurationDashboards | null): any {
+    return EmbeddedAnalyticsConfigurationDashboardsToJSONTyped(value, false);
 }
 
 export function EmbeddedAnalyticsConfigurationDashboardsToJSONTyped(value?: EmbeddedAnalyticsConfigurationDashboards | null, ignoreDiscriminator: boolean = false): any {

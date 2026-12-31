@@ -48,8 +48,8 @@ export function DeactivateUserRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function DeactivateUserRequestToJSON(json: any): DeactivateUserRequest {
-    return DeactivateUserRequestToJSONTyped(json, false);
+export function DeactivateUserRequestToJSON(value?: DeactivateUserRequest | null): any {
+    return DeactivateUserRequestToJSONTyped(value, false);
 }
 
 export function DeactivateUserRequestToJSONTyped(value?: DeactivateUserRequest | null, ignoreDiscriminator: boolean = false): any {

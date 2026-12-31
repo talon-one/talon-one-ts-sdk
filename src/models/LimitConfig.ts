@@ -45,7 +45,7 @@ export interface LimitConfig {
     /**
      * The period on which the budget limit recurs.
      */
-    period?: LimitConfigPeriodEnum;
+    period?: LimitConfigPeriodEnum | undefined;
     /**
      * The entity that this limit applies to.
      */
@@ -106,8 +106,8 @@ export function LimitConfigFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function LimitConfigToJSON(json: any): LimitConfig {
-    return LimitConfigToJSONTyped(json, false);
+export function LimitConfigToJSON(value?: LimitConfig | null): any {
+    return LimitConfigToJSONTyped(value, false);
 }
 
 export function LimitConfigToJSONTyped(value?: LimitConfig | null, ignoreDiscriminator: boolean = false): any {

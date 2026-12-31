@@ -49,7 +49,7 @@ export interface CatalogItem {
     /**
      * Price of the item.
      */
-    price?: number;
+    price?: number | undefined;
     /**
      * The ID of the catalog the item belongs to.
      */
@@ -61,11 +61,11 @@ export interface CatalogItem {
     /**
      * 
      */
-    attributes?: Array<ItemAttribute>;
+    attributes?: Array<ItemAttribute> | undefined;
     /**
      * 
      */
-    product?: Product;
+    product?: Product | undefined;
 }
 
 /**
@@ -102,8 +102,8 @@ export function CatalogItemFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function CatalogItemToJSON(json: any): CatalogItem {
-    return CatalogItemToJSONTyped(json, false);
+export function CatalogItemToJSON(value?: CatalogItem | null): any {
+    return CatalogItemToJSONTyped(value, false);
 }
 
 export function CatalogItemToJSONTyped(value?: CatalogItem | null, ignoreDiscriminator: boolean = false): any {

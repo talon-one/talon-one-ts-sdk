@@ -53,7 +53,7 @@ export interface ExperimentBlueprint {
     /**
      * A longer, more detailed description of the experiment blueprint.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Category used to group experiment blueprints.
      */
@@ -81,11 +81,11 @@ export interface ExperimentBlueprint {
     /**
      * Timestamp when the experiment blueprint was last updated.
      */
-    modified?: Date;
+    modified?: Date | undefined;
     /**
      * ID of the user who last updated the experiment blueprint.
      */
-    modifiedBy?: number;
+    modifiedBy?: number | undefined;
 }
 
 
@@ -154,8 +154,8 @@ export function ExperimentBlueprintFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function ExperimentBlueprintToJSON(json: any): ExperimentBlueprint {
-    return ExperimentBlueprintToJSONTyped(json, false);
+export function ExperimentBlueprintToJSON(value?: ExperimentBlueprint | null): any {
+    return ExperimentBlueprintToJSONTyped(value, false);
 }
 
 export function ExperimentBlueprintToJSONTyped(value?: ExperimentBlueprint | null, ignoreDiscriminator: boolean = false): any {

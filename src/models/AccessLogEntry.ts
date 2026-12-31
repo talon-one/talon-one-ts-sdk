@@ -84,8 +84,8 @@ export function AccessLogEntryFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function AccessLogEntryToJSON(json: any): AccessLogEntry {
-    return AccessLogEntryToJSONTyped(json, false);
+export function AccessLogEntryToJSON(value?: AccessLogEntry | null): any {
+    return AccessLogEntryToJSONTyped(value, false);
 }
 
 export function AccessLogEntryToJSONTyped(value?: AccessLogEntry | null, ignoreDiscriminator: boolean = false): any {

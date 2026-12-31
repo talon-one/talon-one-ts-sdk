@@ -46,6 +46,7 @@ export function instanceOfSelectorStep(value: any): value is SelectorStep {
     }
 }
 
+
 export function SelectorStepFromJSON(json: any): SelectorStep {
     return SelectorStepFromJSONTyped(json, false);
 }
@@ -74,8 +75,8 @@ export function SelectorStepFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
 }
 
-export function SelectorStepToJSON(json: any): any {
-    return SelectorStepToJSONTyped(json, false);
+export function SelectorStepToJSON(value?: SelectorStep | null): any {
+    return SelectorStepToJSONTyped(value, false);
 }
 
 export function SelectorStepToJSONTyped(value?: SelectorStep | null, ignoreDiscriminator: boolean = false): any {

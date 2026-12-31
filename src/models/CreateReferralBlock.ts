@@ -37,7 +37,7 @@ export interface CreateReferralBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -45,7 +45,7 @@ export interface CreateReferralBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * 
      */
@@ -61,28 +61,28 @@ export interface CreateReferralBlock {
     /**
      * 
      */
-    usageLimit?: CreateReferralBlock1UsageLimit;
+    usageLimit?: CreateReferralBlock1UsageLimit | undefined;
     /**
      * Timestamp at which point the referral code becomes valid.
      */
-    startDate?: any | null;
+    startDate?: any | null | undefined;
     /**
      * Expiration date of the referral code. Referral code never expires if this is omitted.
      */
-    expiryDate?: any | null;
+    expiryDate?: any | null | undefined;
     /**
      * Custom attributes associated with this referral code.
      */
-    attributes?: any | null;
+    attributes?: any | null | undefined;
     /**
      * Characters used to generate the random parts of a code.
      */
-    validCharacters?: string;
+    validCharacters?: string | undefined;
     /**
      * The pattern used to generate codes, such as coupon codes, referral codes, and loyalty cards. The character `#` is a placeholder and is replaced by a random character from the `validCharacters` set.
      * 
      */
-    pattern?: string;
+    pattern?: string | undefined;
 }
 
 /**
@@ -122,8 +122,8 @@ export function CreateReferralBlockFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CreateReferralBlockToJSON(json: any): CreateReferralBlock {
-    return CreateReferralBlockToJSONTyped(json, false);
+export function CreateReferralBlockToJSON(value?: Omit<CreateReferralBlock, 'id'|'tags'> | null): any {
+    return CreateReferralBlockToJSONTyped(value, false);
 }
 
 export function CreateReferralBlockToJSONTyped(value?: Omit<CreateReferralBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

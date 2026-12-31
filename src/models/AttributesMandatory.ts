@@ -22,11 +22,11 @@ export interface AttributesMandatory {
     /**
      * List of mandatory attributes for campaigns.
      */
-    campaigns?: Array<string>;
+    campaigns?: Array<string> | undefined;
     /**
      * List of mandatory attributes for campaigns.
      */
-    coupons?: Array<string>;
+    coupons?: Array<string> | undefined;
 }
 
 /**
@@ -52,8 +52,8 @@ export function AttributesMandatoryFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function AttributesMandatoryToJSON(json: any): AttributesMandatory {
-    return AttributesMandatoryToJSONTyped(json, false);
+export function AttributesMandatoryToJSON(value?: AttributesMandatory | null): any {
+    return AttributesMandatoryToJSONTyped(value, false);
 }
 
 export function AttributesMandatoryToJSONTyped(value?: AttributesMandatory | null, ignoreDiscriminator: boolean = false): any {

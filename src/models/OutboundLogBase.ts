@@ -34,19 +34,19 @@ export interface OutboundLogBase {
     /**
      * ID of the notification that triggered the outbound message.
      */
-    notificationId?: number;
+    notificationId?: number | undefined;
     /**
      * Name of the notification that triggered the outbound message.
      */
-    notificationName?: string;
+    notificationName?: string | undefined;
     /**
      * ID of the webhook that triggered the outbound message.
      */
-    webhookId?: number;
+    webhookId?: number | undefined;
     /**
      * Name of the webhook that triggered the outbound message.
      */
-    webhookName?: string;
+    webhookName?: string | undefined;
     /**
      * Type of notification that triggered the outbound message.
      */
@@ -54,15 +54,15 @@ export interface OutboundLogBase {
     /**
      * ID of the Application associated with the outbound message.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * ID of the loyalty program associated with the outbound message.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * 
      */
-    request?: OutboundLogRequest;
+    request?: OutboundLogRequest | undefined;
 }
 
 /**
@@ -97,8 +97,8 @@ export function OutboundLogBaseFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function OutboundLogBaseToJSON(json: any): OutboundLogBase {
-    return OutboundLogBaseToJSONTyped(json, false);
+export function OutboundLogBaseToJSON(value?: OutboundLogBase | null): any {
+    return OutboundLogBaseToJSONTyped(value, false);
 }
 
 export function OutboundLogBaseToJSONTyped(value?: OutboundLogBase | null, ignoreDiscriminator: boolean = false): any {

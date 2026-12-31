@@ -26,6 +26,7 @@ export function instanceOfUpdateAchievementProgressBlock1Value(value: any): valu
     return true;
 }
 
+
 export function UpdateAchievementProgressBlock1ValueFromJSON(json: any): UpdateAchievementProgressBlock1Value {
     return UpdateAchievementProgressBlock1ValueFromJSONTyped(json, false);
 }
@@ -43,8 +44,8 @@ export function UpdateAchievementProgressBlock1ValueFromJSONTyped(json: any, ign
     return {} as any;
 }
 
-export function UpdateAchievementProgressBlock1ValueToJSON(json: any): any {
-    return UpdateAchievementProgressBlock1ValueToJSONTyped(json, false);
+export function UpdateAchievementProgressBlock1ValueToJSON(value?: UpdateAchievementProgressBlock1Value | null): any {
+    return UpdateAchievementProgressBlock1ValueToJSONTyped(value, false);
 }
 
 export function UpdateAchievementProgressBlock1ValueToJSONTyped(value?: UpdateAchievementProgressBlock1Value | null, ignoreDiscriminator: boolean = false): any {

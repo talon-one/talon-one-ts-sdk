@@ -38,7 +38,7 @@ export interface CampaignCollectionEditedNotification {
     /**
      * A list of campaign notification data.
      */
-    data?: Array<CampaignCollectionEditedNotificationItem>;
+    data?: Array<CampaignCollectionEditedNotificationItem> | undefined;
 }
 
 
@@ -79,8 +79,8 @@ export function CampaignCollectionEditedNotificationFromJSONTyped(json: any, ign
     };
 }
 
-export function CampaignCollectionEditedNotificationToJSON(json: any): CampaignCollectionEditedNotification {
-    return CampaignCollectionEditedNotificationToJSONTyped(json, false);
+export function CampaignCollectionEditedNotificationToJSON(value?: CampaignCollectionEditedNotification | null): any {
+    return CampaignCollectionEditedNotificationToJSONTyped(value, false);
 }
 
 export function CampaignCollectionEditedNotificationToJSONTyped(value?: CampaignCollectionEditedNotification | null, ignoreDiscriminator: boolean = false): any {

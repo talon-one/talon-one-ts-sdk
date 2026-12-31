@@ -84,8 +84,8 @@ export function CustomerAnalyticsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CustomerAnalyticsToJSON(json: any): CustomerAnalytics {
-    return CustomerAnalyticsToJSONTyped(json, false);
+export function CustomerAnalyticsToJSON(value?: CustomerAnalytics | null): any {
+    return CustomerAnalyticsToJSONTyped(value, false);
 }
 
 export function CustomerAnalyticsToJSONTyped(value?: CustomerAnalytics | null, ignoreDiscriminator: boolean = false): any {

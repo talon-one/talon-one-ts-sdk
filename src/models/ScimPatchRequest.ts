@@ -30,7 +30,7 @@ export interface ScimPatchRequest {
     /**
      * SCIM schema for the given resource.
      */
-    schemas?: Array<string>;
+    schemas?: Array<string> | undefined;
     /**
      * 
      */
@@ -61,8 +61,8 @@ export function ScimPatchRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ScimPatchRequestToJSON(json: any): ScimPatchRequest {
-    return ScimPatchRequestToJSONTyped(json, false);
+export function ScimPatchRequestToJSON(value?: ScimPatchRequest | null): any {
+    return ScimPatchRequestToJSONTyped(value, false);
 }
 
 export function ScimPatchRequestToJSONTyped(value?: ScimPatchRequest | null, ignoreDiscriminator: boolean = false): any {

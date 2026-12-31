@@ -72,11 +72,11 @@ export interface AudienceCustomer {
      * 
      * @deprecated
      */
-    loyaltyMemberships?: Array<LoyaltyMembership>;
+    loyaltyMemberships?: Array<LoyaltyMembership> | undefined;
     /**
      * The audiences the customer belongs to.
      */
-    audienceMemberships?: Array<AudienceMembership>;
+    audienceMemberships?: Array<AudienceMembership> | undefined;
     /**
      * Timestamp of the most recent event received from this customer.
      * This field is updated on calls that trigger the Rule Engine and that are
@@ -91,15 +91,15 @@ export interface AudienceCustomer {
      * An indicator of whether the customer is part of a sandbox or live Application. See the [docs](https://docs.talon.one/docs/product/applications/overview#application-environments).
      * 
      */
-    sandbox?: boolean;
+    sandbox?: boolean | undefined;
     /**
      * A list of the IDs of the Applications that are connected to this customer profile.
      */
-    connectedApplicationsIds?: Array<number>;
+    connectedApplicationsIds?: Array<number> | undefined;
     /**
      * A list of the IDs of the audiences that are connected to this customer profile.
      */
-    connectedAudiences?: Array<number>;
+    connectedAudiences?: Array<number> | undefined;
 }
 
 /**
@@ -144,8 +144,8 @@ export function AudienceCustomerFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function AudienceCustomerToJSON(json: any): AudienceCustomer {
-    return AudienceCustomerToJSONTyped(json, false);
+export function AudienceCustomerToJSON(value?: AudienceCustomer | null): any {
+    return AudienceCustomerToJSONTyped(value, false);
 }
 
 export function AudienceCustomerToJSONTyped(value?: AudienceCustomer | null, ignoreDiscriminator: boolean = false): any {

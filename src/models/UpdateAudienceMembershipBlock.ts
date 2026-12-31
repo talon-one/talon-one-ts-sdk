@@ -30,7 +30,7 @@ export interface UpdateAudienceMembershipBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -38,7 +38,7 @@ export interface UpdateAudienceMembershipBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The action to perform.
      */
@@ -104,8 +104,8 @@ export function UpdateAudienceMembershipBlockFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function UpdateAudienceMembershipBlockToJSON(json: any): UpdateAudienceMembershipBlock {
-    return UpdateAudienceMembershipBlockToJSONTyped(json, false);
+export function UpdateAudienceMembershipBlockToJSON(value?: Omit<UpdateAudienceMembershipBlock, 'id'|'tags'> | null): any {
+    return UpdateAudienceMembershipBlockToJSONTyped(value, false);
 }
 
 export function UpdateAudienceMembershipBlockToJSONTyped(value?: Omit<UpdateAudienceMembershipBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

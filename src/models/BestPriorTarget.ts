@@ -26,7 +26,7 @@ export interface BestPriorTarget {
     /**
      * The AudienceID of an audience. Must be used with "AUDIENCE" target type.
      */
-    audienceID?: number;
+    audienceID?: number | undefined;
 }
 
 
@@ -64,8 +64,8 @@ export function BestPriorTargetFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function BestPriorTargetToJSON(json: any): BestPriorTarget {
-    return BestPriorTargetToJSONTyped(json, false);
+export function BestPriorTargetToJSON(value?: BestPriorTarget | null): any {
+    return BestPriorTargetToJSONTyped(value, false);
 }
 
 export function BestPriorTargetToJSONTyped(value?: BestPriorTarget | null, ignoreDiscriminator: boolean = false): any {

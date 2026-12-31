@@ -26,7 +26,7 @@ export interface GenerateCouponFailureSummary {
     /**
      * The language the summary will be generated in.
      */
-    language?: string;
+    language?: string | undefined;
 }
 
 /**
@@ -53,8 +53,8 @@ export function GenerateCouponFailureSummaryFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function GenerateCouponFailureSummaryToJSON(json: any): GenerateCouponFailureSummary {
-    return GenerateCouponFailureSummaryToJSONTyped(json, false);
+export function GenerateCouponFailureSummaryToJSON(value?: GenerateCouponFailureSummary | null): any {
+    return GenerateCouponFailureSummaryToJSONTyped(value, false);
 }
 
 export function GenerateCouponFailureSummaryToJSONTyped(value?: GenerateCouponFailureSummary | null, ignoreDiscriminator: boolean = false): any {

@@ -56,8 +56,8 @@ export function NewReturnFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function NewReturnToJSON(json: any): NewReturn {
-    return NewReturnToJSONTyped(json, false);
+export function NewReturnToJSON(value?: NewReturn | null): any {
+    return NewReturnToJSONTyped(value, false);
 }
 
 export function NewReturnToJSONTyped(value?: NewReturn | null, ignoreDiscriminator: boolean = false): any {

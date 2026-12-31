@@ -54,8 +54,8 @@ export function ApplicationMembershipFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ApplicationMembershipToJSON(json: any): ApplicationMembership {
-    return ApplicationMembershipToJSONTyped(json, false);
+export function ApplicationMembershipToJSON(value?: ApplicationMembership | null): any {
+    return ApplicationMembershipToJSONTyped(value, false);
 }
 
 export function ApplicationMembershipToJSONTyped(value?: ApplicationMembership | null, ignoreDiscriminator: boolean = false): any {

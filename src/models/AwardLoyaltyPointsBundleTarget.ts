@@ -66,8 +66,8 @@ export function AwardLoyaltyPointsBundleTargetFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function AwardLoyaltyPointsBundleTargetToJSON(json: any): AwardLoyaltyPointsBundleTarget {
-    return AwardLoyaltyPointsBundleTargetToJSONTyped(json, false);
+export function AwardLoyaltyPointsBundleTargetToJSON(value?: AwardLoyaltyPointsBundleTarget | null): any {
+    return AwardLoyaltyPointsBundleTargetToJSONTyped(value, false);
 }
 
 export function AwardLoyaltyPointsBundleTargetToJSONTyped(value?: AwardLoyaltyPointsBundleTarget | null, ignoreDiscriminator: boolean = false): any {

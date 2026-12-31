@@ -124,6 +124,7 @@ export function instanceOfEffect(value: any): value is Effect {
     }
 }
 
+
 export function EffectFromJSON(json: any): Effect {
     return EffectFromJSONTyped(json, false);
 }
@@ -230,8 +231,8 @@ export function EffectFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ef
     }
 }
 
-export function EffectToJSON(json: any): any {
-    return EffectToJSONTyped(json, false);
+export function EffectToJSON(value?: Effect | null): any {
+    return EffectToJSONTyped(value, false);
 }
 
 export function EffectToJSONTyped(value?: Effect | null, ignoreDiscriminator: boolean = false): any {

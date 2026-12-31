@@ -48,8 +48,8 @@ export function WebhookAuthenticationDataCustomFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function WebhookAuthenticationDataCustomToJSON(json: any): WebhookAuthenticationDataCustom {
-    return WebhookAuthenticationDataCustomToJSONTyped(json, false);
+export function WebhookAuthenticationDataCustomToJSON(value?: WebhookAuthenticationDataCustom | null): any {
+    return WebhookAuthenticationDataCustomToJSONTyped(value, false);
 }
 
 export function WebhookAuthenticationDataCustomToJSONTyped(value?: WebhookAuthenticationDataCustom | null, ignoreDiscriminator: boolean = false): any {

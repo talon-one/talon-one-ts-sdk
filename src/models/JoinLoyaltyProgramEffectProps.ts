@@ -59,8 +59,8 @@ export function JoinLoyaltyProgramEffectPropsFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function JoinLoyaltyProgramEffectPropsToJSON(json: any): JoinLoyaltyProgramEffectProps {
-    return JoinLoyaltyProgramEffectPropsToJSONTyped(json, false);
+export function JoinLoyaltyProgramEffectPropsToJSON(value?: JoinLoyaltyProgramEffectProps | null): any {
+    return JoinLoyaltyProgramEffectPropsToJSONTyped(value, false);
 }
 
 export function JoinLoyaltyProgramEffectPropsToJSONTyped(value?: JoinLoyaltyProgramEffectProps | null, ignoreDiscriminator: boolean = false): any {

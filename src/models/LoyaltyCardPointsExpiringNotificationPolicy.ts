@@ -38,11 +38,11 @@ export interface LoyaltyCardPointsExpiringNotificationPolicy {
     /**
      * Indicates whether batching is activated.
      */
-    batchingEnabled?: boolean;
+    batchingEnabled?: boolean | undefined;
     /**
      * The required size of each batch of data. This value applies only when `batchingEnabled` is `true`.
      */
-    batchSize?: number;
+    batchSize?: number | undefined;
 }
 
 /**
@@ -72,8 +72,8 @@ export function LoyaltyCardPointsExpiringNotificationPolicyFromJSONTyped(json: a
     };
 }
 
-export function LoyaltyCardPointsExpiringNotificationPolicyToJSON(json: any): LoyaltyCardPointsExpiringNotificationPolicy {
-    return LoyaltyCardPointsExpiringNotificationPolicyToJSONTyped(json, false);
+export function LoyaltyCardPointsExpiringNotificationPolicyToJSON(value?: LoyaltyCardPointsExpiringNotificationPolicy | null): any {
+    return LoyaltyCardPointsExpiringNotificationPolicyToJSONTyped(value, false);
 }
 
 export function LoyaltyCardPointsExpiringNotificationPolicyToJSONTyped(value?: LoyaltyCardPointsExpiringNotificationPolicy | null, ignoreDiscriminator: boolean = false): any {

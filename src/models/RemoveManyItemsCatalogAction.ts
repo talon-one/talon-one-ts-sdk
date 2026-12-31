@@ -33,7 +33,7 @@ export interface RemoveManyItemsCatalogAction {
      * **Note:** Every item in the catalog will be removed if there are no filters.
      * 
      */
-    filters?: Array<CatalogActionFilter>;
+    filters?: Array<CatalogActionFilter> | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function RemoveManyItemsCatalogActionFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function RemoveManyItemsCatalogActionToJSON(json: any): RemoveManyItemsCatalogAction {
-    return RemoveManyItemsCatalogActionToJSONTyped(json, false);
+export function RemoveManyItemsCatalogActionToJSON(value?: RemoveManyItemsCatalogAction | null): any {
+    return RemoveManyItemsCatalogActionToJSONTyped(value, false);
 }
 
 export function RemoveManyItemsCatalogActionToJSONTyped(value?: RemoveManyItemsCatalogAction | null, ignoreDiscriminator: boolean = false): any {

@@ -26,11 +26,11 @@ export interface LoyaltyProgramEntity {
     /**
      * The integration name of the loyalty program that owns this entity.
      */
-    programName?: string;
+    programName?: string | undefined;
     /**
      * The Campaign Manager-displayed name of the loyalty program that owns this entity.
      */
-    programTitle?: string;
+    programTitle?: string | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function LoyaltyProgramEntityFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function LoyaltyProgramEntityToJSON(json: any): LoyaltyProgramEntity {
-    return LoyaltyProgramEntityToJSONTyped(json, false);
+export function LoyaltyProgramEntityToJSON(value?: LoyaltyProgramEntity | null): any {
+    return LoyaltyProgramEntityToJSONTyped(value, false);
 }
 
 export function LoyaltyProgramEntityToJSONTyped(value?: LoyaltyProgramEntity | null, ignoreDiscriminator: boolean = false): any {

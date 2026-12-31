@@ -26,11 +26,11 @@ export interface ValueMap {
     /**
      * 
      */
-    created?: Date;
+    created?: Date | undefined;
     /**
      * The ID of the user who created the value map.
      */
-    createdBy?: number;
+    createdBy?: number | undefined;
     /**
      * 
      */
@@ -64,8 +64,8 @@ export function ValueMapFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
-export function ValueMapToJSON(json: any): ValueMap {
-    return ValueMapToJSONTyped(json, false);
+export function ValueMapToJSON(value?: ValueMap | null): any {
+    return ValueMapToJSONTyped(value, false);
 }
 
 export function ValueMapToJSONTyped(value?: ValueMap | null, ignoreDiscriminator: boolean = false): any {

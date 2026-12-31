@@ -22,7 +22,7 @@ export interface LoyaltyMembership {
     /**
      * The moment in which the loyalty program was joined.
      */
-    joined?: Date;
+    joined?: Date | undefined;
     /**
      * The ID of the loyalty program belonging to this entity.
      */
@@ -53,8 +53,8 @@ export function LoyaltyMembershipFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function LoyaltyMembershipToJSON(json: any): LoyaltyMembership {
-    return LoyaltyMembershipToJSONTyped(json, false);
+export function LoyaltyMembershipToJSON(value?: LoyaltyMembership | null): any {
+    return LoyaltyMembershipToJSONTyped(value, false);
 }
 
 export function LoyaltyMembershipToJSONTyped(value?: LoyaltyMembership | null, ignoreDiscriminator: boolean = false): any {

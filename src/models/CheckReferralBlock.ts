@@ -30,7 +30,7 @@ export interface CheckReferralBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * A block discriminator of type `checkReferral`.
      */
@@ -38,7 +38,7 @@ export interface CheckReferralBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * When `true`, the referral code is redeemed.
      */
@@ -46,7 +46,7 @@ export interface CheckReferralBlock {
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -89,8 +89,8 @@ export function CheckReferralBlockFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function CheckReferralBlockToJSON(json: any): CheckReferralBlock {
-    return CheckReferralBlockToJSONTyped(json, false);
+export function CheckReferralBlockToJSON(value?: Omit<CheckReferralBlock, 'id'|'tags'> | null): any {
+    return CheckReferralBlockToJSONTyped(value, false);
 }
 
 export function CheckReferralBlockToJSONTyped(value?: Omit<CheckReferralBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

@@ -62,8 +62,8 @@ export function GetReservedCustomers200ResponseFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function GetReservedCustomers200ResponseToJSON(json: any): GetReservedCustomers200Response {
-    return GetReservedCustomers200ResponseToJSONTyped(json, false);
+export function GetReservedCustomers200ResponseToJSON(value?: GetReservedCustomers200Response | null): any {
+    return GetReservedCustomers200ResponseToJSONTyped(value, false);
 }
 
 export function GetReservedCustomers200ResponseToJSONTyped(value?: GetReservedCustomers200Response | null, ignoreDiscriminator: boolean = false): any {

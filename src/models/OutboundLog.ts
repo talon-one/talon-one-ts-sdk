@@ -41,19 +41,19 @@ export interface OutboundLog {
     /**
      * ID of the notification that triggered the outbound message.
      */
-    notificationId?: number;
+    notificationId?: number | undefined;
     /**
      * Name of the notification that triggered the outbound message.
      */
-    notificationName?: string;
+    notificationName?: string | undefined;
     /**
      * ID of the webhook that triggered the outbound message.
      */
-    webhookId?: number;
+    webhookId?: number | undefined;
     /**
      * Name of the webhook that triggered the outbound message.
      */
-    webhookName?: string;
+    webhookName?: string | undefined;
     /**
      * Type of notification that triggered the outbound message.
      */
@@ -61,15 +61,15 @@ export interface OutboundLog {
     /**
      * ID of the Application associated with the outbound message.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * ID of the loyalty program associated with the outbound message.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * 
      */
-    request?: OutboundLogRequest;
+    request?: OutboundLogRequest | undefined;
     /**
      * Timestamp when the log was created.
      */
@@ -81,7 +81,7 @@ export interface OutboundLog {
     /**
      * 
      */
-    response?: OutboundLogResponse;
+    response?: OutboundLogResponse | undefined;
 }
 
 /**
@@ -121,8 +121,8 @@ export function OutboundLogFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function OutboundLogToJSON(json: any): OutboundLog {
-    return OutboundLogToJSONTyped(json, false);
+export function OutboundLogToJSON(value?: OutboundLog | null): any {
+    return OutboundLogToJSONTyped(value, false);
 }
 
 export function OutboundLogToJSONTyped(value?: OutboundLog | null, ignoreDiscriminator: boolean = false): any {

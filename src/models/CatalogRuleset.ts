@@ -41,11 +41,11 @@ export interface CatalogRuleset {
     /**
      * An array that provides objects with variable names (name) and talang expressions to whose result they are bound (expression) during rule evaluation. The order of the evaluation is decided by the position in the array.
      */
-    bindings?: Array<Binding>;
+    bindings?: Array<Binding> | undefined;
     /**
      * The version of the rulebuilder used to create this ruleset.
      */
-    rbVersion?: string;
+    rbVersion?: string | undefined;
 }
 
 /**
@@ -73,8 +73,8 @@ export function CatalogRulesetFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function CatalogRulesetToJSON(json: any): CatalogRuleset {
-    return CatalogRulesetToJSONTyped(json, false);
+export function CatalogRulesetToJSON(value?: CatalogRuleset | null): any {
+    return CatalogRulesetToJSONTyped(value, false);
 }
 
 export function CatalogRulesetToJSONTyped(value?: CatalogRuleset | null, ignoreDiscriminator: boolean = false): any {

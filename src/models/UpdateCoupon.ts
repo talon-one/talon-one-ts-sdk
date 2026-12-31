@@ -31,25 +31,25 @@ export interface UpdateCoupon {
      * The number of times the coupon code can be redeemed. `0` means unlimited redemptions but any campaign usage limits will still apply.
      * 
      */
-    usageLimit?: number;
+    usageLimit?: number | undefined;
     /**
      * The total discount value that the code can give. Typically used to represent a gift card value.
      * 
      */
-    discountLimit?: number;
+    discountLimit?: number | undefined;
     /**
      * The number of reservations that can be made with this coupon code.
      * 
      */
-    reservationLimit?: number;
+    reservationLimit?: number | undefined;
     /**
      * Timestamp at which point the coupon becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the coupon. Coupon never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * Limits configuration for a coupon. These limits will override the limits
      * set from the campaign.
@@ -58,23 +58,23 @@ export interface UpdateCoupon {
      * Only per-profile limits are allowed to be configured.
      * 
      */
-    limits?: Array<LimitConfig>;
+    limits?: Array<LimitConfig> | undefined;
     /**
      * The integration ID for this coupon's beneficiary's profile.
      */
-    recipientIntegrationId?: string;
+    recipientIntegrationId?: string | undefined;
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * An indication of whether the code can be redeemed only if it has been reserved first.
      */
-    isReservationMandatory?: boolean;
+    isReservationMandatory?: boolean | undefined;
     /**
      * An indication of whether the coupon is implicitly reserved for all customers.
      */
-    implicitlyReserved?: boolean;
+    implicitlyReserved?: boolean | undefined;
 }
 
 /**
@@ -108,8 +108,8 @@ export function UpdateCouponFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function UpdateCouponToJSON(json: any): UpdateCoupon {
-    return UpdateCouponToJSONTyped(json, false);
+export function UpdateCouponToJSON(value?: UpdateCoupon | null): any {
+    return UpdateCouponToJSONTyped(value, false);
 }
 
 export function UpdateCouponToJSONTyped(value?: UpdateCoupon | null, ignoreDiscriminator: boolean = false): any {

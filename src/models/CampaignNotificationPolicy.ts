@@ -26,11 +26,11 @@ export interface CampaignNotificationPolicy {
     /**
      * Indicates whether batching is activated.
      */
-    batchingEnabled?: boolean;
+    batchingEnabled?: boolean | undefined;
     /**
      * The required size of each batch of data. This value applies only when `batchingEnabled` is `true`.
      */
-    batchSize?: number;
+    batchSize?: number | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function CampaignNotificationPolicyFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function CampaignNotificationPolicyToJSON(json: any): CampaignNotificationPolicy {
-    return CampaignNotificationPolicyToJSONTyped(json, false);
+export function CampaignNotificationPolicyToJSON(value?: CampaignNotificationPolicy | null): any {
+    return CampaignNotificationPolicyToJSONTyped(value, false);
 }
 
 export function CampaignNotificationPolicyToJSONTyped(value?: CampaignNotificationPolicy | null, ignoreDiscriminator: boolean = false): any {

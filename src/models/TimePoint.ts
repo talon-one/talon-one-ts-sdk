@@ -28,21 +28,21 @@ export interface TimePoint {
      * **Note**: Only applicable if the period is set to `Y`.
      * 
      */
-    month?: number;
+    month?: number | undefined;
     /**
      * The achievement ends and resets on this day of the month.
      * 
      * **Note**: Only applicable if the period is set to `Y` or `M`.
      * 
      */
-    dayOfMonth?: number;
+    dayOfMonth?: number | undefined;
     /**
      * The achievement ends and resets on this day of the week. `1` represents `Monday` and `7` represents `Sunday`.
      * 
      * **Note**: Only applicable if the period is set to `W`.
      * 
      */
-    dayOfWeek?: number;
+    dayOfWeek?: number | undefined;
     /**
      * The achievement ends and resets at this hour.
      */
@@ -87,8 +87,8 @@ export function TimePointFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function TimePointToJSON(json: any): TimePoint {
-    return TimePointToJSONTyped(json, false);
+export function TimePointToJSON(value?: TimePoint | null): any {
+    return TimePointToJSONTyped(value, false);
 }
 
 export function TimePointToJSONTyped(value?: TimePoint | null, ignoreDiscriminator: boolean = false): any {

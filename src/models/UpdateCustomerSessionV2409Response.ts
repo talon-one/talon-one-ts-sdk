@@ -22,15 +22,15 @@ export interface UpdateCustomerSessionV2409Response {
     /**
      * 
      */
-    message?: string;
+    message?: string | undefined;
     /**
      * 
      */
-    errors?: Array<any>;
+    errors?: Array<any> | undefined;
     /**
      * 
      */
-    statusCode?: number;
+    statusCode?: number | undefined;
 }
 
 /**
@@ -57,8 +57,8 @@ export function UpdateCustomerSessionV2409ResponseFromJSONTyped(json: any, ignor
     };
 }
 
-export function UpdateCustomerSessionV2409ResponseToJSON(json: any): UpdateCustomerSessionV2409Response {
-    return UpdateCustomerSessionV2409ResponseToJSONTyped(json, false);
+export function UpdateCustomerSessionV2409ResponseToJSON(value?: UpdateCustomerSessionV2409Response | null): any {
+    return UpdateCustomerSessionV2409ResponseToJSONTyped(value, false);
 }
 
 export function UpdateCustomerSessionV2409ResponseToJSONTyped(value?: UpdateCustomerSessionV2409Response | null, ignoreDiscriminator: boolean = false): any {

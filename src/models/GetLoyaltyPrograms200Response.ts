@@ -62,8 +62,8 @@ export function GetLoyaltyPrograms200ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetLoyaltyPrograms200ResponseToJSON(json: any): GetLoyaltyPrograms200Response {
-    return GetLoyaltyPrograms200ResponseToJSONTyped(json, false);
+export function GetLoyaltyPrograms200ResponseToJSON(value?: GetLoyaltyPrograms200Response | null): any {
+    return GetLoyaltyPrograms200ResponseToJSONTyped(value, false);
 }
 
 export function GetLoyaltyPrograms200ResponseToJSONTyped(value?: GetLoyaltyPrograms200Response | null, ignoreDiscriminator: boolean = false): any {

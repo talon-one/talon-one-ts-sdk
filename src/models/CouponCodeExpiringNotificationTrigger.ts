@@ -65,8 +65,8 @@ export function CouponCodeExpiringNotificationTriggerFromJSONTyped(json: any, ig
     };
 }
 
-export function CouponCodeExpiringNotificationTriggerToJSON(json: any): CouponCodeExpiringNotificationTrigger {
-    return CouponCodeExpiringNotificationTriggerToJSONTyped(json, false);
+export function CouponCodeExpiringNotificationTriggerToJSON(value?: CouponCodeExpiringNotificationTrigger | null): any {
+    return CouponCodeExpiringNotificationTriggerToJSONTyped(value, false);
 }
 
 export function CouponCodeExpiringNotificationTriggerToJSONTyped(value?: CouponCodeExpiringNotificationTrigger | null, ignoreDiscriminator: boolean = false): any {

@@ -92,8 +92,8 @@ export function NewRiskNotificationFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function NewRiskNotificationToJSON(json: any): NewRiskNotification {
-    return NewRiskNotificationToJSONTyped(json, false);
+export function NewRiskNotificationToJSON(value?: NewRiskNotification | null): any {
+    return NewRiskNotificationToJSONTyped(value, false);
 }
 
 export function NewRiskNotificationToJSONTyped(value?: NewRiskNotification | null, ignoreDiscriminator: boolean = false): any {

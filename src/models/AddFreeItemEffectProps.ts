@@ -30,7 +30,7 @@ export interface AddFreeItemEffectProps {
     /**
      * The original quantity in case a partial reward was applied.
      */
-    desiredQuantity?: number;
+    desiredQuantity?: number | undefined;
 }
 
 /**
@@ -59,8 +59,8 @@ export function AddFreeItemEffectPropsFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function AddFreeItemEffectPropsToJSON(json: any): AddFreeItemEffectProps {
-    return AddFreeItemEffectPropsToJSONTyped(json, false);
+export function AddFreeItemEffectPropsToJSON(value?: AddFreeItemEffectProps | null): any {
+    return AddFreeItemEffectPropsToJSONTyped(value, false);
 }
 
 export function AddFreeItemEffectPropsToJSONTyped(value?: AddFreeItemEffectProps | null, ignoreDiscriminator: boolean = false): any {

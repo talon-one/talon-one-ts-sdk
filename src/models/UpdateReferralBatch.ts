@@ -22,7 +22,7 @@ export interface UpdateReferralBatch {
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The id of the batch the referral belongs to.
      */
@@ -30,16 +30,16 @@ export interface UpdateReferralBatch {
     /**
      * Timestamp at which point the referral code becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the referral code. Referral never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The number of times a referral code can be used. This can be set to 0 for no limit, but any campaign usage limits will still apply.
      * 
      */
-    usageLimit?: number;
+    usageLimit?: number | undefined;
 }
 
 /**
@@ -69,8 +69,8 @@ export function UpdateReferralBatchFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function UpdateReferralBatchToJSON(json: any): UpdateReferralBatch {
-    return UpdateReferralBatchToJSONTyped(json, false);
+export function UpdateReferralBatchToJSON(value?: UpdateReferralBatch | null): any {
+    return UpdateReferralBatchToJSONTyped(value, false);
 }
 
 export function UpdateReferralBatchToJSONTyped(value?: UpdateReferralBatch | null, ignoreDiscriminator: boolean = false): any {

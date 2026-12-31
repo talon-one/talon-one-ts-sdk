@@ -22,19 +22,19 @@ export interface RemoveFromAudienceEffectProps {
     /**
      * The internal ID of the audience.
      */
-    audienceId?: number;
+    audienceId?: number | undefined;
     /**
      * The name of the audience.
      */
-    audienceName?: string;
+    audienceName?: string | undefined;
     /**
      * The ID of the customer profile in the third-party integration platform.
      */
-    profileIntegrationId?: string;
+    profileIntegrationId?: string | undefined;
     /**
      * The internal ID of the customer profile.
      */
-    profileId?: number;
+    profileId?: number | undefined;
 }
 
 /**
@@ -62,8 +62,8 @@ export function RemoveFromAudienceEffectPropsFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function RemoveFromAudienceEffectPropsToJSON(json: any): RemoveFromAudienceEffectProps {
-    return RemoveFromAudienceEffectPropsToJSONTyped(json, false);
+export function RemoveFromAudienceEffectPropsToJSON(value?: RemoveFromAudienceEffectProps | null): any {
+    return RemoveFromAudienceEffectPropsToJSONTyped(value, false);
 }
 
 export function RemoveFromAudienceEffectPropsToJSONTyped(value?: RemoveFromAudienceEffectProps | null, ignoreDiscriminator: boolean = false): any {

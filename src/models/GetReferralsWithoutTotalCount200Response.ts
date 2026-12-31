@@ -62,8 +62,8 @@ export function GetReferralsWithoutTotalCount200ResponseFromJSONTyped(json: any,
     };
 }
 
-export function GetReferralsWithoutTotalCount200ResponseToJSON(json: any): GetReferralsWithoutTotalCount200Response {
-    return GetReferralsWithoutTotalCount200ResponseToJSONTyped(json, false);
+export function GetReferralsWithoutTotalCount200ResponseToJSON(value?: GetReferralsWithoutTotalCount200Response | null): any {
+    return GetReferralsWithoutTotalCount200ResponseToJSONTyped(value, false);
 }
 
 export function GetReferralsWithoutTotalCount200ResponseToJSONTyped(value?: GetReferralsWithoutTotalCount200Response | null, ignoreDiscriminator: boolean = false): any {

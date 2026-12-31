@@ -56,8 +56,8 @@ export function OktaEventPayloadDataFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function OktaEventPayloadDataToJSON(json: any): OktaEventPayloadData {
-    return OktaEventPayloadDataToJSONTyped(json, false);
+export function OktaEventPayloadDataToJSON(value?: OktaEventPayloadData | null): any {
+    return OktaEventPayloadDataToJSONTyped(value, false);
 }
 
 export function OktaEventPayloadDataToJSONTyped(value?: OktaEventPayloadData | null, ignoreDiscriminator: boolean = false): any {

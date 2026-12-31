@@ -26,7 +26,7 @@ export interface MCPOAuthTokenError {
     /**
      * Human-readable description of the error.
      */
-    errorDescription?: string;
+    errorDescription?: string | undefined;
 }
 
 
@@ -66,8 +66,8 @@ export function MCPOAuthTokenErrorFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function MCPOAuthTokenErrorToJSON(json: any): MCPOAuthTokenError {
-    return MCPOAuthTokenErrorToJSONTyped(json, false);
+export function MCPOAuthTokenErrorToJSON(value?: MCPOAuthTokenError | null): any {
+    return MCPOAuthTokenErrorToJSONTyped(value, false);
 }
 
 export function MCPOAuthTokenErrorToJSONTyped(value?: MCPOAuthTokenError | null, ignoreDiscriminator: boolean = false): any {

@@ -30,7 +30,7 @@ export interface ApplicationReferee {
     /**
      * The unique ID of the advanced event in which the customer redeemed the referral. Omitted when the referral was redeemed through a customer session rather than an advanced event.
      */
-    advancedEventIntegrationId?: string;
+    advancedEventIntegrationId?: string | undefined;
     /**
      * Integration ID of the Advocate's Profile.
      */
@@ -83,8 +83,8 @@ export function ApplicationRefereeFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ApplicationRefereeToJSON(json: any): ApplicationReferee {
-    return ApplicationRefereeToJSONTyped(json, false);
+export function ApplicationRefereeToJSON(value?: ApplicationReferee | null): any {
+    return ApplicationRefereeToJSONTyped(value, false);
 }
 
 export function ApplicationRefereeToJSONTyped(value?: ApplicationReferee | null, ignoreDiscriminator: boolean = false): any {

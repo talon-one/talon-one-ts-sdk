@@ -69,8 +69,8 @@ export function ProductUnitAnalyticsFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function ProductUnitAnalyticsToJSON(json: any): ProductUnitAnalytics {
-    return ProductUnitAnalyticsToJSONTyped(json, false);
+export function ProductUnitAnalyticsToJSON(value?: ProductUnitAnalytics | null): any {
+    return ProductUnitAnalyticsToJSONTyped(value, false);
 }
 
 export function ProductUnitAnalyticsToJSONTyped(value?: ProductUnitAnalytics | null, ignoreDiscriminator: boolean = false): any {

@@ -22,11 +22,11 @@ export interface ScimGroupMember {
     /**
      * Unique identifier of the member.
      */
-    value?: string;
+    value?: string | undefined;
     /**
      * Identifier of the user. This is usually an email address.
      */
-    display?: string;
+    display?: string | undefined;
 }
 
 /**
@@ -52,8 +52,8 @@ export function ScimGroupMemberFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function ScimGroupMemberToJSON(json: any): ScimGroupMember {
-    return ScimGroupMemberToJSONTyped(json, false);
+export function ScimGroupMemberToJSON(value?: ScimGroupMember | null): any {
+    return ScimGroupMemberToJSONTyped(value, false);
 }
 
 export function ScimGroupMemberToJSONTyped(value?: ScimGroupMember | null, ignoreDiscriminator: boolean = false): any {

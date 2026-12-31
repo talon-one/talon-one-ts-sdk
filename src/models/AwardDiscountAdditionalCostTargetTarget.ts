@@ -40,6 +40,7 @@ export function instanceOfAwardDiscountAdditionalCostTargetTarget(value: any): v
     }
 }
 
+
 export function AwardDiscountAdditionalCostTargetTargetFromJSON(json: any): AwardDiscountAdditionalCostTargetTarget {
     return AwardDiscountAdditionalCostTargetTargetFromJSONTyped(json, false);
 }
@@ -62,8 +63,8 @@ export function AwardDiscountAdditionalCostTargetTargetFromJSONTyped(json: any, 
     }
 }
 
-export function AwardDiscountAdditionalCostTargetTargetToJSON(json: any): any {
-    return AwardDiscountAdditionalCostTargetTargetToJSONTyped(json, false);
+export function AwardDiscountAdditionalCostTargetTargetToJSON(value?: AwardDiscountAdditionalCostTargetTarget | null): any {
+    return AwardDiscountAdditionalCostTargetTargetToJSONTyped(value, false);
 }
 
 export function AwardDiscountAdditionalCostTargetTargetToJSONTyped(value?: AwardDiscountAdditionalCostTargetTarget | null, ignoreDiscriminator: boolean = false): any {

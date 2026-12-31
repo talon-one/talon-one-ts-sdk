@@ -30,7 +30,7 @@ export interface NewCatalog {
     /**
      * A list of the IDs of the applications that are subscribed to this catalog.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
 }
 
 /**
@@ -59,8 +59,8 @@ export function NewCatalogFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function NewCatalogToJSON(json: any): NewCatalog {
-    return NewCatalogToJSONTyped(json, false);
+export function NewCatalogToJSON(value?: NewCatalog | null): any {
+    return NewCatalogToJSONTyped(value, false);
 }
 
 export function NewCatalogToJSONTyped(value?: NewCatalog | null, ignoreDiscriminator: boolean = false): any {

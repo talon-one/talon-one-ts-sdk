@@ -41,19 +41,19 @@ export interface OutboundMessage {
     /**
      * ID of the notification that triggered the outbound message.
      */
-    notificationId?: number;
+    notificationId?: number | undefined;
     /**
      * Name of the notification that triggered the outbound message.
      */
-    notificationName?: string;
+    notificationName?: string | undefined;
     /**
      * ID of the webhook that triggered the outbound message.
      */
-    webhookId?: number;
+    webhookId?: number | undefined;
     /**
      * Name of the webhook that triggered the outbound message.
      */
-    webhookName?: string;
+    webhookName?: string | undefined;
     /**
      * Type of notification that triggered the outbound message.
      */
@@ -61,11 +61,11 @@ export interface OutboundMessage {
     /**
      * ID of the Application associated with the outbound message.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * ID of the loyalty program associated with the outbound message.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * 
      */
@@ -81,7 +81,7 @@ export interface OutboundMessage {
     /**
      * HTTP status code from the latest response.
      */
-    lastResponseCode?: number;
+    lastResponseCode?: number | undefined;
     /**
      * 
      */
@@ -89,11 +89,11 @@ export interface OutboundMessage {
     /**
      * Number of retries.
      */
-    retryCount?: number;
+    retryCount?: number | undefined;
     /**
      * Log entries for this message. One entry per delivery attempt. Empty when `includeLogs=false`.
      */
-    responses?: Array<OutboundMessageResponse>;
+    responses?: Array<OutboundMessageResponse> | undefined;
 }
 
 /**
@@ -138,8 +138,8 @@ export function OutboundMessageFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function OutboundMessageToJSON(json: any): OutboundMessage {
-    return OutboundMessageToJSONTyped(json, false);
+export function OutboundMessageToJSON(value?: OutboundMessage | null): any {
+    return OutboundMessageToJSONTyped(value, false);
 }
 
 export function OutboundMessageToJSONTyped(value?: OutboundMessage | null, ignoreDiscriminator: boolean = false): any {

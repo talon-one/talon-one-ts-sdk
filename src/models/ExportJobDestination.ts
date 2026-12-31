@@ -38,6 +38,7 @@ export function instanceOfExportJobDestination(value: any): value is ExportJobDe
     }
 }
 
+
 export function ExportJobDestinationFromJSON(json: any): ExportJobDestination {
     return ExportJobDestinationFromJSONTyped(json, false);
 }
@@ -58,8 +59,8 @@ export function ExportJobDestinationFromJSONTyped(json: any, ignoreDiscriminator
     }
 }
 
-export function ExportJobDestinationToJSON(json: any): any {
-    return ExportJobDestinationToJSONTyped(json, false);
+export function ExportJobDestinationToJSON(value?: ExportJobDestination | null): any {
+    return ExportJobDestinationToJSONTyped(value, false);
 }
 
 export function ExportJobDestinationToJSONTyped(value?: ExportJobDestination | null, ignoreDiscriminator: boolean = false): any {

@@ -48,8 +48,8 @@ export function UserEntityFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function UserEntityToJSON(json: any): UserEntity {
-    return UserEntityToJSONTyped(json, false);
+export function UserEntityToJSON(value?: UserEntity | null): any {
+    return UserEntityToJSONTyped(value, false);
 }
 
 export function UserEntityToJSONTyped(value?: UserEntity | null, ignoreDiscriminator: boolean = false): any {

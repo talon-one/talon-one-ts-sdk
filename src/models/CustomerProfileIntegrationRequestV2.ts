@@ -30,23 +30,23 @@ export interface CustomerProfileIntegrationRequestV2 {
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: { [key: string]: any; };
+    attributes?: { [key: string]: any; } | undefined;
     /**
      * When using the `dry` query parameter, use this property to list the campaign to be evaluated by the Rule Engine.
      * 
      * These campaigns will be evaluated, even if they are disabled, allowing you to test specific campaigns before activating them.
      * 
      */
-    evaluableCampaignIds?: Array<number>;
+    evaluableCampaignIds?: Array<number> | undefined;
     /**
      * Extends the response with the chosen data entities. Use this property to get as much data back as needed from one request instead of sending extra requests to other endpoints.
      * 
      */
-    responseContent?: Array<CustomerProfileIntegrationRequestV2ResponseContentEnum>;
+    responseContent?: Array<CustomerProfileIntegrationRequestV2ResponseContentEnum> | undefined;
     /**
      * Audiences memberships changes for this profile.
      */
-    audiencesChanges?: ProfileAudiencesChanges;
+    audiencesChanges?: ProfileAudiencesChanges | undefined;
     /**
      * The identifier of the loyalty card linked to this customer profile. You 
      * can provide only one loyalty card.
@@ -55,12 +55,12 @@ export interface CustomerProfileIntegrationRequestV2 {
      * parameter is `true`. Otherwise, the request fails with a `400` error.
      * 
      */
-    loyaltyCards?: Array<string>;
+    loyaltyCards?: Array<string> | undefined;
     /**
      * The integration IDs of the unlocked rewards that can be used in this request.
      * 
      */
-    rewardIntegrationIds?: Array<string>;
+    rewardIntegrationIds?: Array<string> | undefined;
 }
 
 
@@ -108,8 +108,8 @@ export function CustomerProfileIntegrationRequestV2FromJSONTyped(json: any, igno
     };
 }
 
-export function CustomerProfileIntegrationRequestV2ToJSON(json: any): CustomerProfileIntegrationRequestV2 {
-    return CustomerProfileIntegrationRequestV2ToJSONTyped(json, false);
+export function CustomerProfileIntegrationRequestV2ToJSON(value?: CustomerProfileIntegrationRequestV2 | null): any {
+    return CustomerProfileIntegrationRequestV2ToJSONTyped(value, false);
 }
 
 export function CustomerProfileIntegrationRequestV2ToJSONTyped(value?: CustomerProfileIntegrationRequestV2 | null, ignoreDiscriminator: boolean = false): any {

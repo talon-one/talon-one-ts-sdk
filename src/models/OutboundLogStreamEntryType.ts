@@ -50,10 +50,10 @@ export function OutboundLogStreamEntryTypeFromJSONTyped(json: any, ignoreDiscrim
 }
 
 export function OutboundLogStreamEntryTypeToJSON(value?: OutboundLogStreamEntryType | null): any {
-    return value as any;
+    return OutboundLogStreamEntryTypeToJSONTyped(value, false);
 }
 
-export function OutboundLogStreamEntryTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): OutboundLogStreamEntryType {
-    return value as OutboundLogStreamEntryType;
+export function OutboundLogStreamEntryTypeToJSONTyped(value?: OutboundLogStreamEntryType | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

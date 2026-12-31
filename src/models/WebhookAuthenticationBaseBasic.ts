@@ -80,8 +80,8 @@ export function WebhookAuthenticationBaseBasicFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function WebhookAuthenticationBaseBasicToJSON(json: any): WebhookAuthenticationBaseBasic {
-    return WebhookAuthenticationBaseBasicToJSONTyped(json, false);
+export function WebhookAuthenticationBaseBasicToJSON(value?: WebhookAuthenticationBaseBasic | null): any {
+    return WebhookAuthenticationBaseBasicToJSONTyped(value, false);
 }
 
 export function WebhookAuthenticationBaseBasicToJSONTyped(value?: WebhookAuthenticationBaseBasic | null, ignoreDiscriminator: boolean = false): any {

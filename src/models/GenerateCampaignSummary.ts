@@ -60,8 +60,8 @@ export function GenerateCampaignSummaryFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function GenerateCampaignSummaryToJSON(json: any): GenerateCampaignSummary {
-    return GenerateCampaignSummaryToJSONTyped(json, false);
+export function GenerateCampaignSummaryToJSON(value?: GenerateCampaignSummary | null): any {
+    return GenerateCampaignSummaryToJSONTyped(value, false);
 }
 
 export function GenerateCampaignSummaryToJSONTyped(value?: GenerateCampaignSummary | null, ignoreDiscriminator: boolean = false): any {

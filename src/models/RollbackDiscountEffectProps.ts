@@ -32,26 +32,26 @@ export interface RollbackDiscountEffectProps {
     /**
      * The index of the item in the `cartItem` object whose discount was rolled back, or the unit containing the additional cost whose discount was rolled back.
      */
-    cartItemPosition?: number;
+    cartItemPosition?: number | undefined;
     /**
      * The index of the item unit in its line item for which the discount was rolled back.
      */
-    cartItemSubPosition?: number;
+    cartItemSubPosition?: number | undefined;
     /**
      * _Only when rolling back [setDiscountPerAdditionalCost](https://docs.talon.one/docs/dev/integration-api/api-effects#setdiscountperadditionalcost) and [setDiscountPerAdditionalCostPerItem](https://docs.talon.one/docs/dev/integration-api/api-effects#setdiscountperadditionalcostperitem)_ The ID of the additional cost to be discounted.
      */
-    additionalCostId?: number;
+    additionalCostId?: number | undefined;
     /**
      * The API name of the additional cost whose discount was rolled back.
      */
-    additionalCost?: string;
+    additionalCost?: string | undefined;
     /**
      * The scope of the rolled back discount.
      * 
      * - For a discount per session, it can be one of `cartItems`, `additionalCosts` or `sessionTotal`
      * - For a discount per item, it can be one of `price`, `additionalCosts` or `itemTotal`
      */
-    scope?: string;
+    scope?: string | undefined;
 }
 
 /**
@@ -84,8 +84,8 @@ export function RollbackDiscountEffectPropsFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function RollbackDiscountEffectPropsToJSON(json: any): RollbackDiscountEffectProps {
-    return RollbackDiscountEffectPropsToJSONTyped(json, false);
+export function RollbackDiscountEffectPropsToJSON(value?: RollbackDiscountEffectProps | null): any {
+    return RollbackDiscountEffectPropsToJSONTyped(value, false);
 }
 
 export function RollbackDiscountEffectPropsToJSONTyped(value?: RollbackDiscountEffectProps | null, ignoreDiscriminator: boolean = false): any {

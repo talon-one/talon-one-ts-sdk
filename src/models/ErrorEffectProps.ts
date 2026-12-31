@@ -48,8 +48,8 @@ export function ErrorEffectPropsFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ErrorEffectPropsToJSON(json: any): ErrorEffectProps {
-    return ErrorEffectPropsToJSONTyped(json, false);
+export function ErrorEffectPropsToJSON(value?: ErrorEffectProps | null): any {
+    return ErrorEffectPropsToJSONTyped(value, false);
 }
 
 export function ErrorEffectPropsToJSONTyped(value?: ErrorEffectProps | null, ignoreDiscriminator: boolean = false): any {

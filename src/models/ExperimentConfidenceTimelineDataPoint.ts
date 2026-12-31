@@ -46,7 +46,7 @@ export interface ExperimentConfidenceTimelineDataPoint {
     /**
      * Per-variant confidence relative to the baseline variant (`order: 0`), with one entry per test variant. Empty until there is sufficient data for all test variants.
      */
-    variantConfidences?: Array<ExperimentVariantConfidence>;
+    variantConfidences?: Array<ExperimentVariantConfidence> | undefined;
 }
 
 /**
@@ -75,8 +75,8 @@ export function ExperimentConfidenceTimelineDataPointFromJSONTyped(json: any, ig
     };
 }
 
-export function ExperimentConfidenceTimelineDataPointToJSON(json: any): ExperimentConfidenceTimelineDataPoint {
-    return ExperimentConfidenceTimelineDataPointToJSONTyped(json, false);
+export function ExperimentConfidenceTimelineDataPointToJSON(value?: ExperimentConfidenceTimelineDataPoint | null): any {
+    return ExperimentConfidenceTimelineDataPointToJSONTyped(value, false);
 }
 
 export function ExperimentConfidenceTimelineDataPointToJSONTyped(value?: ExperimentConfidenceTimelineDataPoint | null, ignoreDiscriminator: boolean = false): any {

@@ -22,15 +22,15 @@ export interface IntegrationHubFlowConfigResponse {
     /**
      * Number of IntegrationHub workers to run in parallel for this flow (maximum 500).
      */
-    workerCount?: number;
+    workerCount?: number | undefined;
     /**
      * Maximum number of events to send in a single message to IntegrationHub.
      */
-    maxEventsPerMessage?: number;
+    maxEventsPerMessage?: number | undefined;
     /**
      * Maximum number of retries for a IntegrationHub event before it is ignored.
      */
-    maxRetries?: number;
+    maxRetries?: number | undefined;
 }
 
 /**
@@ -57,8 +57,8 @@ export function IntegrationHubFlowConfigResponseFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function IntegrationHubFlowConfigResponseToJSON(json: any): IntegrationHubFlowConfigResponse {
-    return IntegrationHubFlowConfigResponseToJSONTyped(json, false);
+export function IntegrationHubFlowConfigResponseToJSON(value?: IntegrationHubFlowConfigResponse | null): any {
+    return IntegrationHubFlowConfigResponseToJSONTyped(value, false);
 }
 
 export function IntegrationHubFlowConfigResponseToJSONTyped(value?: IntegrationHubFlowConfigResponse | null, ignoreDiscriminator: boolean = false): any {

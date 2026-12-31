@@ -46,7 +46,7 @@ export interface MCPOAuthStaticClient {
     /**
      * The date the client credentials expire.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
 }
 
 /**
@@ -83,8 +83,8 @@ export function MCPOAuthStaticClientFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function MCPOAuthStaticClientToJSON(json: any): MCPOAuthStaticClient {
-    return MCPOAuthStaticClientToJSONTyped(json, false);
+export function MCPOAuthStaticClientToJSON(value?: MCPOAuthStaticClient | null): any {
+    return MCPOAuthStaticClientToJSONTyped(value, false);
 }
 
 export function MCPOAuthStaticClientToJSONTyped(value?: MCPOAuthStaticClient | null, ignoreDiscriminator: boolean = false): any {

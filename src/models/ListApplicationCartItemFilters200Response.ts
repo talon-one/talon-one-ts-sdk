@@ -30,7 +30,7 @@ export interface ListApplicationCartItemFilters200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
@@ -61,8 +61,8 @@ export function ListApplicationCartItemFilters200ResponseFromJSONTyped(json: any
     };
 }
 
-export function ListApplicationCartItemFilters200ResponseToJSON(json: any): ListApplicationCartItemFilters200Response {
-    return ListApplicationCartItemFilters200ResponseToJSONTyped(json, false);
+export function ListApplicationCartItemFilters200ResponseToJSON(value?: ListApplicationCartItemFilters200Response | null): any {
+    return ListApplicationCartItemFilters200ResponseToJSONTyped(value, false);
 }
 
 export function ListApplicationCartItemFilters200ResponseToJSONTyped(value?: ListApplicationCartItemFilters200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -54,8 +54,8 @@ export function NewMCPOAuthClientFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function NewMCPOAuthClientToJSON(json: any): NewMCPOAuthClient {
-    return NewMCPOAuthClientToJSONTyped(json, false);
+export function NewMCPOAuthClientToJSON(value?: NewMCPOAuthClient | null): any {
+    return NewMCPOAuthClientToJSONTyped(value, false);
 }
 
 export function NewMCPOAuthClientToJSONTyped(value?: NewMCPOAuthClient | null, ignoreDiscriminator: boolean = false): any {

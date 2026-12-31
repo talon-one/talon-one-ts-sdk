@@ -26,15 +26,15 @@ export interface AchievementBlockReference {
     /**
      * The display name for the achievement in the Campaign Manager.
      */
-    readonly title?: string;
+    readonly title?: string | undefined;
     /**
      * The internal name of the achievement used in API requests.
      */
-    readonly name?: string;
+    readonly name?: string | undefined;
     /**
      * The required number of actions or the transactional milestone to complete the achievement.
      */
-    readonly target?: number;
+    readonly target?: number | undefined;
 }
 
 /**
@@ -63,8 +63,8 @@ export function AchievementBlockReferenceFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function AchievementBlockReferenceToJSON(json: any): AchievementBlockReference {
-    return AchievementBlockReferenceToJSONTyped(json, false);
+export function AchievementBlockReferenceToJSON(value?: Omit<AchievementBlockReference, 'title'|'name'|'target'> | null): any {
+    return AchievementBlockReferenceToJSONTyped(value, false);
 }
 
 export function AchievementBlockReferenceToJSONTyped(value?: Omit<AchievementBlockReference, 'title'|'name'|'target'> | null, ignoreDiscriminator: boolean = false): any {

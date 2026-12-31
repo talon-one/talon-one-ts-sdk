@@ -23,7 +23,7 @@ export interface SupportBalances {
      * The maximum number of loyalty points the support agent is allowed to award for this loyalty program. Not present if the agent has no configured limit.
      * 
      */
-    threshold?: number;
+    threshold?: number | undefined;
     /**
      * The total number of loyalty points already awarded to this customer profile by this support agent.
      * 
@@ -33,7 +33,7 @@ export interface SupportBalances {
      * The remaining number of loyalty points the support agent can still award to this customer profile. Not present if the agent has no configured limit.
      * 
      */
-    remainingBalance?: number;
+    remainingBalance?: number | undefined;
 }
 
 /**
@@ -61,8 +61,8 @@ export function SupportBalancesFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function SupportBalancesToJSON(json: any): SupportBalances {
-    return SupportBalancesToJSONTyped(json, false);
+export function SupportBalancesToJSON(value?: SupportBalances | null): any {
+    return SupportBalancesToJSONTyped(value, false);
 }
 
 export function SupportBalancesToJSONTyped(value?: SupportBalances | null, ignoreDiscriminator: boolean = false): any {

@@ -24,7 +24,7 @@ export interface RewardPointsRequired {
      * include this property to update an existing entry. Omit it to create a new one.
      * 
      */
-    id?: number;
+    id?: number | undefined;
     /**
      * The number of loyalty points required to activate the reward.
      */
@@ -70,8 +70,8 @@ export function RewardPointsRequiredFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function RewardPointsRequiredToJSON(json: any): RewardPointsRequired {
-    return RewardPointsRequiredToJSONTyped(json, false);
+export function RewardPointsRequiredToJSON(value?: RewardPointsRequired | null): any {
+    return RewardPointsRequiredToJSONTyped(value, false);
 }
 
 export function RewardPointsRequiredToJSONTyped(value?: RewardPointsRequired | null, ignoreDiscriminator: boolean = false): any {

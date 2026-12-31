@@ -36,20 +36,20 @@ export interface NewCoupons {
      * The total discount value that the code can give. Typically used to represent a gift card value.
      * 
      */
-    discountLimit?: number;
+    discountLimit?: number | undefined;
     /**
      * The number of reservations that can be made with this coupon code.
      * 
      */
-    reservationLimit?: number;
+    reservationLimit?: number | undefined;
     /**
      * Timestamp at which point the coupon becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the coupon. Coupon never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * Limits configuration for a coupon. These limits will override the limits
      * set from the campaign.
@@ -58,7 +58,7 @@ export interface NewCoupons {
      * Only per-profile limits are allowed to be configured.
      * 
      */
-    limits?: Array<LimitConfig>;
+    limits?: Array<LimitConfig> | undefined;
     /**
      * The number of new coupon codes to generate for the campaign. Must be at least 1.
      */
@@ -66,49 +66,49 @@ export interface NewCoupons {
     /**
      * The batch ID that all coupons created by the request will bear. If omitted, a batch ID is generated automatically.
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * **DEPRECATED** To create more than 20,000 coupons in one request, use [Create coupons asynchronously](https://docs.talon.one/management-api#tag/Coupons/operation/createCouponsAsync) endpoint.
      * 
      * @deprecated
      */
-    uniquePrefix?: string;
+    uniquePrefix?: string | undefined;
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The integration ID for this coupon's beneficiary's profile.
      */
-    recipientIntegrationId?: string;
+    recipientIntegrationId?: string | undefined;
     /**
      * List of characters used to generate the random parts of a code. By default,
      * the list of characters is equivalent to the `[A-Z, 0-9]` regular expression.
      * 
      */
-    validCharacters?: Array<string>;
+    validCharacters?: Array<string> | undefined;
     /**
      * The pattern used to generate coupon codes.
      * The character `#` is a placeholder and is replaced by a random character from the `validCharacters` set.
      * 
      */
-    couponPattern?: string;
+    couponPattern?: string | undefined;
     /**
      * An indication of whether the code can be redeemed only if it has been reserved first.
      */
-    isReservationMandatory?: boolean;
+    isReservationMandatory?: boolean | undefined;
     /**
      * An indication of whether the coupon is implicitly reserved for all customers.
      */
-    implicitlyReserved?: boolean;
+    implicitlyReserved?: boolean | undefined;
     /**
      * The identifier of the support request to link to the coupon creation. The request must exist and not yet be processed.
      */
-    supportRequestId?: number;
+    supportRequestId?: number | undefined;
     /**
      * A note recorded when the linked support request is approved or rejected. Applied when `supportRequestId` is provided.
      */
-    supportRequestNote?: string;
+    supportRequestNote?: string | undefined;
 }
 
 /**
@@ -151,8 +151,8 @@ export function NewCouponsFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function NewCouponsToJSON(json: any): NewCoupons {
-    return NewCouponsToJSONTyped(json, false);
+export function NewCouponsToJSON(value?: NewCoupons | null): any {
+    return NewCouponsToJSONTyped(value, false);
 }
 
 export function NewCouponsToJSONTyped(value?: NewCoupons | null, ignoreDiscriminator: boolean = false): any {

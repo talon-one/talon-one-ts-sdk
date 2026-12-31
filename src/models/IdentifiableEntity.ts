@@ -48,8 +48,8 @@ export function IdentifiableEntityFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function IdentifiableEntityToJSON(json: any): IdentifiableEntity {
-    return IdentifiableEntityToJSONTyped(json, false);
+export function IdentifiableEntityToJSON(value?: IdentifiableEntity | null): any {
+    return IdentifiableEntityToJSONTyped(value, false);
 }
 
 export function IdentifiableEntityToJSONTyped(value?: IdentifiableEntity | null, ignoreDiscriminator: boolean = false): any {

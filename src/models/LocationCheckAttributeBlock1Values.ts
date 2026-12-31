@@ -34,6 +34,7 @@ export function instanceOfLocationCheckAttributeBlock1Values(value: any): value 
     return true;
 }
 
+
 export function LocationCheckAttributeBlock1ValuesFromJSON(json: any): LocationCheckAttributeBlock1Values {
     return LocationCheckAttributeBlock1ValuesFromJSONTyped(json, false);
 }
@@ -43,7 +44,7 @@ export function LocationCheckAttributeBlock1ValuesFromJSONTyped(json: any, ignor
         return json;
     }
     if (Array.isArray(json)) {
-        if (json.every(item => typeof item === 'object')) {
+        if (json.every(item => item !== null && typeof item === 'object')) {
             if (json.every(item => instanceOfLocationCheckAttributeBlock1ValuesOneOfInner(item))) {
                 return json.map(value => LocationCheckAttributeBlock1ValuesOneOfInnerFromJSONTyped(value, true));
             }
@@ -58,8 +59,8 @@ export function LocationCheckAttributeBlock1ValuesFromJSONTyped(json: any, ignor
     return {} as any;
 }
 
-export function LocationCheckAttributeBlock1ValuesToJSON(json: any): any {
-    return LocationCheckAttributeBlock1ValuesToJSONTyped(json, false);
+export function LocationCheckAttributeBlock1ValuesToJSON(value?: LocationCheckAttributeBlock1Values | null): any {
+    return LocationCheckAttributeBlock1ValuesToJSONTyped(value, false);
 }
 
 export function LocationCheckAttributeBlock1ValuesToJSONTyped(value?: LocationCheckAttributeBlock1Values | null, ignoreDiscriminator: boolean = false): any {
@@ -67,7 +68,7 @@ export function LocationCheckAttributeBlock1ValuesToJSONTyped(value?: LocationCh
         return value;
     }
     if (Array.isArray(value)) {
-        if (value.every(item => typeof item === 'object')) {
+        if (value.every(item => item !== null && typeof item === 'object')) {
             if (value.every(item => instanceOfLocationCheckAttributeBlock1ValuesOneOfInner(item))) {
                 return value.map(value => LocationCheckAttributeBlock1ValuesOneOfInnerToJSON(value as LocationCheckAttributeBlock1ValuesOneOfInner));
             }

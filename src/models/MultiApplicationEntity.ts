@@ -48,8 +48,8 @@ export function MultiApplicationEntityFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function MultiApplicationEntityToJSON(json: any): MultiApplicationEntity {
-    return MultiApplicationEntityToJSONTyped(json, false);
+export function MultiApplicationEntityToJSON(value?: MultiApplicationEntity | null): any {
+    return MultiApplicationEntityToJSONTyped(value, false);
 }
 
 export function MultiApplicationEntityToJSONTyped(value?: MultiApplicationEntity | null, ignoreDiscriminator: boolean = false): any {

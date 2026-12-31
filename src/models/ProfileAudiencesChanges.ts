@@ -54,8 +54,8 @@ export function ProfileAudiencesChangesFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ProfileAudiencesChangesToJSON(json: any): ProfileAudiencesChanges {
-    return ProfileAudiencesChangesToJSONTyped(json, false);
+export function ProfileAudiencesChangesToJSON(value?: ProfileAudiencesChanges | null): any {
+    return ProfileAudiencesChangesToJSONTyped(value, false);
 }
 
 export function ProfileAudiencesChangesToJSONTyped(value?: ProfileAudiencesChanges | null, ignoreDiscriminator: boolean = false): any {

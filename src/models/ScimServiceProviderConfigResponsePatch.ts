@@ -22,7 +22,7 @@ export interface ScimServiceProviderConfigResponsePatch {
     /**
      * Indicates whether the service provider supports patch operations for modifying resources.
      */
-    supported?: boolean;
+    supported?: boolean | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function ScimServiceProviderConfigResponsePatchFromJSONTyped(json: any, i
     };
 }
 
-export function ScimServiceProviderConfigResponsePatchToJSON(json: any): ScimServiceProviderConfigResponsePatch {
-    return ScimServiceProviderConfigResponsePatchToJSONTyped(json, false);
+export function ScimServiceProviderConfigResponsePatchToJSON(value?: ScimServiceProviderConfigResponsePatch | null): any {
+    return ScimServiceProviderConfigResponsePatchToJSONTyped(value, false);
 }
 
 export function ScimServiceProviderConfigResponsePatchToJSONTyped(value?: ScimServiceProviderConfigResponsePatch | null, ignoreDiscriminator: boolean = false): any {

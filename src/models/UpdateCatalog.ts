@@ -22,15 +22,15 @@ export interface UpdateCatalog {
     /**
      * A description of this cart item catalog.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Name of this cart item catalog.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * A list of the IDs of the applications that are subscribed to this catalog.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
 }
 
 /**
@@ -57,8 +57,8 @@ export function UpdateCatalogFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function UpdateCatalogToJSON(json: any): UpdateCatalog {
-    return UpdateCatalogToJSONTyped(json, false);
+export function UpdateCatalogToJSON(value?: UpdateCatalog | null): any {
+    return UpdateCatalogToJSONTyped(value, false);
 }
 
 export function UpdateCatalogToJSONTyped(value?: UpdateCatalog | null, ignoreDiscriminator: boolean = false): any {

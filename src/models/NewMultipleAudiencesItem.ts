@@ -26,11 +26,11 @@ export interface NewMultipleAudiencesItem {
     /**
      * A list of the IDs of the Applications that are connected to this audience.
      */
-    subscribedApplicationsIds?: Set<number>;
+    subscribedApplicationsIds?: Set<number> | undefined;
     /**
      * The ID of this audience in the third-party integration.
      */
-    integrationId?: string;
+    integrationId?: string | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function NewMultipleAudiencesItemFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function NewMultipleAudiencesItemToJSON(json: any): NewMultipleAudiencesItem {
-    return NewMultipleAudiencesItemToJSONTyped(json, false);
+export function NewMultipleAudiencesItemToJSON(value?: NewMultipleAudiencesItem | null): any {
+    return NewMultipleAudiencesItemToJSONTyped(value, false);
 }
 
 export function NewMultipleAudiencesItemToJSONTyped(value?: NewMultipleAudiencesItem | null, ignoreDiscriminator: boolean = false): any {

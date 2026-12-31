@@ -46,7 +46,7 @@ export interface CampaignSet {
     /**
      * Name of the user who last updated this campaign set, if available.
      */
-    updatedBy?: string;
+    updatedBy?: string | undefined;
 }
 
 /**
@@ -79,8 +79,8 @@ export function CampaignSetFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function CampaignSetToJSON(json: any): CampaignSet {
-    return CampaignSetToJSONTyped(json, false);
+export function CampaignSetToJSON(value?: CampaignSet | null): any {
+    return CampaignSetToJSONTyped(value, false);
 }
 
 export function CampaignSetToJSONTyped(value?: CampaignSet | null, ignoreDiscriminator: boolean = false): any {

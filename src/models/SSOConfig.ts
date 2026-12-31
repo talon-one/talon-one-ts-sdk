@@ -29,7 +29,7 @@ export interface SSOConfig {
      * Assertion Consumer Service (ACS) URL for setting up a new SAML connection with an identity provider like Okta or Microsoft Entra ID.
      * 
      */
-    newAcsUrl?: string;
+    newAcsUrl?: string | undefined;
 }
 
 /**
@@ -56,8 +56,8 @@ export function SSOConfigFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function SSOConfigToJSON(json: any): SSOConfig {
-    return SSOConfigToJSONTyped(json, false);
+export function SSOConfigToJSON(value?: SSOConfig | null): any {
+    return SSOConfigToJSONTyped(value, false);
 }
 
 export function SSOConfigToJSONTyped(value?: SSOConfig | null, ignoreDiscriminator: boolean = false): any {

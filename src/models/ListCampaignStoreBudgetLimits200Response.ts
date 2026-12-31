@@ -30,7 +30,7 @@ export interface ListCampaignStoreBudgetLimits200Response {
     /**
      * 
      */
-    data?: Array<ListCampaignStoreBudgets>;
+    data?: Array<ListCampaignStoreBudgets> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function ListCampaignStoreBudgetLimits200ResponseFromJSONTyped(json: any,
     };
 }
 
-export function ListCampaignStoreBudgetLimits200ResponseToJSON(json: any): ListCampaignStoreBudgetLimits200Response {
-    return ListCampaignStoreBudgetLimits200ResponseToJSONTyped(json, false);
+export function ListCampaignStoreBudgetLimits200ResponseToJSON(value?: ListCampaignStoreBudgetLimits200Response | null): any {
+    return ListCampaignStoreBudgetLimits200ResponseToJSONTyped(value, false);
 }
 
 export function ListCampaignStoreBudgetLimits200ResponseToJSONTyped(value?: ListCampaignStoreBudgetLimits200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -34,7 +34,7 @@ export interface OneTimeCode {
     /**
      * The one-time security code used for signing in.
      */
-    code?: string;
+    code?: string | undefined;
 }
 
 /**
@@ -65,8 +65,8 @@ export function OneTimeCodeFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function OneTimeCodeToJSON(json: any): OneTimeCode {
-    return OneTimeCodeToJSONTyped(json, false);
+export function OneTimeCodeToJSON(value?: OneTimeCode | null): any {
+    return OneTimeCodeToJSONTyped(value, false);
 }
 
 export function OneTimeCodeToJSONTyped(value?: OneTimeCode | null, ignoreDiscriminator: boolean = false): any {

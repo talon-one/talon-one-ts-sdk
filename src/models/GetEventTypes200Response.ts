@@ -62,8 +62,8 @@ export function GetEventTypes200ResponseFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function GetEventTypes200ResponseToJSON(json: any): GetEventTypes200Response {
-    return GetEventTypes200ResponseToJSONTyped(json, false);
+export function GetEventTypes200ResponseToJSON(value?: GetEventTypes200Response | null): any {
+    return GetEventTypes200ResponseToJSONTyped(value, false);
 }
 
 export function GetEventTypes200ResponseToJSONTyped(value?: GetEventTypes200Response | null, ignoreDiscriminator: boolean = false): any {

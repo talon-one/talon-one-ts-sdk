@@ -58,15 +58,15 @@ export interface IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotif
     /**
      * The integration ID of the session through which the points were earned or lost. Only set when the change results from a rule engine execution; empty otherwise.
      */
-    sessionIntegrationID?: string;
+    sessionIntegrationID?: string | undefined;
     /**
      * 
      */
-    employeeName?: string;
+    employeeName?: string | undefined;
     /**
      * 
      */
-    userID?: number;
+    userID?: number | undefined;
     /**
      * 
      */
@@ -74,7 +74,7 @@ export interface IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotif
     /**
      * 
      */
-    actions?: Array<IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction>;
+    actions?: Array<IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationAction> | undefined;
     /**
      * Timestamp when the event was published.
      */
@@ -124,8 +124,8 @@ export function IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotifi
     };
 }
 
-export function IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationToJSON(json: any): IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification {
-    return IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationToJSONTyped(json, false);
+export function IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationToJSON(value?: IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification | null): any {
+    return IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationToJSONTyped(value, false);
 }
 
 export function IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotificationToJSONTyped(value?: IntegrationHubEventPayloadLoyaltyProfileBasedPointsChangedNotification | null, ignoreDiscriminator: boolean = false): any {

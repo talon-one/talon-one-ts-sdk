@@ -30,7 +30,7 @@ export interface NewUser {
     /**
      * Your name.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * 
      */
@@ -65,8 +65,8 @@ export function NewUserFromJSONTyped(json: any, ignoreDiscriminator: boolean): N
     };
 }
 
-export function NewUserToJSON(json: any): NewUser {
-    return NewUserToJSONTyped(json, false);
+export function NewUserToJSON(value?: NewUser | null): any {
+    return NewUserToJSONTyped(value, false);
 }
 
 export function NewUserToJSONTyped(value?: NewUser | null, ignoreDiscriminator: boolean = false): any {

@@ -22,7 +22,7 @@ export interface LoyaltyLedgerEntryFlags {
     /**
      * Set to true if the entry creates negative balance.
      */
-    createsNegativeBalance?: boolean;
+    createsNegativeBalance?: boolean | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function LoyaltyLedgerEntryFlagsFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function LoyaltyLedgerEntryFlagsToJSON(json: any): LoyaltyLedgerEntryFlags {
-    return LoyaltyLedgerEntryFlagsToJSONTyped(json, false);
+export function LoyaltyLedgerEntryFlagsToJSON(value?: LoyaltyLedgerEntryFlags | null): any {
+    return LoyaltyLedgerEntryFlagsToJSONTyped(value, false);
 }
 
 export function LoyaltyLedgerEntryFlagsToJSONTyped(value?: LoyaltyLedgerEntryFlags | null, ignoreDiscriminator: boolean = false): any {

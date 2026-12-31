@@ -34,7 +34,7 @@ export interface LoyaltyLedger {
     /**
      * A map containing a list of all loyalty subledger balances.
      */
-    subLedgers?: { [key: string]: LoyaltySubLedger; };
+    subLedgers?: { [key: string]: LoyaltySubLedger; } | undefined;
 }
 
 /**
@@ -61,8 +61,8 @@ export function LoyaltyLedgerFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function LoyaltyLedgerToJSON(json: any): LoyaltyLedger {
-    return LoyaltyLedgerToJSONTyped(json, false);
+export function LoyaltyLedgerToJSON(value?: LoyaltyLedger | null): any {
+    return LoyaltyLedgerToJSONTyped(value, false);
 }
 
 export function LoyaltyLedgerToJSONTyped(value?: LoyaltyLedger | null, ignoreDiscriminator: boolean = false): any {

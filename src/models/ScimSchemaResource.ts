@@ -22,19 +22,19 @@ export interface ScimSchemaResource {
     /**
      * ID of the resource.
      */
-    id?: string;
+    id?: string | undefined;
     /**
      * Name of the resource.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Human-readable description of the schema resource.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * 
      */
-    attributes?: Array<object>;
+    attributes?: Array<object> | undefined;
 }
 
 /**
@@ -62,8 +62,8 @@ export function ScimSchemaResourceFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ScimSchemaResourceToJSON(json: any): ScimSchemaResource {
-    return ScimSchemaResourceToJSONTyped(json, false);
+export function ScimSchemaResourceToJSON(value?: ScimSchemaResource | null): any {
+    return ScimSchemaResourceToJSONTyped(value, false);
 }
 
 export function ScimSchemaResourceToJSONTyped(value?: ScimSchemaResource | null, ignoreDiscriminator: boolean = false): any {

@@ -116,8 +116,8 @@ export function RiskNotificationFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function RiskNotificationToJSON(json: any): RiskNotification {
-    return RiskNotificationToJSONTyped(json, false);
+export function RiskNotificationToJSON(value?: RiskNotification | null): any {
+    return RiskNotificationToJSONTyped(value, false);
 }
 
 export function RiskNotificationToJSONTyped(value?: RiskNotification | null, ignoreDiscriminator: boolean = false): any {

@@ -22,11 +22,11 @@ export interface TalangAttributeVisibility {
     /**
      * List of attribute names to hide in the UI.
      */
-    invisible?: Array<string>;
+    invisible?: Array<string> | undefined;
     /**
      * List of attribute names to show in the UI.
      */
-    visible?: Array<string>;
+    visible?: Array<string> | undefined;
 }
 
 /**
@@ -52,8 +52,8 @@ export function TalangAttributeVisibilityFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function TalangAttributeVisibilityToJSON(json: any): TalangAttributeVisibility {
-    return TalangAttributeVisibilityToJSONTyped(json, false);
+export function TalangAttributeVisibilityToJSON(value?: TalangAttributeVisibility | null): any {
+    return TalangAttributeVisibilityToJSONTyped(value, false);
 }
 
 export function TalangAttributeVisibilityToJSONTyped(value?: TalangAttributeVisibility | null, ignoreDiscriminator: boolean = false): any {

@@ -62,8 +62,8 @@ export function IntegrationRewardsCatalog200ResponseCatalogFromJSONTyped(json: a
     };
 }
 
-export function IntegrationRewardsCatalog200ResponseCatalogToJSON(json: any): IntegrationRewardsCatalog200ResponseCatalog {
-    return IntegrationRewardsCatalog200ResponseCatalogToJSONTyped(json, false);
+export function IntegrationRewardsCatalog200ResponseCatalogToJSON(value?: IntegrationRewardsCatalog200ResponseCatalog | null): any {
+    return IntegrationRewardsCatalog200ResponseCatalogToJSONTyped(value, false);
 }
 
 export function IntegrationRewardsCatalog200ResponseCatalogToJSONTyped(value?: IntegrationRewardsCatalog200ResponseCatalog | null, ignoreDiscriminator: boolean = false): any {

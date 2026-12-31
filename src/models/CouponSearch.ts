@@ -48,8 +48,8 @@ export function CouponSearchFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function CouponSearchToJSON(json: any): CouponSearch {
-    return CouponSearchToJSONTyped(json, false);
+export function CouponSearchToJSON(value?: CouponSearch | null): any {
+    return CouponSearchToJSONTyped(value, false);
 }
 
 export function CouponSearchToJSONTyped(value?: CouponSearch | null, ignoreDiscriminator: boolean = false): any {

@@ -45,11 +45,11 @@ export interface CustomerReward {
      * Application connected to the reward.
      * 
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The date and time when the reward was used.
      */
-    usedAt?: Date;
+    usedAt?: Date | undefined;
 }
 
 /**
@@ -83,8 +83,8 @@ export function CustomerRewardFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function CustomerRewardToJSON(json: any): CustomerReward {
-    return CustomerRewardToJSONTyped(json, false);
+export function CustomerRewardToJSON(value?: CustomerReward | null): any {
+    return CustomerRewardToJSONTyped(value, false);
 }
 
 export function CustomerRewardToJSONTyped(value?: CustomerReward | null, ignoreDiscriminator: boolean = false): any {

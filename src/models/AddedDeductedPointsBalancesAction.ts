@@ -34,11 +34,11 @@ export interface AddedDeductedPointsBalancesAction {
     /**
      * The start date for loyalty points.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * The expiration date for loyalty points.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The identifier of the transaction in the loyalty ledger.
      */
@@ -46,11 +46,11 @@ export interface AddedDeductedPointsBalancesAction {
     /**
      * The timestamp when the loyalty transaction occurred.
      */
-    created?: Date;
+    created?: Date | undefined;
     /**
      * Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
     /**
      * The duration for which the points remain active, calculated relative to their start date.
      * 
@@ -58,7 +58,7 @@ export interface AddedDeductedPointsBalancesAction {
      * **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
 }
 
 
@@ -106,8 +106,8 @@ export function AddedDeductedPointsBalancesActionFromJSONTyped(json: any, ignore
     };
 }
 
-export function AddedDeductedPointsBalancesActionToJSON(json: any): AddedDeductedPointsBalancesAction {
-    return AddedDeductedPointsBalancesActionToJSONTyped(json, false);
+export function AddedDeductedPointsBalancesActionToJSON(value?: AddedDeductedPointsBalancesAction | null): any {
+    return AddedDeductedPointsBalancesActionToJSONTyped(value, false);
 }
 
 export function AddedDeductedPointsBalancesActionToJSONTyped(value?: AddedDeductedPointsBalancesAction | null, ignoreDiscriminator: boolean = false): any {

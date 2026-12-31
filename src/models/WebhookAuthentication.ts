@@ -36,6 +36,7 @@ export function instanceOfWebhookAuthentication(value: any): value is WebhookAut
     }
 }
 
+
 export function WebhookAuthenticationFromJSON(json: any): WebhookAuthentication {
     return WebhookAuthenticationFromJSONTyped(json, false);
 }
@@ -54,8 +55,8 @@ export function WebhookAuthenticationFromJSONTyped(json: any, ignoreDiscriminato
     }
 }
 
-export function WebhookAuthenticationToJSON(json: any): any {
-    return WebhookAuthenticationToJSONTyped(json, false);
+export function WebhookAuthenticationToJSON(value?: WebhookAuthentication | null): any {
+    return WebhookAuthenticationToJSONTyped(value, false);
 }
 
 export function WebhookAuthenticationToJSONTyped(value?: WebhookAuthentication | null, ignoreDiscriminator: boolean = false): any {

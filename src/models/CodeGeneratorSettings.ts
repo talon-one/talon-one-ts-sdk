@@ -56,8 +56,8 @@ export function CodeGeneratorSettingsFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function CodeGeneratorSettingsToJSON(json: any): CodeGeneratorSettings {
-    return CodeGeneratorSettingsToJSONTyped(json, false);
+export function CodeGeneratorSettingsToJSON(value?: CodeGeneratorSettings | null): any {
+    return CodeGeneratorSettingsToJSONTyped(value, false);
 }
 
 export function CodeGeneratorSettingsToJSONTyped(value?: CodeGeneratorSettings | null, ignoreDiscriminator: boolean = false): any {

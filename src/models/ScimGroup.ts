@@ -31,11 +31,11 @@ export interface ScimGroup {
     /**
      * Display name of the group (Talon.One role).
      */
-    displayName?: string;
+    displayName?: string | undefined;
     /**
      * List of members to assign to the new Talon.One role.
      */
-    members?: Array<ScimGroupMember>;
+    members?: Array<ScimGroupMember> | undefined;
     /**
      * ID of the group.
      */
@@ -67,8 +67,8 @@ export function ScimGroupFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
-export function ScimGroupToJSON(json: any): ScimGroup {
-    return ScimGroupToJSONTyped(json, false);
+export function ScimGroupToJSON(value?: ScimGroup | null): any {
+    return ScimGroupToJSONTyped(value, false);
 }
 
 export function ScimGroupToJSONTyped(value?: ScimGroup | null, ignoreDiscriminator: boolean = false): any {

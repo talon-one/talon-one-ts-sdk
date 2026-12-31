@@ -30,7 +30,7 @@ export interface SummarizeCampaignStoreBudget200Response {
     /**
      * 
      */
-    data?: Array<SummaryCampaignStoreBudget>;
+    data?: Array<SummaryCampaignStoreBudget> | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function SummarizeCampaignStoreBudget200ResponseFromJSONTyped(json: any, 
     };
 }
 
-export function SummarizeCampaignStoreBudget200ResponseToJSON(json: any): SummarizeCampaignStoreBudget200Response {
-    return SummarizeCampaignStoreBudget200ResponseToJSONTyped(json, false);
+export function SummarizeCampaignStoreBudget200ResponseToJSON(value?: SummarizeCampaignStoreBudget200Response | null): any {
+    return SummarizeCampaignStoreBudget200ResponseToJSONTyped(value, false);
 }
 
 export function SummarizeCampaignStoreBudget200ResponseToJSONTyped(value?: SummarizeCampaignStoreBudget200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -22,7 +22,7 @@ export interface UpdateCampaignCollection {
     /**
      * A short description of the purpose of this collection.
      */
-    description?: string;
+    description?: string | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function UpdateCampaignCollectionFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function UpdateCampaignCollectionToJSON(json: any): UpdateCampaignCollection {
-    return UpdateCampaignCollectionToJSONTyped(json, false);
+export function UpdateCampaignCollectionToJSON(value?: UpdateCampaignCollection | null): any {
+    return UpdateCampaignCollectionToJSONTyped(value, false);
 }
 
 export function UpdateCampaignCollectionToJSONTyped(value?: UpdateCampaignCollection | null, ignoreDiscriminator: boolean = false): any {

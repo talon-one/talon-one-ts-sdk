@@ -22,37 +22,37 @@ export interface CampaignVersions {
     /**
      * The campaign revision state displayed in the Campaign Manager.
      */
-    revisionFrontendState?: CampaignVersionsRevisionFrontendStateEnum;
+    revisionFrontendState?: CampaignVersionsRevisionFrontendStateEnum | undefined;
     /**
      * ID of the revision that was last activated on this campaign.
      * 
      */
-    activeRevisionId?: number;
+    activeRevisionId?: number | undefined;
     /**
      * ID of the revision version that is active on the campaign.
      * 
      */
-    activeRevisionVersionId?: number;
+    activeRevisionVersionId?: number | undefined;
     /**
      * Incrementing number representing how many revisions have been activated on this campaign. Starts from `0` for a new campaign.
      * 
      */
-    version?: number;
+    version?: number | undefined;
     /**
      * ID of the revision currently being modified for the campaign.
      * 
      */
-    currentRevisionId?: number;
+    currentRevisionId?: number | undefined;
     /**
      * ID of the latest version applied on the current revision.
      * 
      */
-    currentRevisionVersionId?: number;
+    currentRevisionVersionId?: number | undefined;
     /**
      * Flag for determining whether we use current revision when sending requests with staging API key.
      * 
      */
-    stageRevision?: boolean;
+    stageRevision?: boolean | undefined;
 }
 
 
@@ -94,8 +94,8 @@ export function CampaignVersionsFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function CampaignVersionsToJSON(json: any): CampaignVersions {
-    return CampaignVersionsToJSONTyped(json, false);
+export function CampaignVersionsToJSON(value?: CampaignVersions | null): any {
+    return CampaignVersionsToJSONTyped(value, false);
 }
 
 export function CampaignVersionsToJSONTyped(value?: CampaignVersions | null, ignoreDiscriminator: boolean = false): any {

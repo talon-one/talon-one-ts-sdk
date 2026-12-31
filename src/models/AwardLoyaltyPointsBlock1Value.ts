@@ -26,6 +26,7 @@ export function instanceOfAwardLoyaltyPointsBlock1Value(value: any): value is Aw
     return true;
 }
 
+
 export function AwardLoyaltyPointsBlock1ValueFromJSON(json: any): AwardLoyaltyPointsBlock1Value {
     return AwardLoyaltyPointsBlock1ValueFromJSONTyped(json, false);
 }
@@ -43,8 +44,8 @@ export function AwardLoyaltyPointsBlock1ValueFromJSONTyped(json: any, ignoreDisc
     return {} as any;
 }
 
-export function AwardLoyaltyPointsBlock1ValueToJSON(json: any): any {
-    return AwardLoyaltyPointsBlock1ValueToJSONTyped(json, false);
+export function AwardLoyaltyPointsBlock1ValueToJSON(value?: AwardLoyaltyPointsBlock1Value | null): any {
+    return AwardLoyaltyPointsBlock1ValueToJSONTyped(value, false);
 }
 
 export function AwardLoyaltyPointsBlock1ValueToJSONTyped(value?: AwardLoyaltyPointsBlock1Value | null, ignoreDiscriminator: boolean = false): any {

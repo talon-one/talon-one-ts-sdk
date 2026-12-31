@@ -30,11 +30,11 @@ export interface GetCustomerRewards200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * 
      */
@@ -66,8 +66,8 @@ export function GetCustomerRewards200ResponseFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GetCustomerRewards200ResponseToJSON(json: any): GetCustomerRewards200Response {
-    return GetCustomerRewards200ResponseToJSONTyped(json, false);
+export function GetCustomerRewards200ResponseToJSON(value?: GetCustomerRewards200Response | null): any {
+    return GetCustomerRewards200ResponseToJSONTyped(value, false);
 }
 
 export function GetCustomerRewards200ResponseToJSONTyped(value?: GetCustomerRewards200Response | null, ignoreDiscriminator: boolean = false): any {

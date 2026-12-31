@@ -62,8 +62,8 @@ export function CheckAttributeBlockBase1EndFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function CheckAttributeBlockBase1EndToJSON(json: any): CheckAttributeBlockBase1End {
-    return CheckAttributeBlockBase1EndToJSONTyped(json, false);
+export function CheckAttributeBlockBase1EndToJSON(value?: CheckAttributeBlockBase1End | null): any {
+    return CheckAttributeBlockBase1EndToJSONTyped(value, false);
 }
 
 export function CheckAttributeBlockBase1EndToJSONTyped(value?: CheckAttributeBlockBase1End | null, ignoreDiscriminator: boolean = false): any {

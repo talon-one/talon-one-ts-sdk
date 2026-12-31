@@ -26,11 +26,11 @@ export interface StrikethroughPriceNotificationPolicy {
     /**
      * The number of days in advance that strikethrough pricing updates should be sent.
      */
-    aheadOfDaysTrigger?: number;
+    aheadOfDaysTrigger?: number | undefined;
     /**
      * The required size of each batch of data.
      */
-    batchSize?: number;
+    batchSize?: number | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function StrikethroughPriceNotificationPolicyFromJSONTyped(json: any, ign
     };
 }
 
-export function StrikethroughPriceNotificationPolicyToJSON(json: any): StrikethroughPriceNotificationPolicy {
-    return StrikethroughPriceNotificationPolicyToJSONTyped(json, false);
+export function StrikethroughPriceNotificationPolicyToJSON(value?: StrikethroughPriceNotificationPolicy | null): any {
+    return StrikethroughPriceNotificationPolicyToJSONTyped(value, false);
 }
 
 export function StrikethroughPriceNotificationPolicyToJSONTyped(value?: StrikethroughPriceNotificationPolicy | null, ignoreDiscriminator: boolean = false): any {

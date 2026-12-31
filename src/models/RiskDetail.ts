@@ -55,7 +55,7 @@ export interface RiskDetail {
     /**
      * The ID of the Application this risk belongs to. Absent for global metrics.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * The triage lifecycle status of this risk.
      */
@@ -87,25 +87,25 @@ export interface RiskDetail {
     /**
      * Human-readable description of the detected anomaly.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The reason this risk was discarded. Only present on discarded risks.
      */
-    discardReason?: RiskDetailDiscardReasonEnum;
+    discardReason?: RiskDetailDiscardReasonEnum | undefined;
     /**
      * The free-text details of the latest reclassification action: the description
      * for resolving confirmed risks, or the details for discarding risks.
      * 
      */
-    statusComment?: string;
+    statusComment?: string | undefined;
     /**
      * The ID of the user who performed the latest reclassification action.
      */
-    statusChangedBy?: number;
+    statusChangedBy?: number | undefined;
     /**
      * The time of the latest reclassification action.
      */
-    statusChangedAt?: Date;
+    statusChangedAt?: Date | undefined;
     /**
      * Timestamp of the most recent update.
      */
@@ -116,7 +116,7 @@ export interface RiskDetail {
      * has been deleted or the risk is not associated with an Application.
      * 
      */
-    applicationName?: string;
+    applicationName?: string | undefined;
     /**
      * The affected entities with the highest severity ratios, in descending order.
      */
@@ -240,8 +240,8 @@ export function RiskDetailFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function RiskDetailToJSON(json: any): RiskDetail {
-    return RiskDetailToJSONTyped(json, false);
+export function RiskDetailToJSON(value?: RiskDetail | null): any {
+    return RiskDetailToJSONTyped(value, false);
 }
 
 export function RiskDetailToJSONTyped(value?: RiskDetail | null, ignoreDiscriminator: boolean = false): any {

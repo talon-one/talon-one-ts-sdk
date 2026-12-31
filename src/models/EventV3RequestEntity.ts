@@ -29,14 +29,14 @@ export interface EventV3RequestEntity {
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
     /**
      * When using the `dry` query parameter, use this property to list the campaign to be evaluated by the Rule Engine.
      * 
      * These campaigns will be evaluated, even if they are disabled, allowing you to test specific campaigns before activating them.
      * 
      */
-    evaluableCampaignIds?: Array<number>;
+    evaluableCampaignIds?: Array<number> | undefined;
     /**
      * The name of the event. Must be a [custom event](https://docs.talon.one/docs/dev/concepts/entities/events#custom-events), not a built-in event.
      */
@@ -44,7 +44,7 @@ export interface EventV3RequestEntity {
     /**
      * Arbitrary additional JSON properties associated with the event. They must be created in the Campaign Manager before setting them with this property. See [creating custom attributes](https://docs.talon.one/docs/product/account/dev-tools/managing-attributes#creating-a-custom-attribute).
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The unique ID of the event. Only one event with this ID can be registered.
      * 
@@ -53,12 +53,12 @@ export interface EventV3RequestEntity {
     /**
      * The ID of the session to reference. The session must be in `closed` state. Otherwise, the API call will fail.
      */
-    connectedSessionId?: string;
+    connectedSessionId?: string | undefined;
     /**
      * The referral code submitted with the event. The endpoint does not validate the code, and submitting a code does not redeem it. Use the "Referral code is valid" condition in the Rule Builder to validate and redeem the code, or "Referral code is valid (without redemption)" to validate without redeeming.
      * 
      */
-    referralCode?: string;
+    referralCode?: string | undefined;
 }
 
 /**
@@ -93,8 +93,8 @@ export function EventV3RequestEntityFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function EventV3RequestEntityToJSON(json: any): EventV3RequestEntity {
-    return EventV3RequestEntityToJSONTyped(json, false);
+export function EventV3RequestEntityToJSON(value?: EventV3RequestEntity | null): any {
+    return EventV3RequestEntityToJSONTyped(value, false);
 }
 
 export function EventV3RequestEntityToJSONTyped(value?: EventV3RequestEntity | null, ignoreDiscriminator: boolean = false): any {

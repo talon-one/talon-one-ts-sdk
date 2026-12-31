@@ -82,8 +82,8 @@ export function RollbackIncreasedAchievementProgressEffectPropsFromJSONTyped(jso
     };
 }
 
-export function RollbackIncreasedAchievementProgressEffectPropsToJSON(json: any): RollbackIncreasedAchievementProgressEffectProps {
-    return RollbackIncreasedAchievementProgressEffectPropsToJSONTyped(json, false);
+export function RollbackIncreasedAchievementProgressEffectPropsToJSON(value?: RollbackIncreasedAchievementProgressEffectProps | null): any {
+    return RollbackIncreasedAchievementProgressEffectPropsToJSONTyped(value, false);
 }
 
 export function RollbackIncreasedAchievementProgressEffectPropsToJSONTyped(value?: RollbackIncreasedAchievementProgressEffectProps | null, ignoreDiscriminator: boolean = false): any {

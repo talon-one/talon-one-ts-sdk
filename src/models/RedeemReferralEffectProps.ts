@@ -56,8 +56,8 @@ export function RedeemReferralEffectPropsFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RedeemReferralEffectPropsToJSON(json: any): RedeemReferralEffectProps {
-    return RedeemReferralEffectPropsToJSONTyped(json, false);
+export function RedeemReferralEffectPropsToJSON(value?: RedeemReferralEffectProps | null): any {
+    return RedeemReferralEffectPropsToJSONTyped(value, false);
 }
 
 export function RedeemReferralEffectPropsToJSONTyped(value?: RedeemReferralEffectProps | null, ignoreDiscriminator: boolean = false): any {

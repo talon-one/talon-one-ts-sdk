@@ -123,8 +123,8 @@ export function WebhookAuthenticationCustomFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function WebhookAuthenticationCustomToJSON(json: any): WebhookAuthenticationCustom {
-    return WebhookAuthenticationCustomToJSONTyped(json, false);
+export function WebhookAuthenticationCustomToJSON(value?: WebhookAuthenticationCustom | null): any {
+    return WebhookAuthenticationCustomToJSONTyped(value, false);
 }
 
 export function WebhookAuthenticationCustomToJSONTyped(value?: WebhookAuthenticationCustom | null, ignoreDiscriminator: boolean = false): any {

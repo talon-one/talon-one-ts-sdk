@@ -30,11 +30,11 @@ export interface ApplicationCIFReferences {
     /**
      * The ID of the Application Cart Item Filter that is referenced by a campaign.
      */
-    applicationCartItemFilterId?: number;
+    applicationCartItemFilterId?: number | undefined;
     /**
      * Campaigns that reference a speciifc Application Cart Item Filter.
      */
-    campaigns?: Array<CampaignDetail>;
+    campaigns?: Array<CampaignDetail> | undefined;
 }
 
 /**
@@ -60,8 +60,8 @@ export function ApplicationCIFReferencesFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ApplicationCIFReferencesToJSON(json: any): ApplicationCIFReferences {
-    return ApplicationCIFReferencesToJSONTyped(json, false);
+export function ApplicationCIFReferencesToJSON(value?: ApplicationCIFReferences | null): any {
+    return ApplicationCIFReferencesToJSONTyped(value, false);
 }
 
 export function ApplicationCIFReferencesToJSONTyped(value?: ApplicationCIFReferences | null, ignoreDiscriminator: boolean = false): any {

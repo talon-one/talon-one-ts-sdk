@@ -52,7 +52,7 @@ export interface WebhookWithOutgoingIntegrationDetails {
     /**
      * A description of the webhook.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Indicates if the webhook is a draft.
      */
@@ -72,7 +72,7 @@ export interface WebhookWithOutgoingIntegrationDetails {
     /**
      * API payload (supports templating using parameters) for this webhook.
      */
-    payload?: string;
+    payload?: string | undefined;
     /**
      * Array of template argument definitions.
      */
@@ -84,19 +84,19 @@ export interface WebhookWithOutgoingIntegrationDetails {
     /**
      * The ID of the credential that this webhook is using.
      */
-    authenticationId?: number;
+    authenticationId?: number | undefined;
     /**
      * Identifier of the outgoing integration template.
      */
-    outgoingIntegrationTemplateId?: number;
+    outgoingIntegrationTemplateId?: number | undefined;
     /**
      * Identifier of the outgoing integration type.
      */
-    outgoingIntegrationTypeId?: number;
+    outgoingIntegrationTypeId?: number | undefined;
     /**
      * Name of the outgoing integration.
      */
-    outgoingIntegrationTypeName?: string;
+    outgoingIntegrationTypeName?: string | undefined;
 }
 
 
@@ -162,8 +162,8 @@ export function WebhookWithOutgoingIntegrationDetailsFromJSONTyped(json: any, ig
     };
 }
 
-export function WebhookWithOutgoingIntegrationDetailsToJSON(json: any): WebhookWithOutgoingIntegrationDetails {
-    return WebhookWithOutgoingIntegrationDetailsToJSONTyped(json, false);
+export function WebhookWithOutgoingIntegrationDetailsToJSON(value?: WebhookWithOutgoingIntegrationDetails | null): any {
+    return WebhookWithOutgoingIntegrationDetailsToJSONTyped(value, false);
 }
 
 export function WebhookWithOutgoingIntegrationDetailsToJSONTyped(value?: WebhookWithOutgoingIntegrationDetails | null, ignoreDiscriminator: boolean = false): any {

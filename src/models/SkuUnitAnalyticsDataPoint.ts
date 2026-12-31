@@ -74,8 +74,8 @@ export function SkuUnitAnalyticsDataPointFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function SkuUnitAnalyticsDataPointToJSON(json: any): SkuUnitAnalyticsDataPoint {
-    return SkuUnitAnalyticsDataPointToJSONTyped(json, false);
+export function SkuUnitAnalyticsDataPointToJSON(value?: SkuUnitAnalyticsDataPoint | null): any {
+    return SkuUnitAnalyticsDataPointToJSONTyped(value, false);
 }
 
 export function SkuUnitAnalyticsDataPointToJSONTyped(value?: SkuUnitAnalyticsDataPoint | null, ignoreDiscriminator: boolean = false): any {

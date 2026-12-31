@@ -60,8 +60,8 @@ export function NotificationFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function NotificationToJSON(json: any): Notification {
-    return NotificationToJSONTyped(json, false);
+export function NotificationToJSON(value?: Notification | null): any {
+    return NotificationToJSONTyped(value, false);
 }
 
 export function NotificationToJSONTyped(value?: Notification | null, ignoreDiscriminator: boolean = false): any {

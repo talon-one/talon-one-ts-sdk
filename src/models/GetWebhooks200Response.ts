@@ -62,8 +62,8 @@ export function GetWebhooks200ResponseFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function GetWebhooks200ResponseToJSON(json: any): GetWebhooks200Response {
-    return GetWebhooks200ResponseToJSONTyped(json, false);
+export function GetWebhooks200ResponseToJSON(value?: GetWebhooks200Response | null): any {
+    return GetWebhooks200ResponseToJSONTyped(value, false);
 }
 
 export function GetWebhooks200ResponseToJSONTyped(value?: GetWebhooks200Response | null, ignoreDiscriminator: boolean = false): any {

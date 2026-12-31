@@ -30,11 +30,11 @@ export interface ListStores200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * 
      */
@@ -66,8 +66,8 @@ export function ListStores200ResponseFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function ListStores200ResponseToJSON(json: any): ListStores200Response {
-    return ListStores200ResponseToJSONTyped(json, false);
+export function ListStores200ResponseToJSON(value?: ListStores200Response | null): any {
+    return ListStores200ResponseToJSONTyped(value, false);
 }
 
 export function ListStores200ResponseToJSONTyped(value?: ListStores200Response | null, ignoreDiscriminator: boolean = false): any {

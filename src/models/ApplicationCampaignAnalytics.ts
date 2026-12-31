@@ -71,27 +71,27 @@ export interface ApplicationCampaignAnalytics {
     /**
      * The total, pre-discount value of all items purchased in a customer session.
      */
-    totalRevenue?: AnalyticsDataPointWithTrendAndInfluencedRate;
+    totalRevenue?: AnalyticsDataPointWithTrendAndInfluencedRate | undefined;
     /**
      * The number of all closed sessions. The `influenced` value includes only sessions with at least one applied effect.
      */
-    sessionsCount?: AnalyticsDataPointWithTrendAndInfluencedRate;
+    sessionsCount?: AnalyticsDataPointWithTrendAndInfluencedRate | undefined;
     /**
      * The number of items from sessions divided by the number of sessions. The `influenced` value includes only sessions with at least one applied effect.
      */
-    avgItemsPerSession?: AnalyticsDataPointWithTrendAndUplift;
+    avgItemsPerSession?: AnalyticsDataPointWithTrendAndUplift | undefined;
     /**
      * The average customer session value, calculated by dividing the revenue value by the number of sessions. The `influenced` value includes only sessions with at least one applied effect.
      */
-    avgSessionValue?: AnalyticsDataPointWithTrendAndUplift;
+    avgSessionValue?: AnalyticsDataPointWithTrendAndUplift | undefined;
     /**
      * The total value of discounts given for cart items in influenced sessions.
      */
-    totalDiscounts?: AnalyticsDataPointWithTrend;
+    totalDiscounts?: AnalyticsDataPointWithTrend | undefined;
     /**
      * The number of times a coupon was successfully redeemed in influenced sessions.
      */
-    couponsCount?: AnalyticsDataPointWithTrend;
+    couponsCount?: AnalyticsDataPointWithTrend | undefined;
 }
 
 
@@ -148,8 +148,8 @@ export function ApplicationCampaignAnalyticsFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function ApplicationCampaignAnalyticsToJSON(json: any): ApplicationCampaignAnalytics {
-    return ApplicationCampaignAnalyticsToJSONTyped(json, false);
+export function ApplicationCampaignAnalyticsToJSON(value?: ApplicationCampaignAnalytics | null): any {
+    return ApplicationCampaignAnalyticsToJSONTyped(value, false);
 }
 
 export function ApplicationCampaignAnalyticsToJSONTyped(value?: ApplicationCampaignAnalytics | null, ignoreDiscriminator: boolean = false): any {

@@ -54,8 +54,8 @@ export function NewInviteEmailFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function NewInviteEmailToJSON(json: any): NewInviteEmail {
-    return NewInviteEmailToJSONTyped(json, false);
+export function NewInviteEmailToJSON(value?: NewInviteEmail | null): any {
+    return NewInviteEmailToJSONTyped(value, false);
 }
 
 export function NewInviteEmailToJSONTyped(value?: NewInviteEmail | null, ignoreDiscriminator: boolean = false): any {

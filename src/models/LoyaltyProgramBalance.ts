@@ -30,7 +30,7 @@ export interface LoyaltyProgramBalance {
     /**
      * Sum of negative points. This implies that `currentBalance` is `0`.
      */
-    negativeBalance?: number;
+    negativeBalance?: number | undefined;
     /**
      * **DEPRECATED** Value is shown as 0.
      * 
@@ -56,14 +56,14 @@ export interface LoyaltyProgramBalance {
      * **Note:** Tentative balances are specific to the current session and do not take into account other open sessions for the given customer.
      * 
      */
-    tentativePendingBalance?: number;
+    tentativePendingBalance?: number | undefined;
     /**
      * The tentative negative balance after all additions and deductions from the current customer session are applied to `negativeBalance`. When the session is closed, the tentative effects are applied and `negativeBalance` is updated to this value.
      * 
      * **Note:** Tentative balances are specific to the current session and do not take into account other open sessions for the given customer.
      * 
      */
-    tentativeNegativeBalance?: number;
+    tentativeNegativeBalance?: number | undefined;
 }
 
 /**
@@ -100,8 +100,8 @@ export function LoyaltyProgramBalanceFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function LoyaltyProgramBalanceToJSON(json: any): LoyaltyProgramBalance {
-    return LoyaltyProgramBalanceToJSONTyped(json, false);
+export function LoyaltyProgramBalanceToJSON(value?: LoyaltyProgramBalance | null): any {
+    return LoyaltyProgramBalanceToJSONTyped(value, false);
 }
 
 export function LoyaltyProgramBalanceToJSONTyped(value?: LoyaltyProgramBalance | null, ignoreDiscriminator: boolean = false): any {

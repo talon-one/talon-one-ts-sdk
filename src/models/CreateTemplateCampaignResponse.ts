@@ -52,7 +52,7 @@ export interface CreateTemplateCampaignResponse {
     /**
      * 
      */
-    collections?: Array<Collection>;
+    collections?: Array<Collection> | undefined;
 }
 
 /**
@@ -81,8 +81,8 @@ export function CreateTemplateCampaignResponseFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function CreateTemplateCampaignResponseToJSON(json: any): CreateTemplateCampaignResponse {
-    return CreateTemplateCampaignResponseToJSONTyped(json, false);
+export function CreateTemplateCampaignResponseToJSON(value?: CreateTemplateCampaignResponse | null): any {
+    return CreateTemplateCampaignResponseToJSONTyped(value, false);
 }
 
 export function CreateTemplateCampaignResponseToJSONTyped(value?: CreateTemplateCampaignResponse | null, ignoreDiscriminator: boolean = false): any {

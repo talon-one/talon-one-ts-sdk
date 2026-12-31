@@ -60,11 +60,11 @@ export interface CampaignCreatedNotificationItem {
     /**
      * The current ruleset.
      */
-    ruleset?: Ruleset;
+    ruleset?: Ruleset | undefined;
     /**
      * The current details of the [placeholders](https://docs.talon.one/docs/product/campaigns/templates/create-templates#use-placeholders) in the campaign.
      */
-    placeholders?: Array<PlaceholderDetails>;
+    placeholders?: Array<PlaceholderDetails> | undefined;
     /**
      * The campaign position within the evaluation tree.
      */
@@ -100,8 +100,8 @@ export function CampaignCreatedNotificationItemFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function CampaignCreatedNotificationItemToJSON(json: any): CampaignCreatedNotificationItem {
-    return CampaignCreatedNotificationItemToJSONTyped(json, false);
+export function CampaignCreatedNotificationItemToJSON(value?: CampaignCreatedNotificationItem | null): any {
+    return CampaignCreatedNotificationItemToJSONTyped(value, false);
 }
 
 export function CampaignCreatedNotificationItemToJSONTyped(value?: CampaignCreatedNotificationItem | null, ignoreDiscriminator: boolean = false): any {

@@ -26,7 +26,7 @@ export interface SummaryCampaignStoreBudget {
     /**
      * 
      */
-    period?: SummaryCampaignStoreBudgetPeriodEnum;
+    period?: SummaryCampaignStoreBudgetPeriodEnum | undefined;
     /**
      * 
      */
@@ -101,8 +101,8 @@ export function SummaryCampaignStoreBudgetFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function SummaryCampaignStoreBudgetToJSON(json: any): SummaryCampaignStoreBudget {
-    return SummaryCampaignStoreBudgetToJSONTyped(json, false);
+export function SummaryCampaignStoreBudgetToJSON(value?: SummaryCampaignStoreBudget | null): any {
+    return SummaryCampaignStoreBudgetToJSONTyped(value, false);
 }
 
 export function SummaryCampaignStoreBudgetToJSONTyped(value?: SummaryCampaignStoreBudget | null, ignoreDiscriminator: boolean = false): any {

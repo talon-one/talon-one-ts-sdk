@@ -74,8 +74,8 @@ export function CatalogActionRemoveFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CatalogActionRemoveToJSON(json: any): CatalogActionRemove {
-    return CatalogActionRemoveToJSONTyped(json, false);
+export function CatalogActionRemoveToJSON(value?: CatalogActionRemove | null): any {
+    return CatalogActionRemoveToJSONTyped(value, false);
 }
 
 export function CatalogActionRemoveToJSONTyped(value?: CatalogActionRemove | null, ignoreDiscriminator: boolean = false): any {

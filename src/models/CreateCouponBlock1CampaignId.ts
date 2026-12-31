@@ -26,6 +26,7 @@ export function instanceOfCreateCouponBlock1CampaignId(value: any): value is Cre
     return true;
 }
 
+
 export function CreateCouponBlock1CampaignIdFromJSON(json: any): CreateCouponBlock1CampaignId {
     return CreateCouponBlock1CampaignIdFromJSONTyped(json, false);
 }
@@ -43,8 +44,8 @@ export function CreateCouponBlock1CampaignIdFromJSONTyped(json: any, ignoreDiscr
     return {} as any;
 }
 
-export function CreateCouponBlock1CampaignIdToJSON(json: any): any {
-    return CreateCouponBlock1CampaignIdToJSONTyped(json, false);
+export function CreateCouponBlock1CampaignIdToJSON(value?: CreateCouponBlock1CampaignId | null): any {
+    return CreateCouponBlock1CampaignIdToJSONTyped(value, false);
 }
 
 export function CreateCouponBlock1CampaignIdToJSONTyped(value?: CreateCouponBlock1CampaignId | null, ignoreDiscriminator: boolean = false): any {

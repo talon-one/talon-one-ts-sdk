@@ -62,8 +62,8 @@ export function GetLoyaltyCardPoints200ResponseFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function GetLoyaltyCardPoints200ResponseToJSON(json: any): GetLoyaltyCardPoints200Response {
-    return GetLoyaltyCardPoints200ResponseToJSONTyped(json, false);
+export function GetLoyaltyCardPoints200ResponseToJSON(value?: GetLoyaltyCardPoints200Response | null): any {
+    return GetLoyaltyCardPoints200ResponseToJSONTyped(value, false);
 }
 
 export function GetLoyaltyCardPoints200ResponseToJSONTyped(value?: GetLoyaltyCardPoints200Response | null, ignoreDiscriminator: boolean = false): any {

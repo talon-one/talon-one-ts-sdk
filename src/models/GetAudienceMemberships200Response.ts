@@ -30,7 +30,7 @@ export interface GetAudienceMemberships200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
@@ -61,8 +61,8 @@ export function GetAudienceMemberships200ResponseFromJSONTyped(json: any, ignore
     };
 }
 
-export function GetAudienceMemberships200ResponseToJSON(json: any): GetAudienceMemberships200Response {
-    return GetAudienceMemberships200ResponseToJSONTyped(json, false);
+export function GetAudienceMemberships200ResponseToJSON(value?: GetAudienceMemberships200Response | null): any {
+    return GetAudienceMemberships200ResponseToJSONTyped(value, false);
 }
 
 export function GetAudienceMemberships200ResponseToJSONTyped(value?: GetAudienceMemberships200Response | null, ignoreDiscriminator: boolean = false): any {

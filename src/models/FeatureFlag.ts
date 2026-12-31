@@ -30,11 +30,11 @@ export interface FeatureFlag {
     /**
      * The time this entity was last created.
      */
-    created?: Date;
+    created?: Date | undefined;
     /**
      * The time this entity was last modified.
      */
-    modified?: Date;
+    modified?: Date | undefined;
 }
 
 /**
@@ -64,8 +64,8 @@ export function FeatureFlagFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function FeatureFlagToJSON(json: any): FeatureFlag {
-    return FeatureFlagToJSONTyped(json, false);
+export function FeatureFlagToJSON(value?: FeatureFlag | null): any {
+    return FeatureFlagToJSONTyped(value, false);
 }
 
 export function FeatureFlagToJSONTyped(value?: FeatureFlag | null, ignoreDiscriminator: boolean = false): any {

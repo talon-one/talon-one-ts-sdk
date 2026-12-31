@@ -56,20 +56,20 @@ export interface CouponCreationJob {
      * The total discount value that the code can give. Typically used to represent a gift card value.
      * 
      */
-    discountLimit?: number;
+    discountLimit?: number | undefined;
     /**
      * The number of reservations that can be made with this coupon code.
      * 
      */
-    reservationLimit?: number;
+    reservationLimit?: number | undefined;
     /**
      * Timestamp at which point the coupon becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the coupon. Coupon never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The number of new coupon codes to generate for the campaign.
      */
@@ -77,7 +77,7 @@ export interface CouponCreationJob {
     /**
      * 
      */
-    couponSettings?: CodeGeneratorSettings;
+    couponSettings?: CodeGeneratorSettings | undefined;
     /**
      * Arbitrary properties associated with coupons.
      */
@@ -85,7 +85,7 @@ export interface CouponCreationJob {
     /**
      * An indication of whether the code can be redeemed only if it has been reserved first.
      */
-    isReservationMandatory?: boolean;
+    isReservationMandatory?: boolean | undefined;
     /**
      * The batch ID coupons created by this job will bear.
      */
@@ -127,7 +127,7 @@ export interface CouponCreationJob {
     /**
      * The number of coupons that will be created in a single transactions. Coupons will be created in chunks until arriving at the requested amount.
      */
-    chunkSize?: number;
+    chunkSize?: number | undefined;
 }
 
 /**
@@ -190,8 +190,8 @@ export function CouponCreationJobFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CouponCreationJobToJSON(json: any): CouponCreationJob {
-    return CouponCreationJobToJSONTyped(json, false);
+export function CouponCreationJobToJSON(value?: CouponCreationJob | null): any {
+    return CouponCreationJobToJSONTyped(value, false);
 }
 
 export function CouponCreationJobToJSONTyped(value?: CouponCreationJob | null, ignoreDiscriminator: boolean = false): any {

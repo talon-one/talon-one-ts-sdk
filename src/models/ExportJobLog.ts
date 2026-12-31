@@ -65,7 +65,7 @@ export interface ExportJobLog {
     /**
      * Time when the export job run finished.
      */
-    finishedAt?: Date;
+    finishedAt?: Date | undefined;
 }
 
 
@@ -106,8 +106,8 @@ export function ExportJobLogFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function ExportJobLogToJSON(json: any): ExportJobLog {
-    return ExportJobLogToJSONTyped(json, false);
+export function ExportJobLogToJSON(value?: ExportJobLog | null): any {
+    return ExportJobLogToJSONTyped(value, false);
 }
 
 export function ExportJobLogToJSONTyped(value?: ExportJobLog | null, ignoreDiscriminator: boolean = false): any {

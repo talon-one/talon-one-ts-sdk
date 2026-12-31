@@ -54,8 +54,8 @@ export function MessageTestFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function MessageTestToJSON(json: any): MessageTest {
-    return MessageTestToJSONTyped(json, false);
+export function MessageTestToJSON(value?: MessageTest | null): any {
+    return MessageTestToJSONTyped(value, false);
 }
 
 export function MessageTestToJSONTyped(value?: MessageTest | null, ignoreDiscriminator: boolean = false): any {

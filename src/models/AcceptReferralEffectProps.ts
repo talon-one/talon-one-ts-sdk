@@ -54,8 +54,8 @@ export function AcceptReferralEffectPropsFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function AcceptReferralEffectPropsToJSON(json: any): AcceptReferralEffectProps {
-    return AcceptReferralEffectPropsToJSONTyped(json, false);
+export function AcceptReferralEffectPropsToJSON(value?: AcceptReferralEffectProps | null): any {
+    return AcceptReferralEffectPropsToJSONTyped(value, false);
 }
 
 export function AcceptReferralEffectPropsToJSONTyped(value?: AcceptReferralEffectProps | null, ignoreDiscriminator: boolean = false): any {

@@ -36,7 +36,7 @@ export interface ChangeLoyaltyTierLevelEffectProps {
     /**
      * The name of the tier from which the user was upgraded.
      */
-    previousTierName?: string;
+    previousTierName?: string | undefined;
     /**
      * The name of the tier to which the user has been upgraded.
      */
@@ -44,7 +44,7 @@ export interface ChangeLoyaltyTierLevelEffectProps {
     /**
      * The expiration date of the new tier.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
 }
 
 /**
@@ -78,8 +78,8 @@ export function ChangeLoyaltyTierLevelEffectPropsFromJSONTyped(json: any, ignore
     };
 }
 
-export function ChangeLoyaltyTierLevelEffectPropsToJSON(json: any): ChangeLoyaltyTierLevelEffectProps {
-    return ChangeLoyaltyTierLevelEffectPropsToJSONTyped(json, false);
+export function ChangeLoyaltyTierLevelEffectPropsToJSON(value?: ChangeLoyaltyTierLevelEffectProps | null): any {
+    return ChangeLoyaltyTierLevelEffectPropsToJSONTyped(value, false);
 }
 
 export function ChangeLoyaltyTierLevelEffectPropsToJSONTyped(value?: ChangeLoyaltyTierLevelEffectProps | null, ignoreDiscriminator: boolean = false): any {

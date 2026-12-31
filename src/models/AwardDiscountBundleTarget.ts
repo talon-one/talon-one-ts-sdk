@@ -38,11 +38,11 @@ export interface AwardDiscountBundleTarget {
     /**
      * 
      */
-    item?: AwardDiscountBundleItem;
+    item?: AwardDiscountBundleItem | undefined;
     /**
      * Whether to distribute the discount proportionally across the bundle's items.
      */
-    prorated?: boolean;
+    prorated?: boolean | undefined;
 }
 
 
@@ -84,8 +84,8 @@ export function AwardDiscountBundleTargetFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function AwardDiscountBundleTargetToJSON(json: any): AwardDiscountBundleTarget {
-    return AwardDiscountBundleTargetToJSONTyped(json, false);
+export function AwardDiscountBundleTargetToJSON(value?: AwardDiscountBundleTarget | null): any {
+    return AwardDiscountBundleTargetToJSONTyped(value, false);
 }
 
 export function AwardDiscountBundleTargetToJSONTyped(value?: AwardDiscountBundleTarget | null, ignoreDiscriminator: boolean = false): any {

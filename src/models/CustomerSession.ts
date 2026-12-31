@@ -77,7 +77,7 @@ export interface CustomerSession {
      * and limit discounts abuse in case of customers creating multiple accounts. See the [tutorial](https://docs.talon.one/docs/dev/tutorials/using-identifiers).
      * 
      */
-    identifiers?: Array<string>;
+    identifiers?: Array<string> | undefined;
     /**
      * The total sum of the cart in one session.
      */
@@ -168,8 +168,8 @@ export function CustomerSessionFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function CustomerSessionToJSON(json: any): CustomerSession {
-    return CustomerSessionToJSONTyped(json, false);
+export function CustomerSessionToJSON(value?: CustomerSession | null): any {
+    return CustomerSessionToJSONTyped(value, false);
 }
 
 export function CustomerSessionToJSONTyped(value?: CustomerSession | null, ignoreDiscriminator: boolean = false): any {

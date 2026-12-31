@@ -57,35 +57,35 @@ export interface LimitCounter {
     /**
      * The profile ID for which this limit counter is used.
      */
-    profileId?: number;
+    profileId?: number | undefined;
     /**
      * The profile integration ID for which this limit counter is used.
      */
-    profileIntegrationId?: string;
+    profileIntegrationId?: string | undefined;
     /**
      * The internal coupon ID for which this limit counter is used.
      */
-    couponId?: number;
+    couponId?: number | undefined;
     /**
      * The coupon value for which this limit counter is used.
      */
-    couponValue?: string;
+    couponValue?: string | undefined;
     /**
      * The referral ID for which this limit counter is used.
      */
-    referralId?: number;
+    referralId?: number | undefined;
     /**
      * The referral value for which this limit counter is used.
      */
-    referralValue?: string;
+    referralValue?: string | undefined;
     /**
      * The arbitrary identifier for which this limit counter is used.
      */
-    identifier?: string;
+    identifier?: string | undefined;
     /**
      * The time period for which this limit counter is used.
      */
-    period?: string;
+    period?: string | undefined;
     /**
      * The highest possible value for this limit counter.
      */
@@ -139,8 +139,8 @@ export function LimitCounterFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function LimitCounterToJSON(json: any): LimitCounter {
-    return LimitCounterToJSONTyped(json, false);
+export function LimitCounterToJSON(value?: LimitCounter | null): any {
+    return LimitCounterToJSONTyped(value, false);
 }
 
 export function LimitCounterToJSONTyped(value?: LimitCounter | null, ignoreDiscriminator: boolean = false): any {

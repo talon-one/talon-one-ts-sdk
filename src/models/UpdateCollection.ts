@@ -22,11 +22,11 @@ export interface UpdateCollection {
     /**
      * A short description of the purpose of this collection.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of the IDs of the Applications where this collection is enabled.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
 }
 
 /**
@@ -52,8 +52,8 @@ export function UpdateCollectionFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function UpdateCollectionToJSON(json: any): UpdateCollection {
-    return UpdateCollectionToJSONTyped(json, false);
+export function UpdateCollectionToJSON(value?: UpdateCollection | null): any {
+    return UpdateCollectionToJSONTyped(value, false);
 }
 
 export function UpdateCollectionToJSONTyped(value?: UpdateCollection | null, ignoreDiscriminator: boolean = false): any {

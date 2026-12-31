@@ -59,7 +59,7 @@ export interface CouponDeletionJob {
     /**
      * The number of coupon codes that were already deleted for this request.
      */
-    deletedAmount?: number;
+    deletedAmount?: number | undefined;
     /**
      * The number of times this job failed.
      */
@@ -79,7 +79,7 @@ export interface CouponDeletionJob {
     /**
      * 
      */
-    campaignIDs?: Array<number>;
+    campaignIDs?: Array<number> | undefined;
 }
 
 /**
@@ -125,8 +125,8 @@ export function CouponDeletionJobFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CouponDeletionJobToJSON(json: any): CouponDeletionJob {
-    return CouponDeletionJobToJSONTyped(json, false);
+export function CouponDeletionJobToJSON(value?: CouponDeletionJob | null): any {
+    return CouponDeletionJobToJSONTyped(value, false);
 }
 
 export function CouponDeletionJobToJSONTyped(value?: CouponDeletionJob | null, ignoreDiscriminator: boolean = false): any {

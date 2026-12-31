@@ -126,8 +126,8 @@ export function AccountLimitsFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function AccountLimitsToJSON(json: any): AccountLimits {
-    return AccountLimitsToJSONTyped(json, false);
+export function AccountLimitsToJSON(value?: AccountLimits | null): any {
+    return AccountLimitsToJSONTyped(value, false);
 }
 
 export function AccountLimitsToJSONTyped(value?: AccountLimits | null, ignoreDiscriminator: boolean = false): any {

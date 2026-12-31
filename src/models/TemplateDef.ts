@@ -66,7 +66,7 @@ export interface TemplateDef {
     /**
      * A flag to control exposure in Rule Builder.
      */
-    expose?: boolean;
+    expose?: boolean | undefined;
     /**
      * The template name used in Talang.
      */
@@ -115,8 +115,8 @@ export function TemplateDefFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function TemplateDefToJSON(json: any): TemplateDef {
-    return TemplateDefToJSONTyped(json, false);
+export function TemplateDefToJSON(value?: TemplateDef | null): any {
+    return TemplateDefToJSONTyped(value, false);
 }
 
 export function TemplateDefToJSONTyped(value?: TemplateDef | null, ignoreDiscriminator: boolean = false): any {

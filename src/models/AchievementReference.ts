@@ -90,8 +90,8 @@ export function AchievementReferenceFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function AchievementReferenceToJSON(json: any): AchievementReference {
-    return AchievementReferenceToJSONTyped(json, false);
+export function AchievementReferenceToJSON(value?: AchievementReference | null): any {
+    return AchievementReferenceToJSONTyped(value, false);
 }
 
 export function AchievementReferenceToJSONTyped(value?: AchievementReference | null, ignoreDiscriminator: boolean = false): any {

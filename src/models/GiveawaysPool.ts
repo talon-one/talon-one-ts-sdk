@@ -38,11 +38,11 @@ export interface GiveawaysPool {
     /**
      * The description of this giveaway pool.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of the IDs of the Applications that this giveaway pool is enabled for.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
     /**
      * Indicates if this program is a live or sandbox program. Programs of a given type can only be connected to Applications of the same type.
      */
@@ -50,7 +50,7 @@ export interface GiveawaysPool {
     /**
      * Timestamp of the most recent update to the giveaway pool.
      */
-    modified?: Date;
+    modified?: Date | undefined;
     /**
      * ID of the user who created this giveaway pool.
      */
@@ -58,7 +58,7 @@ export interface GiveawaysPool {
     /**
      * ID of the user who last updated this giveaway pool if available.
      */
-    modifiedBy?: number;
+    modifiedBy?: number | undefined;
 }
 
 /**
@@ -98,8 +98,8 @@ export function GiveawaysPoolFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function GiveawaysPoolToJSON(json: any): GiveawaysPool {
-    return GiveawaysPoolToJSONTyped(json, false);
+export function GiveawaysPoolToJSON(value?: GiveawaysPool | null): any {
+    return GiveawaysPoolToJSONTyped(value, false);
 }
 
 export function GiveawaysPoolToJSONTyped(value?: GiveawaysPool | null, ignoreDiscriminator: boolean = false): any {

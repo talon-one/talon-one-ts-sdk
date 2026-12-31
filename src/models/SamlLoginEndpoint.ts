@@ -60,8 +60,8 @@ export function SamlLoginEndpointFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function SamlLoginEndpointToJSON(json: any): SamlLoginEndpoint {
-    return SamlLoginEndpointToJSONTyped(json, false);
+export function SamlLoginEndpointToJSON(value?: SamlLoginEndpoint | null): any {
+    return SamlLoginEndpointToJSONTyped(value, false);
 }
 
 export function SamlLoginEndpointToJSONTyped(value?: SamlLoginEndpoint | null, ignoreDiscriminator: boolean = false): any {

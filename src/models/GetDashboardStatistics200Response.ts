@@ -62,8 +62,8 @@ export function GetDashboardStatistics200ResponseFromJSONTyped(json: any, ignore
     };
 }
 
-export function GetDashboardStatistics200ResponseToJSON(json: any): GetDashboardStatistics200Response {
-    return GetDashboardStatistics200ResponseToJSONTyped(json, false);
+export function GetDashboardStatistics200ResponseToJSON(value?: GetDashboardStatistics200Response | null): any {
+    return GetDashboardStatistics200ResponseToJSONTyped(value, false);
 }
 
 export function GetDashboardStatistics200ResponseToJSONTyped(value?: GetDashboardStatistics200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -38,12 +38,12 @@ export interface StrikethroughPriceNotification {
      * The version of the strikethrough pricing notification. Set for **scheduled** strikethrough pricing updates only.
      * 
      */
-    version?: StrikethroughPriceNotificationVersionEnum;
+    version?: StrikethroughPriceNotificationVersionEnum | undefined;
     /**
      * Timestamp at which the strikethrough pricing update becomes valid. Set for **scheduled** strikethrough pricing updates (version: v2) only.
      * 
      */
-    validFrom?: Date;
+    validFrom?: Date | undefined;
     /**
      * The ID of the Application to which the catalog items labels belongs.
      */
@@ -130,8 +130,8 @@ export function StrikethroughPriceNotificationFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function StrikethroughPriceNotificationToJSON(json: any): StrikethroughPriceNotification {
-    return StrikethroughPriceNotificationToJSONTyped(json, false);
+export function StrikethroughPriceNotificationToJSON(value?: StrikethroughPriceNotification | null): any {
+    return StrikethroughPriceNotificationToJSONTyped(value, false);
 }
 
 export function StrikethroughPriceNotificationToJSONTyped(value?: StrikethroughPriceNotification | null, ignoreDiscriminator: boolean = false): any {

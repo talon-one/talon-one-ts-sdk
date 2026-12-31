@@ -22,7 +22,7 @@ export interface ScimBaseUserName {
     /**
      * The full name, including all middle names, titles, and suffixes as appropriate, formatted for display.
      */
-    formatted?: string;
+    formatted?: string | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function ScimBaseUserNameFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ScimBaseUserNameToJSON(json: any): ScimBaseUserName {
-    return ScimBaseUserNameToJSONTyped(json, false);
+export function ScimBaseUserNameToJSON(value?: ScimBaseUserName | null): any {
+    return ScimBaseUserNameToJSONTyped(value, false);
 }
 
 export function ScimBaseUserNameToJSONTyped(value?: ScimBaseUserName | null, ignoreDiscriminator: boolean = false): any {

@@ -37,23 +37,23 @@ export interface UpdateBlueprint {
     /**
      * The display name for the blueprint.
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * A longer, more detailed description of the blueprint.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Category used to group blueprints.
      */
-    category?: UpdateBlueprintCategoryEnum;
+    category?: UpdateBlueprintCategoryEnum | undefined;
     /**
      * Replaces the stored rules. Rules should only contain title (no description, as description is at the blueprint level).
      */
-    rules?: Array<CatalogRule>;
+    rules?: Array<CatalogRule> | undefined;
     /**
      * Replaces the stored cart item filters. Cart item filters should only contain name (no description, as description is at the blueprint level).
      */
-    cartItemFilters?: Array<CartItemFilterTemplate>;
+    cartItemFilters?: Array<CartItemFilterTemplate> | undefined;
 }
 
 
@@ -95,8 +95,8 @@ export function UpdateBlueprintFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function UpdateBlueprintToJSON(json: any): UpdateBlueprint {
-    return UpdateBlueprintToJSONTyped(json, false);
+export function UpdateBlueprintToJSON(value?: UpdateBlueprint | null): any {
+    return UpdateBlueprintToJSONTyped(value, false);
 }
 
 export function UpdateBlueprintToJSONTyped(value?: UpdateBlueprint | null, ignoreDiscriminator: boolean = false): any {

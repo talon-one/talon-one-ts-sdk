@@ -45,7 +45,7 @@ export interface CampaignStoreBudgetLimitConfig {
     /**
      * The period on which the budget limit recurs.
      */
-    period?: CampaignStoreBudgetLimitConfigPeriodEnum;
+    period?: CampaignStoreBudgetLimitConfigPeriodEnum | undefined;
     /**
      * The entity that this limit applies to.
      */
@@ -112,8 +112,8 @@ export function CampaignStoreBudgetLimitConfigFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function CampaignStoreBudgetLimitConfigToJSON(json: any): CampaignStoreBudgetLimitConfig {
-    return CampaignStoreBudgetLimitConfigToJSONTyped(json, false);
+export function CampaignStoreBudgetLimitConfigToJSON(value?: CampaignStoreBudgetLimitConfig | null): any {
+    return CampaignStoreBudgetLimitConfigToJSONTyped(value, false);
 }
 
 export function CampaignStoreBudgetLimitConfigToJSONTyped(value?: CampaignStoreBudgetLimitConfig | null, ignoreDiscriminator: boolean = false): any {

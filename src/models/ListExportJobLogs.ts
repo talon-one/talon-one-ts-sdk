@@ -30,11 +30,11 @@ export interface ListExportJobLogs {
     /**
      * The total number of items.
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
@@ -66,8 +66,8 @@ export function ListExportJobLogsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function ListExportJobLogsToJSON(json: any): ListExportJobLogs {
-    return ListExportJobLogsToJSONTyped(json, false);
+export function ListExportJobLogsToJSON(value?: ListExportJobLogs | null): any {
+    return ListExportJobLogsToJSONTyped(value, false);
 }
 
 export function ListExportJobLogsToJSONTyped(value?: ListExportJobLogs | null, ignoreDiscriminator: boolean = false): any {

@@ -26,15 +26,15 @@ export interface NewCampaignGroup {
     /**
      * A longer description of the campaign access group.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of IDs of the Applications that this campaign access group is enabled for.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
     /**
      * A list of IDs of the campaigns that are part of the campaign access group.
      */
-    campaignIds?: Array<number>;
+    campaignIds?: Array<number> | undefined;
 }
 
 /**
@@ -63,8 +63,8 @@ export function NewCampaignGroupFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function NewCampaignGroupToJSON(json: any): NewCampaignGroup {
-    return NewCampaignGroupToJSONTyped(json, false);
+export function NewCampaignGroupToJSON(value?: NewCampaignGroup | null): any {
+    return NewCampaignGroupToJSONTyped(value, false);
 }
 
 export function NewCampaignGroupToJSONTyped(value?: NewCampaignGroup | null, ignoreDiscriminator: boolean = false): any {

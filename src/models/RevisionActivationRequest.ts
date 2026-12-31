@@ -29,7 +29,7 @@ export interface RevisionActivationRequest {
      * **Note:** It must be an RFC3339 timestamp string.
      * 
      */
-    activateAt?: Date;
+    activateAt?: Date | undefined;
 }
 
 /**
@@ -56,8 +56,8 @@ export function RevisionActivationRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function RevisionActivationRequestToJSON(json: any): RevisionActivationRequest {
-    return RevisionActivationRequestToJSONTyped(json, false);
+export function RevisionActivationRequestToJSON(value?: RevisionActivationRequest | null): any {
+    return RevisionActivationRequestToJSONTyped(value, false);
 }
 
 export function RevisionActivationRequestToJSONTyped(value?: RevisionActivationRequest | null, ignoreDiscriminator: boolean = false): any {

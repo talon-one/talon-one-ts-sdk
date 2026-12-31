@@ -41,55 +41,55 @@ export interface RevisionVersion {
     /**
      * A user-facing name for this campaign.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Timestamp when the campaign will become active.
      */
-    startTime?: Date | null;
+    startTime?: Date | null | undefined;
     /**
      * Timestamp when the campaign will become inactive.
      */
-    endTime?: Date | null;
+    endTime?: Date | null | undefined;
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * A detailed description of the campaign.
      */
-    description?: string | null;
+    description?: string | null | undefined;
     /**
      * The ID of the ruleset this campaign will use.
      */
-    activeRulesetId?: number | null;
+    activeRulesetId?: number | null | undefined;
     /**
      * A list of tags for the campaign.
      */
-    tags?: Array<string>;
+    tags?: Array<string> | undefined;
     /**
      * 
      */
-    couponSettings?: CodeGeneratorSettings;
+    couponSettings?: CodeGeneratorSettings | undefined;
     /**
      * 
      */
-    referralSettings?: CodeGeneratorSettings;
+    referralSettings?: CodeGeneratorSettings | undefined;
     /**
      * The set of limits that will operate for this campaign version.
      */
-    limits?: Array<LimitConfig>;
+    limits?: Array<LimitConfig> | undefined;
     /**
      * Indicates whether this campaign should be reevaluated when a customer returns an item.
      */
-    reevaluateOnReturn?: boolean;
+    reevaluateOnReturn?: boolean | undefined;
     /**
      * A list of features for the campaign.
      */
-    features?: Array<RevisionVersionFeaturesEnum>;
+    features?: Array<RevisionVersionFeaturesEnum> | undefined;
     /**
      * Arbitrary properties associated with coupons in this campaign.
      */
-    couponAttributes?: object;
+    couponAttributes?: object | undefined;
     /**
      * The ID of the account that owns this entity.
      */
@@ -187,8 +187,8 @@ export function RevisionVersionFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
-export function RevisionVersionToJSON(json: any): RevisionVersion {
-    return RevisionVersionToJSONTyped(json, false);
+export function RevisionVersionToJSON(value?: RevisionVersion | null): any {
+    return RevisionVersionToJSONTyped(value, false);
 }
 
 export function RevisionVersionToJSONTyped(value?: RevisionVersion | null, ignoreDiscriminator: boolean = false): any {

@@ -40,7 +40,7 @@ export interface SetDiscountPerAdditionalCostEffectProps {
     /**
      * _(Partial discounts enabled only)_ The monetary value of the discount to be applied without considering budget limitations.
      */
-    desiredValue?: number;
+    desiredValue?: number | undefined;
 }
 
 /**
@@ -73,8 +73,8 @@ export function SetDiscountPerAdditionalCostEffectPropsFromJSONTyped(json: any, 
     };
 }
 
-export function SetDiscountPerAdditionalCostEffectPropsToJSON(json: any): SetDiscountPerAdditionalCostEffectProps {
-    return SetDiscountPerAdditionalCostEffectPropsToJSONTyped(json, false);
+export function SetDiscountPerAdditionalCostEffectPropsToJSON(value?: SetDiscountPerAdditionalCostEffectProps | null): any {
+    return SetDiscountPerAdditionalCostEffectPropsToJSONTyped(value, false);
 }
 
 export function SetDiscountPerAdditionalCostEffectPropsToJSONTyped(value?: SetDiscountPerAdditionalCostEffectProps | null, ignoreDiscriminator: boolean = false): any {

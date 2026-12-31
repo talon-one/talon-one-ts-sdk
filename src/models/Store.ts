@@ -38,7 +38,7 @@ export interface Store {
     /**
      * The attributes of the store.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      * 
@@ -57,7 +57,7 @@ export interface Store {
     /**
      * A list of IDs of the campaigns that are linked with current store.
      */
-    linkedCampaignIds?: Array<number>;
+    linkedCampaignIds?: Array<number> | undefined;
 }
 
 /**
@@ -97,8 +97,8 @@ export function StoreFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sto
     };
 }
 
-export function StoreToJSON(json: any): Store {
-    return StoreToJSONTyped(json, false);
+export function StoreToJSON(value?: Store | null): any {
+    return StoreToJSONTyped(value, false);
 }
 
 export function StoreToJSONTyped(value?: Store | null, ignoreDiscriminator: boolean = false): any {

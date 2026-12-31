@@ -351,7 +351,7 @@ export interface CreateReferralsForMultipleAdvocatesRequest {
      * - `no`: Returns a 200 response that contains the updated customer profiles.
      * 
      */
-    silent?: string;
+    silent?: string | undefined;
 }
 
 export interface DeleteAudienceMembershipsV2Request {
@@ -443,72 +443,98 @@ export interface GetCustomerAchievementHistoryRequest {
      */
     achievementId: number;
     /**
-     * Filter by customer progress status in the achievement.
+     * Filter by the customer's progress status in each period:
+     * - `inprogress`: The customer has started the achievement in that period and has not yet reached the target.
+     * - `completed`: The customer reached the target in that period.
+     * - `expired`: The period ended before the customer reached the target.
      * 
      */
-    progressStatus?: Array<GetCustomerAchievementHistoryProgressStatusEnum>;
+    progressStatus?: Array<GetCustomerAchievementHistoryProgressStatusEnum> | undefined;
     /**
-     * Timestamp that filters the results to only contain achievements created on or after the start date.
+     * Filter results to only include progress periods that started on or after
+     * this RFC3339 timestamp (`startDate` >= value).
+     * 
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
-     * Timestamp that filters the results to only contain achievements created before or on the end date.
+     * Filter results to only include progress periods that end on or before
+     * this RFC3339 timestamp (`endDate` <= value).
+     * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
 }
 
 export interface GetCustomerAchievementsRequest {
     /**
      * The integration identifier for this customer profile. Must be:
+     * 
      * - Unique within the deployment.
-     * - Stable for the customer. Do not use an ID that the customer can update themselves. For example, you can use a database ID.
+     * 
+     * - Stable for the customer. Do not use an ID that the customer can update
+     *   themselves. For example, you can use a database ID.
      * 
      * Once set, you cannot update this identifier.
      * 
      */
     integrationId: string;
     /**
-     * Filter by one or more Campaign IDs, separated by a comma.
+     * Filter by one or more Campaign IDs, separated by a comma. Only
+     * achievements referenced in at least one rule of the specified
+     * running campaigns are returned.
      * 
-     * **Note:** If no campaigns are specified, data for all the campaigns in the Application is returned.
+     * **Note:** If no campaigns are specified, data for all running campaigns
+     * in the Application is returned.
      * 
      */
-    campaignIds?: Array<string>;
+    campaignIds?: Array<string> | undefined;
     /**
      * Filter by one or more Achievement IDs, separated by a comma.
      * 
-     * **Note:** If no achievements are specified, data for all the achievements in the Application is returned.
+     * **Note:** If no achievements are specified, data for all the
+     * achievements in the Application is returned.
      * 
      */
-    achievementIds?: Array<string>;
+    achievementIds?: Array<string> | undefined;
     /**
-     * Filter by status of the achievement.
+     * Filter by the status of the achievement:
      * 
-     * **Note:** If the achievement status is not specified, only data for all active achievements in the Application is returned.
+     * - `active`: Currently open for participation (`fixedStartDate` is not
+     *   set or in the past, and `endDate` is not set or in the future).
+     * - `scheduled`: Starts in the future (`fixedStartDate` is in the future).
+     * 
+     * **Note:** If not specified, only `active` achievements are returned.
      * 
      */
-    achievementStatus?: Array<GetCustomerAchievementsAchievementStatusEnum>;
+    achievementStatus?: Array<GetCustomerAchievementsAchievementStatusEnum> | undefined;
     /**
-     * Filter by customer progress status in the achievement.
+     * Filter by the customer's current progress status in the achievement:
+     * 
+     * - `inprogress`: The customer has started the achievement in the current
+     *   period and has not yet reached the `target`.
+     * - `completed`: The customer has reached the `target` in the current
+     *   period.
+     * - `not_started`: The customer has not started the achievement yet, or
+     *   the previous period of a recurring achievement has ended and they have
+     *   not made progress in the new period yet.
      * 
      */
-    currentProgressStatus?: Array<GetCustomerAchievementsCurrentProgressStatusEnum>;
+    currentProgressStatus?: Array<GetCustomerAchievementsCurrentProgressStatusEnum> | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
 }
 
 export interface GetCustomerInventoryRequest {
@@ -522,23 +548,23 @@ export interface GetCustomerInventoryRequest {
     /**
      * Set to `true` to include customer profile information in the response.
      */
-    profile?: boolean;
+    profile?: boolean | undefined;
     /**
      * Set to `true` to include referral information in the response.
      */
-    referrals?: boolean;
+    referrals?: boolean | undefined;
     /**
      * Set to `true` to include coupon information in the response.
      */
-    coupons?: boolean;
+    coupons?: boolean | undefined;
     /**
      * Set to `true` to include loyalty information in the response.
      */
-    loyalty?: boolean;
+    loyalty?: boolean | undefined;
     /**
      * Set to `true` to include giveaways information in the response.
      */
-    giveaways?: boolean;
+    giveaways?: boolean | undefined;
     /**
      * Set to `true` to include the customer's progress in achievements in the 
      * response. Only achievements the customer has started are returned, whether 
@@ -548,11 +574,11 @@ export interface GetCustomerInventoryRequest {
      * achievements cannot be filtered or paginated.
      * 
      */
-    achievements?: boolean;
+    achievements?: boolean | undefined;
     /**
      * The instances of this reward that the customer has unlocked but not used. Expired customer rewards are not returned.
      */
-    unlockedRewards?: boolean;
+    unlockedRewards?: boolean | undefined;
 }
 
 export interface GetCustomerRewardsRequest {
@@ -572,15 +598,15 @@ export interface GetCustomerRewardsRequest {
      * returned.
      * 
      */
-    status?: Array<GetCustomerRewardsStatusEnum>;
+    status?: Array<GetCustomerRewardsStatusEnum> | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * When this flag is set, the result includes the total number of results
      * for this query. This might decrease performance on large data sets.
@@ -593,7 +619,7 @@ export interface GetCustomerRewardsRequest {
      * when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
 }
 
 export interface GetCustomerSessionRequest {
@@ -663,11 +689,11 @@ export interface GetLoyaltyBalancesRequest {
      * > to a time after these events, for example, `2024-05-31T00:00:00Z`, `spentPoints` is `150`.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * The ID of the subledger by which we filter the data.
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * Indicates whether tier information is included in the response.
      * 
@@ -676,7 +702,7 @@ export interface GetLoyaltyBalancesRequest {
      * Cannot be combined with `endDate`.
      * 
      */
-    includeTiers?: boolean;
+    includeTiers?: boolean | undefined;
     /**
      * Indicates whether the customer's projected tier information is included in the response.
      * 
@@ -687,7 +713,7 @@ export interface GetLoyaltyBalancesRequest {
      * **Note** We recommend filtering by `subledgerId` for better performance.
      * 
      */
-    includeProjectedTier?: boolean;
+    includeProjectedTier?: boolean | undefined;
 }
 
 export interface GetLoyaltyCardBalancesRequest {
@@ -734,11 +760,11 @@ export interface GetLoyaltyCardBalancesRequest {
      * > to a time after these events, for example, `2024-05-31T00:00:00Z`, `spentPoints` is `150`.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * Filter results by one or more subledger IDs. Must be exact match.
      */
-    subledgerId?: Array<string>;
+    subledgerId?: Array<string> | undefined;
 }
 
 export interface GetLoyaltyCardPointsRequest {
@@ -764,11 +790,11 @@ export interface GetLoyaltyCardPointsRequest {
     /**
      * Filter points based on their status.
      */
-    status?: GetLoyaltyCardPointsStatusEnum;
+    status?: GetLoyaltyCardPointsStatusEnum | undefined;
     /**
      * Filter results by one or more subledger IDs. Must be exact match.
      */
-    subledgerId?: Array<string>;
+    subledgerId?: Array<string> | undefined;
     /**
      * Filter the results by a list of customer session IDs.
      * 
@@ -778,7 +804,7 @@ export interface GetLoyaltyCardPointsRequest {
      * The response contains only data associated with the specified sessions.
      * 
      */
-    customerSessionIDs?: Array<string>;
+    customerSessionIDs?: Array<string> | undefined;
     /**
      * Filter the results by a list of transaction UUIDs.
      * 
@@ -788,15 +814,15 @@ export interface GetLoyaltyCardPointsRequest {
      * The response contains only data associated with the specified transactions.
      * 
      */
-    transactionUUIDs?: Array<string>;
+    transactionUUIDs?: Array<string> | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. You can enter one of the following values:
      * 
@@ -809,7 +835,7 @@ export interface GetLoyaltyCardPointsRequest {
      * **Note:** You can only sort by one field at a time.
      * 
      */
-    sort?: GetLoyaltyCardPointsSortEnum;
+    sort?: GetLoyaltyCardPointsSortEnum | undefined;
 }
 
 export interface GetLoyaltyCardTransactionsRequest {
@@ -835,7 +861,7 @@ export interface GetLoyaltyCardTransactionsRequest {
     /**
      * Filter results by one or more subledger IDs. Must be exact match.
      */
-    subledgerId?: Array<string>;
+    subledgerId?: Array<string> | undefined;
     /**
      * Filter results by loyalty transaction type:
      * - `manual`: Loyalty transaction that was done manually.
@@ -843,7 +869,7 @@ export interface GetLoyaltyCardTransactionsRequest {
      * - `import`: Loyalty transaction that was imported from a CSV file.
      * 
      */
-    loyaltyTransactionType?: GetLoyaltyCardTransactionsLoyaltyTransactionTypeEnum;
+    loyaltyTransactionType?: GetLoyaltyCardTransactionsLoyaltyTransactionTypeEnum | undefined;
     /**
      * Date and time from which results are returned. Results are filtered by
      * transaction creation date.
@@ -854,7 +880,7 @@ export interface GetLoyaltyCardTransactionsRequest {
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Date and time by which results are returned. Results are filtered by
      * transaction creation date.
@@ -865,7 +891,7 @@ export interface GetLoyaltyCardTransactionsRequest {
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * Filter the results by a list of customer session IDs.
      * 
@@ -875,7 +901,7 @@ export interface GetLoyaltyCardTransactionsRequest {
      * The response contains only data associated with the specified sessions.
      * 
      */
-    customerSessionIDs?: Array<string>;
+    customerSessionIDs?: Array<string> | undefined;
     /**
      * Filter the results by a list of transaction UUIDs.
      * 
@@ -885,22 +911,22 @@ export interface GetLoyaltyCardTransactionsRequest {
      * The response contains only data associated with the specified transactions.
      * 
      */
-    transactionUUIDs?: Array<string>;
+    transactionUUIDs?: Array<string> | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * If `true`: Filters results to include only point transactions that have action-based activation and have not expired.
      * 
      * If `false`: Returns a `400` response.
      * 
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
 }
 
 export interface GetLoyaltyProgramProfilePointsRequest {
@@ -922,7 +948,7 @@ export interface GetLoyaltyProgramProfilePointsRequest {
     /**
      * Filter points based on their status.
      */
-    status?: GetLoyaltyProgramProfilePointsStatusEnum;
+    status?: GetLoyaltyProgramProfilePointsStatusEnum | undefined;
     /**
      * Filter the results by a list of subledger IDs.
      * 
@@ -932,7 +958,7 @@ export interface GetLoyaltyProgramProfilePointsRequest {
      * The response contains only data associated with the specified subledgers.
      * 
      */
-    subledgerId?: Array<string>;
+    subledgerId?: Array<string> | undefined;
     /**
      * Filter the results by a list of customer session IDs.
      * 
@@ -942,7 +968,7 @@ export interface GetLoyaltyProgramProfilePointsRequest {
      * The response contains only data associated with the specified sessions.
      * 
      */
-    customerSessionIDs?: Array<string>;
+    customerSessionIDs?: Array<string> | undefined;
     /**
      * Filter the results by a list of transaction UUIDs.
      * 
@@ -952,15 +978,15 @@ export interface GetLoyaltyProgramProfilePointsRequest {
      * The response contains only data associated with the specified transactions.
      * 
      */
-    transactionUUIDs?: Array<string>;
+    transactionUUIDs?: Array<string> | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. You can enter one of the following values:
      * 
@@ -973,7 +999,7 @@ export interface GetLoyaltyProgramProfilePointsRequest {
      * **Note:** You can only sort by one field at a time.
      * 
      */
-    sort?: GetLoyaltyProgramProfilePointsSortEnum;
+    sort?: GetLoyaltyProgramProfilePointsSortEnum | undefined;
 }
 
 export interface GetLoyaltyProgramProfileTransactionsRequest {
@@ -1001,7 +1027,7 @@ export interface GetLoyaltyProgramProfileTransactionsRequest {
      * The response contains only data associated with the specified sessions.
      * 
      */
-    customerSessionIDs?: Array<string>;
+    customerSessionIDs?: Array<string> | undefined;
     /**
      * Filter the results by a list of transaction UUIDs.
      * 
@@ -1011,7 +1037,7 @@ export interface GetLoyaltyProgramProfileTransactionsRequest {
      * The response contains only data associated with the specified transactions.
      * 
      */
-    transactionUUIDs?: Array<string>;
+    transactionUUIDs?: Array<string> | undefined;
     /**
      * Filter the results by a list of subledger IDs.
      * 
@@ -1021,7 +1047,7 @@ export interface GetLoyaltyProgramProfileTransactionsRequest {
      * The response contains only data associated with the specified subledgers.
      * 
      */
-    subledgerId?: Array<string>;
+    subledgerId?: Array<string> | undefined;
     /**
      * Filter results by loyalty transaction type:
      * - `manual`: Loyalty transaction that was done manually.
@@ -1029,7 +1055,7 @@ export interface GetLoyaltyProgramProfileTransactionsRequest {
      * - `import`: Loyalty transaction that was imported from a CSV file.
      * 
      */
-    loyaltyTransactionType?: GetLoyaltyProgramProfileTransactionsLoyaltyTransactionTypeEnum;
+    loyaltyTransactionType?: GetLoyaltyProgramProfileTransactionsLoyaltyTransactionTypeEnum | undefined;
     /**
      * Date and time from which results are returned. Results are filtered by
      * transaction creation date.
@@ -1040,7 +1066,7 @@ export interface GetLoyaltyProgramProfileTransactionsRequest {
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Date and time by which results are returned. Results are filtered by
      * transaction creation date.
@@ -1051,22 +1077,22 @@ export interface GetLoyaltyProgramProfileTransactionsRequest {
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * If `true`: Filters results to include only point transactions that have action-based activation and have not expired.
      * 
      * If `false`: Returns a `400` response.
      * 
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
 }
 
 export interface GetReservedCustomersRequest {
@@ -1085,11 +1111,11 @@ export interface IntegrationGetAllCampaignsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * Filter by one or more campaign IDs, separated by a comma.
      * 
@@ -1097,7 +1123,7 @@ export interface IntegrationGetAllCampaignsRequest {
      * the Application is returned.
      * 
      */
-    campaignIds?: Array<string>;
+    campaignIds?: Array<string> | undefined;
     /**
      * Filter results to only include campaigns that start on or after 
      * the specified timestamp.
@@ -1112,7 +1138,7 @@ export interface IntegrationGetAllCampaignsRequest {
      * time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    startAfter?: Date;
+    startAfter?: Date | undefined;
     /**
      * Filter results to only include campaigns that start on or before 
      * the specified timestamp.
@@ -1127,7 +1153,7 @@ export interface IntegrationGetAllCampaignsRequest {
      * time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    startBefore?: Date;
+    startBefore?: Date | undefined;
     /**
      * Filter results to only include campaigns that end on or after 
      * the specified timestamp.
@@ -1142,7 +1168,7 @@ export interface IntegrationGetAllCampaignsRequest {
      * time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    endAfter?: Date;
+    endAfter?: Date | undefined;
     /**
      * Filter results to only include campaigns that end on or before 
      * the specified timestamp.
@@ -1157,51 +1183,51 @@ export interface IntegrationGetAllCampaignsRequest {
      * time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    endBefore?: Date;
+    endBefore?: Date | undefined;
     /**
      * Filter results to campaigns linked to the specified store ID.
      */
-    storeId?: number;
+    storeId?: number | undefined;
     /**
      * Filter results to campaigns linked to the specified audience ID.
      */
-    audienceId?: number;
+    audienceId?: number | undefined;
 }
 
 export interface IntegrationRewardsCatalogRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * Return only rewards whose points required is greater than or equal to this value.
      */
-    pointsFrom?: number;
+    pointsFrom?: number | undefined;
     /**
      * Return only rewards whose points required is less than or equal to this value.
      */
-    pointsTo?: number;
+    pointsTo?: number | undefined;
     /**
      * Whether to include rewards that have no `pointsRequired`. These rewards are
      * treated as free and available to all customers.
      * 
      */
-    includeFree?: boolean;
+    includeFree?: boolean | undefined;
     /**
      * Return only rewards available in this loyalty program.
      * 
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * Return only rewards available in this subledger. Must be combined with `loyaltyProgramId`.
      * To specify the main ledger, provide an empty string ("").
      * 
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * The integration ID of the customer profile whose loyalty balances to
      * include in the response. Balances are returned only when
@@ -1212,7 +1238,7 @@ export interface IntegrationRewardsCatalogRequest {
      * if both are provided. The required points are then checked against the card's balance.
      * 
      */
-    profileIntegrationId?: string;
+    profileIntegrationId?: string | undefined;
     /**
      * The identifier of the loyalty card whose loyalty balances to include
      * in the response. Balances are returned only when `loyaltyProgramId`
@@ -1227,7 +1253,7 @@ export interface IntegrationRewardsCatalogRequest {
      * failure code, because its eligibility cannot be evaluated without a customer profile.
      * 
      */
-    loyaltyCardId?: string;
+    loyaltyCardId?: string | undefined;
 }
 
 export interface IntegrationUpdateLoyaltyCardRequest {
@@ -1315,7 +1341,7 @@ export interface ReopenCustomerSessionRequest {
     /**
      * A unique identifier that enables idempotent processing. Include it to ensure that the request is processed only once, even if you send it several times.
      */
-    idempotencyKey?: string;
+    idempotencyKey?: string | undefined;
 }
 
 export interface ReturnCartItemsRequest {
@@ -1341,17 +1367,17 @@ export interface ReturnCartItemsRequest {
      * `dry=true`.
      * 
      */
-    dry?: boolean;
+    dry?: boolean | undefined;
     /**
      * When set to `true`, reevaluates the updated session after items are returned.
      * Only reevaluates campaigns where `reevaluateOnReturn` is set to `true` and which produced an effect when the session was closed.
      * 
      */
-    runRuleEngine?: boolean;
+    runRuleEngine?: boolean | undefined;
     /**
      * A unique identifier that enables idempotent processing. Include it to ensure that the request is processed only once, even if you send it several times.
      */
-    idempotencyKey?: string;
+    idempotencyKey?: string | undefined;
 }
 
 export interface SyncCatalogRequest {
@@ -1376,21 +1402,21 @@ export interface TrackEventV2Request {
      * - `no`: Returns a 200 response that contains the updated customer profiles.
      * 
      */
-    silent?: string;
+    silent?: string | undefined;
     /**
      * Indicates whether to persist the changes. Changes are ignored when `dry=true`.
      * 
      */
-    dry?: boolean;
+    dry?: boolean | undefined;
     /**
      * Forces evaluation for all matching campaigns regardless of the [campaign evaluation mode](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation#setting-campaign-evaluation-mode). Requires `dry=true`.
      * 
      */
-    forceCompleteEvaluation?: boolean;
+    forceCompleteEvaluation?: boolean | undefined;
     /**
      * A unique identifier that enables idempotent processing. Include it to ensure that the request is processed only once, even if you send it several times.
      */
-    idempotencyKey?: string;
+    idempotencyKey?: string | undefined;
 }
 
 export interface TrackEventV3Request {
@@ -1404,17 +1430,17 @@ export interface TrackEventV3Request {
      * - `no`: Returns a 200 response that contains the updated customer profiles.
      * 
      */
-    silent?: string;
+    silent?: string | undefined;
     /**
      * Indicates whether to persist the changes. Changes are ignored when `dry=true`.
      * 
      */
-    dry?: boolean;
+    dry?: boolean | undefined;
     /**
      * Forces evaluation for all matching campaigns regardless of the [campaign evaluation mode](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation#setting-campaign-evaluation-mode). Requires `dry=true`.
      * 
      */
-    forceCompleteEvaluation?: boolean;
+    forceCompleteEvaluation?: boolean | undefined;
 }
 
 export interface UnlinkLoyaltyCardFromProfileRequest {
@@ -1453,7 +1479,7 @@ export interface UnlockRewardRequest {
     /**
      * When set to `true`, the rule evaluation is performed but no changes are persisted. Use this to preview the outcome of an unlocking.
      */
-    dry?: boolean;
+    dry?: boolean | undefined;
 }
 
 export interface UpdateAudienceCustomersAttributesRequest {
@@ -1520,7 +1546,7 @@ export interface UpdateCustomerProfileV2Request {
      * - You cannot use `responseContent` in the body.
      * 
      */
-    runRuleEngine?: boolean;
+    runRuleEngine?: boolean | undefined;
     /**
      * (Only works when `runRuleEngine=true`) Indicates whether to persist the
      * changes. Changes are ignored when `dry=true`.
@@ -1529,11 +1555,11 @@ export interface UpdateCustomerProfileV2Request {
      * to select specific campaigns to run.
      * 
      */
-    dry?: boolean;
+    dry?: boolean | undefined;
     /**
      * A unique identifier that enables idempotent processing. Include it to ensure that the request is processed only once, even if you send it several times.
      */
-    idempotencyKey?: string;
+    idempotencyKey?: string | undefined;
 }
 
 export interface UpdateCustomerProfilesV2Request {
@@ -1547,11 +1573,11 @@ export interface UpdateCustomerProfilesV2Request {
      * - `no`: Returns a 200 response that contains the updated customer profiles.
      * 
      */
-    silent?: string;
+    silent?: string | undefined;
     /**
      * A unique identifier that enables idempotent processing. Include it to ensure that the request is processed only once, even if you send it several times.
      */
-    idempotencyKey?: string;
+    idempotencyKey?: string | undefined;
 }
 
 export interface UpdateCustomerSessionV2Request {
@@ -1591,7 +1617,7 @@ export interface UpdateCustomerSessionV2Request {
      * docs](https://docs.talon.one/docs/dev/integration-api/dry-requests).
      * 
      */
-    dry?: boolean;
+    dry?: boolean | undefined;
     /**
      * A timestamp value of a future date that acts as a current date when
      * included in the query.
@@ -1606,11 +1632,11 @@ export interface UpdateCustomerSessionV2Request {
      * > - It can **only** be used if the `dry` parameter in the query is set to `true`.
      * 
      */
-    now?: Date;
+    now?: Date | undefined;
     /**
      * A unique identifier that enables idempotent processing. Include it to ensure that the request is processed only once, even if you send it several times.
      */
-    idempotencyKey?: string;
+    idempotencyKey?: string | undefined;
 }
 
 /**
@@ -2362,7 +2388,7 @@ export class IntegrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve all progress history of a given customer in the given achievement. 
+     * Retrieve the full progress history of a customer in a specific achievement, including all past and current periods of a recurring achievement.  Each entry represents one progress period the customer has started (`inprogress`, `completed`, or `expired`) and includes progress details such as `progressTrackerId`, `progress`, `status`, `startDate`, `completionDate`, and `endDate`. If the customer has never started the achievement, `data` is empty.  Results are sorted by `startDate` in descending order (most recent first).  > [!note] Use this endpoint to audit or display a customer\'s progress across > past and current periods of a single achievement. To list all achievements > available to a customer, including achievements they have not started yet, > along with each achievement\'s configuration and current-period progress > only, use the [List customer\'s available achievements](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievements) > endpoint instead. 
      * List customer\'s achievement history
      */
     async getCustomerAchievementHistoryRaw(requestParameters: GetCustomerAchievementHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomerAchievementHistory200Response>> {
@@ -2373,7 +2399,7 @@ export class IntegrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve all progress history of a given customer in the given achievement. 
+     * Retrieve the full progress history of a customer in a specific achievement, including all past and current periods of a recurring achievement.  Each entry represents one progress period the customer has started (`inprogress`, `completed`, or `expired`) and includes progress details such as `progressTrackerId`, `progress`, `status`, `startDate`, `completionDate`, and `endDate`. If the customer has never started the achievement, `data` is empty.  Results are sorted by `startDate` in descending order (most recent first).  > [!note] Use this endpoint to audit or display a customer\'s progress across > past and current periods of a single achievement. To list all achievements > available to a customer, including achievements they have not started yet, > along with each achievement\'s configuration and current-period progress > only, use the [List customer\'s available achievements](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievements) > endpoint instead. 
      * List customer\'s achievement history
      */
     async getCustomerAchievementHistory(requestParameters: GetCustomerAchievementHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomerAchievementHistory200Response> {
@@ -2437,7 +2463,7 @@ export class IntegrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve all the achievements available to a given customer and their progress  in them. Use this endpoint to build an achievements page where customers can  browse the achievements they can participate in and see the details of each one.   The response contains one entry for each active achievement connected to  the Application, whether or not the customer has started it. Each entry  includes the achievement\'s details such as `target` and `period`, and the  customer\'s progress in the achievement. If the customer has not started  the achievement, `currentProgress.status` is `not_started`.   > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory) > endpoint also returns achievement data when `achievements=true`, but with a > different scope and structure: > - It returns only the achievements the customer has started, completed, or >  that have expired for them, one entry per progress record. Achievements the >  customer has not started are not returned. > - The results cannot be filtered or paginated. > > Use this endpoint when you need the customer\'s achievement progress > together with other customer data, such as loyalty or coupons, in a single request. 
+     * Retrieve the achievements available to a customer and their current progress in each. Use this endpoint, for example, to build an achievements page where customers can browse achievements and track their progress.  An achievement is returned if it is connected to the Application and referenced in a rule of a running campaign, whether or not the customer has started it. By default, only active achievements are returned. To include scheduled achievements, use the `achievementStatus` parameter.  Each achievement appears only once, with the customer\'s progress in the current period. The response does not include progress from past periods of recurring achievements. When a period ends, the achievement\'s entry shows the customer\'s progress in the new period, or `not_started` if the customer has not made progress in it yet.  To retrieve the customer\'s progress in all past and current periods of an achievement, use the [List customer\'s achievement history](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievementHistory) endpoint. Future periods have no progress, so neither endpoint returns them.  Results are sorted by achievement ID in ascending order.  > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory) > endpoint also returns achievement data when `achievements=true`, but with a > different scope and structure: > - It returns only the achievements the customer has started, completed, or >  that have expired for them, one entry per progress record. Achievements the >  customer has not started are not returned. > - The results cannot be filtered or paginated. > > Use this endpoint when you need the customer\'s achievement progress > together with other customer data, such as loyalty or coupons, in a single request. 
      * List customer\'s available achievements
      */
     async getCustomerAchievementsRaw(requestParameters: GetCustomerAchievementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetCustomerAchievements200Response>> {
@@ -2448,7 +2474,7 @@ export class IntegrationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Retrieve all the achievements available to a given customer and their progress  in them. Use this endpoint to build an achievements page where customers can  browse the achievements they can participate in and see the details of each one.   The response contains one entry for each active achievement connected to  the Application, whether or not the customer has started it. Each entry  includes the achievement\'s details such as `target` and `period`, and the  customer\'s progress in the achievement. If the customer has not started  the achievement, `currentProgress.status` is `not_started`.   > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory) > endpoint also returns achievement data when `achievements=true`, but with a > different scope and structure: > - It returns only the achievements the customer has started, completed, or >  that have expired for them, one entry per progress record. Achievements the >  customer has not started are not returned. > - The results cannot be filtered or paginated. > > Use this endpoint when you need the customer\'s achievement progress > together with other customer data, such as loyalty or coupons, in a single request. 
+     * Retrieve the achievements available to a customer and their current progress in each. Use this endpoint, for example, to build an achievements page where customers can browse achievements and track their progress.  An achievement is returned if it is connected to the Application and referenced in a rule of a running campaign, whether or not the customer has started it. By default, only active achievements are returned. To include scheduled achievements, use the `achievementStatus` parameter.  Each achievement appears only once, with the customer\'s progress in the current period. The response does not include progress from past periods of recurring achievements. When a period ends, the achievement\'s entry shows the customer\'s progress in the new period, or `not_started` if the customer has not made progress in it yet.  To retrieve the customer\'s progress in all past and current periods of an achievement, use the [List customer\'s achievement history](https://docs.talon.one/integration-api#tag/Achievements/operation/getCustomerAchievementHistory) endpoint. Future periods have no progress, so neither endpoint returns them.  Results are sorted by achievement ID in ascending order.  > [!note] The [List customer data](https://docs.talon.one/integration-api#tag/Customer-profiles/operation/getCustomerInventory) > endpoint also returns achievement data when `achievements=true`, but with a > different scope and structure: > - It returns only the achievements the customer has started, completed, or >  that have expired for them, one entry per progress record. Achievements the >  customer has not started are not returned. > - The results cannot be filtered or paginated. > > Use this endpoint when you need the customer\'s achievement progress > together with other customer data, such as loyalty or coupons, in a single request. 
      * List customer\'s available achievements
      */
     async getCustomerAchievements(requestParameters: GetCustomerAchievementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetCustomerAchievements200Response> {

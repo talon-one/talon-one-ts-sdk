@@ -30,7 +30,7 @@ export interface NewCampaignEvaluationGroup {
     /**
      * A description of the campaign evaluation group.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The mode by which campaigns in the campaign evaluation group are evaluated.
      */
@@ -99,8 +99,8 @@ export function NewCampaignEvaluationGroupFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function NewCampaignEvaluationGroupToJSON(json: any): NewCampaignEvaluationGroup {
-    return NewCampaignEvaluationGroupToJSONTyped(json, false);
+export function NewCampaignEvaluationGroupToJSON(value?: NewCampaignEvaluationGroup | null): any {
+    return NewCampaignEvaluationGroupToJSONTyped(value, false);
 }
 
 export function NewCampaignEvaluationGroupToJSONTyped(value?: NewCampaignEvaluationGroup | null, ignoreDiscriminator: boolean = false): any {

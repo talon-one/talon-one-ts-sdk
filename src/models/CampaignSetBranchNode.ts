@@ -54,7 +54,7 @@ export interface CampaignSetBranchNode {
     /**
      * A description of the campaign set.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The mode by which campaigns in the campaign evaluation group are evaluated.
      */
@@ -144,8 +144,8 @@ export function CampaignSetBranchNodeFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function CampaignSetBranchNodeToJSON(json: any): CampaignSetBranchNode {
-    return CampaignSetBranchNodeToJSONTyped(json, false);
+export function CampaignSetBranchNodeToJSON(value?: CampaignSetBranchNode | null): any {
+    return CampaignSetBranchNodeToJSONTyped(value, false);
 }
 
 export function CampaignSetBranchNodeToJSONTyped(value?: CampaignSetBranchNode | null, ignoreDiscriminator: boolean = false): any {

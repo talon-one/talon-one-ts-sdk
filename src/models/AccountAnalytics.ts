@@ -162,8 +162,8 @@ export function AccountAnalyticsFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function AccountAnalyticsToJSON(json: any): AccountAnalytics {
-    return AccountAnalyticsToJSONTyped(json, false);
+export function AccountAnalyticsToJSON(value?: AccountAnalytics | null): any {
+    return AccountAnalyticsToJSONTyped(value, false);
 }
 
 export function AccountAnalyticsToJSONTyped(value?: AccountAnalytics | null, ignoreDiscriminator: boolean = false): any {

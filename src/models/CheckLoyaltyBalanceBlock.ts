@@ -37,7 +37,7 @@ export interface CheckLoyaltyBalanceBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -45,7 +45,7 @@ export interface CheckLoyaltyBalanceBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * An indicator of how the block compares the balance to the value.
      */
@@ -74,7 +74,7 @@ export interface CheckLoyaltyBalanceBlock {
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -139,8 +139,8 @@ export function CheckLoyaltyBalanceBlockFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function CheckLoyaltyBalanceBlockToJSON(json: any): CheckLoyaltyBalanceBlock {
-    return CheckLoyaltyBalanceBlockToJSONTyped(json, false);
+export function CheckLoyaltyBalanceBlockToJSON(value?: Omit<CheckLoyaltyBalanceBlock, 'id'|'tags'> | null): any {
+    return CheckLoyaltyBalanceBlockToJSONTyped(value, false);
 }
 
 export function CheckLoyaltyBalanceBlockToJSONTyped(value?: Omit<CheckLoyaltyBalanceBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

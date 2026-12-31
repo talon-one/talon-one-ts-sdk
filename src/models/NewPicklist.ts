@@ -67,8 +67,8 @@ export function NewPicklistFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function NewPicklistToJSON(json: any): NewPicklist {
-    return NewPicklistToJSONTyped(json, false);
+export function NewPicklistToJSON(value?: NewPicklist | null): any {
+    return NewPicklistToJSONTyped(value, false);
 }
 
 export function NewPicklistToJSONTyped(value?: NewPicklist | null, ignoreDiscriminator: boolean = false): any {

@@ -30,7 +30,7 @@ export interface EffectRollbackTierBoost {
     /**
      * The ID of the experiment that campaign belongs to.
      */
-    experimentId?: number;
+    experimentId?: number | undefined;
     /**
      * The ID of the campaign that triggered this effect.
      */
@@ -54,51 +54,51 @@ export interface EffectRollbackTierBoost {
     /**
      * The ID of the coupon that was being evaluated when this effect was triggered.
      */
-    triggeredByCoupon?: number;
+    triggeredByCoupon?: number | undefined;
     /**
      * The ID of the catalog item that was being evaluated when this effect was triggered.
      */
-    triggeredForCatalogItem?: number;
+    triggeredForCatalogItem?: number | undefined;
     /**
      * The index of the condition that was triggered.
      */
-    conditionIndex?: number;
+    conditionIndex?: number | undefined;
     /**
      * The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
      */
-    evaluationGroupID?: number;
+    evaluationGroupID?: number | undefined;
     /**
      * The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
      */
-    evaluationGroupMode?: string;
+    evaluationGroupMode?: string | undefined;
     /**
      * The revision ID of the campaign that was used when triggering the effect.
      */
-    campaignRevisionId?: number;
+    campaignRevisionId?: number | undefined;
     /**
      * The revision version ID of the campaign that was used when triggering the effect.
      */
-    campaignRevisionVersionId?: number;
+    campaignRevisionVersionId?: number | undefined;
     /**
      * The selected price type for the SKU targeted by this effect.
      */
-    selectedPriceType?: string;
+    selectedPriceType?: string | undefined;
     /**
      * The value of the selected price type to apply to the SKU targeted by this effect, before any discounts are applied.
      */
-    selectedPrice?: number;
+    selectedPrice?: number | undefined;
     /**
      * The reference identifier of the selected price adjustment for this SKU. This is only returned if the `selectedPrice` resulted from a price adjustment.
      */
-    adjustmentReferenceId?: string;
+    adjustmentReferenceId?: string | undefined;
     /**
      * The ID of the reward that was being evaluated when this effect was triggered.
      */
-    rewardId?: number;
+    rewardId?: number | undefined;
     /**
      * The integration ID of the specific customer reward whose usage produced this effect.
      */
-    rewardIntegrationId?: string;
+    rewardIntegrationId?: string | undefined;
     /**
      * 
      */
@@ -163,8 +163,8 @@ export function EffectRollbackTierBoostFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function EffectRollbackTierBoostToJSON(json: any): EffectRollbackTierBoost {
-    return EffectRollbackTierBoostToJSONTyped(json, false);
+export function EffectRollbackTierBoostToJSON(value?: EffectRollbackTierBoost | null): any {
+    return EffectRollbackTierBoostToJSONTyped(value, false);
 }
 
 export function EffectRollbackTierBoostToJSONTyped(value?: EffectRollbackTierBoost | null, ignoreDiscriminator: boolean = false): any {

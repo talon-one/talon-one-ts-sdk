@@ -48,8 +48,8 @@ export function DeleteUserByEmailRequestFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function DeleteUserByEmailRequestToJSON(json: any): DeleteUserByEmailRequest {
-    return DeleteUserByEmailRequestToJSONTyped(json, false);
+export function DeleteUserByEmailRequestToJSON(value?: DeleteUserByEmailRequest | null): any {
+    return DeleteUserByEmailRequestToJSONTyped(value, false);
 }
 
 export function DeleteUserByEmailRequestToJSONTyped(value?: DeleteUserByEmailRequest | null, ignoreDiscriminator: boolean = false): any {

@@ -60,8 +60,8 @@ export function SessionFromJSONTyped(json: any, ignoreDiscriminator: boolean): S
     };
 }
 
-export function SessionToJSON(json: any): Session {
-    return SessionToJSONTyped(json, false);
+export function SessionToJSON(value?: Session | null): any {
+    return SessionToJSONTyped(value, false);
 }
 
 export function SessionToJSONTyped(value?: Session | null, ignoreDiscriminator: boolean = false): any {

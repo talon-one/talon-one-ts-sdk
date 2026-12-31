@@ -62,8 +62,8 @@ export function GetCustomerAchievementHistory200ResponseFromJSONTyped(json: any,
     };
 }
 
-export function GetCustomerAchievementHistory200ResponseToJSON(json: any): GetCustomerAchievementHistory200Response {
-    return GetCustomerAchievementHistory200ResponseToJSONTyped(json, false);
+export function GetCustomerAchievementHistory200ResponseToJSON(value?: GetCustomerAchievementHistory200Response | null): any {
+    return GetCustomerAchievementHistory200ResponseToJSONTyped(value, false);
 }
 
 export function GetCustomerAchievementHistory200ResponseToJSONTyped(value?: GetCustomerAchievementHistory200Response | null, ignoreDiscriminator: boolean = false): any {

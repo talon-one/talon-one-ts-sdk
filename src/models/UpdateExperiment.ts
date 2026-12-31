@@ -32,7 +32,7 @@ export interface UpdateExperiment {
      * 
      * @deprecated
      */
-    isVariantAssignmentExternal?: boolean;
+    isVariantAssignmentExternal?: boolean | undefined;
     /**
      * 
      */
@@ -41,12 +41,12 @@ export interface UpdateExperiment {
      * The goal of the experiment. Determines which single metric is used to decide the winning variant. When set to `other`, multiple metrics are used. If omitted, the current value is preserved.
      * 
      */
-    goalType?: UpdateExperimentGoalTypeEnum;
+    goalType?: UpdateExperimentGoalTypeEnum | undefined;
     /**
      * A description of the experiment goal. Provides context for the AI summary and helps it interpret the outcome of the experiment against the stated goal. If omitted, the current value is preserved.
      * 
      */
-    goalDescription?: string;
+    goalDescription?: string | undefined;
 }
 
 
@@ -88,8 +88,8 @@ export function UpdateExperimentFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function UpdateExperimentToJSON(json: any): UpdateExperiment {
-    return UpdateExperimentToJSONTyped(json, false);
+export function UpdateExperimentToJSON(value?: UpdateExperiment | null): any {
+    return UpdateExperimentToJSONTyped(value, false);
 }
 
 export function UpdateExperimentToJSONTyped(value?: UpdateExperiment | null, ignoreDiscriminator: boolean = false): any {

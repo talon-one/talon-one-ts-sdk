@@ -34,7 +34,7 @@ export interface MultipleAudiencesItem {
     /**
      * A list of the IDs of the Applications that are connected to this audience.
      */
-    subscribedApplicationsIds?: Set<number>;
+    subscribedApplicationsIds?: Set<number> | undefined;
     /**
      * The ID of this audience in the third-party integration.
      */
@@ -90,8 +90,8 @@ export function MultipleAudiencesItemFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function MultipleAudiencesItemToJSON(json: any): MultipleAudiencesItem {
-    return MultipleAudiencesItemToJSONTyped(json, false);
+export function MultipleAudiencesItemToJSON(value?: MultipleAudiencesItem | null): any {
+    return MultipleAudiencesItemToJSONTyped(value, false);
 }
 
 export function MultipleAudiencesItemToJSONTyped(value?: MultipleAudiencesItem | null, ignoreDiscriminator: boolean = false): any {

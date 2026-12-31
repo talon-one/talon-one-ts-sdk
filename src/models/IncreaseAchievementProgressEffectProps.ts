@@ -33,7 +33,7 @@ export interface IncreaseAchievementProgressEffectProps {
      * The internal ID of the customer progress tracker.
      * For [on-completion achievements](https://docs.talon.one/docs/product/achievements/overview#recurring-on-completion-achievements), this effect generates a unique ID for each iteration.
      */
-    progressTrackerId?: number;
+    progressTrackerId?: number | undefined;
     /**
      * The value by which the customer's current progress in the achievement has increased.
      */
@@ -86,8 +86,8 @@ export function IncreaseAchievementProgressEffectPropsFromJSONTyped(json: any, i
     };
 }
 
-export function IncreaseAchievementProgressEffectPropsToJSON(json: any): IncreaseAchievementProgressEffectProps {
-    return IncreaseAchievementProgressEffectPropsToJSONTyped(json, false);
+export function IncreaseAchievementProgressEffectPropsToJSON(value?: IncreaseAchievementProgressEffectProps | null): any {
+    return IncreaseAchievementProgressEffectPropsToJSONTyped(value, false);
 }
 
 export function IncreaseAchievementProgressEffectPropsToJSONTyped(value?: IncreaseAchievementProgressEffectProps | null, ignoreDiscriminator: boolean = false): any {

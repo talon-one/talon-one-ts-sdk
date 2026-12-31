@@ -30,7 +30,7 @@ export interface OutboundMessages {
     /**
      * Cursor for the next page of results. Omitted when there are no more results.
      */
-    nextCursor?: string;
+    nextCursor?: string | undefined;
     /**
      * List of outbound messages.
      */
@@ -61,8 +61,8 @@ export function OutboundMessagesFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function OutboundMessagesToJSON(json: any): OutboundMessages {
-    return OutboundMessagesToJSONTyped(json, false);
+export function OutboundMessagesToJSON(value?: OutboundMessages | null): any {
+    return OutboundMessagesToJSONTyped(value, false);
 }
 
 export function OutboundMessagesToJSONTyped(value?: OutboundMessages | null, ignoreDiscriminator: boolean = false): any {

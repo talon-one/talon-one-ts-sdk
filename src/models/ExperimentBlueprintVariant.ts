@@ -75,8 +75,8 @@ export function ExperimentBlueprintVariantFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ExperimentBlueprintVariantToJSON(json: any): ExperimentBlueprintVariant {
-    return ExperimentBlueprintVariantToJSONTyped(json, false);
+export function ExperimentBlueprintVariantToJSON(value?: ExperimentBlueprintVariant | null): any {
+    return ExperimentBlueprintVariantToJSONTyped(value, false);
 }
 
 export function ExperimentBlueprintVariantToJSONTyped(value?: ExperimentBlueprintVariant | null, ignoreDiscriminator: boolean = false): any {

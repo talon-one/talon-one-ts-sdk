@@ -22,19 +22,19 @@ export interface RoleV2ApplicationDetails {
     /**
      * Name of the Application-related permission set for the given Application.
      */
-    application?: string;
+    application?: string | undefined;
     /**
      * Name of the campaign-related permission set for the given Application.
      */
-    campaign?: string;
+    campaign?: string | undefined;
     /**
      * Name of the draft campaign-related permission set for the given Application.
      */
-    draftCampaign?: string;
+    draftCampaign?: string | undefined;
     /**
      * Name of the tools-related permission set.
      */
-    tools?: string;
+    tools?: string | undefined;
 }
 
 /**
@@ -62,8 +62,8 @@ export function RoleV2ApplicationDetailsFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function RoleV2ApplicationDetailsToJSON(json: any): RoleV2ApplicationDetails {
-    return RoleV2ApplicationDetailsToJSONTyped(json, false);
+export function RoleV2ApplicationDetailsToJSON(value?: RoleV2ApplicationDetails | null): any {
+    return RoleV2ApplicationDetailsToJSONTyped(value, false);
 }
 
 export function RoleV2ApplicationDetailsToJSONTyped(value?: RoleV2ApplicationDetails | null, ignoreDiscriminator: boolean = false): any {

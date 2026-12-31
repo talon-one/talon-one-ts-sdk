@@ -52,18 +52,18 @@ export interface ExpiringCardPointsData {
     /**
      * The timestamp when the loyalty transaction occurred.
      */
-    created?: Date;
+    created?: Date | undefined;
     /**
      * Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
     /**
      * The duration for which the points remain active, relative to the activation date.
      * 
      * **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
     /**
      * The identifier of the points addition transaction in the loyalty ledger 
      * that the expiring points come from. Each entry in `Data` refers to the 
@@ -74,7 +74,7 @@ export interface ExpiringCardPointsData {
      * were redeemed before they expired.
      * 
      */
-    transactionUUID?: string;
+    transactionUUID?: string | undefined;
 }
 
 /**
@@ -116,8 +116,8 @@ export function ExpiringCardPointsDataFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ExpiringCardPointsDataToJSON(json: any): ExpiringCardPointsData {
-    return ExpiringCardPointsDataToJSONTyped(json, false);
+export function ExpiringCardPointsDataToJSON(value?: ExpiringCardPointsData | null): any {
+    return ExpiringCardPointsDataToJSONTyped(value, false);
 }
 
 export function ExpiringCardPointsDataToJSONTyped(value?: ExpiringCardPointsData | null, ignoreDiscriminator: boolean = false): any {

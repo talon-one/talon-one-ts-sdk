@@ -22,11 +22,11 @@ export interface RolesV2Thresholds {
     /**
      * Identifier of the loyalty program. You can get the ID with the [List loyalty programs](https://docs.talon.one/management-api#tag/Loyalty/operation/getLoyaltyPrograms) endpoint.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * Maximum number of loyalty points a support user can award without approval.
      */
-    loyaltyPointsLimit?: number;
+    loyaltyPointsLimit?: number | undefined;
 }
 
 /**
@@ -52,8 +52,8 @@ export function RolesV2ThresholdsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function RolesV2ThresholdsToJSON(json: any): RolesV2Thresholds {
-    return RolesV2ThresholdsToJSONTyped(json, false);
+export function RolesV2ThresholdsToJSON(value?: RolesV2Thresholds | null): any {
+    return RolesV2ThresholdsToJSONTyped(value, false);
 }
 
 export function RolesV2ThresholdsToJSONTyped(value?: RolesV2Thresholds | null, ignoreDiscriminator: boolean = false): any {

@@ -42,15 +42,15 @@ export interface SecondaryDeployment {
     /**
      * Timestamp when the deployment became active.
      */
-    activeAt?: Date;
+    activeAt?: Date | undefined;
     /**
      * Timestamp when the deployment failed.
      */
-    failedAt?: Date;
+    failedAt?: Date | undefined;
     /**
      * Timestamp when the deployment was deleted.
      */
-    deletedAt?: Date;
+    deletedAt?: Date | undefined;
 }
 
 
@@ -100,8 +100,8 @@ export function SecondaryDeploymentFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function SecondaryDeploymentToJSON(json: any): SecondaryDeployment {
-    return SecondaryDeploymentToJSONTyped(json, false);
+export function SecondaryDeploymentToJSON(value?: SecondaryDeployment | null): any {
+    return SecondaryDeploymentToJSONTyped(value, false);
 }
 
 export function SecondaryDeploymentToJSONTyped(value?: SecondaryDeployment | null, ignoreDiscriminator: boolean = false): any {

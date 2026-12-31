@@ -46,7 +46,7 @@ export interface AccountAdditionalCost {
     /**
      * A list of the IDs of the applications that are subscribed to this additional cost.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
     /**
      * The type of additional cost. Possible value:
      * - `session`: Additional cost will be added per session.
@@ -54,7 +54,7 @@ export interface AccountAdditionalCost {
      * - `both`: Additional cost will be added per item and session.
      * 
      */
-    type?: AccountAdditionalCostTypeEnum;
+    type?: AccountAdditionalCostTypeEnum | undefined;
 }
 
 
@@ -104,8 +104,8 @@ export function AccountAdditionalCostFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function AccountAdditionalCostToJSON(json: any): AccountAdditionalCost {
-    return AccountAdditionalCostToJSONTyped(json, false);
+export function AccountAdditionalCostToJSON(value?: AccountAdditionalCost | null): any {
+    return AccountAdditionalCostToJSONTyped(value, false);
 }
 
 export function AccountAdditionalCostToJSONTyped(value?: AccountAdditionalCost | null, ignoreDiscriminator: boolean = false): any {

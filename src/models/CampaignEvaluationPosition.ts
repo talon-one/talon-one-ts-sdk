@@ -60,8 +60,8 @@ export function CampaignEvaluationPositionFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function CampaignEvaluationPositionToJSON(json: any): CampaignEvaluationPosition {
-    return CampaignEvaluationPositionToJSONTyped(json, false);
+export function CampaignEvaluationPositionToJSON(value?: CampaignEvaluationPosition | null): any {
+    return CampaignEvaluationPositionToJSONTyped(value, false);
 }
 
 export function CampaignEvaluationPositionToJSONTyped(value?: CampaignEvaluationPosition | null, ignoreDiscriminator: boolean = false): any {

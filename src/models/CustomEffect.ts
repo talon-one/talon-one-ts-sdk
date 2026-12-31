@@ -50,7 +50,7 @@ export interface CustomEffect {
     /**
      * Indicates if this effect is per item or not.
      */
-    isPerItem?: boolean;
+    isPerItem?: boolean | undefined;
     /**
      * The name of this effect.
      */
@@ -66,7 +66,7 @@ export interface CustomEffect {
     /**
      * The description of this effect.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Determines if this effect is active.
      */
@@ -74,11 +74,11 @@ export interface CustomEffect {
     /**
      * Array of template argument definitions.
      */
-    params?: Array<TemplateArgDef>;
+    params?: Array<TemplateArgDef> | undefined;
     /**
      * ID of the user who last updated this effect if available.
      */
-    modifiedBy?: number;
+    modifiedBy?: number | undefined;
     /**
      * ID of the user who created this effect.
      */
@@ -130,8 +130,8 @@ export function CustomEffectFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function CustomEffectToJSON(json: any): CustomEffect {
-    return CustomEffectToJSONTyped(json, false);
+export function CustomEffectToJSON(value?: CustomEffect | null): any {
+    return CustomEffectToJSONTyped(value, false);
 }
 
 export function CustomEffectToJSONTyped(value?: CustomEffect | null, ignoreDiscriminator: boolean = false): any {

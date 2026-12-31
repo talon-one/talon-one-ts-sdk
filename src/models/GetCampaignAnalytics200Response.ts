@@ -62,8 +62,8 @@ export function GetCampaignAnalytics200ResponseFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function GetCampaignAnalytics200ResponseToJSON(json: any): GetCampaignAnalytics200Response {
-    return GetCampaignAnalytics200ResponseToJSONTyped(json, false);
+export function GetCampaignAnalytics200ResponseToJSON(value?: GetCampaignAnalytics200Response | null): any {
+    return GetCampaignAnalytics200ResponseToJSONTyped(value, false);
 }
 
 export function GetCampaignAnalytics200ResponseToJSONTyped(value?: GetCampaignAnalytics200Response | null, ignoreDiscriminator: boolean = false): any {

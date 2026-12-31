@@ -72,8 +72,8 @@ export function AwardGiveawayEffectPropsFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function AwardGiveawayEffectPropsToJSON(json: any): AwardGiveawayEffectProps {
-    return AwardGiveawayEffectPropsToJSONTyped(json, false);
+export function AwardGiveawayEffectPropsToJSON(value?: AwardGiveawayEffectProps | null): any {
+    return AwardGiveawayEffectPropsToJSONTyped(value, false);
 }
 
 export function AwardGiveawayEffectPropsToJSONTyped(value?: AwardGiveawayEffectProps | null, ignoreDiscriminator: boolean = false): any {

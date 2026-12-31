@@ -56,8 +56,8 @@ export function NewExperimentVariantArrayFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function NewExperimentVariantArrayToJSON(json: any): NewExperimentVariantArray {
-    return NewExperimentVariantArrayToJSONTyped(json, false);
+export function NewExperimentVariantArrayToJSON(value?: NewExperimentVariantArray | null): any {
+    return NewExperimentVariantArrayToJSONTyped(value, false);
 }
 
 export function NewExperimentVariantArrayToJSONTyped(value?: NewExperimentVariantArray | null, ignoreDiscriminator: boolean = false): any {

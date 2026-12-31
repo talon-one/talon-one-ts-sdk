@@ -26,11 +26,11 @@ export interface UpdateLoyaltyProgramTier {
     /**
      * The name of the tier.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * The minimum amount of points required to enter the tier.
      */
-    minPoints?: number;
+    minPoints?: number | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function UpdateLoyaltyProgramTierFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function UpdateLoyaltyProgramTierToJSON(json: any): UpdateLoyaltyProgramTier {
-    return UpdateLoyaltyProgramTierToJSONTyped(json, false);
+export function UpdateLoyaltyProgramTierToJSON(value?: UpdateLoyaltyProgramTier | null): any {
+    return UpdateLoyaltyProgramTierToJSONTyped(value, false);
 }
 
 export function UpdateLoyaltyProgramTierToJSONTyped(value?: UpdateLoyaltyProgramTier | null, ignoreDiscriminator: boolean = false): any {

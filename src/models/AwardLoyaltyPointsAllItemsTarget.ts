@@ -60,8 +60,8 @@ export function AwardLoyaltyPointsAllItemsTargetFromJSONTyped(json: any, ignoreD
     };
 }
 
-export function AwardLoyaltyPointsAllItemsTargetToJSON(json: any): AwardLoyaltyPointsAllItemsTarget {
-    return AwardLoyaltyPointsAllItemsTargetToJSONTyped(json, false);
+export function AwardLoyaltyPointsAllItemsTargetToJSON(value?: AwardLoyaltyPointsAllItemsTarget | null): any {
+    return AwardLoyaltyPointsAllItemsTargetToJSONTyped(value, false);
 }
 
 export function AwardLoyaltyPointsAllItemsTargetToJSONTyped(value?: AwardLoyaltyPointsAllItemsTarget | null, ignoreDiscriminator: boolean = false): any {

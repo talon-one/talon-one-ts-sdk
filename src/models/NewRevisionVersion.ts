@@ -37,55 +37,55 @@ export interface NewRevisionVersion {
     /**
      * A user-facing name for this campaign.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Timestamp when the campaign will become active.
      */
-    startTime?: Date | null;
+    startTime?: Date | null | undefined;
     /**
      * Timestamp when the campaign will become inactive.
      */
-    endTime?: Date | null;
+    endTime?: Date | null | undefined;
     /**
      * Arbitrary properties associated with this campaign.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * A detailed description of the campaign.
      */
-    description?: string | null;
+    description?: string | null | undefined;
     /**
      * The ID of the ruleset this campaign will use.
      */
-    activeRulesetId?: number | null;
+    activeRulesetId?: number | null | undefined;
     /**
      * A list of tags for the campaign.
      */
-    tags?: Array<string>;
+    tags?: Array<string> | undefined;
     /**
      * 
      */
-    couponSettings?: CodeGeneratorSettings;
+    couponSettings?: CodeGeneratorSettings | undefined;
     /**
      * 
      */
-    referralSettings?: CodeGeneratorSettings;
+    referralSettings?: CodeGeneratorSettings | undefined;
     /**
      * The set of limits that will operate for this campaign version.
      */
-    limits?: Array<LimitConfig>;
+    limits?: Array<LimitConfig> | undefined;
     /**
      * Indicates whether this campaign should be reevaluated when a customer returns an item.
      */
-    reevaluateOnReturn?: boolean;
+    reevaluateOnReturn?: boolean | undefined;
     /**
      * A list of features for the campaign.
      */
-    features?: Array<NewRevisionVersionFeaturesEnum>;
+    features?: Array<NewRevisionVersionFeaturesEnum> | undefined;
     /**
      * Arbitrary properties associated with coupons in this campaign.
      */
-    couponAttributes?: object;
+    couponAttributes?: object | undefined;
 }
 
 
@@ -138,8 +138,8 @@ export function NewRevisionVersionFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function NewRevisionVersionToJSON(json: any): NewRevisionVersion {
-    return NewRevisionVersionToJSONTyped(json, false);
+export function NewRevisionVersionToJSON(value?: NewRevisionVersion | null): any {
+    return NewRevisionVersionToJSONTyped(value, false);
 }
 
 export function NewRevisionVersionToJSONTyped(value?: NewRevisionVersion | null, ignoreDiscriminator: boolean = false): any {

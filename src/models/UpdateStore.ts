@@ -30,7 +30,7 @@ export interface UpdateStore {
     /**
      * The attributes of the store.
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 /**
@@ -59,8 +59,8 @@ export function UpdateStoreFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function UpdateStoreToJSON(json: any): UpdateStore {
-    return UpdateStoreToJSONTyped(json, false);
+export function UpdateStoreToJSON(value?: UpdateStore | null): any {
+    return UpdateStoreToJSONTyped(value, false);
 }
 
 export function UpdateStoreToJSONTyped(value?: UpdateStore | null, ignoreDiscriminator: boolean = false): any {

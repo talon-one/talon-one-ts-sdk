@@ -76,8 +76,8 @@ export function ExperimentResultFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function ExperimentResultToJSON(json: any): ExperimentResult {
-    return ExperimentResultToJSONTyped(json, false);
+export function ExperimentResultToJSON(value?: ExperimentResult | null): any {
+    return ExperimentResultToJSONTyped(value, false);
 }
 
 export function ExperimentResultToJSONTyped(value?: ExperimentResult | null, ignoreDiscriminator: boolean = false): any {

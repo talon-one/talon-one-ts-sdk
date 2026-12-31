@@ -30,11 +30,11 @@ export interface GetApplicationSessionsByCustomerAttributes200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * 
      */
@@ -66,8 +66,8 @@ export function GetApplicationSessionsByCustomerAttributes200ResponseFromJSONTyp
     };
 }
 
-export function GetApplicationSessionsByCustomerAttributes200ResponseToJSON(json: any): GetApplicationSessionsByCustomerAttributes200Response {
-    return GetApplicationSessionsByCustomerAttributes200ResponseToJSONTyped(json, false);
+export function GetApplicationSessionsByCustomerAttributes200ResponseToJSON(value?: GetApplicationSessionsByCustomerAttributes200Response | null): any {
+    return GetApplicationSessionsByCustomerAttributes200ResponseToJSONTyped(value, false);
 }
 
 export function GetApplicationSessionsByCustomerAttributes200ResponseToJSONTyped(value?: GetApplicationSessionsByCustomerAttributes200Response | null, ignoreDiscriminator: boolean = false): any {

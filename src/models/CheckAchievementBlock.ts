@@ -37,7 +37,7 @@ export interface CheckAchievementBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -45,7 +45,7 @@ export interface CheckAchievementBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The comparison operator applied to the achievement.
      */
@@ -57,7 +57,7 @@ export interface CheckAchievementBlock {
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -108,8 +108,8 @@ export function CheckAchievementBlockFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function CheckAchievementBlockToJSON(json: any): CheckAchievementBlock {
-    return CheckAchievementBlockToJSONTyped(json, false);
+export function CheckAchievementBlockToJSON(value?: Omit<CheckAchievementBlock, 'id'|'tags'> | null): any {
+    return CheckAchievementBlockToJSONTyped(value, false);
 }
 
 export function CheckAchievementBlockToJSONTyped(value?: Omit<CheckAchievementBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

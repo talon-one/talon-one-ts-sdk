@@ -38,19 +38,19 @@ export interface LoyaltyLedgerEntry {
     /**
      * 
      */
-    customerProfileID?: string;
+    customerProfileID?: string | undefined;
     /**
      * 
      */
-    cardID?: number;
+    cardID?: number | undefined;
     /**
      * 
      */
-    customerSessionID?: string;
+    customerSessionID?: string | undefined;
     /**
      * 
      */
-    eventID?: number;
+    eventID?: number | undefined;
     /**
      * The type of the ledger transaction. Possible values are:
      * - `addition`
@@ -67,11 +67,11 @@ export interface LoyaltyLedgerEntry {
     /**
      * 
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * 
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * A name referencing the condition or effect that added this entry, or the specific name provided in an API call.
      */
@@ -83,26 +83,26 @@ export interface LoyaltyLedgerEntry {
     /**
      * This is the ID of the user who created this entry, if the addition or subtraction was done manually.
      */
-    userID?: number;
+    userID?: number | undefined;
     /**
      * Indicates if the entry belongs to the archived session.
      */
-    archived?: boolean;
+    archived?: boolean | undefined;
     /**
      * A map of flags providing additional details about the entry.
      */
-    flags?: LoyaltyLedgerEntryFlags;
+    flags?: LoyaltyLedgerEntryFlags | undefined;
     /**
      * The duration for which the points remain active, relative to the  activation date.
      * 
      * **Note**: This only applies to points for which `awaitsActivation` is `true` and `expiryDate` is not set.
      * 
      */
-    validityDuration?: string;
+    validityDuration?: string | undefined;
     /**
      * Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date.
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
 }
 
 /**
@@ -149,8 +149,8 @@ export function LoyaltyLedgerEntryFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function LoyaltyLedgerEntryToJSON(json: any): LoyaltyLedgerEntry {
-    return LoyaltyLedgerEntryToJSONTyped(json, false);
+export function LoyaltyLedgerEntryToJSON(value?: LoyaltyLedgerEntry | null): any {
+    return LoyaltyLedgerEntryToJSONTyped(value, false);
 }
 
 export function LoyaltyLedgerEntryToJSONTyped(value?: LoyaltyLedgerEntry | null, ignoreDiscriminator: boolean = false): any {

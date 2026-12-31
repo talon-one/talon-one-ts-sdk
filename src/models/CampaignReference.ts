@@ -54,8 +54,8 @@ export function CampaignReferenceFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CampaignReferenceToJSON(json: any): CampaignReference {
-    return CampaignReferenceToJSONTyped(json, false);
+export function CampaignReferenceToJSON(value?: CampaignReference | null): any {
+    return CampaignReferenceToJSONTyped(value, false);
 }
 
 export function CampaignReferenceToJSONTyped(value?: CampaignReference | null, ignoreDiscriminator: boolean = false): any {

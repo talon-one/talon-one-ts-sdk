@@ -30,15 +30,15 @@ export interface BaseLoyaltyProgram {
     /**
      * The display title for the Loyalty Program.
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * Description of our Loyalty Program.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list containing the IDs of all applications that are subscribed to this Loyalty Program.
      */
-    subscribedApplications?: Array<number>;
+    subscribedApplications?: Array<number> | undefined;
     /**
      * The default duration after which new loyalty points should expire. Can be 'unlimited' or a specific time.
      * The time format is a number followed by one letter indicating the time unit, like '30s', '40m', '1h', '5D', '7W', or 10M'. These rounding suffixes are also supported:
@@ -46,7 +46,7 @@ export interface BaseLoyaltyProgram {
      * - '_U' for rounding up. Can be used as a suffix after 'D', 'W', and 'M', and signifies the end of the day, week, and month.
      * 
      */
-    defaultValidity?: string;
+    defaultValidity?: string | undefined;
     /**
      * The default duration of the pending time after which points should be valid. Accepted values: 'immediate', 'on_action' or a specific time.
      * The time format is a number followed by one letter indicating the time unit, like '30s', '40m', '1h', '5D', '7W', or 10M'. These rounding suffixes are also supported:
@@ -54,21 +54,21 @@ export interface BaseLoyaltyProgram {
      * - '_U' for rounding up. Can be used as a suffix after 'D', 'W', and 'M', and signifies the end of the day, week, and month.
      * 
      */
-    defaultPending?: string;
+    defaultPending?: string | undefined;
     /**
      * Indicates if this program supports subledgers inside the program.
      */
-    allowSubledger?: boolean;
+    allowSubledger?: boolean | undefined;
     /**
      * The max amount of user profiles with whom a card can be shared. This can be set to 0 for no limit.
      * This property is only used when `cardBased` is `true`.
      * 
      */
-    usersPerCardLimit?: number;
+    usersPerCardLimit?: number | undefined;
     /**
      * Indicates if this program is a live or sandbox program. Programs of a given type can only be connected to Applications of the same type.
      */
-    sandbox?: boolean;
+    sandbox?: boolean | undefined;
     /**
      * The policy that defines when the customer joins the loyalty program.
      *   - `not_join`: The customer does not join the loyalty program but can still earn and spend loyalty points.
@@ -78,7 +78,7 @@ export interface BaseLoyaltyProgram {
      *   - `points_earned`: The customer joins the loyalty program when they earn loyalty points for the first time.
      * 
      */
-    programJoinPolicy?: BaseLoyaltyProgramProgramJoinPolicyEnum;
+    programJoinPolicy?: BaseLoyaltyProgramProgramJoinPolicyEnum | undefined;
     /**
      * The policy that defines how tier expiration, used to reevaluate the customer's current tier, is determined.
      *  - `tier_start_date`: The tier expiration is relative to when the customer joined the current tier.
@@ -87,14 +87,14 @@ export interface BaseLoyaltyProgram {
      *  - `absolute_expiration`: The tier is reevaluated at the start of each tier cycle. For this policy, it is required to provide a `tierCycleStartDate`.
      * 
      */
-    tiersExpirationPolicy?: BaseLoyaltyProgramTiersExpirationPolicyEnum;
+    tiersExpirationPolicy?: BaseLoyaltyProgramTiersExpirationPolicyEnum | undefined;
     /**
      * Timestamp at which the tier cycle starts for all customers in the loyalty program.
      * 
      * **Note**: This is only required when the tier expiration policy is set to `absolute_expiration`.
      * 
      */
-    tierCycleStartDate?: Date;
+    tierCycleStartDate?: Date | undefined;
     /**
      * The amount of time after which the tier expires and is reevaluated.
      * 
@@ -116,18 +116,18 @@ export interface BaseLoyaltyProgram {
      * - `_U` for rounding up days, weeks, months and years. Signifies the end of the day, week, month or year.
      * 
      */
-    tiersExpireIn?: string;
+    tiersExpireIn?: string | undefined;
     /**
      * The policy that defines how customer tiers are downgraded in the loyalty program after tier reevaluation.
      *  - `one_down`: If the customer doesn't have enough points to stay in the current tier, they are downgraded by one tier.
      *  - `balance_based`: The customer's tier is reevaluated based on the amount of active points they have at the moment.
      * 
      */
-    tiersDowngradePolicy?: BaseLoyaltyProgramTiersDowngradePolicyEnum;
+    tiersDowngradePolicy?: BaseLoyaltyProgramTiersDowngradePolicyEnum | undefined;
     /**
      * 
      */
-    cardCodeSettings?: CodeGeneratorSettings;
+    cardCodeSettings?: CodeGeneratorSettings | undefined;
     /**
      * The policy that defines the rollback of points in case of a partially returned, cancelled, or reopened [customer session](https://docs.talon.one/docs/dev/concepts/entities/customer-sessions).
      * - `only_pending`: Only pending points can be rolled back.
@@ -135,7 +135,7 @@ export interface BaseLoyaltyProgram {
      * - `unlimited`: Allows negative balance without any limit.
      * 
      */
-    returnPolicy?: BaseLoyaltyProgramReturnPolicyEnum;
+    returnPolicy?: BaseLoyaltyProgramReturnPolicyEnum | undefined;
 }
 
 
@@ -216,8 +216,8 @@ export function BaseLoyaltyProgramFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function BaseLoyaltyProgramToJSON(json: any): BaseLoyaltyProgram {
-    return BaseLoyaltyProgramToJSONTyped(json, false);
+export function BaseLoyaltyProgramToJSON(value?: BaseLoyaltyProgram | null): any {
+    return BaseLoyaltyProgramToJSONTyped(value, false);
 }
 
 export function BaseLoyaltyProgramToJSONTyped(value?: BaseLoyaltyProgram | null, ignoreDiscriminator: boolean = false): any {

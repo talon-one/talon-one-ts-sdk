@@ -31,13 +31,13 @@ export interface ExperimentCopyExperiment {
      * Controls how customers are assigned to experiment variants in the copied experiment. - `random`: Talon.One assigns customers randomly based on variant weights. - `external`: The variant assignment is handled externally. - `audience`: Each variant targets a specific audience; customers are assigned based on audience membership. This is the source of truth. When omitted, it is derived from the deprecated `isVariantAssignmentExternal` flag (`true` maps to `external`, otherwise `random`).
      * 
      */
-    assignmentType?: ExperimentCopyExperimentAssignmentTypeEnum;
+    assignmentType?: ExperimentCopyExperimentAssignmentTypeEnum | undefined;
     /**
      * The source of the assignment. - false - The variant assignment is handled internally by Talon.One. - true - The variant assignment is handled externally. Deprecated: use `assignmentType` instead. Kept for backwards compatibility with older clients; when set and `assignmentType` is omitted, `true` maps to `external`.
      * 
      * @deprecated
      */
-    isVariantAssignmentExternal?: boolean;
+    isVariantAssignmentExternal?: boolean | undefined;
     /**
      * 
      */
@@ -46,12 +46,12 @@ export interface ExperimentCopyExperiment {
      * The goal of the experiment. Determines which single metric is used to decide the winning variant. When set to `other`, multiple metrics are used. If omitted, the value from the source experiment is used.
      * 
      */
-    goalType?: ExperimentCopyExperimentGoalTypeEnum;
+    goalType?: ExperimentCopyExperimentGoalTypeEnum | undefined;
     /**
      * A description of the experiment goal. Provides context for the AI summary and helps it interpret the outcome of the experiment against the stated goal. If omitted, the value from the source experiment is used.
      * 
      */
-    goalDescription?: string;
+    goalDescription?: string | undefined;
 }
 
 
@@ -104,8 +104,8 @@ export function ExperimentCopyExperimentFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ExperimentCopyExperimentToJSON(json: any): ExperimentCopyExperiment {
-    return ExperimentCopyExperimentToJSONTyped(json, false);
+export function ExperimentCopyExperimentToJSON(value?: ExperimentCopyExperiment | null): any {
+    return ExperimentCopyExperimentToJSONTyped(value, false);
 }
 
 export function ExperimentCopyExperimentToJSONTyped(value?: ExperimentCopyExperiment | null, ignoreDiscriminator: boolean = false): any {

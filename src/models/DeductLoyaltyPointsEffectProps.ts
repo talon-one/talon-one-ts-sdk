@@ -56,7 +56,7 @@ export interface DeductLoyaltyPointsEffectProps {
     /**
      * The identifier of the card from which these points were deducted.
      */
-    cardIdentifier?: string;
+    cardIdentifier?: string | undefined;
 }
 
 /**
@@ -93,8 +93,8 @@ export function DeductLoyaltyPointsEffectPropsFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function DeductLoyaltyPointsEffectPropsToJSON(json: any): DeductLoyaltyPointsEffectProps {
-    return DeductLoyaltyPointsEffectPropsToJSONTyped(json, false);
+export function DeductLoyaltyPointsEffectPropsToJSON(value?: DeductLoyaltyPointsEffectProps | null): any {
+    return DeductLoyaltyPointsEffectPropsToJSONTyped(value, false);
 }
 
 export function DeductLoyaltyPointsEffectPropsToJSONTyped(value?: DeductLoyaltyPointsEffectProps | null, ignoreDiscriminator: boolean = false): any {

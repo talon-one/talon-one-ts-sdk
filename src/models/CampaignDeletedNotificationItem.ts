@@ -69,8 +69,8 @@ export function CampaignDeletedNotificationItemFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function CampaignDeletedNotificationItemToJSON(json: any): CampaignDeletedNotificationItem {
-    return CampaignDeletedNotificationItemToJSONTyped(json, false);
+export function CampaignDeletedNotificationItemToJSON(value?: CampaignDeletedNotificationItem | null): any {
+    return CampaignDeletedNotificationItemToJSONTyped(value, false);
 }
 
 export function CampaignDeletedNotificationItemToJSONTyped(value?: CampaignDeletedNotificationItem | null, ignoreDiscriminator: boolean = false): any {

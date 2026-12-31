@@ -31,7 +31,7 @@ export interface NewEventType {
      * A description of what the event represents.
      * 
      */
-    description?: string;
+    description?: string | undefined;
 }
 
 /**
@@ -60,8 +60,8 @@ export function NewEventTypeFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function NewEventTypeToJSON(json: any): NewEventType {
-    return NewEventTypeToJSONTyped(json, false);
+export function NewEventTypeToJSON(value?: NewEventType | null): any {
+    return NewEventTypeToJSONTyped(value, false);
 }
 
 export function NewEventTypeToJSONTyped(value?: NewEventType | null, ignoreDiscriminator: boolean = false): any {

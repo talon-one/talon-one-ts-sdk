@@ -26,11 +26,11 @@ export interface ScimPatchOperation {
     /**
      * The path specifying the attribute that should be updated.
      */
-    path?: string;
+    path?: string | undefined;
     /**
      * The value that should be updated. Required if `op` is `add` or `replace`.
      */
-    value?: string;
+    value?: string | undefined;
 }
 
 
@@ -70,8 +70,8 @@ export function ScimPatchOperationFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ScimPatchOperationToJSON(json: any): ScimPatchOperation {
-    return ScimPatchOperationToJSONTyped(json, false);
+export function ScimPatchOperationToJSON(value?: ScimPatchOperation | null): any {
+    return ScimPatchOperationToJSONTyped(value, false);
 }
 
 export function ScimPatchOperationToJSONTyped(value?: ScimPatchOperation | null, ignoreDiscriminator: boolean = false): any {

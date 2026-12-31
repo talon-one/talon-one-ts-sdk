@@ -23,11 +23,11 @@ export interface CampaignTemplateCouponReservationSettings {
      * The number of reservations that can be made with this coupon code.
      * 
      */
-    reservationLimit?: number;
+    reservationLimit?: number | undefined;
     /**
      * An indication of whether the code can be redeemed only if it has been reserved first.
      */
-    isReservationMandatory?: boolean;
+    isReservationMandatory?: boolean | undefined;
 }
 
 /**
@@ -53,8 +53,8 @@ export function CampaignTemplateCouponReservationSettingsFromJSONTyped(json: any
     };
 }
 
-export function CampaignTemplateCouponReservationSettingsToJSON(json: any): CampaignTemplateCouponReservationSettings {
-    return CampaignTemplateCouponReservationSettingsToJSONTyped(json, false);
+export function CampaignTemplateCouponReservationSettingsToJSON(value?: CampaignTemplateCouponReservationSettings | null): any {
+    return CampaignTemplateCouponReservationSettingsToJSONTyped(value, false);
 }
 
 export function CampaignTemplateCouponReservationSettingsToJSONTyped(value?: CampaignTemplateCouponReservationSettings | null, ignoreDiscriminator: boolean = false): any {

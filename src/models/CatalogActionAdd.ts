@@ -74,8 +74,8 @@ export function CatalogActionAddFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function CatalogActionAddToJSON(json: any): CatalogActionAdd {
-    return CatalogActionAddToJSONTyped(json, false);
+export function CatalogActionAddToJSON(value?: CatalogActionAdd | null): any {
+    return CatalogActionAddToJSONTyped(value, false);
 }
 
 export function CatalogActionAddToJSONTyped(value?: CatalogActionAdd | null, ignoreDiscriminator: boolean = false): any {

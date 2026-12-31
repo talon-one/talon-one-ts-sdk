@@ -34,7 +34,7 @@ export interface PriceTypeReferences {
     /**
      * A list of entities that reference the price type, including details about the entities.
      */
-    references?: Array<PriceTypeReferenceDetail>;
+    references?: Array<PriceTypeReferenceDetail> | undefined;
 }
 
 /**
@@ -61,8 +61,8 @@ export function PriceTypeReferencesFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function PriceTypeReferencesToJSON(json: any): PriceTypeReferences {
-    return PriceTypeReferencesToJSONTyped(json, false);
+export function PriceTypeReferencesToJSON(value?: PriceTypeReferences | null): any {
+    return PriceTypeReferencesToJSONTyped(value, false);
 }
 
 export function PriceTypeReferencesToJSONTyped(value?: PriceTypeReferences | null, ignoreDiscriminator: boolean = false): any {

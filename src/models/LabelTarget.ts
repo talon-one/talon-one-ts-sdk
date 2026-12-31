@@ -36,6 +36,7 @@ export function instanceOfLabelTarget(value: any): value is LabelTarget {
     }
 }
 
+
 export function LabelTargetFromJSON(json: any): LabelTarget {
     return LabelTargetFromJSONTyped(json, false);
 }
@@ -54,8 +55,8 @@ export function LabelTargetFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
 }
 
-export function LabelTargetToJSON(json: any): any {
-    return LabelTargetToJSONTyped(json, false);
+export function LabelTargetToJSON(value?: LabelTarget | null): any {
+    return LabelTargetToJSONTyped(value, false);
 }
 
 export function LabelTargetToJSONTyped(value?: LabelTarget | null, ignoreDiscriminator: boolean = false): any {

@@ -30,18 +30,18 @@ export interface CouponCreatedNotification {
     /**
      * The array of coupons codes. If 1000 or fewer coupons are requested, all coupon data is sent. If 1001 or more coupons are requested, only `BatchID` is sent.
      */
-    data?: Array<ExtendedCoupon>;
+    data?: Array<ExtendedCoupon> | undefined;
     /**
      * 
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * The ID of the batch to which the coupon belongs.
      * 
      * **Note:** The Batch ID is generated when coupons are created.
      * 
      */
-    batchID?: string;
+    batchID?: string | undefined;
     /**
      * 
      */
@@ -104,8 +104,8 @@ export function CouponCreatedNotificationFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function CouponCreatedNotificationToJSON(json: any): CouponCreatedNotification {
-    return CouponCreatedNotificationToJSONTyped(json, false);
+export function CouponCreatedNotificationToJSON(value?: CouponCreatedNotification | null): any {
+    return CouponCreatedNotificationToJSONTyped(value, false);
 }
 
 export function CouponCreatedNotificationToJSONTyped(value?: CouponCreatedNotification | null, ignoreDiscriminator: boolean = false): any {

@@ -34,7 +34,7 @@ export interface CatalogRule {
     /**
      * An array that provides objects with variable names (name) and talang expressions to whose result they are bound (expression) during rule evaluation. The order of the evaluation is decided by the position in the array.
      */
-    bindings?: Array<Binding>;
+    bindings?: Array<Binding> | undefined;
     /**
      * A Talang expression that will be evaluated in the context of the given event.
      */
@@ -73,8 +73,8 @@ export function CatalogRuleFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function CatalogRuleToJSON(json: any): CatalogRule {
-    return CatalogRuleToJSONTyped(json, false);
+export function CatalogRuleToJSON(value?: CatalogRule | null): any {
+    return CatalogRuleToJSONTyped(value, false);
 }
 
 export function CatalogRuleToJSONTyped(value?: CatalogRule | null, ignoreDiscriminator: boolean = false): any {

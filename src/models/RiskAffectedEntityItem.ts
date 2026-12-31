@@ -83,8 +83,8 @@ export function RiskAffectedEntityItemFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function RiskAffectedEntityItemToJSON(json: any): RiskAffectedEntityItem {
-    return RiskAffectedEntityItemToJSONTyped(json, false);
+export function RiskAffectedEntityItemToJSON(value?: RiskAffectedEntityItem | null): any {
+    return RiskAffectedEntityItemToJSONTyped(value, false);
 }
 
 export function RiskAffectedEntityItemToJSONTyped(value?: RiskAffectedEntityItem | null, ignoreDiscriminator: boolean = false): any {

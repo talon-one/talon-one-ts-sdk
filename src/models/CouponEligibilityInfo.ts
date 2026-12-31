@@ -30,7 +30,7 @@ export interface CouponEligibilityInfo {
     /**
      * The reason the coupon is not eligible, if applicable.
      */
-    failureReason?: string;
+    failureReason?: string | undefined;
 }
 
 /**
@@ -59,8 +59,8 @@ export function CouponEligibilityInfoFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function CouponEligibilityInfoToJSON(json: any): CouponEligibilityInfo {
-    return CouponEligibilityInfoToJSONTyped(json, false);
+export function CouponEligibilityInfoToJSON(value?: CouponEligibilityInfo | null): any {
+    return CouponEligibilityInfoToJSONTyped(value, false);
 }
 
 export function CouponEligibilityInfoToJSONTyped(value?: CouponEligibilityInfo | null, ignoreDiscriminator: boolean = false): any {

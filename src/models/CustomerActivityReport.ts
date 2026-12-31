@@ -38,7 +38,7 @@ export interface CustomerActivityReport {
     /**
      * The last activity of the customer.
      */
-    lastActivity?: Date;
+    lastActivity?: Date | undefined;
     /**
      * Number of coupon redemptions in all customer campaigns.
      */
@@ -119,8 +119,8 @@ export function CustomerActivityReportFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function CustomerActivityReportToJSON(json: any): CustomerActivityReport {
-    return CustomerActivityReportToJSONTyped(json, false);
+export function CustomerActivityReportToJSON(value?: CustomerActivityReport | null): any {
+    return CustomerActivityReportToJSONTyped(value, false);
 }
 
 export function CustomerActivityReportToJSONTyped(value?: CustomerActivityReport | null, ignoreDiscriminator: boolean = false): any {

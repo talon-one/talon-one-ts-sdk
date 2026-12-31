@@ -22,7 +22,7 @@ export interface EventV3Connections {
     /**
      * The ID of the session to reference. The session must be in `closed` state. Otherwise, the API call will fail.
      */
-    connectedSessionId?: string;
+    connectedSessionId?: string | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function EventV3ConnectionsFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function EventV3ConnectionsToJSON(json: any): EventV3Connections {
-    return EventV3ConnectionsToJSONTyped(json, false);
+export function EventV3ConnectionsToJSON(value?: EventV3Connections | null): any {
+    return EventV3ConnectionsToJSONTyped(value, false);
 }
 
 export function EventV3ConnectionsToJSONTyped(value?: EventV3Connections | null, ignoreDiscriminator: boolean = false): any {

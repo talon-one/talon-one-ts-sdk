@@ -38,7 +38,7 @@ export interface IntegrationRequest {
      * **Note:** To retrieve loyalty card details, your request must include a loyalty card ID.
      * 
      */
-    responseContent?: Array<IntegrationRequestResponseContentEnum>;
+    responseContent?: Array<IntegrationRequestResponseContentEnum> | undefined;
 }
 
 
@@ -87,8 +87,8 @@ export function IntegrationRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function IntegrationRequestToJSON(json: any): IntegrationRequest {
-    return IntegrationRequestToJSONTyped(json, false);
+export function IntegrationRequestToJSON(value?: IntegrationRequest | null): any {
+    return IntegrationRequestToJSONTyped(value, false);
 }
 
 export function IntegrationRequestToJSONTyped(value?: IntegrationRequest | null, ignoreDiscriminator: boolean = false): any {

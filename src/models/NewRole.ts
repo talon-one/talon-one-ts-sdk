@@ -26,7 +26,7 @@ export interface NewRole {
     /**
      * Description of the role.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The `Access Control List` json defining the role of the user. This represents the access control on the user level.
      */
@@ -65,8 +65,8 @@ export function NewRoleFromJSONTyped(json: any, ignoreDiscriminator: boolean): N
     };
 }
 
-export function NewRoleToJSON(json: any): NewRole {
-    return NewRoleToJSONTyped(json, false);
+export function NewRoleToJSON(value?: NewRole | null): any {
+    return NewRoleToJSONTyped(value, false);
 }
 
 export function NewRoleToJSONTyped(value?: NewRole | null, ignoreDiscriminator: boolean = false): any {

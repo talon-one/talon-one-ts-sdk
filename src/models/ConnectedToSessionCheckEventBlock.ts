@@ -30,7 +30,7 @@ export interface ConnectedToSessionCheckEventBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * A block discriminator of type `checkEvent`.
      */
@@ -38,7 +38,7 @@ export interface ConnectedToSessionCheckEventBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The operator applied to the event. Must be `connectedToSession`.
      */
@@ -46,15 +46,15 @@ export interface ConnectedToSessionCheckEventBlock {
     /**
      * The event type to check against. Required for `ofType` and not allowed for `connectedToSession`.
      */
-    eventType?: string;
+    eventType?: string | undefined;
     /**
      * Conditions on the event's attributes. All must pass. A bare `attribute` name refers to an event attribute. Not allowed for `connectedToSession`. In requests, each must be a `checkAttribute` block without `onFailure`.
      */
-    matchers?: Array<Block>;
+    matchers?: Array<Block> | undefined;
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -109,8 +109,8 @@ export function ConnectedToSessionCheckEventBlockFromJSONTyped(json: any, ignore
     };
 }
 
-export function ConnectedToSessionCheckEventBlockToJSON(json: any): ConnectedToSessionCheckEventBlock {
-    return ConnectedToSessionCheckEventBlockToJSONTyped(json, false);
+export function ConnectedToSessionCheckEventBlockToJSON(value?: Omit<ConnectedToSessionCheckEventBlock, 'id'|'tags'> | null): any {
+    return ConnectedToSessionCheckEventBlockToJSONTyped(value, false);
 }
 
 export function ConnectedToSessionCheckEventBlockToJSONTyped(value?: Omit<ConnectedToSessionCheckEventBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

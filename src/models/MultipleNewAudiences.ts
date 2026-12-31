@@ -56,8 +56,8 @@ export function MultipleNewAudiencesFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function MultipleNewAudiencesToJSON(json: any): MultipleNewAudiences {
-    return MultipleNewAudiencesToJSONTyped(json, false);
+export function MultipleNewAudiencesToJSON(value?: MultipleNewAudiences | null): any {
+    return MultipleNewAudiencesToJSONTyped(value, false);
 }
 
 export function MultipleNewAudiencesToJSONTyped(value?: MultipleNewAudiences | null, ignoreDiscriminator: boolean = false): any {

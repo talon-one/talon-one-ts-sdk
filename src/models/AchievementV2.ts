@@ -88,8 +88,11 @@ export interface AchievementV2 {
      * 
      * **Note**: You can either use the round down and round up option or set an absolute period.
      * 
+     * - Required when `recurrencePolicy` is `on_expiration`, or when `recurrencePolicy` is `no_recurrence` and `activationPolicy` is `user_action`.
+     * - Must not be set when `recurrencePolicy` is `on_completion`, or when `recurrencePolicy` is `no_recurrence` and `activationPolicy` is `fixed_schedule`.
+     * 
      */
-    period?: string;
+    period?: string | undefined;
     /**
      * The policy that determines if and how the achievement recurs.
      * - `no_recurrence`: The achievement can be completed only once.
@@ -103,26 +106,33 @@ export interface AchievementV2 {
      * - `user_action`: The achievement ends or resets relative to when the customer started the achievement.
      * - `fixed_schedule`: The achievement starts, ends, or resets for all customers following a fixed schedule.
      * 
+     * **Note**: When `recurrencePolicy` is `on_completion`, `activationPolicy` must be `user_action`.
+     * 
      */
     activationPolicy: AchievementV2ActivationPolicyEnum;
     /**
      * The achievement's start date when `activationPolicy` is set to `fixed_schedule`.
      * 
-     * **Note:** It must be an RFC3339 timestamp string.
+     * - Required when `activationPolicy` is `fixed_schedule`.
+     * - Must not be set when `activationPolicy` is `user_action` or `recurrencePolicy` is `on_completion`.
+     * - Must be an RFC3339 timestamp string.
      * 
      */
-    fixedStartDate?: Date;
+    fixedStartDate?: Date | undefined;
     /**
      * The achievement's end date. If defined, customers cannot participate in the achievement after this date.
      * 
-     * **Note:** It must be an RFC3339 timestamp string.
+     * - Required when `recurrencePolicy` is `no_recurrence` and `activationPolicy` is `fixed_schedule`.
+     * - Must not be set when `recurrencePolicy` is `on_completion`.
+     * - Must be in the future and, if `fixedStartDate` is set, after `fixedStartDate`.
+     * - Must be an RFC3339 timestamp string.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
-     * When `true`, customer progress can be rolled back in completed achievements.
+     * When `true`, customer progress can be rolled back in completed achievements. Must not be set to `true` when `recurrencePolicy` is `on_completion`.
      */
-    allowRollbackAfterCompletion?: boolean;
+    allowRollbackAfterCompletion?: boolean | undefined;
     /**
      * A list containing the IDs of all applications that are subscribed to A list containing the IDs of all Applications that are connected to this achievement.
      */
@@ -137,16 +147,16 @@ export interface AchievementV2 {
      * **Note**: This is not available if the user has been deleted.
      * 
      */
-    createdBy?: string;
+    createdBy?: string | undefined;
     /**
      * 
      * @deprecated
      */
-    periodEndOverride?: TimePoint;
+    periodEndOverride?: TimePoint | undefined;
     /**
      * Indicates if a customer has made progress in the achievement.
      */
-    hasProgress?: boolean;
+    hasProgress?: boolean | undefined;
     /**
      * The status of the achievement.                                                                                              
      * - `active`: The achievement is available to customers.
@@ -154,7 +164,7 @@ export interface AchievementV2 {
      * - `expired`: The achievement's `endDate` is in the past.
      * 
      */
-    status?: AchievementV2StatusEnum;
+    status?: AchievementV2StatusEnum | undefined;
     /**
      * Indicates if this achievement is a live or sandbox achievement. Achievements of a given type can only be connected to Applications of the same type.
      */
@@ -167,7 +177,7 @@ export interface AchievementV2 {
      * This property is **deprecated**. Use `referencedByCampaigns` instead. This field contains the first campaign ID from the related `referencedByCampaigns`, and is omitted when `referencedByCampaigns` is empty.
      * @deprecated
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * The campaigns that reference this achievement. They are sorted in ascending order by their id.
      */
@@ -261,8 +271,8 @@ export function AchievementV2FromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function AchievementV2ToJSON(json: any): AchievementV2 {
-    return AchievementV2ToJSONTyped(json, false);
+export function AchievementV2ToJSON(value?: AchievementV2 | null): any {
+    return AchievementV2ToJSONTyped(value, false);
 }
 
 export function AchievementV2ToJSONTyped(value?: AchievementV2 | null, ignoreDiscriminator: boolean = false): any {

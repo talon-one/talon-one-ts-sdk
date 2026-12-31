@@ -44,7 +44,7 @@ export interface CreateManagementKey {
      * An empty or missing list means the management key can be used for all Applications in the account.
      * 
      */
-    allowedApplicationIds?: Array<number>;
+    allowedApplicationIds?: Array<number> | undefined;
 }
 
 /**
@@ -75,8 +75,8 @@ export function CreateManagementKeyFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CreateManagementKeyToJSON(json: any): CreateManagementKey {
-    return CreateManagementKeyToJSONTyped(json, false);
+export function CreateManagementKeyToJSON(value?: CreateManagementKey | null): any {
+    return CreateManagementKeyToJSONTyped(value, false);
 }
 
 export function CreateManagementKeyToJSONTyped(value?: CreateManagementKey | null, ignoreDiscriminator: boolean = false): any {

@@ -37,35 +37,35 @@ export interface LoyaltyBalanceWithTier {
     /**
      * Total amount of points awarded to this customer and available to spend.
      */
-    activePoints?: number;
+    activePoints?: number | undefined;
     /**
      * Total amount of points awarded to this customer but not available until their start date.
      */
-    pendingPoints?: number;
+    pendingPoints?: number | undefined;
     /**
      * Total amount of points already spent by this customer.
      */
-    spentPoints?: number;
+    spentPoints?: number | undefined;
     /**
      * Total amount of points awarded but never redeemed. They cannot be used anymore.
      */
-    expiredPoints?: number;
+    expiredPoints?: number | undefined;
     /**
      * Total amount of negative points. This implies that `activePoints` is `0`.
      */
-    negativePoints?: number;
+    negativePoints?: number | undefined;
     /**
      * Customer's current tier.
      */
-    currentTier?: Tier;
+    currentTier?: Tier | undefined;
     /**
      * 
      */
-    projectedTier?: ProjectedTier;
+    projectedTier?: ProjectedTier | undefined;
     /**
      * The number of points required to move up a tier.
      */
-    pointsToNextTier?: number;
+    pointsToNextTier?: number | undefined;
     /**
      * The name of the next higher tier level in the loyalty program.
      * 
@@ -74,7 +74,7 @@ export interface LoyaltyBalanceWithTier {
      * - Returns the lowest level tier name if the customer is not currently assigned to any tier.
      * 
      */
-    nextTierName?: string;
+    nextTierName?: string | undefined;
 }
 
 /**
@@ -107,8 +107,8 @@ export function LoyaltyBalanceWithTierFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function LoyaltyBalanceWithTierToJSON(json: any): LoyaltyBalanceWithTier {
-    return LoyaltyBalanceWithTierToJSONTyped(json, false);
+export function LoyaltyBalanceWithTierToJSON(value?: LoyaltyBalanceWithTier | null): any {
+    return LoyaltyBalanceWithTierToJSONTyped(value, false);
 }
 
 export function LoyaltyBalanceWithTierToJSONTyped(value?: LoyaltyBalanceWithTier | null, ignoreDiscriminator: boolean = false): any {

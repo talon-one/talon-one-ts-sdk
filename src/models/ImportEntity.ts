@@ -22,7 +22,7 @@ export interface ImportEntity {
     /**
      * The ID of the Import which created this referral.
      */
-    importId?: number;
+    importId?: number | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function ImportEntityFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function ImportEntityToJSON(json: any): ImportEntity {
-    return ImportEntityToJSONTyped(json, false);
+export function ImportEntityToJSON(value?: ImportEntity | null): any {
+    return ImportEntityToJSONTyped(value, false);
 }
 
 export function ImportEntityToJSONTyped(value?: ImportEntity | null, ignoreDiscriminator: boolean = false): any {

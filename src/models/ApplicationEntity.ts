@@ -48,8 +48,8 @@ export function ApplicationEntityFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function ApplicationEntityToJSON(json: any): ApplicationEntity {
-    return ApplicationEntityToJSONTyped(json, false);
+export function ApplicationEntityToJSON(value?: ApplicationEntity | null): any {
+    return ApplicationEntityToJSONTyped(value, false);
 }
 
 export function ApplicationEntityToJSONTyped(value?: ApplicationEntity | null, ignoreDiscriminator: boolean = false): any {

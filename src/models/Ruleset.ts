@@ -53,7 +53,7 @@ export interface Ruleset {
     /**
      * Set of rules to apply for strikethrough.
      */
-    strikethroughRules?: Array<Rule>;
+    strikethroughRules?: Array<Rule> | undefined;
     /**
      * An array that provides objects with variable names (name) and talang expressions to whose result they are bound (expression) during rule evaluation. The order of the evaluation is decided by the position in the array.
      */
@@ -61,23 +61,23 @@ export interface Ruleset {
     /**
      * The version of the rulebuilder used to create this ruleset.
      */
-    rbVersion?: string;
+    rbVersion?: string | undefined;
     /**
      * Indicates whether this created ruleset should be activated for the campaign that owns it.
      */
-    activate?: boolean;
+    activate?: boolean | undefined;
     /**
      * The ID of the campaign that owns this entity.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * The ID of the campaign template that owns this entity.
      */
-    templateId?: number;
+    templateId?: number | undefined;
     /**
      * Timestamp indicating when this Ruleset was activated.
      */
-    activatedAt?: Date;
+    activatedAt?: Date | undefined;
 }
 
 /**
@@ -117,8 +117,8 @@ export function RulesetFromJSONTyped(json: any, ignoreDiscriminator: boolean): R
     };
 }
 
-export function RulesetToJSON(json: any): Ruleset {
-    return RulesetToJSONTyped(json, false);
+export function RulesetToJSON(value?: Ruleset | null): any {
+    return RulesetToJSONTyped(value, false);
 }
 
 export function RulesetToJSONTyped(value?: Ruleset | null, ignoreDiscriminator: boolean = false): any {

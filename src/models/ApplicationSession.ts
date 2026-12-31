@@ -42,7 +42,7 @@ export interface ApplicationSession {
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
     /**
      * The ID of the Application that owns this entity.
      */
@@ -50,11 +50,11 @@ export interface ApplicationSession {
     /**
      * The globally unique Talon.One ID of the customer that created this entity.
      */
-    profileId?: number;
+    profileId?: number | undefined;
     /**
      * Integration ID of the customer for the session.
      */
-    profileintegrationid?: string;
+    profileintegrationid?: string | undefined;
     /**
      * Any coupon code entered.
      */
@@ -100,7 +100,7 @@ export interface ApplicationSession {
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 
@@ -163,8 +163,8 @@ export function ApplicationSessionFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function ApplicationSessionToJSON(json: any): ApplicationSession {
-    return ApplicationSessionToJSONTyped(json, false);
+export function ApplicationSessionToJSON(value?: ApplicationSession | null): any {
+    return ApplicationSessionToJSONTyped(value, false);
 }
 
 export function ApplicationSessionToJSONTyped(value?: ApplicationSession | null, ignoreDiscriminator: boolean = false): any {

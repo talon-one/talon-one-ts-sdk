@@ -26,7 +26,7 @@ export interface WebhookBlockReference {
     /**
      * The display name of the webhook.
      */
-    readonly title?: string;
+    readonly title?: string | undefined;
 }
 
 /**
@@ -53,8 +53,8 @@ export function WebhookBlockReferenceFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function WebhookBlockReferenceToJSON(json: any): WebhookBlockReference {
-    return WebhookBlockReferenceToJSONTyped(json, false);
+export function WebhookBlockReferenceToJSON(value?: Omit<WebhookBlockReference, 'title'> | null): any {
+    return WebhookBlockReferenceToJSONTyped(value, false);
 }
 
 export function WebhookBlockReferenceToJSONTyped(value?: Omit<WebhookBlockReference, 'title'> | null, ignoreDiscriminator: boolean = false): any {

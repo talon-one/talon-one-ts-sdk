@@ -77,8 +77,8 @@ export function LabelTargetAudienceFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function LabelTargetAudienceToJSON(json: any): LabelTargetAudience {
-    return LabelTargetAudienceToJSONTyped(json, false);
+export function LabelTargetAudienceToJSON(value?: LabelTargetAudience | null): any {
+    return LabelTargetAudienceToJSONTyped(value, false);
 }
 
 export function LabelTargetAudienceToJSONTyped(value?: LabelTargetAudience | null, ignoreDiscriminator: boolean = false): any {

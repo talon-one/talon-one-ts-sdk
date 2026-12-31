@@ -30,7 +30,7 @@ export interface OfTypeCheckEventBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * A block discriminator of type `checkEvent`.
      */
@@ -38,7 +38,7 @@ export interface OfTypeCheckEventBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The operator applied to the event. Must be `ofType`.
      */
@@ -50,11 +50,11 @@ export interface OfTypeCheckEventBlock {
     /**
      * Conditions on the event's attributes. All must pass. A bare `attribute` name refers to an event attribute. In requests, each must be a `checkAttribute` block without `onFailure`.
      */
-    matchers?: Array<Block>;
+    matchers?: Array<Block> | undefined;
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -110,8 +110,8 @@ export function OfTypeCheckEventBlockFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function OfTypeCheckEventBlockToJSON(json: any): OfTypeCheckEventBlock {
-    return OfTypeCheckEventBlockToJSONTyped(json, false);
+export function OfTypeCheckEventBlockToJSON(value?: Omit<OfTypeCheckEventBlock, 'id'|'tags'> | null): any {
+    return OfTypeCheckEventBlockToJSONTyped(value, false);
 }
 
 export function OfTypeCheckEventBlockToJSONTyped(value?: Omit<OfTypeCheckEventBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

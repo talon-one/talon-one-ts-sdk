@@ -30,7 +30,7 @@ export interface GroupBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -38,7 +38,7 @@ export interface GroupBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * Logical operator applied across child blocks. `all` requires every child to pass, `atLeastOne` requires at least one, `none` requires all to fail.
      */
@@ -50,11 +50,11 @@ export interface GroupBlock {
     /**
      * Blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
     /**
      * Named error handlers evaluated when a specific error occurs.
      */
-    onError?: { [key: string]: Array<Block>; };
+    onError?: { [key: string]: Array<Block>; } | undefined;
 }
 
 
@@ -100,8 +100,8 @@ export function GroupBlockFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function GroupBlockToJSON(json: any): GroupBlock {
-    return GroupBlockToJSONTyped(json, false);
+export function GroupBlockToJSON(value?: Omit<GroupBlock, 'id'|'tags'> | null): any {
+    return GroupBlockToJSONTyped(value, false);
 }
 
 export function GroupBlockToJSONTyped(value?: Omit<GroupBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

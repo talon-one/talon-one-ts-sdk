@@ -62,8 +62,8 @@ export function ExperimentVerdictResponseFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function ExperimentVerdictResponseToJSON(json: any): ExperimentVerdictResponse {
-    return ExperimentVerdictResponseToJSONTyped(json, false);
+export function ExperimentVerdictResponseToJSON(value?: ExperimentVerdictResponse | null): any {
+    return ExperimentVerdictResponseToJSONTyped(value, false);
 }
 
 export function ExperimentVerdictResponseToJSONTyped(value?: ExperimentVerdictResponse | null, ignoreDiscriminator: boolean = false): any {

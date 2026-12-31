@@ -67,8 +67,8 @@ export function LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyFromJSON
     };
 }
 
-export function LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyToJSON(json: any): LoyaltyCardAddedDeductedPointsBalancesNotificationPolicy {
-    return LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyToJSONTyped(json, false);
+export function LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyToJSON(value?: LoyaltyCardAddedDeductedPointsBalancesNotificationPolicy | null): any {
+    return LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyToJSONTyped(value, false);
 }
 
 export function LoyaltyCardAddedDeductedPointsBalancesNotificationPolicyToJSONTyped(value?: LoyaltyCardAddedDeductedPointsBalancesNotificationPolicy | null, ignoreDiscriminator: boolean = false): any {

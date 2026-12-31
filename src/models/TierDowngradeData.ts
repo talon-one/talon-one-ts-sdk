@@ -34,7 +34,7 @@ export interface TierDowngradeData {
     /**
      * The name of the customer's current tier.
      */
-    currentTier?: string;
+    currentTier?: string | undefined;
     /**
      * The number of points the customer had at the time of tier downgrade.
      */
@@ -46,7 +46,7 @@ export interface TierDowngradeData {
     /**
      * The exact date and time the tier expires.
      */
-    tierExpirationDate?: Date;
+    tierExpirationDate?: Date | undefined;
     /**
      * The exact date and time the tier was changed.
      */
@@ -55,12 +55,12 @@ export interface TierDowngradeData {
      * The source of the tier change, whether from a points change or boost.
      * 
      */
-    source?: TierDowngradeDataSourceEnum;
+    source?: TierDowngradeDataSourceEnum | undefined;
     /**
      * The reason for the tier change.
      * 
      */
-    reason?: string;
+    reason?: string | undefined;
 }
 
 
@@ -111,8 +111,8 @@ export function TierDowngradeDataFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function TierDowngradeDataToJSON(json: any): TierDowngradeData {
-    return TierDowngradeDataToJSONTyped(json, false);
+export function TierDowngradeDataToJSON(value?: TierDowngradeData | null): any {
+    return TierDowngradeDataToJSONTyped(value, false);
 }
 
 export function TierDowngradeDataToJSONTyped(value?: TierDowngradeData | null, ignoreDiscriminator: boolean = false): any {

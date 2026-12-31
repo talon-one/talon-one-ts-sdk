@@ -60,8 +60,8 @@ export function ListCampaignStoreBudgetsStoreFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function ListCampaignStoreBudgetsStoreToJSON(json: any): ListCampaignStoreBudgetsStore {
-    return ListCampaignStoreBudgetsStoreToJSONTyped(json, false);
+export function ListCampaignStoreBudgetsStoreToJSON(value?: ListCampaignStoreBudgetsStore | null): any {
+    return ListCampaignStoreBudgetsStoreToJSONTyped(value, false);
 }
 
 export function ListCampaignStoreBudgetsStoreToJSONTyped(value?: ListCampaignStoreBudgetsStore | null, ignoreDiscriminator: boolean = false): any {

@@ -29,14 +29,14 @@ export interface IntegrationEventV3Request {
     /**
      * The integration ID of the store. You choose this ID when you create a store.
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
     /**
      * When using the `dry` query parameter, use this property to list the campaign to be evaluated by the Rule Engine.
      * 
      * These campaigns will be evaluated, even if they are disabled, allowing you to test specific campaigns before activating them.
      * 
      */
-    evaluableCampaignIds?: Array<number>;
+    evaluableCampaignIds?: Array<number> | undefined;
     /**
      * The name of the event. Must be a [custom event](https://docs.talon.one/docs/dev/concepts/entities/events#custom-events), not a built-in event.
      */
@@ -44,7 +44,7 @@ export interface IntegrationEventV3Request {
     /**
      * Arbitrary additional JSON properties associated with the event. They must be created in the Campaign Manager before setting them with this property. See [creating custom attributes](https://docs.talon.one/docs/product/account/dev-tools/managing-attributes#creating-a-custom-attribute).
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * The unique ID of the event. Only one event with this ID can be registered.
      * 
@@ -53,26 +53,26 @@ export interface IntegrationEventV3Request {
     /**
      * The ID of the session to reference. The session must be in `closed` state. Otherwise, the API call will fail.
      */
-    connectedSessionId?: string;
+    connectedSessionId?: string | undefined;
     /**
      * The referral code submitted with the event. The endpoint does not validate the code, and submitting a code does not redeem it. Use the "Referral code is valid" condition in the Rule Builder to validate and redeem the code, or "Referral code is valid (without redemption)" to validate without redeeming.
      * 
      */
-    referralCode?: string;
+    referralCode?: string | undefined;
     /**
      * Identifiers of the loyalty cards used during this event.
      */
-    loyaltyCards?: Array<string>;
+    loyaltyCards?: Array<string> | undefined;
     /**
      * The integration IDs of the unlocked rewards that can be used in this event.
      * 
      */
-    rewardIntegrationIds?: Array<string>;
+    rewardIntegrationIds?: Array<string> | undefined;
     /**
      * Optional list of requested information to be present on the response related to the tracking custom event.
      * 
      */
-    responseContent?: Array<IntegrationEventV3RequestResponseContentEnum>;
+    responseContent?: Array<IntegrationEventV3RequestResponseContentEnum> | undefined;
 }
 
 
@@ -127,8 +127,8 @@ export function IntegrationEventV3RequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function IntegrationEventV3RequestToJSON(json: any): IntegrationEventV3Request {
-    return IntegrationEventV3RequestToJSONTyped(json, false);
+export function IntegrationEventV3RequestToJSON(value?: IntegrationEventV3Request | null): any {
+    return IntegrationEventV3RequestToJSONTyped(value, false);
 }
 
 export function IntegrationEventV3RequestToJSONTyped(value?: IntegrationEventV3Request | null, ignoreDiscriminator: boolean = false): any {

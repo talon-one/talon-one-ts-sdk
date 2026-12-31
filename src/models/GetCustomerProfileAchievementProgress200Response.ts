@@ -62,8 +62,8 @@ export function GetCustomerProfileAchievementProgress200ResponseFromJSONTyped(js
     };
 }
 
-export function GetCustomerProfileAchievementProgress200ResponseToJSON(json: any): GetCustomerProfileAchievementProgress200Response {
-    return GetCustomerProfileAchievementProgress200ResponseToJSONTyped(json, false);
+export function GetCustomerProfileAchievementProgress200ResponseToJSON(value?: GetCustomerProfileAchievementProgress200Response | null): any {
+    return GetCustomerProfileAchievementProgress200ResponseToJSONTyped(value, false);
 }
 
 export function GetCustomerProfileAchievementProgress200ResponseToJSONTyped(value?: GetCustomerProfileAchievementProgress200Response | null, ignoreDiscriminator: boolean = false): any {

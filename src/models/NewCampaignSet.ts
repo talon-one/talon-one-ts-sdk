@@ -68,8 +68,8 @@ export function NewCampaignSetFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function NewCampaignSetToJSON(json: any): NewCampaignSet {
-    return NewCampaignSetToJSONTyped(json, false);
+export function NewCampaignSetToJSON(value?: NewCampaignSet | null): any {
+    return NewCampaignSetToJSONTyped(value, false);
 }
 
 export function NewCampaignSetToJSONTyped(value?: NewCampaignSet | null, ignoreDiscriminator: boolean = false): any {

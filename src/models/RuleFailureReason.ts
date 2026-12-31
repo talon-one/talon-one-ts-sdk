@@ -34,27 +34,27 @@ export interface RuleFailureReason {
     /**
      * The ID of the coupon that was being evaluated at the time of the rule failure.
      */
-    couponID?: number;
+    couponID?: number | undefined;
     /**
      * The code of the coupon that was being evaluated at the time of the rule failure.
      */
-    couponValue?: string;
+    couponValue?: string | undefined;
     /**
      * The ID of the referral that was being evaluated at the time of the rule failure.
      */
-    referralID?: number;
+    referralID?: number | undefined;
     /**
      * The code of the referral that was being evaluated at the time of the rule failure.
      */
-    referralValue?: string;
+    referralValue?: string | undefined;
     /**
      * The ID of the reward that was being evaluated at the time of the rule failure.
      */
-    rewardId?: number;
+    rewardId?: number | undefined;
     /**
      * The integration ID of the reward that was being evaluated at the time of the rule failure.
      */
-    rewardIntegrationId?: string;
+    rewardIntegrationId?: string | undefined;
     /**
      * The index of the rule that failed within the ruleset.
      */
@@ -66,23 +66,23 @@ export interface RuleFailureReason {
     /**
      * The index of the condition that failed.
      */
-    conditionIndex?: number;
+    conditionIndex?: number | undefined;
     /**
      * The index of the effect that failed.
      */
-    effectIndex?: number;
+    effectIndex?: number | undefined;
     /**
      * More details about the failure.
      */
-    details?: string;
+    details?: string | undefined;
     /**
      * The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
      */
-    evaluationGroupID?: number;
+    evaluationGroupID?: number | undefined;
     /**
      * The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
      */
-    evaluationGroupMode?: string;
+    evaluationGroupMode?: string | undefined;
     /**
      * The limitable action of the budget limit that was reached. For example:
      * - `setDiscount`
@@ -101,23 +101,23 @@ export interface RuleFailureReason {
      * - `addFreeItemEffect`
      * 
      */
-    budgetAction?: string;
+    budgetAction?: string | undefined;
     /**
      * The configured budget limit that was reached.
      */
-    budgetLimit?: number;
+    budgetLimit?: number | undefined;
     /**
      * The value of the budget counter at the time the limit was reached.
      */
-    budgetCounter?: number;
+    budgetCounter?: number | undefined;
     /**
      * The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to `budgetCounter` will exceed `budgetLimit`.
      */
-    budgetDelta?: number;
+    budgetDelta?: number | undefined;
     /**
      * The entities that the reached budget limit applies to.
      */
-    budgetEntities?: Array<RuleFailureReasonBudgetEntitiesEnum>;
+    budgetEntities?: Array<RuleFailureReasonBudgetEntitiesEnum> | undefined;
 }
 
 
@@ -183,8 +183,8 @@ export function RuleFailureReasonFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function RuleFailureReasonToJSON(json: any): RuleFailureReason {
-    return RuleFailureReasonToJSONTyped(json, false);
+export function RuleFailureReasonToJSON(value?: RuleFailureReason | null): any {
+    return RuleFailureReasonToJSONTyped(value, false);
 }
 
 export function RuleFailureReasonToJSONTyped(value?: RuleFailureReason | null, ignoreDiscriminator: boolean = false): any {

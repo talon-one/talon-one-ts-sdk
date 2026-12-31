@@ -27,6 +27,7 @@ export function instanceOfCreateReferralBlock1UsageLimit(value: any): value is C
     return true;
 }
 
+
 export function CreateReferralBlock1UsageLimitFromJSON(json: any): CreateReferralBlock1UsageLimit {
     return CreateReferralBlock1UsageLimitFromJSONTyped(json, false);
 }
@@ -44,8 +45,8 @@ export function CreateReferralBlock1UsageLimitFromJSONTyped(json: any, ignoreDis
     return {} as any;
 }
 
-export function CreateReferralBlock1UsageLimitToJSON(json: any): any {
-    return CreateReferralBlock1UsageLimitToJSONTyped(json, false);
+export function CreateReferralBlock1UsageLimitToJSON(value?: CreateReferralBlock1UsageLimit | null): any {
+    return CreateReferralBlock1UsageLimitToJSONTyped(value, false);
 }
 
 export function CreateReferralBlock1UsageLimitToJSONTyped(value?: CreateReferralBlock1UsageLimit | null, ignoreDiscriminator: boolean = false): any {

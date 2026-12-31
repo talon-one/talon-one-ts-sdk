@@ -23,13 +23,13 @@ export interface UpdateLoyaltyCardRequest {
      * Status of the loyalty card. Can be `active` or `inactive`.
      * 
      */
-    status?: string;
+    status?: string | undefined;
     /**
      * Set values for the [custom attributes](https://docs.talon.one/docs/dev/concepts/attributes#custom-attributes) of a loyalty card.
      * These attributes must be created in the Campaign Manager before their values can be updated through this endpoint.
      * 
      */
-    attributes?: object;
+    attributes?: object | undefined;
 }
 
 /**
@@ -55,8 +55,8 @@ export function UpdateLoyaltyCardRequestFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function UpdateLoyaltyCardRequestToJSON(json: any): UpdateLoyaltyCardRequest {
-    return UpdateLoyaltyCardRequestToJSONTyped(json, false);
+export function UpdateLoyaltyCardRequestToJSON(value?: UpdateLoyaltyCardRequest | null): any {
+    return UpdateLoyaltyCardRequestToJSONTyped(value, false);
 }
 
 export function UpdateLoyaltyCardRequestToJSONTyped(value?: UpdateLoyaltyCardRequest | null, ignoreDiscriminator: boolean = false): any {

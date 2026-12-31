@@ -34,20 +34,20 @@ export interface CustomEffectProps {
     /**
      * The index of the item in the cart item list to which the custom effect is applied.
      */
-    cartItemPosition?: number;
+    cartItemPosition?: number | undefined;
     /**
      * For cart items with quantity > 1, the sub position indicates to which item unit the custom effect is applied.
      * 
      */
-    cartItemSubPosition?: number;
+    cartItemSubPosition?: number | undefined;
     /**
      * The position of the bundle in a list of item bundles created from the same bundle definition.
      */
-    bundleIndex?: number;
+    bundleIndex?: number | undefined;
     /**
      * The name of the bundle definition.
      */
-    bundleName?: string;
+    bundleName?: string | undefined;
     /**
      * The JSON payload of the custom effect.
      */
@@ -85,8 +85,8 @@ export function CustomEffectPropsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CustomEffectPropsToJSON(json: any): CustomEffectProps {
-    return CustomEffectPropsToJSONTyped(json, false);
+export function CustomEffectPropsToJSON(value?: CustomEffectProps | null): any {
+    return CustomEffectPropsToJSONTyped(value, false);
 }
 
 export function CustomEffectPropsToJSONTyped(value?: CustomEffectProps | null, ignoreDiscriminator: boolean = false): any {

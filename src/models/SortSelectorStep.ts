@@ -74,8 +74,8 @@ export function SortSelectorStepFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function SortSelectorStepToJSON(json: any): SortSelectorStep {
-    return SortSelectorStepToJSONTyped(json, false);
+export function SortSelectorStepToJSON(value?: SortSelectorStep | null): any {
+    return SortSelectorStepToJSONTyped(value, false);
 }
 
 export function SortSelectorStepToJSONTyped(value?: SortSelectorStep | null, ignoreDiscriminator: boolean = false): any {

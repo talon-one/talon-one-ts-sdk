@@ -26,23 +26,23 @@ export interface IntegrationHubFlowConfig {
     /**
      * Number of IntegrationHub workers to run in parallel for this flow (maximum 500).
      */
-    workerCount?: number;
+    workerCount?: number | undefined;
     /**
      * Maximum number of events to send in a single message to IntegrationHub.
      */
-    maxEventsPerMessage?: number;
+    maxEventsPerMessage?: number | undefined;
     /**
      * Maximum number of retries for a IntegrationHub event before it is ignored.
      */
-    maxRetries?: number;
+    maxRetries?: number | undefined;
     /**
      * Name of the Prismatic instance that registered this flow.
      */
-    instanceName?: string;
+    instanceName?: string | undefined;
     /**
      * Name of the Prismatic integration that registered this flow.
      */
-    integrationName?: string;
+    integrationName?: string | undefined;
 }
 
 /**
@@ -73,8 +73,8 @@ export function IntegrationHubFlowConfigFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function IntegrationHubFlowConfigToJSON(json: any): IntegrationHubFlowConfig {
-    return IntegrationHubFlowConfigToJSONTyped(json, false);
+export function IntegrationHubFlowConfigToJSON(value?: IntegrationHubFlowConfig | null): any {
+    return IntegrationHubFlowConfigToJSONTyped(value, false);
 }
 
 export function IntegrationHubFlowConfigToJSONTyped(value?: IntegrationHubFlowConfig | null, ignoreDiscriminator: boolean = false): any {

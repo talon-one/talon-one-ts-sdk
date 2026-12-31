@@ -40,7 +40,7 @@ export interface NewWebhook {
     /**
      * A description of the webhook.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * Indicates if the webhook is a draft.
      */
@@ -60,7 +60,7 @@ export interface NewWebhook {
     /**
      * API payload (supports templating using parameters) for this webhook.
      */
-    payload?: string;
+    payload?: string | undefined;
     /**
      * Array of template argument definitions.
      */
@@ -72,7 +72,7 @@ export interface NewWebhook {
     /**
      * The ID of the credential that this webhook is using.
      */
-    authenticationId?: number;
+    authenticationId?: number | undefined;
 }
 
 
@@ -129,8 +129,8 @@ export function NewWebhookFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function NewWebhookToJSON(json: any): NewWebhook {
-    return NewWebhookToJSONTyped(json, false);
+export function NewWebhookToJSON(value?: NewWebhook | null): any {
+    return NewWebhookToJSONTyped(value, false);
 }
 
 export function NewWebhookToJSONTyped(value?: NewWebhook | null, ignoreDiscriminator: boolean = false): any {

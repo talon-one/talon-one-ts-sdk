@@ -136,8 +136,8 @@ export function LoyaltyAddedDeductedPointsBalancesNotificationFromJSONTyped(json
     };
 }
 
-export function LoyaltyAddedDeductedPointsBalancesNotificationToJSON(json: any): LoyaltyAddedDeductedPointsBalancesNotification {
-    return LoyaltyAddedDeductedPointsBalancesNotificationToJSONTyped(json, false);
+export function LoyaltyAddedDeductedPointsBalancesNotificationToJSON(value?: LoyaltyAddedDeductedPointsBalancesNotification | null): any {
+    return LoyaltyAddedDeductedPointsBalancesNotificationToJSONTyped(value, false);
 }
 
 export function LoyaltyAddedDeductedPointsBalancesNotificationToJSONTyped(value?: LoyaltyAddedDeductedPointsBalancesNotification | null, ignoreDiscriminator: boolean = false): any {

@@ -118,8 +118,8 @@ export function OutgoingIntegrationTemplateWithConfigurationDetailsFromJSONTyped
     };
 }
 
-export function OutgoingIntegrationTemplateWithConfigurationDetailsToJSON(json: any): OutgoingIntegrationTemplateWithConfigurationDetails {
-    return OutgoingIntegrationTemplateWithConfigurationDetailsToJSONTyped(json, false);
+export function OutgoingIntegrationTemplateWithConfigurationDetailsToJSON(value?: OutgoingIntegrationTemplateWithConfigurationDetails | null): any {
+    return OutgoingIntegrationTemplateWithConfigurationDetailsToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationTemplateWithConfigurationDetailsToJSONTyped(value?: OutgoingIntegrationTemplateWithConfigurationDetails | null, ignoreDiscriminator: boolean = false): any {

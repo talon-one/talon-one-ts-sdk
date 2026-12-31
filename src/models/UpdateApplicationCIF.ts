@@ -22,19 +22,19 @@ export interface UpdateApplicationCIF {
     /**
      * A short description of the Application cart item filter.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The ID of the expression that the Application cart item filter uses.
      */
-    activeExpressionId?: number;
+    activeExpressionId?: number | undefined;
     /**
      * The ID of the user who last updated the Application cart item filter.
      */
-    modifiedBy?: number;
+    modifiedBy?: number | undefined;
     /**
      * Timestamp of the most recent update to the Application cart item filter.
      */
-    modified?: Date;
+    modified?: Date | undefined;
 }
 
 /**
@@ -62,8 +62,8 @@ export function UpdateApplicationCIFFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function UpdateApplicationCIFToJSON(json: any): UpdateApplicationCIF {
-    return UpdateApplicationCIFToJSONTyped(json, false);
+export function UpdateApplicationCIFToJSON(value?: UpdateApplicationCIF | null): any {
+    return UpdateApplicationCIFToJSONTyped(value, false);
 }
 
 export function UpdateApplicationCIFToJSONTyped(value?: UpdateApplicationCIF | null, ignoreDiscriminator: boolean = false): any {

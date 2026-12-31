@@ -62,8 +62,8 @@ export function BulkApplicationNotificationFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function BulkApplicationNotificationToJSON(json: any): BulkApplicationNotification {
-    return BulkApplicationNotificationToJSONTyped(json, false);
+export function BulkApplicationNotificationToJSON(value?: BulkApplicationNotification | null): any {
+    return BulkApplicationNotificationToJSONTyped(value, false);
 }
 
 export function BulkApplicationNotificationToJSONTyped(value?: BulkApplicationNotification | null, ignoreDiscriminator: boolean = false): any {

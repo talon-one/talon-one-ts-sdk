@@ -46,7 +46,7 @@ export interface MCPOAuthStaticClientWithSecret {
     /**
      * The date the client credentials expire.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The generated client secret. Only returned once on creation.
      */
@@ -89,8 +89,8 @@ export function MCPOAuthStaticClientWithSecretFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function MCPOAuthStaticClientWithSecretToJSON(json: any): MCPOAuthStaticClientWithSecret {
-    return MCPOAuthStaticClientWithSecretToJSONTyped(json, false);
+export function MCPOAuthStaticClientWithSecretToJSON(value?: MCPOAuthStaticClientWithSecret | null): any {
+    return MCPOAuthStaticClientWithSecretToJSONTyped(value, false);
 }
 
 export function MCPOAuthStaticClientWithSecretToJSONTyped(value?: MCPOAuthStaticClientWithSecret | null, ignoreDiscriminator: boolean = false): any {

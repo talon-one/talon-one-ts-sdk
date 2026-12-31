@@ -22,33 +22,33 @@ export interface CouponDeletionFilters {
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    startsAfter?: Date;
+    startsAfter?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    startsBefore?: Date;
+    startsBefore?: Date | undefined;
     /**
      * - `expired`: Matches coupons in which the expiration date is set and in the past.
      * - `validNow`: Matches coupons in which the start date is null or in the past and the expiration date is null or in the future.
      * - `validFuture`: Matches coupons in which the start date is set and in the future.
      * 
      */
-    valid?: CouponDeletionFiltersValidEnum;
+    valid?: CouponDeletionFiltersValidEnum | undefined;
     /**
      * - `true`: only coupons where `usageCounter < usageLimit` will be returned.
      * - `false`: only coupons where `usageCounter >= usageLimit` will be returned.
      * - This field cannot be used in conjunction with the `usable` query parameter.
      * 
      */
-    usable?: boolean;
+    usable?: boolean | undefined;
     /**
      * - `true`: only coupons where `usageCounter > 0` will be returned.
      * - `false`: only coupons where `usageCounter = 0` will be returned.
@@ -56,36 +56,36 @@ export interface CouponDeletionFilters {
      * **Note:** This field cannot be used in conjunction with the `usable` query parameter.
      * 
      */
-    redeemed?: boolean;
+    redeemed?: boolean | undefined;
     /**
      * Filter results by match with a profile id specified in the coupon's `RecipientIntegrationId` field.
      * 
      */
-    recipientIntegrationId?: string;
+    recipientIntegrationId?: string | undefined;
     /**
      * Filter results to an exact case-insensitive matching against the coupon code
      */
-    exactMatch?: boolean;
+    exactMatch?: boolean | undefined;
     /**
      * Filter results by the coupon code
      */
-    value?: string;
+    value?: string | undefined;
     /**
      * Filter results by batches of coupons
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * Filter the results by matching them with the ID of a referral. This filter shows the coupons created by redeeming a referral code.
      */
-    referralId?: number;
+    referralId?: number | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    expiresAfter?: Date;
+    expiresAfter?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    expiresBefore?: Date;
+    expiresBefore?: Date | undefined;
 }
 
 
@@ -135,8 +135,8 @@ export function CouponDeletionFiltersFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function CouponDeletionFiltersToJSON(json: any): CouponDeletionFilters {
-    return CouponDeletionFiltersToJSONTyped(json, false);
+export function CouponDeletionFiltersToJSON(value?: CouponDeletionFilters | null): any {
+    return CouponDeletionFiltersToJSONTyped(value, false);
 }
 
 export function CouponDeletionFiltersToJSONTyped(value?: CouponDeletionFilters | null, ignoreDiscriminator: boolean = false): any {

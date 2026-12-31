@@ -44,7 +44,7 @@ export interface CheckAttributeBlockBase {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -52,7 +52,7 @@ export interface CheckAttributeBlockBase {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The comparison operator applied to the attribute.
      */
@@ -64,47 +64,47 @@ export interface CheckAttributeBlockBase {
     /**
      * The comparison value for scalar operators. To compare only some parts of a time, use a `MaskedTime` object with `equals` or `not(equals)`, or a list of them with `oneOf` or `not(oneOf)`. With `equals` or `not(equals)`, an RFC3339 timestamp matches on the date only.
      */
-    value?: any | null;
+    value?: any | null | undefined;
     /**
      * The minimum value allowed for the `between` operator.
      */
-    min?: any | null;
+    min?: any | null | undefined;
     /**
      * The maximum value allowed for the `between` operator.
      */
-    max?: any | null;
+    max?: any | null | undefined;
     /**
      * 
      */
-    start?: CheckAttributeBlockBase1Start;
+    start?: CheckAttributeBlockBase1Start | undefined;
     /**
      * 
      */
-    end?: CheckAttributeBlockBase1End;
+    end?: CheckAttributeBlockBase1End | undefined;
     /**
      * Whether the range for `within` and `not(within)` includes `start`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
      */
-    startInclusive?: boolean;
+    startInclusive?: boolean | undefined;
     /**
      * Whether the range for `within` and `not(within)` includes `end`. Must be `true` for `MaskedTime` bounds and `false` otherwise. Defaults to the required value.
      */
-    endInclusive?: boolean;
+    endInclusive?: boolean | undefined;
     /**
      * Whether to compare times without converting them to the time zone of the Application. Applies to `equals` and `not(equals)` with a `MaskedTime` object (default `false`) or an RFC3339 timestamp (default `true`). `oneOf` and `not(oneOf)` with a list of `MaskedTime` objects ignore this property and do not convert time zones. Must be `false` or omitted for `within` and `not(within)`.
      */
-    timezoneInsensitive?: boolean;
+    timezoneInsensitive?: boolean | undefined;
     /**
      * The set of values to match against for list operators. For location operators (`in`, `not(in)`), an array of objects with a `geometry` (see `GeoJSONGeometry`) and an optional `name`, or a string reference to a list attribute. For `oneOf` and `not(oneOf)`, a list of `MaskedTime` objects with the same components.
      */
-    values?: any | null;
+    values?: any | null | undefined;
     /**
      * The count threshold for `containsAtLeast` and `containsExactly` operators.
      */
-    count?: any | null;
+    count?: any | null | undefined;
     /**
      * Promotion blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
 }
 
 
@@ -189,8 +189,8 @@ export function CheckAttributeBlockBaseFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function CheckAttributeBlockBaseToJSON(json: any): CheckAttributeBlockBase {
-    return CheckAttributeBlockBaseToJSONTyped(json, false);
+export function CheckAttributeBlockBaseToJSON(value?: Omit<CheckAttributeBlockBase, 'id'|'tags'> | null): any {
+    return CheckAttributeBlockBaseToJSONTyped(value, false);
 }
 
 export function CheckAttributeBlockBaseToJSONTyped(value?: Omit<CheckAttributeBlockBase, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

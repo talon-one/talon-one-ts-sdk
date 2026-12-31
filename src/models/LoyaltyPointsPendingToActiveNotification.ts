@@ -80,8 +80,8 @@ export function LoyaltyPointsPendingToActiveNotificationFromJSONTyped(json: any,
     };
 }
 
-export function LoyaltyPointsPendingToActiveNotificationToJSON(json: any): LoyaltyPointsPendingToActiveNotification {
-    return LoyaltyPointsPendingToActiveNotificationToJSONTyped(json, false);
+export function LoyaltyPointsPendingToActiveNotificationToJSON(value?: LoyaltyPointsPendingToActiveNotification | null): any {
+    return LoyaltyPointsPendingToActiveNotificationToJSONTyped(value, false);
 }
 
 export function LoyaltyPointsPendingToActiveNotificationToJSONTyped(value?: LoyaltyPointsPendingToActiveNotification | null, ignoreDiscriminator: boolean = false): any {

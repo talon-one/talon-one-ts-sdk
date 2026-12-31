@@ -80,8 +80,8 @@ export function CampaignStoreBudgetFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function CampaignStoreBudgetToJSON(json: any): CampaignStoreBudget {
-    return CampaignStoreBudgetToJSONTyped(json, false);
+export function CampaignStoreBudgetToJSON(value?: CampaignStoreBudget | null): any {
+    return CampaignStoreBudgetToJSONTyped(value, false);
 }
 
 export function CampaignStoreBudgetToJSONTyped(value?: CampaignStoreBudget | null, ignoreDiscriminator: boolean = false): any {

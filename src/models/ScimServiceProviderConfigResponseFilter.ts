@@ -22,11 +22,11 @@ export interface ScimServiceProviderConfigResponseFilter {
     /**
      * The maximum number of resources that can be returned in a single filtered query response.
      */
-    maxResults?: number;
+    maxResults?: number | undefined;
     /**
      * Indicates whether the SCIM service provider supports filtering operations.
      */
-    supported?: boolean;
+    supported?: boolean | undefined;
 }
 
 /**
@@ -52,8 +52,8 @@ export function ScimServiceProviderConfigResponseFilterFromJSONTyped(json: any, 
     };
 }
 
-export function ScimServiceProviderConfigResponseFilterToJSON(json: any): ScimServiceProviderConfigResponseFilter {
-    return ScimServiceProviderConfigResponseFilterToJSONTyped(json, false);
+export function ScimServiceProviderConfigResponseFilterToJSON(value?: ScimServiceProviderConfigResponseFilter | null): any {
+    return ScimServiceProviderConfigResponseFilterToJSONTyped(value, false);
 }
 
 export function ScimServiceProviderConfigResponseFilterToJSONTyped(value?: ScimServiceProviderConfigResponseFilter | null, ignoreDiscriminator: boolean = false): any {

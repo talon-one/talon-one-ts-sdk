@@ -30,19 +30,19 @@ export interface ScimBaseUser {
     /**
      * Status of the user.
      */
-    active?: boolean;
+    active?: boolean | undefined;
     /**
      * Display name of the user.
      */
-    displayName?: string;
+    displayName?: string | undefined;
     /**
      * Unique identifier of the user. This is usually an email address.
      */
-    userName?: string;
+    userName?: string | undefined;
     /**
      * 
      */
-    name?: ScimBaseUserName;
+    name?: ScimBaseUserName | undefined;
 }
 
 /**
@@ -70,8 +70,8 @@ export function ScimBaseUserFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function ScimBaseUserToJSON(json: any): ScimBaseUser {
-    return ScimBaseUserToJSONTyped(json, false);
+export function ScimBaseUserToJSON(value?: ScimBaseUser | null): any {
+    return ScimBaseUserToJSONTyped(value, false);
 }
 
 export function ScimBaseUserToJSONTyped(value?: ScimBaseUser | null, ignoreDiscriminator: boolean = false): any {

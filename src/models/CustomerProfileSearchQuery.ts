@@ -22,15 +22,15 @@ export interface CustomerProfileSearchQuery {
     /**
      * Properties to match against a customer profile. All provided attributes will be exactly matched against profile attributes.
      */
-    attributes?: object;
+    attributes?: object | undefined;
     /**
      * 
      */
-    integrationIDs?: Array<string>;
+    integrationIDs?: Array<string> | undefined;
     /**
      * 
      */
-    profileIDs?: Array<number>;
+    profileIDs?: Array<number> | undefined;
 }
 
 /**
@@ -57,8 +57,8 @@ export function CustomerProfileSearchQueryFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function CustomerProfileSearchQueryToJSON(json: any): CustomerProfileSearchQuery {
-    return CustomerProfileSearchQueryToJSONTyped(json, false);
+export function CustomerProfileSearchQueryToJSON(value?: CustomerProfileSearchQuery | null): any {
+    return CustomerProfileSearchQueryToJSONTyped(value, false);
 }
 
 export function CustomerProfileSearchQueryToJSONTyped(value?: CustomerProfileSearchQuery | null, ignoreDiscriminator: boolean = false): any {

@@ -32,13 +32,13 @@ export interface NewExperiment {
      *   assigned based on audience membership.
      * 
      */
-    assignmentType?: NewExperimentAssignmentTypeEnum;
+    assignmentType?: NewExperimentAssignmentTypeEnum | undefined;
     /**
      * Deprecated. Use `assignmentType` instead. Either `assignmentType` or `isVariantAssignmentExternal` must be provided. - false - The variant assignment is handled internally by Talon.One. - true - The variant assignment is handled externally.
      * 
      * @deprecated
      */
-    isVariantAssignmentExternal?: boolean;
+    isVariantAssignmentExternal?: boolean | undefined;
     /**
      * 
      */
@@ -52,7 +52,7 @@ export interface NewExperiment {
      * A description of the experiment goal. Provides context for the AI summary and helps it interpret the outcome of the experiment against the stated goal.
      * 
      */
-    goalDescription?: string;
+    goalDescription?: string | undefined;
 }
 
 
@@ -106,8 +106,8 @@ export function NewExperimentFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function NewExperimentToJSON(json: any): NewExperiment {
-    return NewExperimentToJSONTyped(json, false);
+export function NewExperimentToJSON(value?: NewExperiment | null): any {
+    return NewExperimentToJSONTyped(value, false);
 }
 
 export function NewExperimentToJSONTyped(value?: NewExperiment | null, ignoreDiscriminator: boolean = false): any {

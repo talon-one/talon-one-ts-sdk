@@ -34,7 +34,7 @@ export interface RewardEligibility {
     /**
      * The reasons the customer is not eligible for the reward. Empty when `passed` is `true`.
      */
-    details?: Array<RewardEligibilityFailureDetails>;
+    details?: Array<RewardEligibilityFailureDetails> | undefined;
 }
 
 /**
@@ -61,8 +61,8 @@ export function RewardEligibilityFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function RewardEligibilityToJSON(json: any): RewardEligibility {
-    return RewardEligibilityToJSONTyped(json, false);
+export function RewardEligibilityToJSON(value?: RewardEligibility | null): any {
+    return RewardEligibilityToJSONTyped(value, false);
 }
 
 export function RewardEligibilityToJSONTyped(value?: RewardEligibility | null, ignoreDiscriminator: boolean = false): any {

@@ -48,8 +48,8 @@ export function OutboundLogStreamCursorFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function OutboundLogStreamCursorToJSON(json: any): OutboundLogStreamCursor {
-    return OutboundLogStreamCursorToJSONTyped(json, false);
+export function OutboundLogStreamCursorToJSON(value?: OutboundLogStreamCursor | null): any {
+    return OutboundLogStreamCursorToJSONTyped(value, false);
 }
 
 export function OutboundLogStreamCursorToJSONTyped(value?: OutboundLogStreamCursor | null, ignoreDiscriminator: boolean = false): any {

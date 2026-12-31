@@ -938,14 +938,14 @@ export interface CreateCouponsRequest {
      * - `no`: Returns a 200 response that contains the created coupons.
      * 
      */
-    silent?: string;
+    silent?: string | undefined;
     /**
      * Possible values: `yes` or `no`.
      * - `yes`: Returns all created coupons. Requires `silent` to be `no`; otherwise a 400 error is returned.
      * - `no`: Returns at most 1000 created coupons.
      * 
      */
-    full?: string;
+    full?: string | undefined;
 }
 
 export interface CreateCouponsAsynchronouslyRequest {
@@ -997,7 +997,7 @@ export interface CreateCouponsForMultipleRecipientsRequest {
      * - `no`: Returns a 200 response that contains the updated customer profiles.
      * 
      */
-    silent?: string;
+    silent?: string | undefined;
 }
 
 export interface CreateInviteEmailRequest {
@@ -1139,14 +1139,14 @@ export interface DeleteCampaignStoreBudgetsRequest {
     /**
      * The action that this budget is limiting.
      */
-    action?: DeleteCampaignStoreBudgetsActionEnum;
+    action?: DeleteCampaignStoreBudgetsActionEnum | undefined;
     /**
      * The period to which the limit applies.
      * 
      * **Note**: For budgets with no period, set this to `overall`.
      * 
      */
-    period?: DeleteCampaignStoreBudgetsPeriodEnum;
+    period?: DeleteCampaignStoreBudgetsPeriodEnum | undefined;
 }
 
 export interface DeleteCollectionRequest {
@@ -1193,61 +1193,61 @@ export interface DeleteCouponsRequest {
     /**
      * Filter results performing case-insensitive matching against the coupon code. Both the code and the query are folded to remove all non-alpha-numeric characters.
      */
-    value?: string;
+    value?: string | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon start date timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    startsAfter?: Date;
+    startsAfter?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon start date timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    startsBefore?: Date;
+    startsBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon expiration date timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    expiresAfter?: Date;
+    expiresAfter?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon expiration date timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    expiresBefore?: Date;
+    expiresBefore?: Date | undefined;
     /**
      * - `expired`: Matches coupons in which the expiration date is set and in the past.
      * - `validNow`: Matches coupons in which start date is null or in the past and expiration date is null or in the future.
      * - `validFuture`: Matches coupons in which start date is set and in the future.
      * 
      */
-    valid?: DeleteCouponsValidEnum;
+    valid?: DeleteCouponsValidEnum | undefined;
     /**
      * Filter results by batches of coupons
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * - `true`: only coupons where `usageCounter < usageLimit` will be returned.
      * - `false`: only coupons where `usageCounter >= usageLimit` will be returned.
      * 
      */
-    usable?: DeleteCouponsUsableEnum;
+    usable?: DeleteCouponsUsableEnum | undefined;
     /**
      * Filter the results by matching them with the ID of a referral. This filter shows the coupons created by redeeming a referral code.
      */
-    referralId?: number;
+    referralId?: number | undefined;
     /**
      * Filter results by match with a profile ID specified in the coupon's `RecipientIntegrationId` field.
      * 
      */
-    recipientIntegrationId?: string;
+    recipientIntegrationId?: string | undefined;
     /**
      * Filter results to an exact case-insensitive matching against the coupon code
      */
-    exactMatch?: boolean;
+    exactMatch?: boolean | undefined;
 }
 
 export interface DeleteLoyaltyCardRequest {
@@ -1396,7 +1396,7 @@ export interface ExportApplicationCampaignAnalyticsRequest {
      * **Note:** If no campaigns are specified, data for all the campaigns in the Application is returned.
      * 
      */
-    campaignIds?: Array<string>;
+    campaignIds?: Array<string> | undefined;
 }
 
 export interface ExportAudiencesMembershipsRequest {
@@ -1418,14 +1418,14 @@ export interface ExportCampaignStoreBudgetsRequest {
     /**
      * The action that this budget is limiting.
      */
-    action?: ExportCampaignStoreBudgetsActionEnum;
+    action?: ExportCampaignStoreBudgetsActionEnum | undefined;
     /**
      * The period to which the limit applies.
      * 
      * **Note**: For budgets with no period, set this to `overall`.
      * 
      */
-    period?: ExportCampaignStoreBudgetsPeriodEnum;
+    period?: ExportCampaignStoreBudgetsPeriodEnum | undefined;
 }
 
 export interface ExportCampaignStoresRequest {
@@ -1478,56 +1478,56 @@ export interface ExportCouponsRequest {
     /**
      * Filter results by campaign ID.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Filter results performing case-insensitive matching against the coupon code. Both the code and the query are folded to remove all non-alpha-numeric characters.
      */
-    value?: string;
+    value?: string | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Either "expired", "validNow", or "validFuture". The first option matches coupons in which the expiration date is set and in the past. The second matches coupons in which start date is null or in the past and expiration date is null or in the future, the third matches coupons in which start date is set and in the future.
      * 
      */
-    valid?: ExportCouponsValidEnum;
+    valid?: ExportCouponsValidEnum | undefined;
     /**
      * Either "true" or "false". If "true", only coupons where `usageCounter < usageLimit` will be returned, "false" will return only coupons where `usageCounter >= usageLimit`.
      * 
      */
-    usable?: ExportCouponsUsableEnum;
+    usable?: ExportCouponsUsableEnum | undefined;
     /**
      * Filter the results by matching them with the ID of a referral. This filter shows the coupons created by redeeming a referral code.
      */
-    referralId?: number;
+    referralId?: number | undefined;
     /**
      * Filter results by match with a profile id specified in the coupon's RecipientIntegrationId field.
      */
-    recipientIntegrationId?: string;
+    recipientIntegrationId?: string | undefined;
     /**
      * Filter results by batches of coupons
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * Filter results to an exact case-insensitive matching against the coupon code.
      */
-    exactMatch?: boolean;
+    exactMatch?: boolean | undefined;
     /**
      * Determines the format of dates in the export document.
      */
-    dateFormat?: ExportCouponsDateFormatEnum;
+    dateFormat?: ExportCouponsDateFormatEnum | undefined;
     /**
      * Filter results by the state of the campaign.
      * 
@@ -1538,23 +1538,23 @@ export interface ExportCouponsRequest {
      * - `archived`: Campaigns that are archived.
      * 
      */
-    campaignState?: ExportCouponsCampaignStateEnum;
+    campaignState?: ExportCouponsCampaignStateEnum | undefined;
     /**
      * Filter results to only return the coupon codes (`value` column) without the associated coupon data.
      */
-    valuesOnly?: boolean;
+    valuesOnly?: boolean | undefined;
     /**
      * Timestamp that filters the results to only contain coupons deleted before this date. Must be an RFC3339 timestamp string. You can use any time zone setting. Talon.One will convert to UTC internally.
      * 
      * **Note:** Only coupons deleted in the last 7 days will appear in the results.
      */
-    deletedBefore?: Date;
+    deletedBefore?: Date | undefined;
     /**
      * Timestamp that filters the results to only contain coupons deleted after this date. Must be an RFC3339 timestamp string. You can use any time zone setting. Talon.One will convert to UTC internally.
      * 
      * **Note:** Only coupons deleted in the last 7 days will appear in the results.
      */
-    deletedAfter?: Date;
+    deletedAfter?: Date | undefined;
 }
 
 export interface ExportCustomerSessionsRequest {
@@ -1565,31 +1565,31 @@ export interface ExportCustomerSessionsRequest {
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string.
      */
-    updatedBefore?: Date;
+    updatedBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string.
      */
-    updatedAfter?: Date;
+    updatedAfter?: Date | undefined;
     /**
      * Only return sessions for the customer that matches this customer integration ID.
      */
-    profileIntegrationId?: string;
+    profileIntegrationId?: string | undefined;
     /**
      * Determines the format of dates in the export document.
      */
-    dateFormat?: ExportCustomerSessionsDateFormatEnum;
+    dateFormat?: ExportCustomerSessionsDateFormatEnum | undefined;
     /**
      * Filter results by state.
      */
-    customerSessionState?: ExportCustomerSessionsCustomerSessionStateEnum;
+    customerSessionState?: ExportCustomerSessionsCustomerSessionStateEnum | undefined;
 }
 
 export interface ExportCustomersTiersRequest {
@@ -1600,11 +1600,11 @@ export interface ExportCustomersTiersRequest {
     /**
      * An array of subledgers IDs to filter the export by.
      */
-    subledgerIds?: Array<string>;
+    subledgerIds?: Array<string> | undefined;
     /**
      * An array of tier names to filter the export by.
      */
-    tierNames?: Array<string>;
+    tierNames?: Array<string> | undefined;
 }
 
 export interface ExportEffectsRequest {
@@ -1615,19 +1615,19 @@ export interface ExportEffectsRequest {
     /**
      * Filter results by campaign ID.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Determines the format of dates in the export document.
      */
-    dateFormat?: ExportEffectsDateFormatEnum;
+    dateFormat?: ExportEffectsDateFormatEnum | undefined;
 }
 
 export interface ExportLoyaltyBalanceRequest {
@@ -1663,7 +1663,7 @@ export interface ExportLoyaltyBalanceRequest {
      * > away from the time the request is processed, `spentBalance` is `150`.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * Filters which balance fields are included in the CSV export. `currentBalance`
      * is always returned.
@@ -1681,7 +1681,7 @@ export interface ExportLoyaltyBalanceRequest {
      * Multiple values must be provided as a comma-separated list.
      * 
      */
-    balances?: string;
+    balances?: string | undefined;
 }
 
 export interface ExportLoyaltyBalancesRequest {
@@ -1718,7 +1718,7 @@ export interface ExportLoyaltyBalancesRequest {
      * > away from the time the request is processed, `spentBalance` is `150`.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * Filters which balance fields are included in the CSV export. `currentBalance`
      * is always returned.
@@ -1736,7 +1736,7 @@ export interface ExportLoyaltyBalancesRequest {
      * Multiple values must be provided as a comma-separated list.
      * 
      */
-    balances?: string;
+    balances?: string | undefined;
     /**
      * Filters the results to specific subledgers.
      * 
@@ -1745,7 +1745,7 @@ export interface ExportLoyaltyBalancesRequest {
      *   and main ledger data for the specified loyalty program.
      * 
      */
-    subledgerIds?: Array<string>;
+    subledgerIds?: Array<string> | undefined;
 }
 
 export interface ExportLoyaltyCardBalancesRequest {
@@ -1779,7 +1779,7 @@ export interface ExportLoyaltyCardBalancesRequest {
      * > `spentBalance` is `150`.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * Filters which balance fields are included in the CSV export. By default,
      * all balance fields are included. When this parameter is provided, only the
@@ -1799,7 +1799,7 @@ export interface ExportLoyaltyCardBalancesRequest {
      * - Providing an unsupported or invalid value returns a `400 Bad Request` error.
      * 
      */
-    balances?: string;
+    balances?: string | undefined;
 }
 
 export interface ExportLoyaltyCardLedgerRequest {
@@ -1845,7 +1845,7 @@ export interface ExportLoyaltyCardLedgerRequest {
     /**
      * Determines the format of dates in the export document.
      */
-    dateFormat?: ExportLoyaltyCardLedgerDateFormatEnum;
+    dateFormat?: ExportLoyaltyCardLedgerDateFormatEnum | undefined;
     /**
      * Whether to include the UUIDs of transactions referenced by deductions. When set
      * to `true`, the UUIDs are included in the `referencetransactionuuids` column
@@ -1855,7 +1855,7 @@ export interface ExportLoyaltyCardLedgerRequest {
      *  when no date filter is applied to a large transaction history.        
      * 
      */
-    includeReferences?: boolean;
+    includeReferences?: boolean | undefined;
 }
 
 export interface ExportLoyaltyCardsRequest {
@@ -1868,25 +1868,25 @@ export interface ExportLoyaltyCardsRequest {
     /**
      * Filter results by loyalty card batch ID.
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * Only return loyalty cards created before this timestamp.
      * 
      * **Note:** This must be an RFC3339 timestamp string.
      * 
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Only return loyalty cards created after this timestamp.
      * 
      * **Note:** This must be an RFC3339 timestamp string.
      * 
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Determines the format of dates in the export document.
      */
-    dateFormat?: ExportLoyaltyCardsDateFormatEnum;
+    dateFormat?: ExportLoyaltyCardsDateFormatEnum | undefined;
 }
 
 export interface ExportLoyaltyJoinDatesRequest {
@@ -1933,7 +1933,7 @@ export interface ExportLoyaltyLedgerRequest {
     /**
      * Determines the format of dates in the export document.
      */
-    dateFormat?: ExportLoyaltyLedgerDateFormatEnum;
+    dateFormat?: ExportLoyaltyLedgerDateFormatEnum | undefined;
     /**
      * Whether to include the UUIDs of transactions referenced by deductions. When set
      * to `true`, the UUIDs are included in the `referencetransactionuuids` column
@@ -1943,7 +1943,7 @@ export interface ExportLoyaltyLedgerRequest {
      * when no date filter is applied to a large transaction history.
      * 
      */
-    includeReferences?: boolean;
+    includeReferences?: boolean | undefined;
 }
 
 export interface ExportPoolGiveawaysRequest {
@@ -1954,11 +1954,11 @@ export interface ExportPoolGiveawaysRequest {
     /**
      * Timestamp that filters the results to only contain giveaways created before this date. Must be an RFC3339 timestamp string.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Timestamp that filters the results to only contain giveaways created after this date. Must be an RFC3339 timestamp string.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
 }
 
 export interface ExportReferralsRequest {
@@ -1969,36 +1969,36 @@ export interface ExportReferralsRequest {
     /**
      * Filter results by campaign ID.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the referral creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the referral creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * - `expired`: Matches referrals in which the expiration date is set and in the past.
      * - `validNow`: Matches referrals in which start date is null or in the past and expiration date is null or in the future.
      * - `validFuture`: Matches referrals in which start date is set and in the future.
      * 
      */
-    valid?: ExportReferralsValidEnum;
+    valid?: ExportReferralsValidEnum | undefined;
     /**
      * - `true`, only referrals where `usageCounter < usageLimit` will be returned.
      * - `false`, only referrals where `usageCounter >= usageLimit` will be returned.
      * 
      */
-    usable?: ExportReferralsUsableEnum;
+    usable?: ExportReferralsUsableEnum | undefined;
     /**
      * Filter results by batches of referrals
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * Determines the format of dates in the export document.
      */
-    dateFormat?: ExportReferralsDateFormatEnum;
+    dateFormat?: ExportReferralsDateFormatEnum | undefined;
 }
 
 export interface GenerateCouponRejectionsRequest {
@@ -2009,17 +2009,17 @@ export interface GenerateCouponRejectionsRequest {
     /**
      * Filter results by Application ID.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * The [ISO-639](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes) code of the language
      * in which the summary will be generated.
      * 
      */
-    language?: string;
+    language?: string | undefined;
     /**
      * The coupon code for which to get the rejection reason.
      */
-    couponCode?: string;
+    couponCode?: string | undefined;
 }
 
 export interface GetAccessLogsWithoutTotalCountRequest {
@@ -2050,30 +2050,30 @@ export interface GetAccessLogsWithoutTotalCountRequest {
     /**
      * Only return results where the request path matches the given regular expression.
      */
-    path?: string;
+    path?: string | undefined;
     /**
      * Only return results where the request method matches the given regular expression.
      */
-    method?: GetAccessLogsWithoutTotalCountMethodEnum;
+    method?: GetAccessLogsWithoutTotalCountMethodEnum | undefined;
     /**
      * Filter results by HTTP status codes.
      */
-    status?: GetAccessLogsWithoutTotalCountStatusEnum;
+    status?: GetAccessLogsWithoutTotalCountStatusEnum | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface GetAccountRequest {
@@ -2138,18 +2138,18 @@ export interface GetAdditionalCostsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface GetApplicationRequest {
@@ -2206,18 +2206,18 @@ export interface GetApplicationCustomerFriendsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -2225,7 +2225,7 @@ export interface GetApplicationCustomerFriendsRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
 }
 
 export interface GetApplicationCustomersRequest {
@@ -2236,15 +2236,15 @@ export interface GetApplicationCustomersRequest {
     /**
      * Filter results performing an exact matching against the profile integration identifier.
      */
-    integrationId?: string;
+    integrationId?: string | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -2252,11 +2252,11 @@ export interface GetApplicationCustomersRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
     /**
      * When set to `true`, the `loyaltyProgramJoinDates` property returns the dates on which each customer joined the profile-based loyalty programs they are part of. This might decrease performance on large data sets.
      */
-    withLoyaltyMemberships?: boolean;
+    withLoyaltyMemberships?: boolean | undefined;
 }
 
 export interface GetApplicationCustomersByAttributesRequest {
@@ -2271,11 +2271,11 @@ export interface GetApplicationCustomersByAttributesRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -2283,11 +2283,11 @@ export interface GetApplicationCustomersByAttributesRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
     /**
      * When set to `true`, the `loyaltyProgramJoinDates` property returns the dates on which each customer joined the profile-based loyalty programs they are part of. This might decrease performance on large data sets.
      */
-    withLoyaltyMemberships?: boolean;
+    withLoyaltyMemberships?: boolean | undefined;
 }
 
 export interface GetApplicationEventTypesRequest {
@@ -2298,18 +2298,18 @@ export interface GetApplicationEventTypesRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface GetApplicationEventsWithoutTotalCountRequest {
@@ -2320,66 +2320,66 @@ export interface GetApplicationEventsWithoutTotalCountRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Comma-separated list of types by which to filter events. Must be exact match(es).
      */
-    type?: string;
+    type?: string | undefined;
     /**
      * Only return events created before this date. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Only return events created after this date. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Session integration ID filter for events. Must be exact match.
      */
-    session?: string;
+    session?: string | undefined;
     /**
      * Profile integration ID filter for events. Must be exact match.
      */
-    profile?: string;
+    profile?: string | undefined;
     /**
      * Customer name filter for events. Will match substrings case-insensitively.
      */
-    customerName?: string;
+    customerName?: string | undefined;
     /**
      * Customer e-mail address filter for events. Will match substrings case-insensitively.
      */
-    customerEmail?: string;
+    customerEmail?: string | undefined;
     /**
      * Coupon code
      */
-    couponCode?: string;
+    couponCode?: string | undefined;
     /**
      * Referral code
      */
-    referralCode?: string;
+    referralCode?: string | undefined;
     /**
      * Rule name filter for events
      */
-    ruleQuery?: string;
+    ruleQuery?: string | undefined;
     /**
      * Campaign name filter for events
      */
-    campaignQuery?: string;
+    campaignQuery?: string | undefined;
     /**
      * The type of effect that was triggered. See [API effects](https://docs.talon.one/docs/dev/integration-api/api-effects).
      */
-    effectType?: string;
+    effectType?: string | undefined;
 }
 
 export interface GetApplicationSessionRequest {
@@ -2402,56 +2402,56 @@ export interface GetApplicationSessionsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Enables partial matching for a single text search field. When enabled, the search term matches anywhere within the field value (case-insensitive). Minimum 3 characters required for partial matches; shorter inputs automatically fall back to exact match.
      * 
      * **Note:** Use with one of: `integrationId`, `profile`, `coupon`, `referral`, or `storeIntegrationId`.
      */
-    partialMatch?: boolean;
+    partialMatch?: boolean | undefined;
     /**
      * Filter by sessions with this profile integration ID. By default, requires exact match. Use `partialMatch=true` to search for partial matches (minimum 3 characters).
      */
-    profile?: string;
+    profile?: string | undefined;
     /**
      * Filter by sessions with this state. Must be exact match.
      */
-    state?: GetApplicationSessionsStateEnum;
+    state?: GetApplicationSessionsStateEnum | undefined;
     /**
      * Only return events created before this date. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Only return events created after this date. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Filter by sessions with this coupon. By default, requires exact match. Use `partialMatch=true` to search for partial matches (minimum 3 characters).
      */
-    coupon?: string;
+    coupon?: string | undefined;
     /**
      * Filter by sessions with this referral. By default, requires exact match. Use `partialMatch=true` to search for partial matches (minimum 3 characters).
      */
-    referral?: string;
+    referral?: string | undefined;
     /**
      * Filter by sessions with this integration ID. By default, requires exact match. Use `partialMatch=true` to search for partial matches (minimum 3 characters).
      */
-    integrationId?: string;
+    integrationId?: string | undefined;
     /**
      * The integration ID of the store. You choose this ID when you create a store. By default, requires exact match. Use `partialMatch=true` to search for partial matches (minimum 3 characters).
      */
-    storeIntegrationId?: string;
+    storeIntegrationId?: string | undefined;
 }
 
 export interface GetApplicationSessionsByCustomerAttributesRequest {
@@ -2466,36 +2466,36 @@ export interface GetApplicationSessionsByCustomerAttributesRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * - When `true`: `totalResultSize` contains the total number of results for this query.
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
 }
 
 export interface GetApplicationsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface GetAttributeRequest {
@@ -2509,42 +2509,42 @@ export interface GetAttributesRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Returned attributes will be filtered by supplied entity.
      */
-    entity?: string;
+    entity?: string | undefined;
     /**
      * Returned attributes will be filtered by supplied application ids
      */
-    applicationIds?: string;
+    applicationIds?: string | undefined;
     /**
      * Returned attributes will be filtered by the specified loyalty program ids, separated by commas. You can only use this parameter when `entity` is `LoyaltyCard`.
      */
-    loyaltyProgramIds?: string;
+    loyaltyProgramIds?: string | undefined;
     /**
      * Returned attributes will be filtered by supplied type
      */
-    type?: string;
+    type?: string | undefined;
     /**
      * Returned attributes will be filtered by supplied kind (builtin or custom)
      */
-    kind?: GetAttributesKindEnum;
+    kind?: GetAttributesKindEnum | undefined;
     /**
      * Returned attributes will be filtered by searching case insensitive through Attribute name, description and type
      */
-    search?: string;
+    search?: string | undefined;
 }
 
 export interface GetAudienceMembershipsRequest {
@@ -2555,40 +2555,40 @@ export interface GetAudienceMembershipsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * The filter to select a profile.
      */
-    profileQuery?: string;
+    profileQuery?: string | undefined;
 }
 
 export interface GetAudiencesRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -2596,7 +2596,7 @@ export interface GetAudiencesRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
 }
 
 export interface GetAudiencesAnalyticsRequest {
@@ -2610,7 +2610,7 @@ export interface GetAudiencesAnalyticsRequest {
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface GetCampaignRequest {
@@ -2656,7 +2656,7 @@ export interface GetCampaignAnalyticsRequest {
     /**
      * The time interval between the results in the returned time-series.
      */
-    granularity?: GetCampaignAnalyticsGranularityEnum;
+    granularity?: GetCampaignAnalyticsGranularityEnum | undefined;
 }
 
 export interface GetCampaignByAttributesRequest {
@@ -2671,18 +2671,18 @@ export interface GetCampaignByAttributesRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Filter results by the state of the campaign.
      * 
@@ -2693,7 +2693,7 @@ export interface GetCampaignByAttributesRequest {
      * - `archived`: Campaigns that are archived.
      * 
      */
-    campaignState?: GetCampaignByAttributesCampaignStateEnum;
+    campaignState?: GetCampaignByAttributesCampaignStateEnum | undefined;
 }
 
 export interface GetCampaignGroupRequest {
@@ -2707,53 +2707,53 @@ export interface GetCampaignGroupsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface GetCampaignTemplatesRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Filter results by the state of the campaign template.
      */
-    state?: GetCampaignTemplatesStateEnum;
+    state?: GetCampaignTemplatesStateEnum | undefined;
     /**
      * Filter results performing case-insensitive matching against the name of the campaign template.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Filter results performing case-insensitive matching against the tags of the campaign template. When used in conjunction with the "name" query parameter, a logical OR will be performed to search both tags and name for the provided values.
      * 
      */
-    tags?: string;
+    tags?: string | undefined;
     /**
      * Filter results by user ID.
      */
-    userId?: number;
+    userId?: number | undefined;
 }
 
 export interface GetCampaignsRequest {
@@ -2764,18 +2764,18 @@ export interface GetCampaignsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Filter results by the state of the campaign.
      * 
@@ -2786,90 +2786,90 @@ export interface GetCampaignsRequest {
      * - `archived`: Campaigns that are archived.
      * 
      */
-    campaignState?: GetCampaignsCampaignStateEnum;
+    campaignState?: GetCampaignsCampaignStateEnum | undefined;
     /**
      * Filter results performing case-insensitive matching against the name of the campaign.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Filter results performing case-insensitive matching against the tags of the campaign.
      * 
      */
-    tags?: Array<string>;
+    tags?: Array<string> | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the campaign creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the campaign creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the campaign start time timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    startBefore?: Date;
+    startBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the campaign start time timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    startAfter?: Date;
+    startAfter?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the campaign end time timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    endBefore?: Date;
+    endBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the campaign end time timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    endAfter?: Date;
+    endAfter?: Date | undefined;
     /**
      * Filter results to campaigns owned by the specified campaign access group ID.
      */
-    campaignGroupId?: number;
+    campaignGroupId?: number | undefined;
     /**
      * The ID of the campaign template this campaign was created from.
      */
-    templateId?: number;
+    templateId?: number | undefined;
     /**
      * Filter results to campaigns linked to the specified store ID.
      */
-    storeId?: number;
+    storeId?: number | undefined;
 }
 
 export interface GetChangesRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Filter results by Application ID.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * Filter results on a case insensitive matching of the url path of the entity
      */
-    entityPath?: string;
+    entityPath?: string | undefined;
     /**
      * Filter results by user ID.
      */
-    userId?: number;
+    userId?: number | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the change creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the change creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -2877,15 +2877,15 @@ export interface GetChangesRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
     /**
      * Filter results that match the given management key ID.
      */
-    managementKeyId?: number;
+    managementKeyId?: number | undefined;
     /**
      * When this flag is set to false, the state without the change will not be returned. The default value is true.
      */
-    includeOld?: boolean;
+    includeOld?: boolean | undefined;
 }
 
 export interface GetCollectionRequest {
@@ -2911,11 +2911,11 @@ export interface GetCollectionItemsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
 }
 
 export interface GetCouponsWithoutTotalCountRequest {
@@ -2930,83 +2930,83 @@ export interface GetCouponsWithoutTotalCountRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Filter results performing case-insensitive matching against the coupon code. Both the code and the query are folded to remove all non-alpha-numeric characters.
      */
-    value?: string;
+    value?: string | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Either "expired", "validNow", or "validFuture". The first option matches coupons in which the expiration date is set and in the past. The second matches coupons in which start date is null or in the past and expiration date is null or in the future, the third matches coupons in which start date is set and in the future.
      * 
      */
-    valid?: GetCouponsWithoutTotalCountValidEnum;
+    valid?: GetCouponsWithoutTotalCountValidEnum | undefined;
     /**
      * Either "true" or "false". If "true", only coupons where `usageCounter < usageLimit` will be returned, "false" will return only coupons where `usageCounter >= usageLimit`.
      * 
      */
-    usable?: GetCouponsWithoutTotalCountUsableEnum;
+    usable?: GetCouponsWithoutTotalCountUsableEnum | undefined;
     /**
      * - `true`: only coupons where `usageCounter > 0` will be returned.
      * - `false`: only coupons where `usageCounter = 0` will be returned.
      * - This field cannot be used in conjunction with the `usable` query parameter.
      * 
      */
-    redeemed?: GetCouponsWithoutTotalCountRedeemedEnum;
+    redeemed?: GetCouponsWithoutTotalCountRedeemedEnum | undefined;
     /**
      * Filter the results by matching them with the ID of a referral. This filter shows the coupons created by redeeming a referral code.
      */
-    referralId?: number;
+    referralId?: number | undefined;
     /**
      * Filter results by match with a profile ID specified in the coupon's RecipientIntegrationId field.
      */
-    recipientIntegrationId?: string;
+    recipientIntegrationId?: string | undefined;
     /**
      * Filter results by batches of coupons
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * Filter results to an exact case-insensitive matching against the coupon code.
      */
-    exactMatch?: boolean;
+    exactMatch?: boolean | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon expiration date timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    expiresBefore?: Date;
+    expiresBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon expiration date timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    expiresAfter?: Date;
+    expiresAfter?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon start date timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    startsBefore?: Date;
+    startsBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon start date timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    startsAfter?: Date;
+    startsAfter?: Date | undefined;
     /**
      * Filter results to only return the coupon codes (`value` column) without the associated coupon data.
      */
-    valuesOnly?: boolean;
+    valuesOnly?: boolean | undefined;
 }
 
 export interface GetCurrentRevisionRequest {
@@ -3054,11 +3054,11 @@ export interface GetCustomerActivityReportRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
 }
 
 export interface GetCustomerActivityReportsWithoutTotalCountRequest {
@@ -3089,34 +3089,34 @@ export interface GetCustomerActivityReportsWithoutTotalCountRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Only return reports matching the customer name.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Filter results performing an exact matching against the profile integration identifier.
      */
-    integrationId?: string;
+    integrationId?: string | undefined;
     /**
      * Only return reports matching the campaign name.
      */
-    campaignName?: string;
+    campaignName?: string | undefined;
     /**
      * Only return reports matching the current customer referrer name.
      */
-    advocateName?: string;
+    advocateName?: string | undefined;
 }
 
 export interface GetCustomerAnalyticsRequest {
@@ -3133,18 +3133,18 @@ export interface GetCustomerAnalyticsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface GetCustomerProfileRequest {
@@ -3173,34 +3173,34 @@ export interface GetCustomerProfileAchievementProgressRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The ID of the achievement. You can get this ID with the [List achievement](https://docs.talon.one/management-api#tag/Achievements/operation/listAchievements) endpoint.
      */
-    achievementId?: number;
+    achievementId?: number | undefined;
     /**
      * Filter results by the `title` of an achievement.
      */
-    title?: string;
+    title?: string | undefined;
 }
 
 export interface GetCustomerProfilesRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * Indicates whether you are pointing to a sandbox or live customer.
      */
-    sandbox?: boolean;
+    sandbox?: boolean | undefined;
 }
 
 export interface GetCustomersByAttributesRequest {
@@ -3211,15 +3211,15 @@ export interface GetCustomersByAttributesRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * Indicates whether you are pointing to a sandbox or live customer.
      */
-    sandbox?: boolean;
+    sandbox?: boolean | undefined;
 }
 
 export interface GetDashboardStatisticsRequest {
@@ -3252,33 +3252,33 @@ export interface GetDashboardStatisticsRequest {
     /**
      * The ID of the subledger by which we filter the data.
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
 }
 
 export interface GetEventTypesRequest {
     /**
      * Filter results to event types with the given name. This parameter implies `includeOldVersions`.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Include all versions of every event type.
      */
-    includeOldVersions?: boolean;
+    includeOldVersions?: boolean | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface GetExperimentRequest {
@@ -3296,23 +3296,23 @@ export interface GetExportsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * Filter results by Application ID.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * Filter by the campaign ID on which the limit counters are used.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * The name of the entity type that was exported.
      */
-    entity?: GetExportsEntityEnum;
+    entity?: GetExportsEntityEnum | undefined;
 }
 
 export interface GetGiveawaysPoolRequest {
@@ -3374,7 +3374,7 @@ export interface GetLoyaltyCardTransactionLogsRequest {
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Date and time by which results are returned. Results are filtered by
      * transaction creation date.
@@ -3385,19 +3385,19 @@ export interface GetLoyaltyCardTransactionLogsRequest {
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The ID of the subledger by which we filter the data.
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * Filter the results by a list of customer session IDs.
      * 
@@ -3407,7 +3407,7 @@ export interface GetLoyaltyCardTransactionLogsRequest {
      * The response contains only data associated with the specified sessions.
      * 
      */
-    customerSessionIDs?: Array<string>;
+    customerSessionIDs?: Array<string> | undefined;
     /**
      * Filter the results by a list of transaction UUIDs.
      * 
@@ -3417,7 +3417,7 @@ export interface GetLoyaltyCardTransactionLogsRequest {
      * The response contains only data associated with the specified transactions.
      * 
      */
-    transactionUUIDs?: Array<string>;
+    transactionUUIDs?: Array<string> | undefined;
 }
 
 export interface GetLoyaltyCardsRequest {
@@ -3430,18 +3430,18 @@ export interface GetLoyaltyCardsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * The card code by which to filter loyalty cards in the response.
      * 
@@ -3451,15 +3451,15 @@ export interface GetLoyaltyCardsRequest {
      * as `NewCard2026%25`.
      * 
      */
-    identifier?: string;
+    identifier?: string | undefined;
     /**
      * Filter results by customer profile ID.
      */
-    profileId?: number;
+    profileId?: number | undefined;
     /**
      * Filter results by loyalty card batch ID.
      */
-    batchId?: string;
+    batchId?: string | undefined;
 }
 
 export interface GetLoyaltyLedgerBalancesRequest {
@@ -3502,11 +3502,11 @@ export interface GetLoyaltyLedgerBalancesRequest {
      * > to a time after these events, for example, `2024-05-31T00:00:00Z`, `spentPoints` is `150`.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * The ID of the subledger used to filter the data. Leave this value empty ("") to query the main ledger.
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * Indicates whether tier information is included in the response.
      * 
@@ -3515,7 +3515,7 @@ export interface GetLoyaltyLedgerBalancesRequest {
      * Cannot be combined with `endDate`.
      * 
      */
-    includeTiers?: boolean;
+    includeTiers?: boolean | undefined;
     /**
      * Indicates whether the customer's projected tier information is included in the response.
      * 
@@ -3526,7 +3526,7 @@ export interface GetLoyaltyLedgerBalancesRequest {
      * **Note** We recommend filtering by `subledgerId` for better performance.
      * 
      */
-    includeProjectedTier?: boolean;
+    includeProjectedTier?: boolean | undefined;
 }
 
 export interface GetLoyaltyPointsRequest {
@@ -3579,7 +3579,7 @@ export interface GetLoyaltyProgramProfileLedgerTransactionsRequest {
      * The response contains only data associated with the specified sessions.
      * 
      */
-    customerSessionIDs?: Array<string>;
+    customerSessionIDs?: Array<string> | undefined;
     /**
      * Filter the results by a list of transaction UUIDs.
      * 
@@ -3589,11 +3589,11 @@ export interface GetLoyaltyProgramProfileLedgerTransactionsRequest {
      * The response contains only data associated with the specified transactions.
      * 
      */
-    transactionUUIDs?: Array<string>;
+    transactionUUIDs?: Array<string> | undefined;
     /**
      * The ID of the subledger used to filter the data. Leave this value empty ("") to query the main ledger.
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * Filter results by loyalty transaction type:
      * - `manual`: Loyalty transaction that was done manually.
@@ -3601,7 +3601,7 @@ export interface GetLoyaltyProgramProfileLedgerTransactionsRequest {
      * - `import`: Loyalty transaction that was imported from a CSV file.
      * 
      */
-    loyaltyTransactionType?: GetLoyaltyProgramProfileLedgerTransactionsLoyaltyTransactionTypeEnum;
+    loyaltyTransactionType?: GetLoyaltyProgramProfileLedgerTransactionsLoyaltyTransactionTypeEnum | undefined;
     /**
      * Date and time from which results are returned. Results are filtered by
      * transaction creation date.
@@ -3612,7 +3612,7 @@ export interface GetLoyaltyProgramProfileLedgerTransactionsRequest {
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Date and time by which results are returned. Results are filtered by
      * transaction creation date.
@@ -3623,15 +3623,15 @@ export interface GetLoyaltyProgramProfileLedgerTransactionsRequest {
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * Whether to include the UUIDs of transactions referenced by deductions.
      * 
@@ -3639,14 +3639,14 @@ export interface GetLoyaltyProgramProfileLedgerTransactionsRequest {
      * when no date filter is applied to a large transaction history.
      * 
      */
-    includeReferences?: boolean;
+    includeReferences?: boolean | undefined;
     /**
      * If `true`: Filters results to include only point transactions that have action-based activation and have not expired.
      * 
      * If `false`: Returns a `400` response.
      * 
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
 }
 
 export interface GetLoyaltyProgramTransactionsRequest {
@@ -3663,11 +3663,11 @@ export interface GetLoyaltyProgramTransactionsRequest {
      * - `import`: Loyalty transaction that was imported from a CSV file.
      * 
      */
-    loyaltyTransactionType?: GetLoyaltyProgramTransactionsLoyaltyTransactionTypeEnum;
+    loyaltyTransactionType?: GetLoyaltyProgramTransactionsLoyaltyTransactionTypeEnum | undefined;
     /**
      * The ID of the subledger by which we filter the data.
      */
-    subledgerId?: string;
+    subledgerId?: string | undefined;
     /**
      * Filter the results by a list of customer session IDs.
      * 
@@ -3677,7 +3677,7 @@ export interface GetLoyaltyProgramTransactionsRequest {
      * The response contains only data associated with the specified sessions.
      * 
      */
-    customerSessionIDs?: Array<string>;
+    customerSessionIDs?: Array<string> | undefined;
     /**
      * Filter the results by a list of transaction UUIDs.
      * 
@@ -3687,7 +3687,7 @@ export interface GetLoyaltyProgramTransactionsRequest {
      * The response contains only data associated with the specified transactions.
      * 
      */
-    transactionUUIDs?: Array<string>;
+    transactionUUIDs?: Array<string> | undefined;
     /**
      * Date and time from which results are returned. Results are filtered by
      * transaction creation date.
@@ -3698,7 +3698,7 @@ export interface GetLoyaltyProgramTransactionsRequest {
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Date and time by which results are returned. Results are filtered by
      * transaction creation date.
@@ -3709,22 +3709,22 @@ export interface GetLoyaltyProgramTransactionsRequest {
      * >   considered is `UTC`. If you do not include a time component, a default time value of `T00:00:00` (midnight) in `UTC` is considered.
      * 
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * If `true`: Filters results to include only point transactions that have action-based activation and have not expired.
      * 
      * If `false`: Returns a `400` response.
      * 
      */
-    awaitsActivation?: boolean;
+    awaitsActivation?: boolean | undefined;
 }
 
 export interface GetLoyaltyStatisticsRequest {
@@ -3745,62 +3745,62 @@ export interface GetMessageLogsRequest {
     /**
      * Filter results by message ID.
      */
-    messageID?: string;
+    messageID?: string | undefined;
     /**
      * Filter results by change type.
      */
-    changeType?: GetMessageLogsChangeTypeEnum;
+    changeType?: GetMessageLogsChangeTypeEnum | undefined;
     /**
      * Filter results by notification ID (include up to 30 values, separated by a comma).
      */
-    notificationIDs?: string;
+    notificationIDs?: string | undefined;
     /**
      * Filter results where request and response times to return entries before parameter value, expected to be an RFC3339 timestamp string. Use UTC time.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results where request and response times to return entries after parameter value, expected to be an RFC3339 timestamp string. Use UTC time.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * A specific unique value in the database. If this value is not given, the server fetches results starting with the first record.
      * 
      */
-    cursor?: string;
+    cursor?: string | undefined;
     /**
      * The maximum number of message log entries to return.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * Filter results by time period. Choose between the available relative time frames.
      * 
      */
-    period?: GetMessageLogsPeriodEnum;
+    period?: GetMessageLogsPeriodEnum | undefined;
     /**
      * Indicates whether to return log entries with either successful or unsuccessful HTTP response codes. When set to`true`, only log entries with `2xx` response codes are returned. When set to `false`, only log entries with `4xx` and `5xx` response codes are returned.
      * 
      */
-    isSuccessful?: boolean;
+    isSuccessful?: boolean | undefined;
     /**
      * Filter results by Application ID.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
     /**
      * Filter results by campaign ID.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * Identifier of the loyalty program.
      */
-    loyaltyProgramId?: number;
+    loyaltyProgramId?: number | undefined;
     /**
      * Filter results by response status code.
      */
-    responseCode?: number;
+    responseCode?: number | undefined;
     /**
      * Filter results by webhook ID (include up to 30 values, separated by a comma).
      */
-    webhookIDs?: string;
+    webhookIDs?: string | undefined;
 }
 
 export interface GetReferralsWithoutTotalCountRequest {
@@ -3815,44 +3815,44 @@ export interface GetReferralsWithoutTotalCountRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Filter results performing case-insensitive matching against the referral code. Both the code and the query are folded to remove all non-alpha-numeric characters.
      */
-    code?: string;
+    code?: string | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the referral creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the referral creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Either "expired", "validNow", or "validFuture". The first option matches referrals in which the expiration date is set and in the past. The second matches referrals in which start date is null or in the past and expiration date is null or in the future, the third matches referrals in which start date is set and in the future.
      * 
      */
-    valid?: GetReferralsWithoutTotalCountValidEnum;
+    valid?: GetReferralsWithoutTotalCountValidEnum | undefined;
     /**
      * Either "true" or "false". If "true", only referrals where `usageCounter < usageLimit` will be returned, "false" will return only referrals where `usageCounter >= usageLimit`.
      * 
      */
-    usable?: GetReferralsWithoutTotalCountUsableEnum;
+    usable?: GetReferralsWithoutTotalCountUsableEnum | undefined;
     /**
      * Filter results by match with a profile ID specified in the referral's AdvocateProfileIntegrationId field.
      */
-    advocate?: string;
+    advocate?: string | undefined;
 }
 
 export interface GetRoleV2Request {
@@ -3907,18 +3907,18 @@ export interface GetRulesetsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface GetStoreRequest {
@@ -3945,18 +3945,18 @@ export interface GetUsersRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface GetWebhookRequest {
@@ -3974,38 +3974,38 @@ export interface GetWebhooksRequest {
      * **Note**: If no Application ID is provided, we check for all connected Applications.
      * 
      */
-    applicationIds?: string;
+    applicationIds?: string | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * Filter results by creation type.
      */
-    creationType?: GetWebhooksCreationTypeEnum;
+    creationType?: GetWebhooksCreationTypeEnum | undefined;
     /**
      * Filter results by visibility.
      */
-    visibility?: GetWebhooksVisibilityEnum;
+    visibility?: GetWebhooksVisibilityEnum | undefined;
     /**
      * Filter results by outgoing integration type ID.
      */
-    outgoingIntegrationsTypeId?: number;
+    outgoingIntegrationsTypeId?: number | undefined;
     /**
      * Filter results performing case-insensitive matching against the webhook title.
      */
-    title?: string;
+    title?: string | undefined;
 }
 
 export interface ImportAccountCollectionRequest {
@@ -4016,7 +4016,7 @@ export interface ImportAccountCollectionRequest {
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportAllowedListRequest {
@@ -4027,7 +4027,7 @@ export interface ImportAllowedListRequest {
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportAudiencesMembershipsRequest {
@@ -4038,7 +4038,7 @@ export interface ImportAudiencesMembershipsRequest {
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportCampaignStoreBudgetRequest {
@@ -4053,18 +4053,18 @@ export interface ImportCampaignStoreBudgetRequest {
     /**
      * The action that this budget is limiting.
      */
-    action?: ImportCampaignStoreBudgetActionEnum;
+    action?: ImportCampaignStoreBudgetActionEnum | undefined;
     /**
      * The period to which the limit applies.
      * 
      * **Note**: For budgets with no period, set this to `overall`.
      * 
      */
-    period?: ImportCampaignStoreBudgetPeriodEnum;
+    period?: ImportCampaignStoreBudgetPeriodEnum | undefined;
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportCampaignStoresRequest {
@@ -4079,7 +4079,7 @@ export interface ImportCampaignStoresRequest {
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportCollectionRequest {
@@ -4098,7 +4098,7 @@ export interface ImportCollectionRequest {
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportCouponsRequest {
@@ -4115,11 +4115,11 @@ export interface ImportCouponsRequest {
      * Duplicate values are ignored when `skipDuplicates=true`.
      * 
      */
-    skipDuplicates?: boolean;
+    skipDuplicates?: boolean | undefined;
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportLoyaltyCardsRequest {
@@ -4132,7 +4132,7 @@ export interface ImportLoyaltyCardsRequest {
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportLoyaltyCustomersTiersRequest {
@@ -4145,7 +4145,7 @@ export interface ImportLoyaltyCustomersTiersRequest {
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportLoyaltyJoinDatesRequest {
@@ -4157,7 +4157,7 @@ export interface ImportLoyaltyJoinDatesRequest {
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportLoyaltyPointsRequest {
@@ -4173,11 +4173,11 @@ export interface ImportLoyaltyPointsRequest {
      * This parameter is optional and defaults to `true`.
      * 
      */
-    notificationsEnabled?: boolean;
+    notificationsEnabled?: boolean | undefined;
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportPoolGiveawaysRequest {
@@ -4188,7 +4188,7 @@ export interface ImportPoolGiveawaysRequest {
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface ImportReferralsRequest {
@@ -4203,7 +4203,7 @@ export interface ImportReferralsRequest {
     /**
      * The CSV file containing the data that is being imported.
      */
-    upFile?: Blob;
+    upFile?: Blob | undefined;
 }
 
 export interface InviteUserExternalRequest {
@@ -4217,18 +4217,18 @@ export interface ListAccountCollectionsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -4236,11 +4236,11 @@ export interface ListAccountCollectionsRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
     /**
      * Filter by collection name.
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 export interface ListAchievementsRequest {
@@ -4255,25 +4255,25 @@ export interface ListAchievementsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * Filter by the display name for the achievement in the campaign manager.
      * 
      * **Note**: If no `title` is provided, all the achievements from the campaign are returned.
      * 
      */
-    title?: string;
+    title?: string | undefined;
 }
 
 export interface ListAchievementsV2Request {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * Filter results by one or more campaign IDs.
      * 
@@ -4281,26 +4281,26 @@ export interface ListAchievementsV2Request {
      * The response contains only achievements associated with the specified campaigns.
      * 
      */
-    campaignId?: Array<number>;
+    campaignId?: Array<number> | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Filter by the display name of the achievement.
      */
-    title?: string;
+    title?: string | undefined;
     /**
      * Filter by the ID of an Application connected to the achievement.
      */
-    applicationId?: number;
+    applicationId?: number | undefined;
 }
 
 export interface ListApplicationCartItemFiltersRequest {
@@ -4311,18 +4311,18 @@ export interface ListApplicationCartItemFiltersRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * Filter by the display name of the Application cart item filter in the Application.
      * 
      * **Note**: If no `name` is provided, all the Application cart item filters in the Application are returned.
      * 
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 export interface ListCampaignStoreBudgetLimitsRequest {
@@ -4337,14 +4337,14 @@ export interface ListCampaignStoreBudgetLimitsRequest {
     /**
      * The action that this budget is limiting.
      */
-    action?: ListCampaignStoreBudgetLimitsActionEnum;
+    action?: ListCampaignStoreBudgetLimitsActionEnum | undefined;
     /**
      * The period to which the limit applies.
      * 
      * **Note**: For budgets with no period, set this to `overall`.
      * 
      */
-    period?: ListCampaignStoreBudgetLimitsPeriodEnum;
+    period?: ListCampaignStoreBudgetLimitsPeriodEnum | undefined;
 }
 
 export interface ListCatalogItemsRequest {
@@ -4355,11 +4355,11 @@ export interface ListCatalogItemsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -4367,15 +4367,15 @@ export interface ListCatalogItemsRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
     /**
      * Filter results by one or more SKUs. Must be exact match.
      */
-    sku?: Array<string>;
+    sku?: Array<string> | undefined;
     /**
      * Filter results by one or more product names. Must be exact match.
      */
-    productNames?: Array<string>;
+    productNames?: Array<string> | undefined;
 }
 
 export interface ListCollectionsRequest {
@@ -4390,18 +4390,18 @@ export interface ListCollectionsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -4409,11 +4409,11 @@ export interface ListCollectionsRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
     /**
      * Filter by collection name.
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 export interface ListCollectionsInApplicationRequest {
@@ -4424,18 +4424,18 @@ export interface ListCollectionsInApplicationRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -4443,11 +4443,11 @@ export interface ListCollectionsInApplicationRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
     /**
      * Filter by collection name.
      */
-    name?: string;
+    name?: string | undefined;
 }
 
 export interface ListExperimentsRequest {
@@ -4458,36 +4458,36 @@ export interface ListExperimentsRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
 }
 
 export interface ListGiveawaysPoolRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -4495,11 +4495,11 @@ export interface ListGiveawaysPoolRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
     /**
      * Filter by one or more Application IDs, separated by a comma.
      */
-    applicationIds?: string;
+    applicationIds?: string | undefined;
 }
 
 export interface ListStoresRequest {
@@ -4510,18 +4510,18 @@ export interface ListStoresRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * When this flag is set, the result includes the total number of results for this query. This might decrease performance on large data sets.
      * 
@@ -4529,23 +4529,23 @@ export interface ListStoresRequest {
      * - When `false`: Only `hasMore` is returned, and it is set to `true` when there are more results than shown on the page.
      * 
      */
-    withTotalResultSize?: boolean;
+    withTotalResultSize?: boolean | undefined;
     /**
      * Filter results by campaign ID.
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * The name of the store.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * The integration ID of the store.
      */
-    integrationId?: string;
+    integrationId?: string | undefined;
     /**
      * Filter results by `name` or `integrationId`.
      */
-    query?: string;
+    query?: string | undefined;
 }
 
 export interface PriceHistoryOperationRequest {
@@ -4684,56 +4684,56 @@ export interface SearchCouponsAdvancedApplicationWideWithoutTotalCountRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Filter results performing case-insensitive matching against the coupon code. Both the code and the query are folded to remove all non-alpha-numeric characters.
      */
-    value?: string;
+    value?: string | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Either "expired", "validNow", or "validFuture". The first option matches coupons in which the expiration date is set and in the past. The second matches coupons in which start date is null or in the past and expiration date is null or in the future, the third matches coupons in which start date is set and in the future.
      * 
      */
-    valid?: SearchCouponsAdvancedApplicationWideWithoutTotalCountValidEnum;
+    valid?: SearchCouponsAdvancedApplicationWideWithoutTotalCountValidEnum | undefined;
     /**
      * Either "true" or "false". If "true", only coupons where `usageCounter < usageLimit` will be returned, "false" will return only coupons where `usageCounter >= usageLimit`.
      * 
      */
-    usable?: SearchCouponsAdvancedApplicationWideWithoutTotalCountUsableEnum;
+    usable?: SearchCouponsAdvancedApplicationWideWithoutTotalCountUsableEnum | undefined;
     /**
      * Filter the results by matching them with the ID of a referral. This filter shows the coupons created by redeeming a referral code.
      */
-    referralId?: number;
+    referralId?: number | undefined;
     /**
      * Filter results by match with a profile ID specified in the coupon's RecipientIntegrationId field.
      */
-    recipientIntegrationId?: string;
+    recipientIntegrationId?: string | undefined;
     /**
      * Filter results by batches of coupons
      */
-    batchId?: string;
+    batchId?: string | undefined;
     /**
      * Filter results to an exact case-insensitive matching against the coupon code.
      */
-    exactMatch?: boolean;
+    exactMatch?: boolean | undefined;
     /**
      * Filter results by the state of the campaign.
      * 
@@ -4744,7 +4744,7 @@ export interface SearchCouponsAdvancedApplicationWideWithoutTotalCountRequest {
      * - `archived`: Campaigns that are archived.
      * 
      */
-    campaignState?: SearchCouponsAdvancedApplicationWideWithoutTotalCountCampaignStateEnum;
+    campaignState?: SearchCouponsAdvancedApplicationWideWithoutTotalCountCampaignStateEnum | undefined;
 }
 
 export interface SearchCouponsAdvancedWithoutTotalCountRequest {
@@ -4763,56 +4763,56 @@ export interface SearchCouponsAdvancedWithoutTotalCountRequest {
     /**
      * The number of items in the response.
      */
-    pageSize?: number;
+    pageSize?: number | undefined;
     /**
      * The number of items to skip when paging through large result sets.
      */
-    skip?: number;
+    skip?: number | undefined;
     /**
      * The field by which results should be sorted. By default, results are sorted in ascending order. To sort them in descending order, prefix the field name with `-`.
      * 
      * **Note:** You may not be able to use all fields for sorting. This is due to performance limitations.
      * 
      */
-    sort?: string;
+    sort?: string | undefined;
     /**
      * Filter results performing case-insensitive matching against the coupon code. Both the code and the query are folded to remove all non-alpha-numeric characters.
      */
-    value?: string;
+    value?: string | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdBefore?: Date;
+    createdBefore?: Date | undefined;
     /**
      * Filter results comparing the parameter value, expected to be an RFC3339 timestamp string, to the coupon creation timestamp. You can use any time zone setting. Talon.One will convert to UTC internally.
      */
-    createdAfter?: Date;
+    createdAfter?: Date | undefined;
     /**
      * Either "expired", "validNow", or "validFuture". The first option matches coupons in which the expiration date is set and in the past. The second matches coupons in which start date is null or in the past and expiration date is null or in the future, the third matches coupons in which start date is set and in the future.
      * 
      */
-    valid?: SearchCouponsAdvancedWithoutTotalCountValidEnum;
+    valid?: SearchCouponsAdvancedWithoutTotalCountValidEnum | undefined;
     /**
      * Either "true" or "false". If "true", only coupons where `usageCounter < usageLimit` will be returned, "false" will return only coupons where `usageCounter >= usageLimit`.
      * 
      */
-    usable?: SearchCouponsAdvancedWithoutTotalCountUsableEnum;
+    usable?: SearchCouponsAdvancedWithoutTotalCountUsableEnum | undefined;
     /**
      * Filter the results by matching them with the ID of a referral. This filter shows the coupons created by redeeming a referral code.
      */
-    referralId?: number;
+    referralId?: number | undefined;
     /**
      * Filter results by match with a profile ID specified in the coupon's RecipientIntegrationId field.
      */
-    recipientIntegrationId?: string;
+    recipientIntegrationId?: string | undefined;
     /**
      * Filter results to an exact case-insensitive matching against the coupon code.
      */
-    exactMatch?: boolean;
+    exactMatch?: boolean | undefined;
     /**
      * Filter results by batches of coupons
      */
-    batchId?: string;
+    batchId?: string | undefined;
 }
 
 export interface SummarizeCampaignStoreBudgetRequest {
@@ -14234,14 +14234,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -14306,14 +14302,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -14378,14 +14370,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -14465,14 +14453,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -14545,14 +14529,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -14632,14 +14612,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -14717,14 +14693,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -14790,14 +14762,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -14862,14 +14830,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -14934,14 +14898,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -15010,14 +14970,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -15082,14 +15038,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();
@@ -15161,14 +15113,10 @@ export class ManagementApi extends runtime.BaseAPI {
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
-        // @ts-ignore: canConsumeForm may be unused
         const canConsumeForm = runtime.canConsumeForm(consumes);
 
         let formParams: { append(param: string, value: any): any };
-        let useForm = false;
-        // use FormData to transmit files using content-type "multipart/form-data"
-        useForm = canConsumeForm;
-        if (useForm) {
+        if (canConsumeForm) {
             formParams = new FormData();
         } else {
             formParams = new URLSearchParams();

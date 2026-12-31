@@ -22,7 +22,7 @@ export interface NewInvitation {
     /**
      * Name of the user.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Email address of the user.
      */
@@ -30,15 +30,15 @@ export interface NewInvitation {
     /**
      * Indicates whether the user is an `admin`.
      */
-    isAdmin?: boolean;
+    isAdmin?: boolean | undefined;
     /**
      * A list of the IDs of the roles assigned to the user.
      */
-    roles?: Array<number>;
+    roles?: Array<number> | undefined;
     /**
      * Indicates the access level of the user.
      */
-    acl?: string;
+    acl?: string | undefined;
 }
 
 /**
@@ -68,8 +68,8 @@ export function NewInvitationFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function NewInvitationToJSON(json: any): NewInvitation {
-    return NewInvitationToJSONTyped(json, false);
+export function NewInvitationToJSON(value?: NewInvitation | null): any {
+    return NewInvitationToJSONTyped(value, false);
 }
 
 export function NewInvitationToJSONTyped(value?: NewInvitation | null, ignoreDiscriminator: boolean = false): any {

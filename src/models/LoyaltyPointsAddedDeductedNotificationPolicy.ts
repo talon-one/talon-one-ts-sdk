@@ -67,8 +67,8 @@ export function LoyaltyPointsAddedDeductedNotificationPolicyFromJSONTyped(json: 
     };
 }
 
-export function LoyaltyPointsAddedDeductedNotificationPolicyToJSON(json: any): LoyaltyPointsAddedDeductedNotificationPolicy {
-    return LoyaltyPointsAddedDeductedNotificationPolicyToJSONTyped(json, false);
+export function LoyaltyPointsAddedDeductedNotificationPolicyToJSON(value?: LoyaltyPointsAddedDeductedNotificationPolicy | null): any {
+    return LoyaltyPointsAddedDeductedNotificationPolicyToJSONTyped(value, false);
 }
 
 export function LoyaltyPointsAddedDeductedNotificationPolicyToJSONTyped(value?: LoyaltyPointsAddedDeductedNotificationPolicy | null, ignoreDiscriminator: boolean = false): any {

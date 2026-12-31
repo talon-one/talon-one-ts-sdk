@@ -33,7 +33,7 @@ export interface MessageLogEntries {
      * **Note:** If this value is not present, it means that there are no more values in the database for this combination of request parameters.
      * 
      */
-    nextCursor?: string;
+    nextCursor?: string | undefined;
     /**
      * List of message logs.
      */
@@ -64,8 +64,8 @@ export function MessageLogEntriesFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function MessageLogEntriesToJSON(json: any): MessageLogEntries {
-    return MessageLogEntriesToJSONTyped(json, false);
+export function MessageLogEntriesToJSON(value?: MessageLogEntries | null): any {
+    return MessageLogEntriesToJSONTyped(value, false);
 }
 
 export function MessageLogEntriesToJSONTyped(value?: MessageLogEntries | null, ignoreDiscriminator: boolean = false): any {

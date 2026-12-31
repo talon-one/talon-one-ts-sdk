@@ -63,11 +63,11 @@ export interface CampaignStateChangedNotificationItem {
     /**
      * The current ruleset.
      */
-    ruleset?: Ruleset;
+    ruleset?: Ruleset | undefined;
     /**
      * The current details of the [placeholders](https://docs.talon.one/docs/product/campaigns/templates/create-templates#use-placeholders) in the campaign.
      */
-    placeholders?: Array<PlaceholderDetails>;
+    placeholders?: Array<PlaceholderDetails> | undefined;
 }
 
 /**
@@ -101,8 +101,8 @@ export function CampaignStateChangedNotificationItemFromJSONTyped(json: any, ign
     };
 }
 
-export function CampaignStateChangedNotificationItemToJSON(json: any): CampaignStateChangedNotificationItem {
-    return CampaignStateChangedNotificationItemToJSONTyped(json, false);
+export function CampaignStateChangedNotificationItemToJSON(value?: CampaignStateChangedNotificationItem | null): any {
+    return CampaignStateChangedNotificationItemToJSONTyped(value, false);
 }
 
 export function CampaignStateChangedNotificationItemToJSONTyped(value?: CampaignStateChangedNotificationItem | null, ignoreDiscriminator: boolean = false): any {

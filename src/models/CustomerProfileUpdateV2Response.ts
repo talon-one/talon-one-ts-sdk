@@ -57,8 +57,8 @@ export function CustomerProfileUpdateV2ResponseFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function CustomerProfileUpdateV2ResponseToJSON(json: any): CustomerProfileUpdateV2Response {
-    return CustomerProfileUpdateV2ResponseToJSONTyped(json, false);
+export function CustomerProfileUpdateV2ResponseToJSON(value?: CustomerProfileUpdateV2Response | null): any {
+    return CustomerProfileUpdateV2ResponseToJSONTyped(value, false);
 }
 
 export function CustomerProfileUpdateV2ResponseToJSONTyped(value?: CustomerProfileUpdateV2Response | null, ignoreDiscriminator: boolean = false): any {

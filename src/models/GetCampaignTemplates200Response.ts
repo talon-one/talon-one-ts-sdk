@@ -62,8 +62,8 @@ export function GetCampaignTemplates200ResponseFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function GetCampaignTemplates200ResponseToJSON(json: any): GetCampaignTemplates200Response {
-    return GetCampaignTemplates200ResponseToJSONTyped(json, false);
+export function GetCampaignTemplates200ResponseToJSON(value?: GetCampaignTemplates200Response | null): any {
+    return GetCampaignTemplates200ResponseToJSONTyped(value, false);
 }
 
 export function GetCampaignTemplates200ResponseToJSONTyped(value?: GetCampaignTemplates200Response | null, ignoreDiscriminator: boolean = false): any {

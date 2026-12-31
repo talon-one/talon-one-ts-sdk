@@ -54,8 +54,8 @@ export function OutgoingIntegrationBrazePolicyFromJSONTyped(json: any, ignoreDis
     };
 }
 
-export function OutgoingIntegrationBrazePolicyToJSON(json: any): OutgoingIntegrationBrazePolicy {
-    return OutgoingIntegrationBrazePolicyToJSONTyped(json, false);
+export function OutgoingIntegrationBrazePolicyToJSON(value?: OutgoingIntegrationBrazePolicy | null): any {
+    return OutgoingIntegrationBrazePolicyToJSONTyped(value, false);
 }
 
 export function OutgoingIntegrationBrazePolicyToJSONTyped(value?: OutgoingIntegrationBrazePolicy | null, ignoreDiscriminator: boolean = false): any {

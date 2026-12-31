@@ -62,8 +62,8 @@ export function ListExperiments200ResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function ListExperiments200ResponseToJSON(json: any): ListExperiments200Response {
-    return ListExperiments200ResponseToJSONTyped(json, false);
+export function ListExperiments200ResponseToJSON(value?: ListExperiments200Response | null): any {
+    return ListExperiments200ResponseToJSONTyped(value, false);
 }
 
 export function ListExperiments200ResponseToJSONTyped(value?: ListExperiments200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -60,8 +60,8 @@ export function AccountDashboardStatisticCampaignsFromJSONTyped(json: any, ignor
     };
 }
 
-export function AccountDashboardStatisticCampaignsToJSON(json: any): AccountDashboardStatisticCampaigns {
-    return AccountDashboardStatisticCampaignsToJSONTyped(json, false);
+export function AccountDashboardStatisticCampaignsToJSON(value?: AccountDashboardStatisticCampaigns | null): any {
+    return AccountDashboardStatisticCampaignsToJSONTyped(value, false);
 }
 
 export function AccountDashboardStatisticCampaignsToJSONTyped(value?: AccountDashboardStatisticCampaigns | null, ignoreDiscriminator: boolean = false): any {

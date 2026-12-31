@@ -22,11 +22,11 @@ export interface NewCollection {
     /**
      * A short description of the purpose of this collection.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * A list of the IDs of the Applications where this collection is enabled.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
     /**
      * The name of this collection.
      */
@@ -58,8 +58,8 @@ export function NewCollectionFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function NewCollectionToJSON(json: any): NewCollection {
-    return NewCollectionToJSONTyped(json, false);
+export function NewCollectionToJSON(value?: NewCollection | null): any {
+    return NewCollectionToJSONTyped(value, false);
 }
 
 export function NewCollectionToJSONTyped(value?: NewCollection | null, ignoreDiscriminator: boolean = false): any {

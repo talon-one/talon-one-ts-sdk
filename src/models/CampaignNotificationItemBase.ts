@@ -49,8 +49,8 @@ export function CampaignNotificationItemBaseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function CampaignNotificationItemBaseToJSON(json: any): CampaignNotificationItemBase {
-    return CampaignNotificationItemBaseToJSONTyped(json, false);
+export function CampaignNotificationItemBaseToJSON(value?: CampaignNotificationItemBase | null): any {
+    return CampaignNotificationItemBaseToJSONTyped(value, false);
 }
 
 export function CampaignNotificationItemBaseToJSONTyped(value?: CampaignNotificationItemBase | null, ignoreDiscriminator: boolean = false): any {

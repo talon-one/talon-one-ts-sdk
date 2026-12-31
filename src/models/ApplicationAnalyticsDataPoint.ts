@@ -38,27 +38,27 @@ export interface ApplicationAnalyticsDataPoint {
     /**
      * The total, pre-discount value of all items purchased in a customer session.
      */
-    totalRevenue?: AnalyticsDataPoint;
+    totalRevenue?: AnalyticsDataPoint | undefined;
     /**
      * The number of all closed sessions. The `influenced` value includes only sessions with at least one applied effect.
      */
-    sessionsCount?: AnalyticsDataPoint;
+    sessionsCount?: AnalyticsDataPoint | undefined;
     /**
      * The number of items from sessions divided by the number of sessions. The `influenced` value includes only sessions with at least one applied effect.
      */
-    avgItemsPerSession?: AnalyticsDataPoint;
+    avgItemsPerSession?: AnalyticsDataPoint | undefined;
     /**
      * The average customer session value, calculated by dividing the revenue value by the number of sessions. The `influenced` value includes only sessions with at least one applied effect.
      */
-    avgSessionValue?: AnalyticsDataPoint;
+    avgSessionValue?: AnalyticsDataPoint | undefined;
     /**
      * The total value of discounts given for cart items in influenced sessions.
      */
-    totalDiscounts?: number;
+    totalDiscounts?: number | undefined;
     /**
      * The number of times a coupon was successfully redeemed in influenced sessions.
      */
-    couponsCount?: number;
+    couponsCount?: number | undefined;
 }
 
 /**
@@ -92,8 +92,8 @@ export function ApplicationAnalyticsDataPointFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function ApplicationAnalyticsDataPointToJSON(json: any): ApplicationAnalyticsDataPoint {
-    return ApplicationAnalyticsDataPointToJSONTyped(json, false);
+export function ApplicationAnalyticsDataPointToJSON(value?: ApplicationAnalyticsDataPoint | null): any {
+    return ApplicationAnalyticsDataPointToJSONTyped(value, false);
 }
 
 export function ApplicationAnalyticsDataPointToJSONTyped(value?: ApplicationAnalyticsDataPoint | null, ignoreDiscriminator: boolean = false): any {

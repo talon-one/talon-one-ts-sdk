@@ -38,7 +38,7 @@ export interface LedgerInfo {
     /**
      * Sum of negative points. This implies that `currentBalance` is `0`.
      */
-    negativeBalance?: number;
+    negativeBalance?: number | undefined;
     /**
      * **DEPRECATED** Value is shown as 0.
      * 
@@ -64,22 +64,22 @@ export interface LedgerInfo {
      * **Note:** Tentative balances are specific to the current session and do not take into account other open sessions for the given customer.
      * 
      */
-    tentativePendingBalance?: number;
+    tentativePendingBalance?: number | undefined;
     /**
      * The tentative negative balance after all additions and deductions from the current customer session are applied to `negativeBalance`. When the session is closed, the tentative effects are applied and `negativeBalance` is updated to this value.
      * 
      * **Note:** Tentative balances are specific to the current session and do not take into account other open sessions for the given customer.
      * 
      */
-    tentativeNegativeBalance?: number;
+    tentativeNegativeBalance?: number | undefined;
     /**
      * Tier for which the ledger is eligible.
      */
-    currentTier?: Tier;
+    currentTier?: Tier | undefined;
     /**
      * Points required to move up a tier.
      */
-    pointsToNextTier?: number;
+    pointsToNextTier?: number | undefined;
     /**
      * The name of the next higher tier level in the loyalty program.
      * 
@@ -88,7 +88,7 @@ export interface LedgerInfo {
      * - Returns the lowest level tier name if the customer is not currently assigned to any tier.
      * 
      */
-    nextTierName?: string;
+    nextTierName?: string | undefined;
 }
 
 /**
@@ -128,8 +128,8 @@ export function LedgerInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function LedgerInfoToJSON(json: any): LedgerInfo {
-    return LedgerInfoToJSONTyped(json, false);
+export function LedgerInfoToJSON(value?: LedgerInfo | null): any {
+    return LedgerInfoToJSONTyped(value, false);
 }
 
 export function LedgerInfoToJSONTyped(value?: LedgerInfo | null, ignoreDiscriminator: boolean = false): any {

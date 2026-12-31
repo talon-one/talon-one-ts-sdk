@@ -72,8 +72,8 @@ export function StrikethroughTriggerFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function StrikethroughTriggerToJSON(json: any): StrikethroughTrigger {
-    return StrikethroughTriggerToJSONTyped(json, false);
+export function StrikethroughTriggerToJSON(value?: StrikethroughTrigger | null): any {
+    return StrikethroughTriggerToJSONTyped(value, false);
 }
 
 export function StrikethroughTriggerToJSONTyped(value?: StrikethroughTrigger | null, ignoreDiscriminator: boolean = false): any {

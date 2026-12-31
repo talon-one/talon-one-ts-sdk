@@ -65,8 +65,8 @@ export function LoyaltyCardPointsExpiringNotificationTriggerFromJSONTyped(json: 
     };
 }
 
-export function LoyaltyCardPointsExpiringNotificationTriggerToJSON(json: any): LoyaltyCardPointsExpiringNotificationTrigger {
-    return LoyaltyCardPointsExpiringNotificationTriggerToJSONTyped(json, false);
+export function LoyaltyCardPointsExpiringNotificationTriggerToJSON(value?: LoyaltyCardPointsExpiringNotificationTrigger | null): any {
+    return LoyaltyCardPointsExpiringNotificationTriggerToJSONTyped(value, false);
 }
 
 export function LoyaltyCardPointsExpiringNotificationTriggerToJSONTyped(value?: LoyaltyCardPointsExpiringNotificationTrigger | null, ignoreDiscriminator: boolean = false): any {

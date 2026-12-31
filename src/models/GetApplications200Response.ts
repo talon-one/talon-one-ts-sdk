@@ -62,8 +62,8 @@ export function GetApplications200ResponseFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
-export function GetApplications200ResponseToJSON(json: any): GetApplications200Response {
-    return GetApplications200ResponseToJSONTyped(json, false);
+export function GetApplications200ResponseToJSON(value?: GetApplications200Response | null): any {
+    return GetApplications200ResponseToJSONTyped(value, false);
 }
 
 export function GetApplications200ResponseToJSONTyped(value?: GetApplications200Response | null, ignoreDiscriminator: boolean = false): any {

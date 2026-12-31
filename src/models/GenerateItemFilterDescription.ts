@@ -48,8 +48,8 @@ export function GenerateItemFilterDescriptionFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function GenerateItemFilterDescriptionToJSON(json: any): GenerateItemFilterDescription {
-    return GenerateItemFilterDescriptionToJSONTyped(json, false);
+export function GenerateItemFilterDescriptionToJSON(value?: GenerateItemFilterDescription | null): any {
+    return GenerateItemFilterDescriptionToJSONTyped(value, false);
 }
 
 export function GenerateItemFilterDescriptionToJSONTyped(value?: GenerateItemFilterDescription | null, ignoreDiscriminator: boolean = false): any {

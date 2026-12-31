@@ -54,8 +54,8 @@ export function AnalyticsDataPointWithTrendFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function AnalyticsDataPointWithTrendToJSON(json: any): AnalyticsDataPointWithTrend {
-    return AnalyticsDataPointWithTrendToJSONTyped(json, false);
+export function AnalyticsDataPointWithTrendToJSON(value?: AnalyticsDataPointWithTrend | null): any {
+    return AnalyticsDataPointWithTrendToJSONTyped(value, false);
 }
 
 export function AnalyticsDataPointWithTrendToJSONTyped(value?: AnalyticsDataPointWithTrend | null, ignoreDiscriminator: boolean = false): any {

@@ -44,6 +44,7 @@ export function instanceOfCatalogAction(value: any): value is CatalogAction {
     }
 }
 
+
 export function CatalogActionFromJSON(json: any): CatalogAction {
     return CatalogActionFromJSONTyped(json, false);
 }
@@ -70,8 +71,8 @@ export function CatalogActionFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
 }
 
-export function CatalogActionToJSON(json: any): any {
-    return CatalogActionToJSONTyped(json, false);
+export function CatalogActionToJSON(value?: CatalogAction | null): any {
+    return CatalogActionToJSONTyped(value, false);
 }
 
 export function CatalogActionToJSONTyped(value?: CatalogAction | null, ignoreDiscriminator: boolean = false): any {

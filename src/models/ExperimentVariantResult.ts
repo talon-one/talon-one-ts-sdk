@@ -30,55 +30,55 @@ export interface ExperimentVariantResult {
     /**
      * The ID of the variant.
      */
-    variantId?: number;
+    variantId?: number | undefined;
     /**
      * The name of the variant.
      */
-    variantName?: string;
+    variantName?: string | undefined;
     /**
      * The weight of the variant.
      */
-    variantWeight?: number;
+    variantWeight?: number | undefined;
     /**
      * The position of this variant in the experiment. The variant with `order: 0` is the baseline (primary) variant.
      */
-    order?: number;
+    order?: number | undefined;
     /**
      * Calculated flag if the variant is the winner.
      */
-    isWinner?: boolean;
+    isWinner?: boolean | undefined;
     /**
      * The statistical confidence of this variant's performance relative to the baseline variant (`order: 0`). Absent for the baseline variant itself.
      */
-    confidence?: ExperimentVariantResultConfidence;
+    confidence?: ExperimentVariantResultConfidence | undefined;
     /**
      * The total, pre-discount value of all items purchased in a customer session.
      */
-    totalRevenue?: number;
+    totalRevenue?: number | undefined;
     /**
      * The number of all closed sessions.
      */
-    sessionsCount?: number;
+    sessionsCount?: number | undefined;
     /**
      * The number of items from sessions divided by the number of sessions.
      */
-    avgItemsPerSession?: number;
+    avgItemsPerSession?: number | undefined;
     /**
      * The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions.
      */
-    avgSessionValue?: number;
+    avgSessionValue?: number | undefined;
     /**
      * The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions.
      */
-    avgDiscountedSessionValue?: number;
+    avgDiscountedSessionValue?: number | undefined;
     /**
      * The total value of discounts given for cart items in sessions.
      */
-    totalDiscounts?: number;
+    totalDiscounts?: number | undefined;
     /**
      * The number of times a coupon was successfully redeemed in sessions.
      */
-    couponsCount?: number;
+    couponsCount?: number | undefined;
 }
 
 /**
@@ -115,8 +115,8 @@ export function ExperimentVariantResultFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ExperimentVariantResultToJSON(json: any): ExperimentVariantResult {
-    return ExperimentVariantResultToJSONTyped(json, false);
+export function ExperimentVariantResultToJSON(value?: ExperimentVariantResult | null): any {
+    return ExperimentVariantResultToJSONTyped(value, false);
 }
 
 export function ExperimentVariantResultToJSONTyped(value?: ExperimentVariantResult | null, ignoreDiscriminator: boolean = false): any {

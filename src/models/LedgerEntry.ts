@@ -61,7 +61,7 @@ export interface LedgerEntry {
     /**
      * The ID of the balancing ledgerEntry.
      */
-    referenceId?: number;
+    referenceId?: number | undefined;
 }
 
 /**
@@ -104,8 +104,8 @@ export function LedgerEntryFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function LedgerEntryToJSON(json: any): LedgerEntry {
-    return LedgerEntryToJSONTyped(json, false);
+export function LedgerEntryToJSON(value?: LedgerEntry | null): any {
+    return LedgerEntryToJSONTyped(value, false);
 }
 
 export function LedgerEntryToJSONTyped(value?: LedgerEntry | null, ignoreDiscriminator: boolean = false): any {

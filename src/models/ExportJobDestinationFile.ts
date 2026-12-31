@@ -34,7 +34,7 @@ export interface ExportJobDestinationFile {
     /**
      * 
      */
-    compression?: ExportJobDestinationCompression;
+    compression?: ExportJobDestinationCompression | undefined;
     /**
      * Directory on the exporter host where the file is written.
      */
@@ -79,8 +79,8 @@ export function ExportJobDestinationFileFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
-export function ExportJobDestinationFileToJSON(json: any): ExportJobDestinationFile {
-    return ExportJobDestinationFileToJSONTyped(json, false);
+export function ExportJobDestinationFileToJSON(value?: ExportJobDestinationFile | null): any {
+    return ExportJobDestinationFileToJSONTyped(value, false);
 }
 
 export function ExportJobDestinationFileToJSONTyped(value?: ExportJobDestinationFile | null, ignoreDiscriminator: boolean = false): any {

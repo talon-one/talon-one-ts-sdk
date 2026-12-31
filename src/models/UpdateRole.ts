@@ -22,19 +22,19 @@ export interface UpdateRole {
     /**
      * Name of the role.
      */
-    name?: string;
+    name?: string | undefined;
     /**
      * Description of the role.
      */
-    description?: string;
+    description?: string | undefined;
     /**
      * The `Access Control List` json defining the role of the user. This represents the access control on the user level.
      */
-    acl?: string;
+    acl?: string | undefined;
     /**
      * An array of user identifiers.
      */
-    members?: Array<number>;
+    members?: Array<number> | undefined;
 }
 
 /**
@@ -62,8 +62,8 @@ export function UpdateRoleFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function UpdateRoleToJSON(json: any): UpdateRole {
-    return UpdateRoleToJSONTyped(json, false);
+export function UpdateRoleToJSON(value?: UpdateRole | null): any {
+    return UpdateRoleToJSONTyped(value, false);
 }
 
 export function UpdateRoleToJSONTyped(value?: UpdateRole | null, ignoreDiscriminator: boolean = false): any {

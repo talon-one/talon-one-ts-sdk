@@ -23,7 +23,7 @@ export interface EventV3ReferralEntity {
      * The referral code submitted with the event. The endpoint does not validate the code, and submitting a code does not redeem it. Use the "Referral code is valid" condition in the Rule Builder to validate and redeem the code, or "Referral code is valid (without redemption)" to validate without redeeming.
      * 
      */
-    referralCode?: string;
+    referralCode?: string | undefined;
 }
 
 /**
@@ -48,8 +48,8 @@ export function EventV3ReferralEntityFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
-export function EventV3ReferralEntityToJSON(json: any): EventV3ReferralEntity {
-    return EventV3ReferralEntityToJSONTyped(json, false);
+export function EventV3ReferralEntityToJSON(value?: EventV3ReferralEntity | null): any {
+    return EventV3ReferralEntityToJSONTyped(value, false);
 }
 
 export function EventV3ReferralEntityToJSONTyped(value?: EventV3ReferralEntity | null, ignoreDiscriminator: boolean = false): any {

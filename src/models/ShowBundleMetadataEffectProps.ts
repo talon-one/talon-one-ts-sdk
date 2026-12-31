@@ -64,8 +64,8 @@ export function ShowBundleMetadataEffectPropsFromJSONTyped(json: any, ignoreDisc
     };
 }
 
-export function ShowBundleMetadataEffectPropsToJSON(json: any): ShowBundleMetadataEffectProps {
-    return ShowBundleMetadataEffectPropsToJSONTyped(json, false);
+export function ShowBundleMetadataEffectPropsToJSON(value?: ShowBundleMetadataEffectProps | null): any {
+    return ShowBundleMetadataEffectPropsToJSONTyped(value, false);
 }
 
 export function ShowBundleMetadataEffectPropsToJSONTyped(value?: ShowBundleMetadataEffectProps | null, ignoreDiscriminator: boolean = false): any {

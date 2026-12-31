@@ -34,11 +34,11 @@ export interface LoyaltyTier {
     /**
      * The integration name of the loyalty program that owns this entity.
      */
-    programName?: string;
+    programName?: string | undefined;
     /**
      * The Campaign Manager-displayed name of the loyalty program that owns this entity.
      */
-    programTitle?: string;
+    programTitle?: string | undefined;
     /**
      * The name of the tier.
      */
@@ -82,8 +82,8 @@ export function LoyaltyTierFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
-export function LoyaltyTierToJSON(json: any): LoyaltyTier {
-    return LoyaltyTierToJSONTyped(json, false);
+export function LoyaltyTierToJSON(value?: LoyaltyTier | null): any {
+    return LoyaltyTierToJSONTyped(value, false);
 }
 
 export function LoyaltyTierToJSONTyped(value?: LoyaltyTier | null, ignoreDiscriminator: boolean = false): any {

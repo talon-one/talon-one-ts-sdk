@@ -22,7 +22,7 @@ export interface NewCustomerProfile {
     /**
      * Arbitrary properties associated with this item.
      */
-    attributes?: { [key: string]: any; };
+    attributes?: { [key: string]: any; } | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function NewCustomerProfileFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function NewCustomerProfileToJSON(json: any): NewCustomerProfile {
-    return NewCustomerProfileToJSONTyped(json, false);
+export function NewCustomerProfileToJSON(value?: NewCustomerProfile | null): any {
+    return NewCustomerProfileToJSONTyped(value, false);
 }
 
 export function NewCustomerProfileToJSONTyped(value?: NewCustomerProfile | null, ignoreDiscriminator: boolean = false): any {

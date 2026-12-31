@@ -22,7 +22,7 @@ export interface RoleV2Readonly {
     /**
      * Identifies if the role is read-only. For read-only roles, you can only assign or unassign users. You cannot edit any other properties, such as the name, description, or permissions. This property cannot be set for new or existing roles. It is reserved for predefined roles, such as the Talon.One support role.
      */
-    isReadonly?: boolean;
+    isReadonly?: boolean | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function RoleV2ReadonlyFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function RoleV2ReadonlyToJSON(json: any): RoleV2Readonly {
-    return RoleV2ReadonlyToJSONTyped(json, false);
+export function RoleV2ReadonlyToJSON(value?: RoleV2Readonly | null): any {
+    return RoleV2ReadonlyToJSONTyped(value, false);
 }
 
 export function RoleV2ReadonlyToJSONTyped(value?: RoleV2Readonly | null, ignoreDiscriminator: boolean = false): any {

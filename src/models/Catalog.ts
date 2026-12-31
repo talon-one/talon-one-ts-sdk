@@ -46,7 +46,7 @@ export interface Catalog {
     /**
      * A list of the IDs of the applications that are subscribed to this catalog.
      */
-    subscribedApplicationsIds?: Array<number>;
+    subscribedApplicationsIds?: Array<number> | undefined;
     /**
      * The current version of this catalog.
      */
@@ -95,8 +95,8 @@ export function CatalogFromJSONTyped(json: any, ignoreDiscriminator: boolean): C
     };
 }
 
-export function CatalogToJSON(json: any): Catalog {
-    return CatalogToJSONTyped(json, false);
+export function CatalogToJSON(value?: Catalog | null): any {
+    return CatalogToJSONTyped(value, false);
 }
 
 export function CatalogToJSONTyped(value?: Catalog | null, ignoreDiscriminator: boolean = false): any {

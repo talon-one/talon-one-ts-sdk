@@ -30,11 +30,11 @@ export interface ScimBaseGroup {
     /**
      * Display name of the group (Talon.One role).
      */
-    displayName?: string;
+    displayName?: string | undefined;
     /**
      * List of members to assign to the new Talon.One role.
      */
-    members?: Array<ScimGroupMember>;
+    members?: Array<ScimGroupMember> | undefined;
 }
 
 /**
@@ -60,8 +60,8 @@ export function ScimBaseGroupFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function ScimBaseGroupToJSON(json: any): ScimBaseGroup {
-    return ScimBaseGroupToJSONTyped(json, false);
+export function ScimBaseGroupToJSON(value?: ScimBaseGroup | null): any {
+    return ScimBaseGroupToJSONTyped(value, false);
 }
 
 export function ScimBaseGroupToJSONTyped(value?: ScimBaseGroup | null, ignoreDiscriminator: boolean = false): any {

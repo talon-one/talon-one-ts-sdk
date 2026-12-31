@@ -60,8 +60,8 @@ export function NewAccountSignUpFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function NewAccountSignUpToJSON(json: any): NewAccountSignUp {
-    return NewAccountSignUpToJSONTyped(json, false);
+export function NewAccountSignUpToJSON(value?: NewAccountSignUp | null): any {
+    return NewAccountSignUpToJSONTyped(value, false);
 }
 
 export function NewAccountSignUpToJSONTyped(value?: NewAccountSignUp | null, ignoreDiscriminator: boolean = false): any {

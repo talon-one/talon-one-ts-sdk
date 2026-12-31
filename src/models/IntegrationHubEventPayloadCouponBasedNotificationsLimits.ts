@@ -30,7 +30,7 @@ export interface IntegrationHubEventPayloadCouponBasedNotificationsLimits {
     /**
      * 
      */
-    period?: string;
+    period?: string | undefined;
     /**
      * 
      */
@@ -65,8 +65,8 @@ export function IntegrationHubEventPayloadCouponBasedNotificationsLimitsFromJSON
     };
 }
 
-export function IntegrationHubEventPayloadCouponBasedNotificationsLimitsToJSON(json: any): IntegrationHubEventPayloadCouponBasedNotificationsLimits {
-    return IntegrationHubEventPayloadCouponBasedNotificationsLimitsToJSONTyped(json, false);
+export function IntegrationHubEventPayloadCouponBasedNotificationsLimitsToJSON(value?: IntegrationHubEventPayloadCouponBasedNotificationsLimits | null): any {
+    return IntegrationHubEventPayloadCouponBasedNotificationsLimitsToJSONTyped(value, false);
 }
 
 export function IntegrationHubEventPayloadCouponBasedNotificationsLimitsToJSONTyped(value?: IntegrationHubEventPayloadCouponBasedNotificationsLimits | null, ignoreDiscriminator: boolean = false): any {

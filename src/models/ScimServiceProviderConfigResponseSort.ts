@@ -22,7 +22,7 @@ export interface ScimServiceProviderConfigResponseSort {
     /**
      * Indicates whether the service provider supports sorting operations for ordered query results.
      */
-    supported?: boolean;
+    supported?: boolean | undefined;
 }
 
 /**
@@ -47,8 +47,8 @@ export function ScimServiceProviderConfigResponseSortFromJSONTyped(json: any, ig
     };
 }
 
-export function ScimServiceProviderConfigResponseSortToJSON(json: any): ScimServiceProviderConfigResponseSort {
-    return ScimServiceProviderConfigResponseSortToJSONTyped(json, false);
+export function ScimServiceProviderConfigResponseSortToJSON(value?: ScimServiceProviderConfigResponseSort | null): any {
+    return ScimServiceProviderConfigResponseSortToJSONTyped(value, false);
 }
 
 export function ScimServiceProviderConfigResponseSortToJSONTyped(value?: ScimServiceProviderConfigResponseSort | null, ignoreDiscriminator: boolean = false): any {

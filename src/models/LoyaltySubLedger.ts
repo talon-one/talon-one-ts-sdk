@@ -63,27 +63,27 @@ export interface LoyaltySubLedger {
     /**
      * List of all events that have happened such as additions, subtractions and expiries.
      */
-    transactions?: Array<LoyaltyLedgerEntry>;
+    transactions?: Array<LoyaltyLedgerEntry> | undefined;
     /**
      * List of all points that will expire.
      */
-    expiringPoints?: Array<LoyaltyLedgerEntry>;
+    expiringPoints?: Array<LoyaltyLedgerEntry> | undefined;
     /**
      * List of all currently active points.
      */
-    activePoints?: Array<LoyaltyLedgerEntry>;
+    activePoints?: Array<LoyaltyLedgerEntry> | undefined;
     /**
      * List of all points pending activation.
      */
-    pendingPoints?: Array<LoyaltyLedgerEntry>;
+    pendingPoints?: Array<LoyaltyLedgerEntry> | undefined;
     /**
      * List of expired points.
      */
-    expiredPoints?: Array<LoyaltyLedgerEntry>;
+    expiredPoints?: Array<LoyaltyLedgerEntry> | undefined;
     /**
      * Tier for which the ledger is eligible.
      */
-    currentTier?: Tier;
+    currentTier?: Tier | undefined;
 }
 
 /**
@@ -125,8 +125,8 @@ export function LoyaltySubLedgerFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
-export function LoyaltySubLedgerToJSON(json: any): LoyaltySubLedger {
-    return LoyaltySubLedgerToJSONTyped(json, false);
+export function LoyaltySubLedgerToJSON(value?: LoyaltySubLedger | null): any {
+    return LoyaltySubLedgerToJSONTyped(value, false);
 }
 
 export function LoyaltySubLedgerToJSONTyped(value?: LoyaltySubLedger | null, ignoreDiscriminator: boolean = false): any {

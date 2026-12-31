@@ -37,7 +37,7 @@ export interface UpdateAttributeValueBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -45,7 +45,7 @@ export interface UpdateAttributeValueBlock {
     /**
      * Semantic labels attached to this block.
      */
-    tags?: Array<string>;
+    tags?: Array<string> | undefined;
     /**
      * The update operation applied to the attribute.
      */
@@ -57,7 +57,7 @@ export interface UpdateAttributeValueBlock {
     /**
      * The value of the attribute. Omitted when operator is set to `toggle`.
      */
-    value?: any | null;
+    value?: any | null | undefined;
     /**
      * 
      */
@@ -113,8 +113,8 @@ export function UpdateAttributeValueBlockFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function UpdateAttributeValueBlockToJSON(json: any): UpdateAttributeValueBlock {
-    return UpdateAttributeValueBlockToJSONTyped(json, false);
+export function UpdateAttributeValueBlockToJSON(value?: Omit<UpdateAttributeValueBlock, 'id'> | null): any {
+    return UpdateAttributeValueBlockToJSONTyped(value, false);
 }
 
 export function UpdateAttributeValueBlockToJSONTyped(value?: Omit<UpdateAttributeValueBlock, 'id'> | null, ignoreDiscriminator: boolean = false): any {

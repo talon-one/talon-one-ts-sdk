@@ -54,8 +54,8 @@ export function LoyaltyDashboardPointsBreakdownFromJSONTyped(json: any, ignoreDi
     };
 }
 
-export function LoyaltyDashboardPointsBreakdownToJSON(json: any): LoyaltyDashboardPointsBreakdown {
-    return LoyaltyDashboardPointsBreakdownToJSONTyped(json, false);
+export function LoyaltyDashboardPointsBreakdownToJSON(value?: LoyaltyDashboardPointsBreakdown | null): any {
+    return LoyaltyDashboardPointsBreakdownToJSONTyped(value, false);
 }
 
 export function LoyaltyDashboardPointsBreakdownToJSONTyped(value?: LoyaltyDashboardPointsBreakdown | null, ignoreDiscriminator: boolean = false): any {

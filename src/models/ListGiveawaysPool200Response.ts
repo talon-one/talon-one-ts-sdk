@@ -30,11 +30,11 @@ export interface ListGiveawaysPool200Response {
     /**
      * 
      */
-    hasMore?: boolean;
+    hasMore?: boolean | undefined;
     /**
      * 
      */
-    totalResultSize?: number;
+    totalResultSize?: number | undefined;
     /**
      * 
      */
@@ -66,8 +66,8 @@ export function ListGiveawaysPool200ResponseFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
-export function ListGiveawaysPool200ResponseToJSON(json: any): ListGiveawaysPool200Response {
-    return ListGiveawaysPool200ResponseToJSONTyped(json, false);
+export function ListGiveawaysPool200ResponseToJSON(value?: ListGiveawaysPool200Response | null): any {
+    return ListGiveawaysPool200ResponseToJSONTyped(value, false);
 }
 
 export function ListGiveawaysPool200ResponseToJSONTyped(value?: ListGiveawaysPool200Response | null, ignoreDiscriminator: boolean = false): any {

@@ -62,15 +62,15 @@ export interface Return {
     /**
      * The internal ID of the profile this return was requested on.
      */
-    profileId?: number;
+    profileId?: number | undefined;
     /**
      * The integration ID of the profile this return was requested on.
      */
-    profileIntegrationId?: string;
+    profileIntegrationId?: string | undefined;
     /**
      * ID of the user who requested this return.
      */
-    createdBy?: number;
+    createdBy?: number | undefined;
 }
 
 /**
@@ -113,8 +113,8 @@ export function ReturnFromJSONTyped(json: any, ignoreDiscriminator: boolean): Re
     };
 }
 
-export function ReturnToJSON(json: any): Return {
-    return ReturnToJSONTyped(json, false);
+export function ReturnToJSON(value?: Return | null): any {
+    return ReturnToJSONTyped(value, false);
 }
 
 export function ReturnToJSONTyped(value?: Return | null, ignoreDiscriminator: boolean = false): any {

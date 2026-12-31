@@ -54,8 +54,8 @@ export function MaskedTimeFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
-export function MaskedTimeToJSON(json: any): MaskedTime {
-    return MaskedTimeToJSONTyped(json, false);
+export function MaskedTimeToJSON(value?: MaskedTime | null): any {
+    return MaskedTimeToJSONTyped(value, false);
 }
 
 export function MaskedTimeToJSONTyped(value?: MaskedTime | null, ignoreDiscriminator: boolean = false): any {

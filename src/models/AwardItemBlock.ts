@@ -30,7 +30,7 @@ export interface AwardItemBlock {
     /**
      * Unique identifier for this block.
      */
-    readonly id?: string;
+    readonly id?: string | undefined;
     /**
      * Identifies the block variant and determines which additional properties are present in it.
      */
@@ -38,7 +38,7 @@ export interface AwardItemBlock {
     /**
      * Semantic labels attached to this block.
      */
-    readonly tags?: Array<string>;
+    readonly tags?: Array<string> | undefined;
     /**
      * The stock keeping unit of the item to award.
      */
@@ -54,15 +54,15 @@ export interface AwardItemBlock {
     /**
      * When set to `true`, applies a partial item reward if the remaining budget is insufficient to award the full reward. When omitted, the Application's partial discounts setting applies.
      */
-    partial?: boolean;
+    partial?: boolean | undefined;
     /**
      * Blocks evaluated when this block fails or returns false.
      */
-    onFailure?: Array<Block>;
+    onFailure?: Array<Block> | undefined;
     /**
      * Named error handlers evaluated when a specific error occurs.
      */
-    onError?: { [key: string]: Array<Block>; };
+    onError?: { [key: string]: Array<Block>; } | undefined;
 }
 
 /**
@@ -99,8 +99,8 @@ export function AwardItemBlockFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function AwardItemBlockToJSON(json: any): AwardItemBlock {
-    return AwardItemBlockToJSONTyped(json, false);
+export function AwardItemBlockToJSON(value?: Omit<AwardItemBlock, 'id'|'tags'> | null): any {
+    return AwardItemBlockToJSONTyped(value, false);
 }
 
 export function AwardItemBlockToJSONTyped(value?: Omit<AwardItemBlock, 'id'|'tags'> | null, ignoreDiscriminator: boolean = false): any {

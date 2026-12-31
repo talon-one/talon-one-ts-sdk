@@ -44,10 +44,10 @@ export function OutboundLogsFormatFromJSONTyped(json: any, ignoreDiscriminator: 
 }
 
 export function OutboundLogsFormatToJSON(value?: OutboundLogsFormat | null): any {
-    return value as any;
+    return OutboundLogsFormatToJSONTyped(value, false);
 }
 
-export function OutboundLogsFormatToJSONTyped(value: any, ignoreDiscriminator: boolean): OutboundLogsFormat {
-    return value as OutboundLogsFormat;
+export function OutboundLogsFormatToJSONTyped(value?: OutboundLogsFormat | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

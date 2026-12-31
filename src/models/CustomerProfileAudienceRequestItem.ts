@@ -77,8 +77,8 @@ export function CustomerProfileAudienceRequestItemFromJSONTyped(json: any, ignor
     };
 }
 
-export function CustomerProfileAudienceRequestItemToJSON(json: any): CustomerProfileAudienceRequestItem {
-    return CustomerProfileAudienceRequestItemToJSONTyped(json, false);
+export function CustomerProfileAudienceRequestItemToJSON(value?: CustomerProfileAudienceRequestItem | null): any {
+    return CustomerProfileAudienceRequestItemToJSONTyped(value, false);
 }
 
 export function CustomerProfileAudienceRequestItemToJSONTyped(value?: CustomerProfileAudienceRequestItem | null, ignoreDiscriminator: boolean = false): any {

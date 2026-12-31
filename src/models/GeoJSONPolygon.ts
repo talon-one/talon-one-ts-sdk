@@ -66,8 +66,8 @@ export function GeoJSONPolygonFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function GeoJSONPolygonToJSON(json: any): GeoJSONPolygon {
-    return GeoJSONPolygonToJSONTyped(json, false);
+export function GeoJSONPolygonToJSON(value?: GeoJSONPolygon | null): any {
+    return GeoJSONPolygonToJSONTyped(value, false);
 }
 
 export function GeoJSONPolygonToJSONTyped(value?: GeoJSONPolygon | null, ignoreDiscriminator: boolean = false): any {

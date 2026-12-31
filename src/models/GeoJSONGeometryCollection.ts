@@ -74,8 +74,8 @@ export function GeoJSONGeometryCollectionFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
-export function GeoJSONGeometryCollectionToJSON(json: any): GeoJSONGeometryCollection {
-    return GeoJSONGeometryCollectionToJSONTyped(json, false);
+export function GeoJSONGeometryCollectionToJSON(value?: GeoJSONGeometryCollection | null): any {
+    return GeoJSONGeometryCollectionToJSONTyped(value, false);
 }
 
 export function GeoJSONGeometryCollectionToJSONTyped(value?: GeoJSONGeometryCollection | null, ignoreDiscriminator: boolean = false): any {

@@ -28,7 +28,16 @@ import {
  */
 export interface AchievementProgressWithDefinition {
     /**
-     * The status of the achievement.
+     * The status of the customer's progress in the achievement:
+     * 
+     * - `inprogress`: The customer has started the achievement and has not yet
+     *   reached the target.
+     * - `completed`: The customer has reached the target.
+     * - `expired`: The period ended before the customer reached the target.
+     * - `not_started`: The customer has not started the achievement yet, or the
+     * previous period of a recurring achievement has ended and they have not
+     * made progress in the new period yet.
+     * 
      */
     status: AchievementProgressWithDefinitionStatusEnum;
     /**
@@ -38,15 +47,15 @@ export interface AchievementProgressWithDefinition {
     /**
      * Timestamp at which the customer started the achievement.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Timestamp at which point the customer completed the achievement.
      */
-    completionDate?: Date;
+    completionDate?: Date | undefined;
     /**
      * Timestamp at which point the achievement ends and resets for the customer.
      */
-    endDate?: Date;
+    endDate?: Date | undefined;
     /**
      * The internal ID of the achievement.
      */
@@ -68,7 +77,7 @@ export interface AchievementProgressWithDefinition {
      * This property is **deprecated**. Use `campaignIds` (Integration API) or `referencedByCampaigns` (Management API) instead. This field contains the first campaign ID from the related `campaignIds`, and is omitted when `campaignIds` is empty.
      * @deprecated
      */
-    campaignId?: number;
+    campaignId?: number | undefined;
     /**
      * The IDs of the campaigns that reference this achievement, in ascending order.
      */
@@ -80,7 +89,7 @@ export interface AchievementProgressWithDefinition {
     /**
      * The required number of actions or the transactional milestone to complete the achievement.
      */
-    target?: number;
+    target?: number | undefined;
     /**
      * The relative duration after which the achievement ends and resets for
      * a particular customer profile. This property is omitted for
@@ -118,7 +127,7 @@ export interface AchievementProgressWithDefinition {
      * the end of the week in which the one-week period would end.
      * 
      */
-    achievementPeriod?: string;
+    achievementPeriod?: string | undefined;
     /**
      * The policy that determines if and how the achievement recurs.
      * - `no_recurrence`: The achievement can be completed only once.
@@ -140,18 +149,18 @@ export interface AchievementProgressWithDefinition {
      * **Note:** It is an RFC3339 timestamp string.
      * 
      */
-    achievementFixedStartDate?: Date;
+    achievementFixedStartDate?: Date | undefined;
     /**
      * The achievement's end date. If defined, customers cannot participate in the achievement after this date.
      * 
      * **Note:** It is an RFC3339 timestamp string.
      * 
      */
-    achievementEndDate?: Date;
+    achievementEndDate?: Date | undefined;
     /**
      * When `true`, customer progress can be rolled back in completed achievements.
      */
-    achievementAllowRollbackAfterCompletion?: boolean;
+    achievementAllowRollbackAfterCompletion?: boolean | undefined;
 }
 
 
@@ -236,8 +245,8 @@ export function AchievementProgressWithDefinitionFromJSONTyped(json: any, ignore
     };
 }
 
-export function AchievementProgressWithDefinitionToJSON(json: any): AchievementProgressWithDefinition {
-    return AchievementProgressWithDefinitionToJSONTyped(json, false);
+export function AchievementProgressWithDefinitionToJSON(value?: AchievementProgressWithDefinition | null): any {
+    return AchievementProgressWithDefinitionToJSONTyped(value, false);
 }
 
 export function AchievementProgressWithDefinitionToJSONTyped(value?: AchievementProgressWithDefinition | null, ignoreDiscriminator: boolean = false): any {

@@ -36,20 +36,20 @@ export interface NewCouponCreationJob {
      * The total discount value that the code can give. Typically used to represent a gift card value.
      * 
      */
-    discountLimit?: number;
+    discountLimit?: number | undefined;
     /**
      * The number of reservations that can be made with this coupon code.
      * 
      */
-    reservationLimit?: number;
+    reservationLimit?: number | undefined;
     /**
      * Timestamp at which point the coupon becomes valid.
      */
-    startDate?: Date;
+    startDate?: Date | undefined;
     /**
      * Expiration date of the coupon. Coupon never expires if this is omitted.
      */
-    expiryDate?: Date;
+    expiryDate?: Date | undefined;
     /**
      * The number of new coupon codes to generate for the campaign.
      */
@@ -57,7 +57,7 @@ export interface NewCouponCreationJob {
     /**
      * 
      */
-    couponSettings?: CodeGeneratorSettings;
+    couponSettings?: CodeGeneratorSettings | undefined;
     /**
      * Arbitrary properties associated with coupons.
      */
@@ -65,7 +65,7 @@ export interface NewCouponCreationJob {
     /**
      * An indication of whether the code can be redeemed only if it has been reserved first.
      */
-    isReservationMandatory?: boolean;
+    isReservationMandatory?: boolean | undefined;
 }
 
 /**
@@ -101,8 +101,8 @@ export function NewCouponCreationJobFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
-export function NewCouponCreationJobToJSON(json: any): NewCouponCreationJob {
-    return NewCouponCreationJobToJSONTyped(json, false);
+export function NewCouponCreationJobToJSON(value?: NewCouponCreationJob | null): any {
+    return NewCouponCreationJobToJSONTyped(value, false);
 }
 
 export function NewCouponCreationJobToJSONTyped(value?: NewCouponCreationJob | null, ignoreDiscriminator: boolean = false): any {

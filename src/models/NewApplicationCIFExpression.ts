@@ -22,15 +22,15 @@ export interface NewApplicationCIFExpression {
     /**
      * The ID of the Application cart item filter.
      */
-    cartItemFilterId?: number;
+    cartItemFilterId?: number | undefined;
     /**
      * The ID of the user who created the Application cart item filter.
      */
-    createdBy?: number;
+    createdBy?: number | undefined;
     /**
      * Arbitrary additional JSON data associated with the Application cart item filter.
      */
-    expression?: Array<any>;
+    expression?: Array<any> | undefined;
 }
 
 /**
@@ -57,8 +57,8 @@ export function NewApplicationCIFExpressionFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function NewApplicationCIFExpressionToJSON(json: any): NewApplicationCIFExpression {
-    return NewApplicationCIFExpressionToJSONTyped(json, false);
+export function NewApplicationCIFExpressionToJSON(value?: NewApplicationCIFExpression | null): any {
+    return NewApplicationCIFExpressionToJSONTyped(value, false);
 }
 
 export function NewApplicationCIFExpressionToJSONTyped(value?: NewApplicationCIFExpression | null, ignoreDiscriminator: boolean = false): any {

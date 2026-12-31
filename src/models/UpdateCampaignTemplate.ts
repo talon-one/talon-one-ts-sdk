@@ -70,11 +70,11 @@ export interface UpdateCampaignTemplate {
     /**
      * The campaign attributes that campaigns created from this template will have by default.
      */
-    campaignAttributes?: object;
+    campaignAttributes?: object | undefined;
     /**
      * The campaign attributes that coupons created from this template will have by default.
      */
-    couponAttributes?: object;
+    couponAttributes?: object | undefined;
     /**
      * Only campaign templates in 'available' state may be used to create campaigns.
      */
@@ -82,39 +82,39 @@ export interface UpdateCampaignTemplate {
     /**
      * The ID of the ruleset this campaign template will use.
      */
-    activeRulesetId?: number;
+    activeRulesetId?: number | undefined;
     /**
      * A list of tags for the campaign template.
      */
-    tags?: Array<string>;
+    tags?: Array<string> | undefined;
     /**
      * Indicates whether campaigns created from this template should be reevaluated when a customer returns an item.
      */
-    reevaluateOnReturn?: boolean;
+    reevaluateOnReturn?: boolean | undefined;
     /**
      * A list of features for the campaign template.
      */
-    features?: Array<UpdateCampaignTemplateFeaturesEnum>;
+    features?: Array<UpdateCampaignTemplateFeaturesEnum> | undefined;
     /**
      * 
      */
-    couponSettings?: CodeGeneratorSettings;
+    couponSettings?: CodeGeneratorSettings | undefined;
     /**
      * 
      */
-    couponReservationSettings?: CampaignTemplateCouponReservationSettings;
+    couponReservationSettings?: CampaignTemplateCouponReservationSettings | undefined;
     /**
      * 
      */
-    referralSettings?: CodeGeneratorSettings;
+    referralSettings?: CodeGeneratorSettings | undefined;
     /**
      * The set of limits that operate for this campaign template.
      */
-    limits?: Array<TemplateLimitConfig>;
+    limits?: Array<TemplateLimitConfig> | undefined;
     /**
      * Fields which can be used to replace values in a rule.
      */
-    templateParams?: Array<CampaignTemplateParams>;
+    templateParams?: Array<CampaignTemplateParams> | undefined;
     /**
      * A list of IDs of the Applications that are subscribed to this campaign template.
      */
@@ -122,18 +122,18 @@ export interface UpdateCampaignTemplate {
     /**
      * The campaign collections from the blueprint campaign for the template.
      */
-    campaignCollections?: Array<CampaignTemplateCollection>;
+    campaignCollections?: Array<CampaignTemplateCollection> | undefined;
     /**
      * The default campaign group ID.
      */
-    defaultCampaignGroupId?: number;
+    defaultCampaignGroupId?: number | undefined;
     /**
      * The campaign type. Possible type values:
      *   - `cartItem`: Type of campaign that can apply effects only to cart items.
      *   - `advanced`: Type of campaign that can apply effects to customer sessions and cart items.
      * 
      */
-    campaignType?: UpdateCampaignTemplateCampaignTypeEnum;
+    campaignType?: UpdateCampaignTemplateCampaignTypeEnum | undefined;
 }
 
 
@@ -216,8 +216,8 @@ export function UpdateCampaignTemplateFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function UpdateCampaignTemplateToJSON(json: any): UpdateCampaignTemplate {
-    return UpdateCampaignTemplateToJSONTyped(json, false);
+export function UpdateCampaignTemplateToJSON(value?: UpdateCampaignTemplate | null): any {
+    return UpdateCampaignTemplateToJSONTyped(value, false);
 }
 
 export function UpdateCampaignTemplateToJSONTyped(value?: UpdateCampaignTemplate | null, ignoreDiscriminator: boolean = false): any {

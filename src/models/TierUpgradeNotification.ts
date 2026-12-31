@@ -80,8 +80,8 @@ export function TierUpgradeNotificationFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function TierUpgradeNotificationToJSON(json: any): TierUpgradeNotification {
-    return TierUpgradeNotificationToJSONTyped(json, false);
+export function TierUpgradeNotificationToJSON(value?: TierUpgradeNotification | null): any {
+    return TierUpgradeNotificationToJSONTyped(value, false);
 }
 
 export function TierUpgradeNotificationToJSONTyped(value?: TierUpgradeNotification | null, ignoreDiscriminator: boolean = false): any {

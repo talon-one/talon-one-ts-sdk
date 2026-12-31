@@ -46,10 +46,10 @@ export function RequestStatusFromJSONTyped(json: any, ignoreDiscriminator: boole
 }
 
 export function RequestStatusToJSON(value?: RequestStatus | null): any {
-    return value as any;
+    return RequestStatusToJSONTyped(value, false);
 }
 
-export function RequestStatusToJSONTyped(value: any, ignoreDiscriminator: boolean): RequestStatus {
-    return value as RequestStatus;
+export function RequestStatusToJSONTyped(value?: RequestStatus | null, ignoreDiscriminator: boolean = false): any {
+    return value as any;
 }
 

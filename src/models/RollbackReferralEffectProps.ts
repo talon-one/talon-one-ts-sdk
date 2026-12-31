@@ -50,8 +50,8 @@ export function RollbackReferralEffectPropsFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
-export function RollbackReferralEffectPropsToJSON(json: any): RollbackReferralEffectProps {
-    return RollbackReferralEffectPropsToJSONTyped(json, false);
+export function RollbackReferralEffectPropsToJSON(value?: RollbackReferralEffectProps | null): any {
+    return RollbackReferralEffectPropsToJSONTyped(value, false);
 }
 
 export function RollbackReferralEffectPropsToJSONTyped(value?: RollbackReferralEffectProps | null, ignoreDiscriminator: boolean = false): any {

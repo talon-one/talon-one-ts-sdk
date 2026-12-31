@@ -26,11 +26,11 @@ export interface UpdateTierBlock1Program {
     /**
      * The internal name of the loyalty program.
      */
-    readonly name?: string;
+    readonly name?: string | undefined;
     /**
      * The display name of the loyalty program.
      */
-    readonly title?: string;
+    readonly title?: string | undefined;
 }
 
 /**
@@ -58,8 +58,8 @@ export function UpdateTierBlock1ProgramFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function UpdateTierBlock1ProgramToJSON(json: any): UpdateTierBlock1Program {
-    return UpdateTierBlock1ProgramToJSONTyped(json, false);
+export function UpdateTierBlock1ProgramToJSON(value?: Omit<UpdateTierBlock1Program, 'name'|'title'> | null): any {
+    return UpdateTierBlock1ProgramToJSONTyped(value, false);
 }
 
 export function UpdateTierBlock1ProgramToJSONTyped(value?: Omit<UpdateTierBlock1Program, 'name'|'title'> | null, ignoreDiscriminator: boolean = false): any {

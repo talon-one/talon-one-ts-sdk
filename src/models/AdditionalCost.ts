@@ -48,8 +48,8 @@ export function AdditionalCostFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
-export function AdditionalCostToJSON(json: any): AdditionalCost {
-    return AdditionalCostToJSONTyped(json, false);
+export function AdditionalCostToJSON(value?: AdditionalCost | null): any {
+    return AdditionalCostToJSONTyped(value, false);
 }
 
 export function AdditionalCostToJSONTyped(value?: AdditionalCost | null, ignoreDiscriminator: boolean = false): any {

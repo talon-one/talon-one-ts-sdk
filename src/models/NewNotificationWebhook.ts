@@ -30,7 +30,7 @@ export interface NewNotificationWebhook {
     /**
      * Indicates whether the notification is activated.
      */
-    enabled?: boolean;
+    enabled?: boolean | undefined;
 }
 
 /**
@@ -59,8 +59,8 @@ export function NewNotificationWebhookFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function NewNotificationWebhookToJSON(json: any): NewNotificationWebhook {
-    return NewNotificationWebhookToJSONTyped(json, false);
+export function NewNotificationWebhookToJSON(value?: NewNotificationWebhook | null): any {
+    return NewNotificationWebhookToJSONTyped(value, false);
 }
 
 export function NewNotificationWebhookToJSONTyped(value?: NewNotificationWebhook | null, ignoreDiscriminator: boolean = false): any {

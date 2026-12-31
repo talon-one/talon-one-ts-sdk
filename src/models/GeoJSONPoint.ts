@@ -66,8 +66,8 @@ export function GeoJSONPointFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
-export function GeoJSONPointToJSON(json: any): GeoJSONPoint {
-    return GeoJSONPointToJSONTyped(json, false);
+export function GeoJSONPointToJSON(value?: GeoJSONPoint | null): any {
+    return GeoJSONPointToJSONTyped(value, false);
 }
 
 export function GeoJSONPointToJSONTyped(value?: GeoJSONPoint | null, ignoreDiscriminator: boolean = false): any {

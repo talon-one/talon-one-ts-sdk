@@ -34,7 +34,7 @@ export interface ExportJobDestinationGCS {
     /**
      * 
      */
-    compression?: ExportJobDestinationCompression;
+    compression?: ExportJobDestinationCompression | undefined;
     /**
      * Google Cloud Storage bucket where the export is written.
      */
@@ -79,8 +79,8 @@ export function ExportJobDestinationGCSFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
-export function ExportJobDestinationGCSToJSON(json: any): ExportJobDestinationGCS {
-    return ExportJobDestinationGCSToJSONTyped(json, false);
+export function ExportJobDestinationGCSToJSON(value?: ExportJobDestinationGCS | null): any {
+    return ExportJobDestinationGCSToJSONTyped(value, false);
 }
 
 export function ExportJobDestinationGCSToJSONTyped(value?: ExportJobDestinationGCS | null, ignoreDiscriminator: boolean = false): any {

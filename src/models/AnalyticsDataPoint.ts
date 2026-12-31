@@ -54,8 +54,8 @@ export function AnalyticsDataPointFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
-export function AnalyticsDataPointToJSON(json: any): AnalyticsDataPoint {
-    return AnalyticsDataPointToJSONTyped(json, false);
+export function AnalyticsDataPointToJSON(value?: AnalyticsDataPoint | null): any {
+    return AnalyticsDataPointToJSONTyped(value, false);
 }
 
 export function AnalyticsDataPointToJSONTyped(value?: AnalyticsDataPoint | null, ignoreDiscriminator: boolean = false): any {

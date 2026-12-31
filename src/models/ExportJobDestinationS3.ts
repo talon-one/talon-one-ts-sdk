@@ -34,7 +34,7 @@ export interface ExportJobDestinationS3 {
     /**
      * 
      */
-    compression?: ExportJobDestinationCompression;
+    compression?: ExportJobDestinationCompression | undefined;
     /**
      * Amazon S3 bucket where the export is written.
      */
@@ -79,8 +79,8 @@ export function ExportJobDestinationS3FromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
-export function ExportJobDestinationS3ToJSON(json: any): ExportJobDestinationS3 {
-    return ExportJobDestinationS3ToJSONTyped(json, false);
+export function ExportJobDestinationS3ToJSON(value?: ExportJobDestinationS3 | null): any {
+    return ExportJobDestinationS3ToJSONTyped(value, false);
 }
 
 export function ExportJobDestinationS3ToJSONTyped(value?: ExportJobDestinationS3 | null, ignoreDiscriminator: boolean = false): any {

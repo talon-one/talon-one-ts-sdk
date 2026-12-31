@@ -32,7 +32,7 @@ export interface DiscardRisksRequest {
      * `expected_behavior`.
      * 
      */
-    comment?: string;
+    comment?: string | undefined;
 }
 
 
@@ -72,8 +72,8 @@ export function DiscardRisksRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
-export function DiscardRisksRequestToJSON(json: any): DiscardRisksRequest {
-    return DiscardRisksRequestToJSONTyped(json, false);
+export function DiscardRisksRequestToJSON(value?: DiscardRisksRequest | null): any {
+    return DiscardRisksRequestToJSONTyped(value, false);
 }
 
 export function DiscardRisksRequestToJSONTyped(value?: DiscardRisksRequest | null, ignoreDiscriminator: boolean = false): any {

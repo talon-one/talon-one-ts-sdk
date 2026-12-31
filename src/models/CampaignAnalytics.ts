@@ -192,8 +192,8 @@ export function CampaignAnalyticsFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
-export function CampaignAnalyticsToJSON(json: any): CampaignAnalytics {
-    return CampaignAnalyticsToJSONTyped(json, false);
+export function CampaignAnalyticsToJSON(value?: CampaignAnalytics | null): any {
+    return CampaignAnalyticsToJSONTyped(value, false);
 }
 
 export function CampaignAnalyticsToJSONTyped(value?: CampaignAnalytics | null, ignoreDiscriminator: boolean = false): any {

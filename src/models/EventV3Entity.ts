@@ -23,7 +23,7 @@ export interface EventV3Entity {
      * The unique ID of the event. Only one event with this ID can be registered.
      * 
      */
-    integrationId?: string;
+    integrationId?: string | undefined;
 }
 
 /**
@@ -48,8 +48,8 @@ export function EventV3EntityFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
-export function EventV3EntityToJSON(json: any): EventV3Entity {
-    return EventV3EntityToJSONTyped(json, false);
+export function EventV3EntityToJSON(value?: EventV3Entity | null): any {
+    return EventV3EntityToJSONTyped(value, false);
 }
 
 export function EventV3EntityToJSONTyped(value?: EventV3Entity | null, ignoreDiscriminator: boolean = false): any {
